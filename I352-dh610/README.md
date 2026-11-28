@@ -110,3 +110,30 @@ Baseline on the development data: 12 of 21 checks pass, 9 skipped, 0 fail. Each 
 ## Stops and limits (as part 1)
 
 2 h per run, stopped and reported with its bracket; units `nm-i352-*`, stopped by name only; at most 4 processes; the three chains use 3. Memory is reported, never a stop condition.
+
+# Part 3: the runs of record and the results (2026-11-28 about 11:36, dh610 clock)
+
+## What ran
+
+Three chains (`scripts/chain.sh 0|1|2`, units `nm-i352-chain-hk0|1|2`, started 11:02:48 after `README_2_DONE`): the bisection at B = 0 from the hand bracket, then the pairs at δ = 1e-10 and 1e-11. 9 of 9 runs rc 0, empty stderr; costs, memory and
+load at start in `runs/SUMMARY.txt`. Bisections: 177, 401, 1182 s (37, 35, 33 runs) at h = 0.005, 0.0025, 0.00125, hi − lo = 7.0e-13 each, the hand bracket unmoved. The h = 0.005 run reproduces the pilot's p*ₕ bit for bit (`PHREP`).
+Analysis: `runs/analysis/analyze.log` (the script of part 2, 5347d82), `analyze2.log`, `analyze3.log` (the final script cc8255f, sha256 a3453ab17ecf7ffa…; output of record). `diff_analyze_analyze3.txt`: the analyses differ in the header, the timing
+and the reported lines added after the runs (below) only. Mutations on the frozen record: `runs/mut/mutate_all.log` (the final script); a first sweep, stopped when the script's reported lines changed, is `runs/mut/partial1/`.
+
+## Results
+
+All 27 checks pass (BIS 3, BRK 3, JOB0 6, WIN8 3, DLT 3, NUL 3, ORD, PLS, PLN, PL1_6, PL2_6, PL3_6). ṙ(8) at B = 0: −5.8330e-4, −1.3335e-4, −3.2488e-5 (ratios to the issue's targets 1.006, 1.026, 1.120; bar 30 %), order 2.157.
+Every mutation fires its declared set; `odd_scale` also changes ORD (skipped: no value inside the window), a superset. Numbers and tables: `notes/wormhole_evolution/drift_b6_static.md` and `drift_b6_static_output.txt`.
+
+## Added after the runs of record (analysis only; the runs and every check are unchanged)
+
+- `PHADD` prints the mean and spread of ṙ(8)(B = 0.01) − ṙ(8)(B = 0); `PHREF` is read at B = 0.014 and 0.03 as well as 0.01 (part 2 declared B = 0.01); `PHSUB` prints the exponents between B = 0.01, 0.014, 0.03 from the raw values
+  and from the values with the B = 0 value at the same h subtracted. Reported lines; they gate nothing.
+- The first mutation sweep on the record was stopped and rerun on the script that has these lines.
+- `rd_scale` was × 1.4 in the first development sweep and × 2 from part 2's declaration.
+
+## Things to report
+
+- NUL at h = 0.005 was not blind (the pilot's value was seen before part 2). h = 0.0025 and 0.00125 were.
+- The finest target is missed by 12 %, inside the bar: the issue's −2.9e-5 is B = 0.01's ṙ(8) minus an extrapolation (3.7069e-4) that is 0.9 % below the B = 0-subtracted value (3.7401e-4).
+- Nothing failed; no criterion was moved.
