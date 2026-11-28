@@ -1,0 +1,479 @@
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation None, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:58:33
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+12 of 21 checks pass; 9 skipped; 0 fail
+
+==== mutation bis_tol ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation bis_tol, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:58:46
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[FAIL] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: BIS[h=0.005]
+
+==== mutation brk_scale ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation brk_scale, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:58:59
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[FAIL] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.006675, 0.06675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: BRK[h=0.005]
+
+==== mutation fate_swap ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation fate_swap, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:59:12
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[FAIL] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[FAIL] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+10 of 21 checks pass; 9 skipped; 2 fail: JOB0[h=0.005 delta=1e-10], JOB0[h=0.005 delta=1e-11]
+
+==== mutation dl_scale ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation dl_scale, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:59:24
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[FAIL] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-6.124528e-04 against -5.832987e-04: +5.00e-02)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: DLT[h=0.005]
+
+==== mutation rd_scale ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation rd_scale, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:59:37
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -8.1662e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -8.1666e-04, +-0.5: -8.1662e-04, +-1: -8.1647e-04; window part 1.9e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-8.166037e-04 against -8.166182e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[FAIL] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-8.1662e-04 against -5.8e-04: ratio 1.408)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -7.546e-04, -8.073e-04, -8.166e-04, -8.249e-04, (-8.355e-04), (-1.127e-03)
+       delta 1e-11 h 0.005: -7.546e-04, -8.073e-04, -8.166e-04, -8.248e-04, -8.307e-04, (-8.276e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.9550e-04, +3.3658e-04, +4.7813e-04], observed order 2.159, extrapolated +5.1897e-04 (second-order Richardson +5.2531e-04); difference from the extrapolation [-8.14e-04, -1.82e-04, -4.08e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: NUL[h=0.005]
+
+==== mutation tgt_swap ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation tgt_swap, numba 0.68.1, numpy 2.5.4, 2026-11-28 10:59:50
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[FAIL] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -2.9e-05 within 30%  (-5.8330e-04 against -2.9e-05: ratio 20.114)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[FAIL] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL False, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+10 of 21 checks pass; 9 skipped; 2 fail: NUL[h=0.005], PLN
+
+==== mutation ord_swap ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation ord_swap, numba 0.68.1, numpy 2.5.4, 2026-11-28 11:00:02
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order -2.159, extrapolated +2.1124e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-4.22e-04, +2.92e-05, +1.30e-04] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[FAIL] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD False (order -2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD False (order -2.17); first: NUL False, ORD False (order -1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: PLN
+
+==== mutation nul_tol ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation nul_tol, numba 0.68.1, numpy 2.5.4, 2026-11-28 11:00:15
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -5.8330e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part 1.4e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.832883e-04 against -5.832987e-04: -1.78e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8330e-04 against -5.8e-04: ratio 1.006)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-2.1107e-04, +2.4042e-04, +3.4152e-04], observed order 2.159, extrapolated +3.7069e-04 (second-order Richardson +3.7522e-04); difference from the extrapolation [-5.82e-04, -1.30e-04, -2.92e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[FAIL] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL True, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: PLN
+
+==== mutation odd_scale ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation odd_scale, numba 0.68.1, numpy 2.5.4, 2026-11-28 11:00:28
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[FAIL] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 7.74; windows linear at t = 8, 10, 12: [[], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) +nan (windows linear: []; +-0.25: -5.8333e-04, +-0.5: -5.8330e-04, +-1: -5.8319e-04; window part nan)
+[SKIP] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (no value inside the window)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[FAIL] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (no value inside the window)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.892e-04, (-5.968e-04), (-8.047e-04)
+       delta 1e-11 h 0.005: -5.390e-04, -5.766e-04, -5.833e-04, -5.891e-04, -5.934e-04, (-5.912e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [+nan, +nan, +nan], observed order nan, extrapolated +nan (second-order Richardson +nan); difference from the extrapolation [+nan, +nan, +nan] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.5e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 1.1e-04
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+9 of 21 checks pass; 10 skipped; 2 fail: WIN8[h=0.005], NUL[h=0.005]
+
+==== mutation tau_unit ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation tau_unit, numba 0.68.1, numpy 2.5.4, 2026-11-28 11:00:41
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005355, -0.006535, -0.010167]; rdot(8) -4.1247e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -4.1248e-04, +-0.5: -4.1247e-04, +-1: -4.1243e-04; window part 5.2e-08)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-4.124618e-04 against -4.124687e-04: -1.67e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-4.1247e-04 against -5.8e-04: ratio 0.711)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -3.950e-04, -4.076e-04, -4.125e-04, -4.167e-04, (-4.216e-04), (-5.400e-04)
+       delta 1e-11 h 0.005: -3.950e-04, -4.076e-04, -4.125e-04, -4.166e-04, -4.196e-04, (-4.181e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-1.4921e-04, +1.7006e-04, +2.4153e-04], observed order 2.159, extrapolated +2.6215e-04 (second-order Richardson +2.6536e-04); difference from the extrapolation [-4.11e-04, -9.21e-05, -2.06e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[FAIL] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 1.7e-04 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [1.70e-04, 3.81e-05, 8.49e-06, 3.02e-10, -1.08e-04])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 3.0e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 6.7e-05, max |rdot| 1.1e-04
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 4.8e-05, max |rdot| 7.7e-05
+[pass] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [7.53e-03, 7.58e-03, 7.60e-03]; fit rdot_inf +0.01838 +- 3.9e-08 (197418.9 SE), kappa 0.340
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [1.33e-02, 1.37e-02, 1.39e-02]; fit rdot_inf +0.03536 +- 3.2e-07 (46100.5 SE), kappa 0.106
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.33e-03, 7.27e-04, 3.99e-04]; fit rdot_inf -0.00000 +- 7.3e-08 (0.5 SE), kappa 0.212
+[FAIL] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.4e-02 (bar 0.0002), worst fit error 197418.9 SE (bar 3))
+
+10 of 21 checks pass; 9 skipped; 2 fail: PLS, PL3_6
+
+==== mutation rth_diag ====
+
+drift_b6_static.py analyze: base /home/nathan/Source/negative-mass-raw/I352-dh610/dev, mutation rth_diag, numba 0.68.1, numpy 2.5.4, 2026-11-28 11:00:53
+    records: pairs at delta 1e-10: h = [0.005]; at delta 1e-11: h = [0.005]
+[pass] BIS[h=0.005]: the bisection ends with hi - lo <= 1e-12 and is not stopped  (hi - lo 6.99e-13, 37 runs, 78 s, stopped None, p*_h 2.232927032205e-03 = 89.3171 h^2)
+[pass] BRK[h=0.005]: the bisection started from the hand bracket (0.3, 3) x 89 h^2  (bracket [0.0006675, 0.006675], declared [0.0006675, 0.006675], ends moved: [])
+[SKIP] BIS[h=0.0025]: no bisection of this h in the record
+[SKIP] BRK[h=0.0025]: no bisection of this h in the record
+[SKIP] BIS[h=0.00125]: no bisection of this h in the record
+[SKIP] BRK[h=0.00125]: no bisection of this h in the record
+[pass] JOB0[h=0.005 delta=1e-10]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] JOB0[h=0.005 delta=1e-11]: the pair p*_h -/+ delta has fates (collapse, expansion) on #40's events  (fates (-1, 1); p*_h 2.232927032205e-03)
+[pass] WIN8[h=0.005]: the pair at delta 1e-10 is linear (|odd| <= 0.0003) over the fit window of rdot(8) (tau +- 0.5)  (t_L = 9.85; windows linear at t = 8, 10, 12: [[0.25, 0.5, 1.0], [], []])
+    DR B = 0 h = 0.005: p*_h 2.232927032e-03; r_th - 1 at t = 8, 10, 12: [-0.005344, -0.006519, -0.010181]; rdot(8) -5.8126e-04 (windows linear: [0.25, 0.5, 1.0]; +-0.25: -5.8129e-04, +-0.5: -5.8126e-04, +-1: -5.8117e-04; window part 1.1e-07)
+[pass] DLT[h=0.005]: rdot(8) of the pairs at delta = 1e-11 and 1e-10 agree within 2% (the mean is the tuned member)  (-5.812511e-04 against -5.812615e-04: -1.80e-05)
+[SKIP] DLT[h=0.0025]: no pair of both delta in the record
+[SKIP] DLT[h=0.00125]: no pair of both delta in the record
+[pass] NUL[h=0.005]: rdot(8) at B = 0 equals the issue's -5.8e-04 within 30%  (-5.8126e-04 against -5.8e-04: ratio 1.002)
+[SKIP] NUL[h=0.0025]: no pair at this h in the record
+[SKIP] NUL[h=0.00125]: no pair at this h in the record
+[SKIP] ORD: the observed order needs the three h
+    rdot(t) of the mean of the pair (local fit over +- 0.5 in tau; in brackets: the pair is not linear over the window |odd| <= 0.0003), at t = 6, 7, 8, 9, 10, 11
+       delta 1e-10 h 0.005: -5.393e-04, -5.750e-04, -5.813e-04, -5.871e-04, (-5.946e-04), (-8.040e-04)
+       delta 1e-11 h 0.005: -5.393e-04, -5.750e-04, -5.813e-04, -5.870e-04, -5.912e-04, (-5.888e-04)
+    PHREF (reported) B = 0.01 of #325's record (delta 1e-10): rdot(8) [-1.5492e-04, +3.1518e-04, +4.1915e-04], observed order 2.177, extrapolated +4.4867e-04 (second-order Richardson +4.5380e-04); difference from the extrapolation [-6.04e-04, -1.33e-04, -2.95e-05] (the issue: (-0.00058, -0.00013, -2.9e-05))
+[pass] PLS: the reader on planted r(tau) with known slope at t = 8 at the scale of the targets (and 0): the error is at most the bar (10 % of the smallest target)  (worst |error| 2.1e-10 (bar 3e-06) over s = [-5.8e-04, -1.3e-04, -2.9e-05, +0.0e+00, +3.7e-04]; errors [-9.11e-11, 2.05e-10, 1.38e-13, 3.61e-11, 1.43e-11])
+[pass] PLN: NUL and ORD on planted triples: -d h^2 passes both; no h^2 part, B = 0.01's own values and -k h fail NUL; no h^2 part and -k h fail ORD  (good: NUL True, ORD True (order 2.00); null: NUL False, ORD False (order nan); raw01: NUL False, ORD True (order 2.17); first: NUL False, ORD False (order 1.00))
+    PL1_6 D = 6, static throat of radius 1.2, h = 0.00125: max |r_th - exact| 2.2e-05, max |rdot| 4.3e-05; orders [2.00, 2.00]
+[pass] PL1_6: planted static throat of known radius c = 1.2 (n = 4)  (bars: |r_th - exact| <= 0.0002, |rdot| <= 0.0005)
+    PL2_6 D = 6, static throat moving with v = 0.13 (r_th = 1), h = 0.00125: max |r_th - exact| 1.6e-01, max |rdot| 1.0e-01
+    PL2_6 D = 6, static throat moving with v = -0.3 (r_th = 1), h = 0.00125: max |r_th - exact| 6.1e-01, max |rdot| 3.2e-01
+[FAIL] PL2_6: planted static throat moving in the grid (v = (0.13, -0.3), n = 4): radius 1, rate 0  (bars: |r_th - exact| <= 0.0005, |rdot| <= 0.001)
+    PL3_6 planted rdot_inf +0.026, kappa 0.48, c -0.013: local rdot error at ts [1.78e-06, 7.45e-07, 1.70e-07]; fit rdot_inf +0.02600 +- 4.4e-08 (1.1 SE), kappa 0.480
+    PL3_6 planted rdot_inf +0.050, kappa 0.15, c -0.015: local rdot error at ts [2.59e-06, 1.83e-06, 1.39e-06]; fit rdot_inf +0.05000 +- 2.6e-07 (1.8 SE), kappa 0.150
+    PL3_6 planted rdot_inf +0.000, kappa 0.3, c +0.050: local rdot error at ts [1.01e-05, 5.54e-06, 3.09e-06]; fit rdot_inf -0.00000 +- 6.1e-08 (0.3 SE), kappa 0.300
+[pass] PL3_6: planted rdot(tau) = rdot_inf + c exp(-kappa tau) (three cases incl. a slow one): the local slope at ts to the bar, the fit's rdot_inf within the declared number of its SE  (worst local error 1.0e-05 (bar 0.0002), worst fit error 1.8 SE (bar 3))
+
+11 of 21 checks pass; 9 skipped; 1 fail: PL2_6
+
+verdicts changed against the unmutated analysis:
+    bis_tol: ['BIS[h=0.005]']
+    brk_scale: ['BRK[h=0.005]']
+    fate_swap: ['JOB0[h=0.005 delta=1e-10]', 'JOB0[h=0.005 delta=1e-11]']
+    dl_scale: ['DLT[h=0.005]']
+    rd_scale: ['NUL[h=0.005]']
+    tgt_swap: ['NUL[h=0.005]', 'PLN']
+    ord_swap: ['PLN']
+    nul_tol: ['PLN']
+    odd_scale: ['DLT[h=0.005]', 'NUL[h=0.005]', 'WIN8[h=0.005]']
+    tau_unit: ['PL3_6', 'PLS']
+    rth_diag: ['PL2_6']
+152.3 s
