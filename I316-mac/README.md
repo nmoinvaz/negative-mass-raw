@@ -43,3 +43,33 @@ Mutations of stage A (21): `e1_sign` (the F − L terms of E1 with the wrong sig
 ## Status words
 
 *checked symbolically* (sympy residual 0), *numerical evidence* (agreement of integrals at the stated digits), *identified* (PSLQ), *derived* only when no step rests on PSLQ. Every number in the closing comment is in a log in this folder.
+
+
+## Stage B and C criteria (declared before the first assembly of Ω₆ from the masters)
+
+Declared at this point: the pilot (run_01, stage A: 20 of 20 checks, 43 to 50 digits) is done; the integrand after the chain is a Laurent polynomial in u with 171 generator monomials; 99 integrations by parts (`order8_reduce_ibp.py`, `Red.remove_u`) leave
+40 u-free monomials of weight ≤ 7 and no 1/u term; the numerical identity ∫I = ΣB[F] + ∫I_final held to 30 digits and the slope in Ω₆ to −4π (a development script of mine, scratch only, before this declaration).
+The sum ΣB[F] of the 99 boundary terms is 0 in the parameter ring (symbolic). No master has been identified or evaluated in closed form yet, and nothing has been compared with #282.
+
+**The comparison with #282 (X1), declared here and made only at the end.** `omega6.md` (#282, merged) gives f₇ = (7656704/2835)π⁶ + (328672/45)π⁴ζ(3) − (74752/5)π⁴ + 30720π²ζ(3) − 2176π²ζ(5) + 36864ζ(3)² + 565248ζ(3) − 307200ζ(5) + 974336ζ(7) and Ω₆ in 24 terms in q = ln 2, π, ζ(3), ζ(5), ζ(7).
+The reduction's Ω₆ = ⟨I_final⟩(w6 = 0)/(4π) and f₇ = Ω₆ + Σ_{j≤5}Ω_j(4 ln 2)^{6−j}/(6−j)! + (4 ln 2)⁷/7! are expressions in q, π, ζ(3), ζ(5), ζ(7) with rational coefficients (after the masters). X1 compares them with #282's:
+(a) **exact**: every rational coefficient of every monomial in q, π, ζ(3), ζ(5), ζ(7) equal, for f₇ and for Ω₆; (b) **numerical**: the two evaluated at 120 digits agree to ≥ 100 digits (the acceptance of the issue). A mismatch is reported as such, with the differing monomials, and not repaired.
+
+| id | check | bar |
+|---|---|---|
+| CF | closed forms of Y₀ … Y₃, L₀ … L₃ (the generator form of `closed_forms_sympy`) against the hierarchy's nodes, Ω's of the grid | ≥ 30 digits |
+| RD1 | the Laurent integrand (after S_ = u²/(1+u²), the exact division by 1 + u², Ω₀ … Ω₅ at their closed forms) against Σ_m(α_m L_m + β_m Y_m) with the closed forms, at 4 values of θ | ≥ 30 digits |
+| RD2 | I − Σ dF − I_final = 0 (symbolic, over the 99 steps); no u or 1/u in I_final | residual 0 |
+| RD3 | the slope of ⟨I_final⟩ + ΣB in w6 is −4π (symbolic) | exact |
+| RD4 | series of lt, u, 1/u, θ, C, D₃, K₂, K₃, N₂, D₄, N₃ at π/2 and 0 against the functions at x = θ = 1/200 | ≥ 25 digits |
+| RD5 | each master ⟨lt^a θ^j C^c D₃^d K₂^k K₃^m N₂^n⟩ of I_final: closed form against quadrature (node quadrature at 48 digits, a second grid at 100) | ≥ 30 digits (identified ones: ≥ 90 at 100 digits) |
+| RD6 | ∫I (quadrature of the Laurent integrand, Ω₆ = 0) = ΣB[F] + ∫I_final | ≥ 30 digits |
+| RD7 | Ω₆ of the reduction (masters at their values) against the hierarchy's own Ω₆ (this grid, 48 digits) | ≥ 40 digits |
+| LN2 | F(ε) = e^{4 ln 2 ε}(1 + Ω₀ε + … + Ω₆ε⁷) has f₇ free of ln 2 (sympy, from the reduction's Ω₆) | d/d ln 2 = 0 |
+| X1 | the comparison with #282, (a) and (b) above | exact; ≥ 100 digits |
+| PQ_i | each master found by PSLQ: a planted relation recovered, a perturbed basis (a constant + √2·10⁻³) finds nothing, the relation holds at 100 digits | as stated |
+
+Mutations of stage B and C (each runnable with `--mutate=NAME`; targets are declared after the development runs, in an amendment): `cf_Y3` (16D₃ as 15D₃ in Y₃), `cf_L3` (a coefficient of L₃), `rd_B` (the sign of one B[F]), `rd_step` (a wrong primitive F in one step, so RD2 fires), `rd_master` (a master's coefficient),
+`rd_J7` (the ζ(7) term of J̃₇), `rd_Om5` (a coefficient of Ω₅), `rd_kit` (the sign of q in C's series at π/2), `ln2_leak` (a ln 2 term in the reduction's Ω₆).
+
+The status words: the chain (stage A) and the integrations by parts are *checked symbolically* (sympy or ring residual 0) and numerically; the masters are *identified* (PSLQ) until derived by hand with their Euler sums; Ω₆ is *derived* only if every master is derived.

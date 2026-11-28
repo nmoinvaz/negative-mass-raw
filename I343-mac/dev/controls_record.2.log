@@ -1,0 +1,18 @@
+settled_mass_refit24.py controls ['--part=record']: numpy 2.5.4, mutation None, part record, 2026-11-28 13:28:05
+== part record: 24 members (the fifteen and N, X, Y) and B0, h = 0.005, eps = 0.001, bar 6e-05
+[pass] CFG: M_0 = 0.223086; the frozen P4 of #295; the bar 6e-5; the seven routes have 4, 5, 3, 3, 3, 3, 3 members (24) and the fifteen are those of #295; the readings are REF, WJ, REF-V3, WJ-V3 at eps = 1e-3  (M_0 0.223086, P4 (0.2296318924, 0.2834170383, 0.7657657062), route sizes [4, 5, 3, 3, 3, 3, 3])
+[pass] PLAN: 18 fits: fit and predicted sets disjoint and covering, X21 predicts the X role, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12, X21 the same fit as LO_X  (18 fits)
+[pass] PLAN_PLANTED: 18 fits: fit and predicted sets disjoint and covering, X21 predicts the X role, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12, X21 the same fit as LO_X  (18 fits)
+[pass] FRZ: the fifteen's refit at eps = 1e-3 (REF) returns #295's frozen (a, b, c) to 1e-9  (max 3.4e-11)
+[pass] CTRL323: at eps = 1e-3 the refit over the fifteen, REF, WJ, REF-V3 and WJ-V3, has #323's printed (a, b, c), in-sample maximum and leave-one-out maximum, to half a unit of the last printed digit (20 numbers)  (20 numbers compared; differing [])
+[pass] CTRL323R: at eps = 1e-3 the fifteen's refit predicts N1 to N3, X1 to X3, Y1 to Y3 as #323 printed, REF, WJ, REF-V3 and WJ-V3 (36 numbers), to half a unit of the last printed digit  (36 numbers compared; differing [])
+
+== planted cases
+[pass] PPRED: #314's planted data (15 members following P4 exactly, an X-like row, a point displaced by 1e-4) through this code: coefficients return to 1e-9, the X-like row is predicted to 1e-12, with c x 0.8 it misses by more than 6e-5, the leave-one-out error of the displaced point is within 3e-5 of 1e-4  (coefficients 5.6e-15; planted miss 0.0e+00; with c x 0.8 4.09e-04; displaced point's LOO error 1.00e-04)
+[pass] PL_EXACT: 24 planted members following P4's form exactly: all 18 fits (ALL, X21, seven LO; with and without e12) return the planted coefficients to 1e-09 and every in-sample, leave-one-out and predicted residual is at most 1e-12  (max |coefficient - planted| 6.6e-15; max |residual| 5.6e-17)
+[pass] PL_OFF: 24 planted members with offsets (X +9.0e-5, +2.13e-4, +1.98e-4; e12 +1.5e-4): all 18 fits equal an independent implementation (normal equations, hat matrix) in coefficients and in-sample, leave-one-out and predicted residuals (1e-09), their summary maxima agree, and the fits that leave out X and e12 return the planted offsets (1e-12)  (max difference 2.7e-14; summary maxima 5.1e-17; exact 3.7e-17)
+[pass] MMX: planted minimax: 0 for the 24 members following P4 exactly (1e-9); with offsets the linear program and the exhaustive search over four-member active sets agree to 1e-9, and the minimax lies between 1e-6 and the least-squares in-sample maximum  (exact data 0.0e+00; offsets: LP 7.687241e-05, search 7.687241e-05, least squares 9.914727e-05)
+
+== controls only: no refit over members of the held-out routes was run
+
+10 checks (0 post hoc, gating nothing), 0 gating checks failed, 0 post hoc checks failed; 10 s
