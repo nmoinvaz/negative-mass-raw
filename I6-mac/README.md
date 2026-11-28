@@ -134,6 +134,33 @@ Two lanes (xargs -P 2), nice 10, every job under `gtimeout 7200` (a single run n
 | controls | weak scans l = 2, 3 on stored grids; verify weak; mini_bs.py | 0.4 h |
 | other | starrows, verify x 3, dcmp x 3, planted (+ mutated), verify and kappa and scan mutations | 0.5 h |
 
-## Amendments
+## Results in one paragraph
 
-(none yet)
+Code: `wip/i6-compact-polar` of nmoinvaz/negative-mass, driver `phase2/nonradial/compact_polar.py` and note `compact_polar.md` at dacad99 (the records ran on
+d607b38 plus the `report` command; `qpole` and two report columns were added after, A1 and A2 below). All 37 record jobs (`logs/rec_*`) exited 0 and `report` prints "all criteria pass"
+(`logs/report_07_final.log`; the output file is `phase2/nonradial/compact_polar_output.txt`). At alpha_0 = 1.10, 1.20, 1.30 (max |2m/r| 0.11, 0.24, 0.38) the polar scans at l = 2, 3 have
+**no sign change of D** (100 points, gamma in [1e-3, 300], 29 to 975 times the point-mass rate), D < 0 at every point, in five convergence variants. `verify_polar.check` passes at the script's
+own radii on all three T10 stars (3.0e-7 to 3.3e-7 against 7e-7) and fails at the wall (6e-6 to 1.2e-4; 4.3e-3 on #10's T8 star), limited by the check's fixed FD step. The weak-field control
+reproduces the stored scans (9.4e-9), the stored kappa_eff table (8.7e-9) and mini_bs.py. kappa_eff - kappa_c is positive at all 31 gamma except alpha_0 = 1.30, l = 2 (negative for gamma <= 4.4e-3, through a
+pole of q_int at 6.43e-3); kappa_eff - kappa_ext > 0 everywhere. The main phase took 2 h 15 min of wall time (18:58Z to 21:13Z) on two lanes at load 5 to 24.
+
+## Files
+
+| path | what |
+|---|---|
+| `README.md` | this file: pilot findings, stars, criteria, planted cases, mutations, amendments |
+| `run_records.py` | the launcher of the runs of record (`main`, then `post`) |
+| `logs/rec_NN_*.{log,err,rc,start,end}` | every run of record; `rec_joblist_*.txt` the job lists; `report_*.log` the reports (`report_02_stale`, `report_04_stale`, `report_06_stale` are the `--mutate=stale` control: 8 of 8 control lines fail); `qpole_01.log` |
+| `logs/run_01..03*` | the pilot: star build, the crate and the verify pilot (the crate step crashed, `run_02_pilot.err`), scipy timing |
+| `data/` | scan CSVs and JSON (`scan_a1.xx_lN`, `scan_weak_lN_ctrl`, the two `_mut_` JSON), kappa tables, convergence JSONL, verify, dcmp, planted, minibs, qpole, starrows |
+| `stars/` | `follow.jsonl` (the family from 1.10 to 1.30), `snap/` the five BVP snapshots |
+| `dev/` | development runs before the criteria were declared (`dev_NN_*.log`; `data_dev/` their data); `dev_09_*_SUPERSEDED` is the first kappa mutation (`qint_sign`), replaced by `qext_sign` (weaker: 1 of 31) |
+| `pilot/` | the pilot's scratch scripts and their reruns with logs (`rerun_diagnostics.sh`); `compact_polar_v1.py` is the pilot's driver. `shotclass.py` was edited to the narrow grid before its rerun; the first coarse scan (all class "+", steps of 1e-3) is not logged |
+
+## Amendments (dated 2026-11-28, after the records)
+
+- **A1.** `qpole` (post hoc, not a declared criterion) was run after the kappa tables showed the sign change of q_int - q_ext at alpha_0 = 1.30, l = 2. Result: a pole of q_int at gamma = 6.430e-3,
+  D = -4.17e-2 there. No criterion was added or changed.
+- **A2.** `report` gained the columns "kappa_eff - kappa_c at 1e-4 and at 150" and a reworded K2 line ("changes sign N times ... through a pole of q_int or a zero") after the records. No data changed; the output file was regenerated.
+- **A3.** Effects of the controls' mutation `report --mutate=stale` (declared "computed in the dev run of report"): all 8 control lines fail (3 STAR, VW, 3 SW, KW).
+- **A4.** The scan mutations `jump` and `gmax` were run on the record scan of alpha_0 = 1.30, l = 2 (`run_records.py post`): 7.03 and 0.50 (dev 6.97 and 0.50).
