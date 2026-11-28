@@ -9,8 +9,19 @@ https://github.com/nmoinvaz/negative-mass/issues/34. Code: worktree `~/Source/ne
 changes. At most 2 processes of mine at `nice -n 10`. Every run is `runrec.sh NAME CMD...`: stdout `NAME.log`, stderr
 `NAME.err`, exit code `NAME.rc`; reruns are numbered, nothing is overwritten.
 
-Status: criteria declared below, before the runs of record (`run_*`). Files named `pilot_*` and `dev_*` are the pilot
-and the development runs that produced the numbers quoted in "Planted cases" and "Mutations".
+Status: finished. Criteria declared below, before the runs of record (`run_*`). Files named `pilot_*` and `dev_*` are
+the pilot and the development runs that produced the numbers quoted in "Planted cases" and "Mutations"; `expl_*` are
+exploratory runs with no declared criterion.
+
+Results (`python3 notes/wormhole_next/mu_inf_stokes_table.py` on this folder, output `mu_inf_stokes_output.txt` in the
+worktree): K1 to K4 pass at M = 3 and 5, R0 holds at every grid point. First real zero of the boost sector
+mu_3 = -0.9651545 (S 3e-9), mu_5 = -1.0020146 (S 6.1e-4); second zero -2.0099732, -1.9995874. rho_c = 19.5,
+E_5 = 2.0e-3, so mu_inf = -1.0020 +- 2.6e-3, consistent with -1 by R3. M = 7: not obtained; its background refinement
+(`bg_M7_run01.stopped.*`, PID started 07:26) was stopped at the 2 h cap (exit 143) before any level reported, so no
+M = 7 control or result was run. Exploratory: `expl_even_M3` (even sector: -1.0103, -1.99991, -2.3169),
+`expl_odd_wide_M3` (boost sector in [-4, 0.2]: 0, -0.96515, -2.00997), `expl_result_M5_rtol14` (rtol 1e-14 is below
+DOP853's floor: scipy clamps it to 2.2e-14, the determinant's other part reaches the size of its value, one zero lands
+on the grid point -1.0 by noise; not used).
 
 ## Method
 
