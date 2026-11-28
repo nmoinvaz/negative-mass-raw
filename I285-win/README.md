@@ -145,3 +145,14 @@ its own bisection reproduces #267's `chain/series.npz` and `member/locus.npz` bi
 **The analysis, as amended.** As A1, for both sets: the runs of record (at the Mac's p*ₕ) and `runs_self` (at each realization's own
 p*ₕ). The issue's question is answered with the `runs_self` scatter, since #267's runs are of that kind; the runs of record's scatter
 is reported beside it, with the part the threshold explains.
+
+## Amendment A3 (coordinator, 2026-11-28; the analysis, written and run on a dry folder before any noisy result was read)
+
+`notes/wormhole_evolution/settled_mass_rn_analysis.py` (2bb8d2d), with #267's `member_at` (ε = 1e-3, the pair's mean) and
+`summary_g` (the plateau) unchanged. Checks: CTRL (#267's stored runs at δ = 1e-11, 1e-12, both h, give its printed t_dep, r_th,
+γ₁ and its two RH plateau differences to half a unit of the last digit), PLANT (eight copies of one group: spread 0; 1 … 8:
+sd √6), COUNT (72 groups). Mutations, run on a dry folder of #267's runs entered as every realization: eps10 fails CTRL,
+drop_seed fails COUNT, std_pop fails PLANT, each alone (`I285-mac/dry/`).
+The issue's question, as answered: σ_Δ = sqrt(s₀.₀₁² + s₀.₀₀₅²), s the sample standard deviation of the eight `runs_self`
+realizations' t_dep at δ = 1e-12; #267's h-difference (+0.0506) is "within" if it is at most 2 σ_Δ, "beyond" otherwise. The runs of
+record's σ_Δ is printed beside it.
