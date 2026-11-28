@@ -34,3 +34,18 @@ As I304-win: from PowerShell, detached through WMI,
     Invoke-CimMethod Win32_Process -MethodName Create -Arguments @{CommandLine="conhost.exe --headless powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\nathan\Source\negative-mass-raw\I285-win\keepawake.ps1 -QueuePid $($q.ProcessId)"}
 
 Progress: `queue.log`, `logs\lane<L>.log`; the end: `lanes_done`. choptuik-large-d's run shares the laptop; never touch its processes.
+
+## Run history (runner negative-mass-win-i285, 2026-11-28)
+
+- **First launch, 12:48:18** (queue pid 21948, three lanes, `logs\lane<L>.log`). Every `job` stage failed at once with rc 1 and no
+  output: `settled_mass_member.py` line 62 does `import resource`, which is POSIX only (`job.log`, `job.err`, `job.rc` of each
+  group, kept). The `member` stages ran normally, 36 of 36 rc 0, 49 to 99 s each. **The `member` stages in the record are from this
+  launch** (code 57652e8). Its `lanes_done` (13:02:58) is kept as `lanes_done.1`.
+- **Fix:** the coordinator's `resource` stub for Windows in `settled_mass_rn.py`, wip/i285-roundoff-scatter at 163c2e5 (the worktree
+  was fast-forwarded to it). No other script changed.
+- **Second launch, 13:04:12** (queue pid 23820, `logs\lane<L>.2.log`). The lanes skipped the `member` stages that ended rc 0 and
+  reran the `job` stages, written as `job.2.log`, `job.2.err`, `job.2.rc` in each group's `logs`. **`chain` is from this launch**
+  (code 163c2e5).
+- `queue.log` lacks the first launch's two end lines ("all 3 lanes ended", "keep-awake end"): a `tail -F` of the runner's own
+  monitor held the file against writers. The end of the first launch is `lanes_done.1` and the lane logs. The tail was stopped
+  before the second launch.
