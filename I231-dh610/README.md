@@ -144,3 +144,55 @@ The event is the time a trajectory leaving the static wormhole along its unstabl
 seeds the mode, and so does the pulse; the two add, and the event time is a logarithm of their sum. Then (i) the field at fixed x⁻ converges at second order (FE), (ii) the event-time differences fall by less
 than 4 until the truncation seed is small and approach 4 below that (PRE), (iii) the time between two tolerances does not depend on h (GAP), (iv) the shift is predicted from the static run's collapse time
 without a fit (SEED). The ghost pulse seeds the mode at first order in A, so its event time depends on h much less (GH). Any of these can be contradicted by the runs.
+
+---
+
+# Part 3: results (2026-11-28)
+
+Code of the runs of record: `ct_convergence.py` at 60531d3 (every `runs/ct_*.npz` records its commit). `analyze` at 60531d3 (`runs/analysis_60531d3/`) and at 9ad65d4 (`runs/analysis_9ad65d4/`, report-only lines added)
+give identical check lines. Output of record: `notes/wormhole_evolution/ct_convergence_output.txt` (the `analysis_9ad65d4` log), note `notes/wormhole_evolution/ct_convergence.md`, figure `ct_convergence.svg`; branch
+`wip/i231-ct-convergence`.
+
+| run | unit | exit | wall | peak memory |
+|---|---|---|---|---|
+| normal m = 0 … 3 | `nm-i231-normal-m0123` | 0 | 22 s | 0.20 GB |
+| normal m = 4, 5, 6 | `nm-i231-normal-m4`, `-m5`, `-m6` | 0, 0, 0 | 79 s, 294 s, 1119 s | 0.20, 0.21, 0.24 GB |
+| ghost m = 0 … 3, 4, 5 | `nm-i231-ghost-m0123`, `-m4`, `-m5` | 0, 0, 0 | 19 s, 52 s, 202 s | 0.19 to 0.21 GB |
+| static m = 0 … 3, 4 | `nm-i231-static-m0123`, `-m4` | 0, 0 | 36 s, 153 s | 0.20 GB |
+| `analyze` | `nm-i231-analysis-60531d3`, `-9ad65d4` | 1, 1 (CT4a) | 19 s, 16 s | 2.4 GB |
+| 12 mutation runs | `nm-i231-mut-*` | 0 | 18 s to 7 min | 1.8 to 2.4 GB |
+
+The machine was shared (load 16 to 20), so the walls are upper bounds. The pilot (`pilot/`, normal m = 2) took 2.3 s on a quiet machine and 5.5 s as a unit under load.
+
+## Verdicts (14 checks; 13 pass, CT4a fails)
+
+| id | verdict | number |
+|---|---|---|
+| ST, ST2, DG, IN | pass | ST: 6 stored events reproduced; ST2: stored-grid cell and g (to 1e-12); DG: 36 events on the diagonal; IN: largest (t_cell − t_I)/(√2 h) 0.990 |
+| PL1, PL2, PL3 | pass | planted interpolation, order logic and seed model |
+| FE | pass | g(x⁻) ratios 4.00 to 4.02 at x⁻ = 1.0 … 2.7 |
+| **CT4a** | **FAIL** (expected) | tol 1e-2, interpolated, four h: ratios 3.113, 3.670 (orders 1.64, 1.88) |
+| CT4b | pass | tol 1e-3: 4.699, 4.137 |
+| PRE | pass | m = 0..5: ratios 3.113, 3.670, 3.905, 3.976 (tol 1e-2); 4.699, 4.137, 4.031, 4.008 (1e-3); \|r − 4\| falls at every level |
+| GAP | pass | gap t(1e-2) − t(1e-3) at m = 2, 3: 0.56559, 0.56558 (1.8e-5) |
+| SEED | pass (blind at m = 2, 3) | relative errors 0.190, 0.066, 0.020, 0.010 against the bar 0.30 |
+| GH | pass (blind at m ≥ 2) | ghost within #213's bar at every consecutive pair; interpolated ratios 4.04, 3.99, 4.00, 4.01 |
+
+All 12 mutation runs (`runs/mut_*`) print "exactly the declared set".
+
+## Reported, not judged (details in the note)
+
+- Event times: normal tol 1e-2 interpolated 3.80612, 3.88653, 3.91236, 3.91940, 3.92120, 3.92165, 3.92177 (m = 0 … 6), limit 3.92181; tol 1e-3: 3.18058 … 3.35611, limit 3.35615; ghost: 2.96544 … 2.97478, limit 2.97478.
+- At the finest of the four h (m = 3): t(1e-2) = 3.91940, t(1e-3) = 3.35382, gap 0.56558 against the resolution difference 0.00704 (80 times).
+- The static run leaves the throat at 4.68317, 5.48563, 6.28805, 7.09045, 7.89283: +0.80239 per halving at the finest pair, ln 4/W = 0.80239 for W_exact(D = 5) = 1.727703 (a slope reported, not a declared check).
+
+## What changed after the declaration
+
+- `ghost_h` coefficient 60 → 400 before the declaration (commit 47252dd; the declaration is 60531d3). Report-only lines (the static run's slope, the seed fraction, g's h² correction, the ghost's limit) at 9ad65d4, after the runs
+  of record; no check, bar or tolerance changed (identical check lines). The figure script and the note are new files after the runs.
+- The slope of t_dep against h and the seed fractions were looked at after the declaration; they are not declared checks.
+
+## Raw folder layout
+
+`README.md` (this), `scripts/` (`run1.sh`, `launch.sh`, `dev_queue.sh`, `record_queue.sh`, `mut_queue.sh`, `rawpush.sh`), `pilot/`, `dev/` (reduced-suite baselines and mutation logs; `old_*` superseded; `explore/` the scratch scripts
+looked at before the declaration, with logs in `explore_log*`), `runs/` (`ct_<kind>_m<m>.npz`, `job_*` logs, `analysis_*`, `mut_*`).
