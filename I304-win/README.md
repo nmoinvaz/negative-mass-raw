@@ -60,3 +60,12 @@ h = 0.01, member 85 to 105 s and 43 to 57 s. p*h is the same in every member k t
 | 0.03 | 1.2951e-3 | 1.2773e-3 |
 
 The analysis is the coordinator's and has not been run.
+## Analysis script and its planted case (coordinator, 2026-11-28, before any run of record was read)
+
+`notes/wormhole_evolution/throat_tail_b_analysis.py` (branch `wip/i304-tail-b`). Planted: #291's `planted_ensemble` (its measured
+white noise and the pairs' offsets of spread 3.41e-14 on the unstable-mode profile of #291's stored B = 0.02 member, h = 0.005), the
+speed −A(τ/15)⁻³ scaled by (B/0.02)² plus the predicted constant, through the same window rule, ensemble mean and fit. Result:
+p 3.013, 3.032, 2.998 and c within 8 %, 16 %, 1.4 % at B = 0.01, 0.014, 0.03 (PL passes). Mutations: `c_off` (the constant dropped
+from the fit) fails PL at every B; `noise10` (ten times the offset spread) fails PL at B = 0.014 (c off by 32 %); `t_not_tau` changes
+rate × t only (not gated). The fit's OLS standard error of c (4e-9 to 4e-8) is far below the planted c's actual error (7e-8 to 4e-7),
+so the error bar of c on the real data is the spread of the eight members' own fits (sample std / √8), not the OLS one.
