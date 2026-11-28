@@ -2,7 +2,7 @@
 
 Machine: the coordinator's Mac (Apple M5, macOS, shared), at most 2 processes, `NUMBA_NUM_THREADS=1 nice -n 10`.
 Issue: https://github.com/nmoinvaz/negative-mass/issues/343 (from #323's recommended task 1; related #305, #313, #314, #317, #318, #323).
-Code: negative-mass branch `wip/i343-refit-24`, `notes/wormhole_evolution/settled_mass_refit24.py` at b450e9a for the record (imports `settled_mass_eps_scan.py` (#323), through it `settled_mass_speed.py` (#314)
+Code: negative-mass branch `wip/i343-refit-24`, `notes/wormhole_evolution/settled_mass_refit24.py` at b450e9a for the record (note and output at ba31087) (imports `settled_mass_eps_scan.py` (#323), through it `settled_mass_speed.py` (#314)
 and `settled_mass_eps.py` (#296), unchanged). Nothing is evolved; every number is read from the stored runs of #266, #267, #283, #295, #305, #313.
 
 ## Stage 1: the controls and the planted cases (before any refit over a set that holds X)
@@ -123,3 +123,60 @@ check id was added or removed): the development baseline (`dev/analyze_dev.2.log
 D = 4, delta = 1e-8, family G with its ghost pulse unchanged, the stored points at h = 0.005 only; eps = 1e-3 for the gating (the other thresholds are post hoc); the frozen form with M_0 = 0.223086;
 the reference reading and WJ and their V3 variants. Not read: eps below 1e-3 (#344), the first-order mode projected out (#341), a fourth departure quantity in the residual (#306), the prediction along
 each member's trajectory (#332), a blind route at leverage 0.4 to 1.0 (#342).
+
+## Stage 3: the record and its results
+
+`record/analyze_record.1.log` (`settled_mass_refit24.py analyze --part=record`, code b450e9a, exit 1 by design, 57 s): 83 checks, the 11 controls and planted checks pass (CTRL323R: all 36 printed
+numbers of #323 reproduced), 33 of the 72 outcome checks fail. No criterion, threshold, fit set or code was changed after the record was read. The record ran once; there is no `.2`.
+
+Largest |M - predicted| at eps = 1e-3 (bar 6e-5; ALL is the in-sample maximum over its fit set; X21 and LO_X are the same fit; LO_delta with and without e12 is the same fit):
+
+| reading | e12 | ALL | X21 = LO_X | LO_B | LO_delta | LO_W | LO_C | LO_N | LO_Y |
+|---|---|---|---|---|---|---|---|---|---|
+| REF | with | 9.93e-05 | 1.78e-04 | 3.12e-05 | 1.48e-04 | 2.86e-05 | 5.88e-05 | 3.83e-05 | 6.02e-05 |
+| REF | without | 5.99e-05 | 1.54e-04 | 4.44e-05 | 1.48e-04 | 3.15e-05 | 4.91e-05 | 2.92e-05 | 6.42e-05 |
+| WJ | with | 8.95e-05 | 1.63e-04 | 2.36e-05 | 1.37e-04 | 2.97e-05 | 5.29e-05 | 2.56e-05 | 5.45e-05 |
+| WJ | without | 5.20e-05 | 1.32e-04 | 2.13e-05 | 1.37e-04 | 3.23e-05 | 4.66e-05 | 1.72e-05 | 5.81e-05 |
+| REF-V3 | with | 9.95e-05 | 1.79e-04 | 3.09e-05 | 1.49e-04 | 2.82e-05 | 5.84e-05 | 3.79e-05 | 6.04e-05 |
+| REF-V3 | without | 6.06e-05 | 1.56e-04 | 4.38e-05 | 1.49e-04 | 3.12e-05 | 4.86e-05 | 2.87e-05 | 6.44e-05 |
+| WJ-V3 | with | 8.97e-05 | 1.64e-04 | 2.33e-05 | 1.37e-04 | 2.94e-05 | 5.33e-05 | 2.52e-05 | 5.46e-05 |
+| WJ-V3 | without | 5.23e-05 | 1.32e-04 | 2.08e-05 | 1.37e-04 | 3.19e-05 | 4.70e-05 | 1.68e-05 | 5.83e-05 |
+
+Outcome checks (72): P24 5 of 8 fail (all four with e12; REF-V3 without it, 6.06e-5), PX21 8 of 8 fail, PLO 20 of 56 fail (delta 8, X 8, Y 4: REF and REF-V3, with and without e12).
+Minimax over the 24: 7.003e-05 (REF, REF-V3), 6.044e-05 (WJ, WJ-V3); over the 23 without e12: 5.066e-05, 4.229e-05; the LP equals the exhaustive search on all 16 sets (6.5e-18).
+Coefficients (a, b, c), REF with e12: ALL (0.22917, 0.29798, 0.71565); X21 (0.22966, 0.28509, 0.75462); the fifteen's (0.22963, 0.28342, 0.76577). Without e12: ALL (0.22849, 0.30721, 0.70870); X21 (0.22903, 0.29504, 0.74313).
+Prior (stage 2) against the outcome: X from the 21 beyond 6e-5 with X2, X3 above 1e-4 (met: 1.78e-4, 1.60e-4; WJ 1.26e-4, 1.63e-4); the 24 in-sample above 6e-5 with e12 (met, 9.93e-5)
+and "probably without" (not met for REF, WJ, WJ-V3: 5.99e-5, 5.20e-5, 5.23e-5; met for REF-V3, 6.06e-5); leaving out delta or W misses by more than 6e-5 (delta met, 1.48e-4; **W not met, 2.9e-5**: the
+development partition's leave-W-out miss of the fifteen alone, 8.6e-5 at W3, falls to 2.9e-5 once N, X, Y are in the fit); B, C, N, Y stay within it (B, C, N met; Y not met under REF and REF-V3: 6.02e-5 to 6.44e-5).
+Three verdicts lie within 1.2e-6 of the bar, less than the roundoff realization of M (<= 2.1e-6, #283, #295, not remeasured): P24_REF_noe12 (5.988e-5, passes), PLO_Y_REF_with (6.02e-5, fails),
+PLO_C_REF_with (5.88e-5, passes); they stand as declared.
+
+### Mutations on the record (15)
+
+| mutation | newly fires (declared, computed in development) | record-only CTRL323R (declared) | result on the record |
+|---|---|---|---|
+| `coef_c` | CTRL323, PL_EXACT, PL_OFF, PPRED | fires | MATCH (exit 0) |
+| `m0_shift` | CTRL323, FRZ, PL_EXACT, PL_OFF, PPRED | fires | MATCH (exit 0) |
+| `no_rscale` | CTRL323, PL_EXACT, PL_OFF, PPRED | fires | MATCH (exit 0) |
+| `keep_e12` | PLAN, PLAN_PLANTED, PL_OFF | none | MATCH (exit 0) |
+| `x_leak` | PLAN, PLAN_PLANTED, PL_OFF | none | MATCH (exit 0) |
+| `route_off1` | PLAN, PLAN_PLANTED, PL_OFF | none | MATCH (exit 0) |
+| `e12_move` | CFG, PLAN, PLAN_PLANTED | none | MATCH (exit 0) |
+| `sign_res` | PL_OFF | fires | MATCH (exit 0) |
+| `max_skip` | PL_OFF | none | MATCH (exit 0) |
+| `wj_as_ref` | CTRL323 | fires | MATCH (exit 0) |
+| `v3_off` | CTRL323 | fires | MATCH (exit 0) |
+| `drop_e12_ctrl` | CTRL323, FRZ | fires | MATCH (exit 0) |
+| `bar_loose` | CFG, PPRED | none | MATCH (exit 0) |
+| `mmx_l2` | MMX, MMX_REAL | none | MATCH (exit 0) |
+| `loo_no_refit` | CTRL323, PL_OFF | none | MATCH (exit 0) |
+
+15 of 15 MATCH on the record: `record/mut_lane1/` (coef_c, m0_shift, no_rscale, keep_e12, x_leak, route_off1, e12_move, sign_res) and `record/mut_lane2/` (max_skip, wj_as_ref, v3_off, drop_e12_ctrl, bar_loose, mmx_l2, loo_no_refit),
+baseline `record/analyze_record.1.log`; no traceback in any log; two lanes, nice 10, the Mac at load 20 to 45 from other sessions.
+
+### Defects and discrepancies (mine)
+
+- The first issue post called the Y verdict "within 4e-6 of the bar"; the numbers are 6.02e-5 to 6.44e-5 (largest excess 4.4e-6 at REF-V3 without e12).
+- X21 and LO_X are the same 21-member fit: the issue lists both, the plan carries both, PLAN asserts the identity. I added that assertion after the first development pass (no check id changed) and reran the
+  development baseline and mutations on the final code; the first dry-run mutation pass was stopped by its PID before the edit.
+- The prior for W was wrong (above). No discrepancy with #323 or #314: CTRL323R reproduces #323's printed residuals at N, X, Y for four readings, and FRZ reproduces #295's coefficients.
