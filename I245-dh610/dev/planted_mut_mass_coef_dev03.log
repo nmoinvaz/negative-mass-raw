@@ -1,0 +1,29 @@
+[pass] D0: ray data (RK4 from the corner) equals the static wormhole r = sqrt(1 + l^2), a, b, u, v, phi, q, p  (max error 5.33e-14, bar 1e-12)
+   (D0: 2.2 s)
+[FAIL] D1: E0 = E(20, 0) - E_static(20, 0) of the data equals [SH02]'s Table I E0 in each of six rows  (ratios -1.4335 -1.4349 -1.4354 -1.4492 -1.4001 -1.3834, bar 5 %)
+   (D1: 0.3 s)
+[FAIL] ST: static Ellis wormhole stays static: r and E converge at second order (x+ <= 6, x- <= 3, h = 0.04, 0.02, 0.01)  (max err r 4.41e-03 1.11e-03 2.79e-04, E 1.03e+00 1.03e+00 1.03e+00; orders r 1.99 1.99, E -0.00 -0.00; band [1.75, 2.25])
+   (ST: 5.1 s)
+[FAIL] PL1a: planted Schwarzschild (M = 0.3, ray gauge f = 0, horizon at x- = 1, through it): E = M recovered, bar 1e-3 at h = 0.0025  (max|E - M| at h = 0.02 ... 0.0025: 6.00e-01 6.00e-01 6.00e-01 6.00e-01)
+[FAIL] PL1b: same run: r, f and E converge at second order in the exact-regular region (r >= 0.3, e^-f <= 20)  (orders r 2.13 2.01 2.00; f 2.14 2.00 1.99; E 0.00 -0.00 0.00; band [1.75, 2.25])
+[pass] PL1c: same run: the apparent horizon (first zero of r_+ along x-) lies at x-_H with r = 2M and E = M  (at h = 0.0025: |x- - x-_H| 3.0e-05 (bar 1e-4), |r - 2M| 9.5e-05 (3e-4), |E - M| 5.3e-05 (2e-4))
+   (PL1: 3.0 s)
+[FAIL] PL2a: planted Schwarzschild on [SH02]'s grid size (x+ in [0, 20], N = 9600; also 4800, 19200; e^-f on the horizon 1e7 to 7e8 at x+ = 12 to 20): E = M to 1 % at 5 or more nodes before the last live node of each column, to 0.1 % at 20 or more  (max |E/M - 1| at n >= 5: 1.1e+01 (bar 1e-2), at n >= 20: 1.1e+01 (bar 1e-3); e^-f at the horizon 1.3e+07 4.2e+08 7.2e+08)
+[pass] PL2b: same runs: the last live node of every column reads E above M by 3 % or more (the unresolved-layer overshoot)  (E/M - 1 at the last live node, x+ = 12, 16, 20: N = 4800: +4.560 +6.856 +9.179; N = 9600: +3.971 +6.256 +8.577; N = 19200: +3.493 +5.772 +8.099)
+   E/M - 1 at n nodes before the last live node (n = 0, 1, 2, 3, 5, 9, 20, 40):
+     N =  4800, x+ =   12: +4.5603 +4.8115 +4.9716 +5.0902 +5.2630 +5.4887 +5.8300 +6.1525
+     N =  4800, x+ =   16: +6.8560 +7.1126 +7.2770 +7.3988 +7.5762 +7.8077 +8.1572 +8.4869
+     N =  4800, x+ =   20: +9.1788 +9.4375 +9.6040 +9.7274 +9.9074 +10.1422 +10.4963 +10.8302
+     N =  9600, x+ =   12: +3.9712 +4.3679 +4.5694 +4.7080 +4.9003 +5.1403 +5.4888 +5.8070
+     N =  9600, x+ =   16: +6.2557 +6.6551 +6.8623 +7.0051 +7.2032 +7.4500 +7.8078 +8.1338
+     N =  9600, x+ =   20: +8.5767 +8.9729 +9.1826 +9.3275 +9.5286 +9.7793 +10.1422 +10.4726
+     N = 19200, x+ =   12: +3.4927 +4.0098 +4.2278 +4.3733 +4.5715 +4.8148 +5.1633 +5.4774
+     N = 19200, x+ =   16: +5.7719 +6.2837 +6.5085 +6.6589 +6.8637 +7.1149 +7.4736 +7.7962
+     N = 19200, x+ =   20: +8.0990 +8.5949 +8.8225 +8.9753 +9.1835 +9.4388 +9.8032 +10.1304
+   (PL2: 11.6 s)
+[FAIL] PL3: exact dynamical ghost solution (Roberts, r^2 = a(x+^2 + x-^2) - x+ x-, f = 0, a = 3/4): r, phi, E, f converge at second order, E error <= 3e-5 at h = 0.005  (max err (r, phi, E, |f|) at h = 0.005: 6.54e-06 2.39e-06 3.09e-01 1.20e-05; orders r 1.92 1.94 1.96, phi 1.83 1.89 1.94, E 0.00 0.00 0.00, f 1.96 1.97 1.98)
+   (PL3: 0.1 s)
+[pass] RD: the three-curve reading recovers a planted crossing (x-, M) = (4.2500, 0.25) of curves that then end in garbage  (read (4.25000, 0.250000), spread 0.0e+00)
+
+4 of 10 checks pass; failed: D1, ST, PL1a, PL1b, PL2a, PL3
+mutation mass_coef: declared ['D1', 'PL1a', 'PL1b', 'PL2a', 'PL3', 'ST']; fired ['D1', 'PL1a', 'PL1b', 'PL2a', 'PL3', 'ST']; MATCH

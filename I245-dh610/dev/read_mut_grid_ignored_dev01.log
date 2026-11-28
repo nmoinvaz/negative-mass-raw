@@ -1,0 +1,43 @@
+runs: 48 stored; primary set (data variant l, no excision, nit 4) at N = [1600, 3200, 4800, 9600, 19200]
+
+A. [SH02]'s grid size, N = 9600 (9601 points), common point of E(12, x-), E(16, x-), E(20, x-)
+   row  c_a     c_b  E0 here/SH02  x-_c    M_c      spread   M_SH02  M_c/M_SH02  x-_H SH02  within 5 %
+   0   -0.0001 3    0.9623      8.1750  0.21591  6.9e-04  0.296   0.729      8.42      no
+   1   -0.001  3    0.9632      6.9125  0.21454  2.7e-04  0.310   0.692      6.98      no
+   2   -0.01   3    0.9629      5.5667  0.21764  1.3e-04  0.325   0.670      5.64      no
+   3   -0.1    3    0.9644      4.2500  0.25021  1.7e-04  0.420   0.596      4.46      no
+   4   -0.1    6    0.9662      4.5938  0.24056  1.5e-04  0.380   0.633      4.82      no
+   5   -0.1    9    0.9660      4.7583  0.23557  1.1e-04  0.350   0.673      4.90      no
+
+B. M_c against N (x-_c in brackets)
+   N       row 0            row 1            row 2            row 3            row 4            row 5          
+     1600  0.20446 (6.938)  0.20072 (6.538)  0.20538 (5.500)  0.23718 (4.225)  0.22555 (4.562)  0.22119 (4.725)
+     3200  0.21163 (7.613)  0.21229 (6.806)  0.21470 (5.550)  0.24225 (4.237)  0.23342 (4.581)  0.23246 (4.750)
+     4800  0.21386 (7.900)  0.21070 (6.867)  0.21501 (5.558)  0.24789 (4.246)  0.23683 (4.588)  0.23370 (4.754)
+     9600  0.21591 (8.175)  0.21454 (6.912)  0.21764 (5.567)  0.25021 (4.250)  0.24056 (4.594)  0.23557 (4.758)
+    19200  0.21843 (8.272)  0.21654 (6.926)  0.21974 (5.571)  0.25842 (4.263)  0.24862 (4.606)  0.24427 (4.772)
+   chain   0.22316 (8.082)  0.22366 (6.917)  0.22784 (5.585)  0.26034 (4.270)  0.25074 (4.614)  0.24619 (4.779)   (#41, h = 0.005, settled M_AH and x-_H)
+
+C. E at the last live node of each column (the unresolved-layer reading), x+ = 12, 16, 20
+     1600  0.241/0.260/0.272  0.227/0.234/0.238  0.235/0.241/0.245  0.267/0.272/0.276  0.251/0.255/0.258  0.247/0.251/0.254
+     3200  0.237/0.262/0.277  0.246/0.271/0.287  0.239/0.246/0.251  0.276/0.285/0.291  0.270/0.281/0.289  0.254/0.260/0.263
+     4800  0.234/0.263/0.280  0.239/0.256/0.267  0.250/0.266/0.277  0.302/0.330/0.350  0.261/0.267/0.271  0.274/0.293/0.305
+     9600  0.228/0.257/0.274  0.233/0.246/0.254  0.261/0.291/0.310  0.321/0.378/0.418  0.278/0.300/0.314  0.259/0.267/0.272
+    19200  0.225/0.279/0.315  0.231/0.243/0.251  0.233/0.237/0.240  0.268/0.273/0.276  0.279/0.306/0.324  0.252/0.257/0.260
+
+D. Gaussian in x+ (the 'x+ = x- = 3' reading), N = [9600]: M_c (spread), E0 here/SH02
+     9600  0.2145 (4e-04) 0.831  0.2138 (2e-04) 0.832  0.2161 (1e-04) 0.835  0.2410 (8e-05) 0.871  0.2328 (2e-04) 0.878  0.2297 (1e-04) 0.879
+
+[pass] RD1: the data of the runs of record reproduce [SH02]'s Table I E0 in each row (the stored runs)  (ratios 0.9623 0.9632 0.9629 0.9644 0.9662 0.9660, bar 5 %)
+[pass] RC1: a common point exists at N = 9600: the three curves agree within 1 % at some x- in every row  (spreads 6.91e-04 2.69e-04 1.31e-04 1.71e-04 1.46e-04 1.13e-04, bar 1e-2)
+[FAIL] GR: the grid-size mutation N = 9600 -> 4800 changes M_c in every row  (relative changes 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000, bar 3e-3)
+[pass] RC3: cross-check against #41's chain on the same data: M_c at N = 19200 lies below the chain's settled M_AH and within 0.01 of it (first law: E <= M_AH on a column)  (M_c - M_chain -0.0047 -0.0071 -0.0081 -0.0019 -0.0021 -0.0019, band [-0.01, +0.002])
+[pass] RC4: cross-check: the common point's x- at N = 19200 equals the chain's final horizon x-_H within 0.05 in rows 1 to 5 (row 0 depends on the truncation seed)  (x-_c - x-_H +0.190 +0.009 -0.015 -0.007 -0.008 -0.007, bar 0.05 (rows 1 to 5))
+[pass] NI: nit = 8 changes M_c by 1e-4 or less at N = 9600  (|M_c(nit 8) - M_c(nit 4)| 6.44e-10 3.43e-10 2.43e-10 2.96e-10 2.61e-10 2.21e-10)
+
+Results (not checks):
+  AC1  M_c within 5 % of [SH02]'s six values at N = 9600: 0 of 6; M_c/M_SH02 = 0.729 0.692 0.670 0.596 0.633 0.673
+  TR   M_c non-decreasing in N from N = 1600 to 19200: 5 of 6 rows
+
+5 of 6 checks pass; failed: GR
+mutation grid_ignored: declared []; fired ['GR']; DIFFERS
