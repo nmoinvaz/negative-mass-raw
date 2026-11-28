@@ -16,3 +16,28 @@ K1 fails; `m0` uses M₀ = 0.2231 (y moves by 1.4e-5 at every member): K1 and K2
 
 Reported, not gated: e12's in-sample and leave-one-out residuals against #285's measured roundoff scatter of e12's P4 residual
 (9.6e-5 at h = 0.005, `settled_mass_rn.md`).
+
+## Amendment A1 (after the first K1, K2 and mutation runs; no bar changed)
+
+- K1 failed on its coefficient part: the 16 fits' coefficients differ from the printed ones by up to 7.2e-5 (bar 3e-5), while every
+  in-sample maximum, leave-one-out maximum and predicted residual agrees within 5.6e-7 (bar 1e-6). The bar was mine and too tight
+  for readings printed to 6 decimals (γ₁ to 1e-6 moves b, the γ₁² coefficient, most). Kept as a failure. Post hoc test of that
+  cause (`ind343.py rounding`): 200 draws of each printed reading moved uniformly within half a unit of its last digit, the spread
+  of the ALL.with coefficients.
+- `m0` was declared to fail K2 by reasoning, not by a computed run, and it does not: the minimax moves by less than 1e-6 under a
+  1.4e-5 shift of M₀ (`ind343_minimax_mut_m0.log`). The declaration was wrong. Added for K2, before running it: `iters1` (Lawson
+  stopped after one iteration, which is plain least squares; its maximum is the least-squares in-sample maximum, 9.92e-5 for ALL
+  with e12, against the printed minimax 7.003e-5): K2 fails by construction.
+
+## Results
+
+| tag | verdict | number |
+|---|---|---|
+| A1 | pass, but for one line | the rerun's stdout equals the output of record after the first line except the elapsed time on the last line (122 s against 57 s), which the criterion did not exclude; exit 1 as recorded (33 gating outcome checks fail in both) |
+| K1 | **fail (coefficients), pass (residuals)** | coefficients within 7.2e-5 (bar 3e-5); every in-sample maximum, LOO maximum and predicted residual within 5.6e-7 (bar 1e-6) (`ind343_lsq.log`); post hoc, rounding the printed readings spreads b by 1.7e-4 and c by 1.2e-4 (`ind343_rounding.log`), so the coefficient differences are the printed precision; A1 reproduces the full-precision coefficients |
+| K2 | pass | Lawson's minimax within 5.1e-8 of the four printed values (`ind343_minimax.log`) |
+| mutations | `nor`, `m0` fail K1 as declared; `iters1` fails K2; `m0` does not fail K2 (its K2 effect was reasoned, not computed: A1) |
+
+Reported: e12's in-sample residual in ALL.with is the largest, 9.93e-5, and its LOO 1.18e-4. #285 measured the roundoff scatter of
+e12's P4 residual at 9.6e-5 (h = 0.005), so e12's pull is about one roundoff standard deviation, and a fit that includes e12 is
+limited by roundoff at that member. Without e12 the least-squares in-sample maximum is 5.99e-5, 1e-7 inside the bar.
