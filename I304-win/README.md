@@ -40,3 +40,23 @@ process ends and changes no power setting. Progress: `queue.log`, `logs\lane<L>.
 ## Runner's part
 
 Run the four lanes, post progress, push this folder. The coordinator writes and runs the analysis.
+
+## Run record (runner, 2026-11-28)
+
+Launched 09:38:39, three lanes (`--nlanes=3`; the Method text above says four, the launch and this run used three), ended 10:42:21,
+10:42:52 and 10:43:01 (wall 63.7, 64.2 and 64.4 min; the stage times sum to the same, so no standby gap). Keep-awake ran from 09:38:39
+to 10:43:11. All 96 stages rc 0, `logs/lane*.log.err` empty. Free memory read 20.3 GiB at the first post (laptop total 31.8 GiB);
+choptuik-large-d's #1112 processes ran beside us and were not touched. `check_runs.py` (output in `check_runs.out`, exit 0) checks
+that all 48 groups hold `pstar/summary.json`, `e12/member/member.json` and `e12/member/locus.npz`, that every stage has rc 0,
+that every bisection ends with hi - lo <= 1e-14 and no stop (largest 9.09e-15, 43 or 44 runs each) and that every pair collapses on
+the - side and expands on the + side (48 of 48). Mutated on a scratch copy (a deleted `locus.npz`, an rc 1 line, a bracket widened to
+1e-9, a pair with both sides expanding) it exits 1 and names each. Stage times: pstar 240 to 298 s at h = 0.005 and 65 to 85 s at
+h = 0.01, member 85 to 105 s and 43 to 57 s. p*h is the same in every member k to the printed 5 digits:
+
+| B | h = 0.01 | h = 0.005 |
+|---|---|---|
+| 0.01 | 1.6439e-4 | 1.4657e-4 |
+| 0.014 | 2.9953e-4 | 2.8172e-4 |
+| 0.03 | 1.2951e-3 | 1.2773e-3 |
+
+The analysis is the coordinator's and has not been run.
