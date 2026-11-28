@@ -32,3 +32,18 @@ The first A2 rerun (`rerun_A2_result_M3.*`, `rerun_result.jsonl`) omitted `--npt
 for bit (`det_r02_t12_run1`, `_run2`), so the code is deterministic on this machine. A2 is rerun with `--npts 7` as
 `rerun_A2b_result_M3` into `rerun_b_result.jsonl`, same bar (1e-12). Finding for the review either way: the zeros depend on the
 sampling grid at the root finder's tolerance, up to 8e-9 for zero1, three times S_3 = 2.6e-9.
+
+## Results
+
+| tag | verdict | number | mutation |
+|---|---|---|---|
+| A1 | pass | `mu_inf_stokes_table.py` on I34-mac, stdout byte-equal to `mu_inf_stokes_output.txt`, exit 0 (`rerun_A1_table.*`) | (byte diff) |
+| A2 | pass (after A1 of this review) | `rerun_A2b_result_M3`, 18 zeros at 6 points, largest difference 0 (`ind34_cmp_b.log`) | rec-shift fires (`ind34_cmp_b_mut_rec-shift.log`, exit 1) |
+| A3 | pass | `rerun_A3_check_M5`, 6 of 6 check lines equal, all pass (`ind34_cmpcheck.log`) | text fires (exit 1) |
+| K1 | pass | mu_3, S_3, mu_5, S_5, zero2, rho_c 19.51, E_5 1.99e-3, bar 2.6e-3 and "consistent with -1" reproduced from the records (`ind34_arith.log`) | rho-l1 fires (exit 1) |
+
+Reported (`ind34_report.log`): every known-answer sequence alternates between M = 3 and M = 5 (lambda = 2: +6.8e-3, -3.5e-4;
+zero2 about -2: -1.0e-2, +4.1e-4, ratio 24.2), and so does zero1 about -1 (+3.5e-2, -2.0e-3). Read as an alternating geometric
+sequence, mu_inf = -1.00022 (rho_c 19.5) or -1.00055 (zero2's ratio); read as a monotone one, -1.00401 or -1.00361. The declared bar
+(+-2.6e-3 about mu_5) contains both readings. mu_5 lies inside the finite-D fits' range [-1.0570, -0.9950]. The note's "Reproduce"
+command for `result` lacks `--npts 7`, so it does not reproduce the records (A1 of this review); fixed in the merge.
