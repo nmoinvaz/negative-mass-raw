@@ -161,6 +161,29 @@ the limits are unchanged (K against K + 6 below 1e-12; boost 1e-8). The aborted 
 (the two ctl jobs it had started were stopped by PID). After the change: boost 4.6e-9 (D = 4), 3.5e-10, 4.1e-10; every check
 passes at D = 4, 5, 6; `signT` still fails the boost check (42 against 1e-8).
 
+## 8b. Addition A2 (2026-11-28, before it was run; queue `ghost_l1.sh C`)
+
+The pilot B0 counts at D = 4 with aLL = -2.0 gave 2 zeros at l = 1 and 4 at l = 2, so the least-damped l >= 1 modes with
+|Im| < omega/2 lie between -2.0 and aLL = -0.4451. To bracket them: B0 of l = 1 and 2 at D = 4, kf = 21, K = 48, with
+aLL = -2.0, -1.2, -0.65 (each 0.19 or more from the poles' real parts -0.842 and -0.228 except -2.0, which is 0.4 from the
+next). Plain counts, no planted pair (C3 is made at aLL = -0.4451). A bracket is the pair of aLL between which the winding
+changes. It carries the f64 caveat of section 4 and is not a located rate.
+
+## 8c. Addition A3 (2026-11-28, after the first records, before these runs)
+
+The first records show C5 failing at D = 4: at kf = 41 the plain B0 counts of l = 1 and 2 are 2 and 4, at kf = 21 they are 0
+and 0 (the planted pairs are counted +2 at both). So the kf = 21 counts depend on the truncation, and the zero counts of the
+pilot (aLL = -2.0, kf = 21: 2 and 4) are the same numbers as the kf = 41 counts at aLL = -0.4451. A3 asks whether the
+untruncated problem decides it. Declared, with the consequences fixed in advance:
+
+- (i) `ghost_l1.sh D` and `E`: B0 of l = 1 and 2 at D = 4 with no truncation (kf none, all 64 harmonics), aLL = -0.4451.
+- (ii) `ghost_l1.sh F`: B0 of l = 1 and 2 at D = 5 and 6 at kf = 41, aLL as in section 5.
+- Consequence: wherever the count at the larger kf (or untruncated) differs from kf = 21, the kf = 21 count is withdrawn as
+  evidence at that D, and the verdict there is 'not resolved'. The literal rule of section 4 required kf = 41 only at D = 4,
+  so its D = 5 and 6 lines are reported with this caveat, and replaced by the (ii) outcome.
+- If the untruncated counts equal the kf = 41 ones at D = 4, the zeros are not an artifact of the truncation at kf = 41,
+  and they are reported as found (count only; their Re is not located).
+
 ## 9. Runs of record
 
 `ghost_l1.sh A` and `ghost_l1.sh B`, listed in section 4's criteria. Logs in `logs/` (one per job, with an `-- env:` line),
