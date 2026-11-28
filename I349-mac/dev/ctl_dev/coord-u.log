@@ -1,0 +1,17 @@
+    generic {'f': 2, 'g': 1}, eta = 0.01, rho = 1/2: O+ = -0.0009700881067 (series -2.548764074e-5), O- = 32113.37899 (series -19472.5641), relative differences 37.0, 2.6
+    generic {'f': 2, 'g': 1}, eta = 0.005, rho = 1/2: O+ = -0.0002543033316 (series -3.25818214e-6), O- = 64112.69481 (series -38672.29741), relative differences 77.0, 2.7
+    generic {'f': -3, 'g': 1/2}, eta = 0.01, rho = 1/2: O+ = 0.0001554433922 (series -2.52825659e-6), O- = 31941.70826 (series -25515.44613), relative differences 62.0, 2.3
+    generic {'f': -3, 'g': 1/2}, eta = 0.005, rho = 1/2: O+ = 3.817612726e-5 (series -3.142586561e-7), O- = 63941.51984 (series -51115.05375), relative differences 1.2e+2, 2.3
+    generic {'f': 1/2, 'g': 1/3}, eta = 0.01, rho = 1/2: O+ = 0.0001223413335 (series 1.002882924e-6), O- = 2636.75798 (series 1559.714116), relative differences 1.2e+2, 0.69
+    generic {'f': 1/2, 'g': 1/3}, eta = 0.005, rho = 1/2: O+ = 3.010304191e-5 (series 1.243850145e-7), O- = 5303.267987 (series 3159.411464), relative differences 2.4e+2, 0.68
+    pm1 {'g': 1/2}, eta = 0.01, rho = 1/2: O+ = 1.609131943e-5 (series -6.65225284e-5), O- = 6427.028642 (series -74.67488619), relative differences 1.2, 87.0
+    pm1 {'g': 1/2}, eta = 0.005, rho = 1/2: O+ = 3.863642149e-6 (series -1.664840108e-5), O- = 12826.84827 (series -74.67057672), relative differences 1.2, 1.7e+2
+    pm1m {'g': -1/3}, eta = 0.01, rho = 1/2: O+ = -3.020268627e-6 (series 2.961400241e-5), O- = -4302.532787 (series 39.37900758), relative differences 1.1, 1.1e+2
+    pm1m {'g': -1/3}, eta = 0.005, rho = 1/2: O+ = -6.860220975e-7 (series 7.405402209e-6), O- = -8569.043937 (series 39.24475239), relative differences 1.1, 2.2e+2
+    even {}, eta = 0.01, rho = 1/2: O+ = 0.0005119498316 (series -7.371759991e-13), O- = 358.3478848 (series -0.02375131732), relative differences 6.9e+8, 1.5e+4
+    even {}, eta = 0.005, rho = 1/2: O+ = 0.0001279968641 (series -1.151959372e-14), O- = 358.38697 (series -0.005938857297), relative differences 1.1e+10, 6.0e+4
+[FAIL] coord_num: k = u_rho (L2 +- w L1) built numerically from u(x, rho) = F(x/rho) (the exact Taylor polynomial, exact derivatives), k ^ dk from mpmath numerical derivatives of the components at 40 digits (cc.coord_O, no E or B), times rho^3 = 1/8, against the series at 12 points: agree to 1e-8 relative (worst 1.11e+10): False
+  (112 s)
+
+checks: 0 passed, 1 failed ['coord_num']. 112 s
+control coord-u: target checks ['coord_num'], fired ['coord_num']

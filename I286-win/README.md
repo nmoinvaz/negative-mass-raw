@@ -24,3 +24,33 @@ with a larger dxp) is not in this folder.
   The p*ₕ and T values may differ from the Mac's in the last digits (I285-win A1); only the classification is compared.
 - Mutation: the threshold 2.0 replaced by 6.0 makes every point prompt, so no bracket exists (computed from #266's gains, all ≤ 5.76).
 - The trend in h is read from the four brackets; nothing is extrapolated to h → 0.
+
+## Run history (runner negative-mass-win-i285, 2026-11-28)
+
+- **Pilot** (before the launch, into a scratch folder outside this repository): the group h = 0.02, B = 0.155 ran in 24 s, rc 0; its
+  row equals #266's stored row (`I266-mac/runs/stallscan_h0.02.json`) bit for bit: `ps`, `hi_lo`, the four T and both gains
+  (gain_m 4.497199, gain_p 5.628570). The dry pass of the same group created the empty folder `runs/stallscan_B0.155_h0.02`.
+- **Launch 14:16:36** (queue pid 22860, three lanes, `logs\lane<L>.log`, code 4a31934, one thread each, below-normal, keep-awake pid
+  15876). **Ends:** `all 3 lanes ended` 14:45:16 (28.7 min on lane 0, `lanes_done`), `keep-awake end` 14:45:36. 23 groups, 8 + 8 + 7,
+  23 of 23 rc 0, stderr empty on all lanes. Wall time per group, from the lane logs: h = 0.0025 392 to 913 s (B = 0.150 and 0.155: 879 and
+  913 s), h = 0.005 105 to 213 s, h = 0.01 25 to 64 s, h = 0.02 11 to 19 s.
+- **Check** (`gains_table.py`, output `gains_table.txt`, exit status 1): 23 of 23 files present and last rc 0; 22 of 23 bisections
+  ended with hi - lo <= 1e-12 and no stop. The one that did not is (h = 0.01, B = 0.160): hi - lo = 2.33e-12 with the stop
+  `static through X`, and #266's stored row for the same group has the same values (below), so the stop is #266's, not the laptop's.
+  Its p*ₕ and gains are as stored; the declared bisection tolerance is not met there. Mutated once each: a pretended rc of 1 and a
+  pretended hi - lo of 2e-12 on the first group each add a FAIL line.
+- **Classes by the declared threshold 2.0:** 10 stall, 13 prompt, 0 mixed (table in `gains_table.txt`).
+- **Control against #266 (Mac):** the classification equals #266's at all six points. Five are bit for bit equal to
+  `I266-mac/runs/stallscan_h<H>.json` (h = 0.005, B = 0.160; h = 0.01, B = 0.160 and 0.165; h = 0.02, B = 0.155 and 0.160). The
+  sixth, h = 0.005, B = 0.155, is compared with `I266-mac/runs/stallscan_extra/stallscan_h0.005.json`: the four T and both gains are
+  equal, p*ₕ differs by 5.8e-13, one bisection step (0.038255375770095267 here, 0.03825537577067734 there).
+
+## Stage 2 (coordinator, 2026-11-28, after stage 1's table)
+
+Stage 1 (23 groups, the runner's Run history and `gains_table.txt`): 10 stall, 13 prompt, 0 mixed, no stall above a prompt; the
+control holds at all six shared points (five bit for bit; h = 0.005, B = 0.155 has equal T and gains and p*ₕ one bisection step
+from #266's supplementary row). Brackets: h = 0.02 (0.159, 0.160), h = 0.01 (0.160, 0.161), h = 0.005 (0.156, 0.157), h = 0.0025
+(0.155, 0.160) on its coarse grid. Reported: the group h = 0.01, B = 0.160 stopped "static through X" at hi − lo = 2.33e-12, above the
+declared 1e-12, bit for bit #266's stored row (inherited); its gains (a stall) do not depend on that last bracket.
+Stage 2: `jobs2.txt`, h = 0.0025 at B = 0.156, 0.157, 0.158, 0.159, launched by `run_lanes2.ps1` (end marker `lanes2_done`), same
+code and criteria.
