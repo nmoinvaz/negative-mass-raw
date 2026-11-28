@@ -69,6 +69,13 @@ Progress: `queue.log`, `logs\lane<L>.log`; the end: `lanes_done`. choptuik-large
 
   The h-difference at E = 12 is 0.0277 here and 0.0506 in #267. Reported, not analyzed; the noisy groups' scatter is the
   coordinator's.
+- **p*ₕ bisections of A1, launch 13:25:16** (queue pid 21052, three lanes, `logs\pstar_lane<L>.log`, code c4c8b7c, one thread
+  each, below-normal): 18 `pstar` stages, 18 of 18 rc 0, 70 to 76 s at h = 0.01 and 259 to 318 s at h = 0.005. `all 3 lanes ended`
+  13:43:33 (18.3 min, `pstar_done`), `keep-awake end` 13:43:46. Every bisection ended with hi - lo = 5.68e-15, no stop, 44 runs. The
+  noise-free p*ₕ (`runs\n0_s0\G_B0.1\h<H>\pstar\summary.json`) lies above #267's stored one: at h = 0.01 by 5.7e-15 (one bracket
+  step), at h = 0.005 by 1.14e-13. Before the launch, the probe was rerun with its input hashed (`probe_win3`, `probe_win3.log`,
+  exit 0; `compare` against the stored Mac probe into `probe_compare3.txt`, exit 1): Windows `P1.x` = b5b2e5e468890b0b; the stored
+  Mac probe has no `P1.x`, so that line reads `None | b5b2e5e468890b0b` until the Mac side is rerun.
 
 ## Probe: where the Windows and Mac runs part (2026-11-28, the coordinator's request after the gate failed)
 
