@@ -161,6 +161,14 @@ the limits are unchanged (K against K + 6 below 1e-12; boost 1e-8). The aborted 
 (the two ctl jobs it had started were stopped by PID). After the change: boost 4.6e-9 (D = 4), 3.5e-10, 4.1e-10; every check
 passes at D = 4, 5, 6; `signT` still fails the boost check (42 against 1e-8).
 
+## 8b. Addition A2 (2026-11-28, before it was run; queue `ghost_l1.sh C`)
+
+The pilot B0 counts at D = 4 with aLL = -2.0 gave 2 zeros at l = 1 and 4 at l = 2, so the least-damped l >= 1 modes with
+|Im| < omega/2 lie between -2.0 and aLL = -0.4451. To bracket them: B0 of l = 1 and 2 at D = 4, kf = 21, K = 48, with
+aLL = -2.0, -1.2, -0.65 (each 0.19 or more from the poles' real parts -0.842 and -0.228 except -2.0, which is 0.4 from the
+next). Plain counts, no planted pair (C3 is made at aLL = -0.4451). A bracket is the pair of aLL between which the winding
+changes. It carries the f64 caveat of section 4 and is not a located rate.
+
 ## 9. Runs of record
 
 `ghost_l1.sh A` and `ghost_l1.sh B`, listed in section 4's criteria. Logs in `logs/` (one per job, with an `-- env:` line),
