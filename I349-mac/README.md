@@ -127,4 +127,8 @@ Stop condition: a single run not finished in 1 h is stopped and reported.
 - `dev/`: `dev_baseline_01.{log,err,rc}` (the first full run of the 11 checks, 240 s, exit 0, peak 90 MB; not of record),
   `ctl_dev/` (the development runs of the controls), `scratch/` (the prototype `proto1.py`, `proto2.py`, the f = +-1 probe
   `explore_f1.py`, the timing probe `prof1.py` and the development drivers).
-- `record/`: the runs of record (written after this README is committed).
+- `record/` (written after this README was committed at raw a38a4017; script commit 06c0c84, unchanged since): `run_record.sh` (the launcher),
+  `run_01.{log,err,rc}` (the 11 checks: 11 of 11 pass, exit 0, 203 s, peak 89.7 MB under `/usr/bin/time -l`), `ctl_A/`, `ctl_B/` (the logs and exit codes
+  of the 15 controls, each run with all 11 checks; every control exits 1, fails its target check and no other: `ctl_A.out`, `ctl_B.out` print FIRED 15 times),
+  `conical_closure_eta0_output.txt` (= `run_01.log` followed by the 15 control lines; the copy in the repository).
+  Nothing in the runs of record failed, was stopped, or disagrees with the criteria above.
