@@ -1,0 +1,44 @@
+order8_reduce.py  mutate=rd_kit  parts=['cf', 'rd4', 'reduce', 'masters', 'rel', 'x1']  cgrid=True  mpmath 1.3.0  sympy 1.14.0
+PASS    CF: the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at the 164 of 288 nodes with l <= l_max - 8 bar (the neglected tail beyond V): worst 60.0, 60.7, 21.6, 20.3, 60.0, 20.4, 19.7, 15.5 digits (bar 12; 2 s)
+FAIL    RD4: the series (order 12) of lt, u, 1/u, th, C, D3, K2, K3, N2, D4, N3 at pi/2 (x, ln x) and at 0 against the functions at x = theta = 1/200: worst 1.9 digits (bar 25)
+  chain, integrand (171 monomials), 99 integrations by parts, boundary terms: 28 s
+PASS    RD2: 99 integrations by parts I <- I - dF (u^e, e >= 2; u; 1/u^n, n >= 2): I_final + sum dF - I has 0 terms; no u or 1/u in I_final: True; I_final has 40 monomials (28 s)
+PASS    RD1: the Laurent integrand (S = u^2/(1+u^2), exact division by 1 + u^2, Omega_0 .. Omega_5 at their closed forms, Omega_6 = 3/10) against the sum of alpha_m L_m + beta_m Y_m with the closed forms at theta = 0.2, 0.7, 1.1, 1.4: worst 49.1 digits (bar 30)
+PASS    PQ: PSLQ controls for every basis of the masters (weights 0 .. 7): w0 (1): planted recovered, perturbed nothing; w2 (1): planted recovered, perturbed nothing; w3 (1): planted recovered, perturbed nothing; w4 (1): planted recovered, perturbed nothing; w5 (2): planted recovered, perturbed nothing; w6 (2): planted recovered, perturbed nothing; w7 (3): planted recovered, perturbed nothing
+PASS    RD5: the 40 masters of I_final (u-free monomials, N2 as N2~ = N2 - c0): PSLQ at 100 digits in pi x (monomials of pi^2, z3, z5, z7 of the weight), closed form against the 145-digit value of the panel quadrature: worst 116.8 digits over 38 nonzero masters (bar 100); 2 masters are zero (<lt>, <lt C^2>: |value| <= 9.29e-120, bar 1e-85); not identified: none (0 s)
+PASS    RD3: the slope of sum B[F] + <I_final> in Omega_6 is -4*pi_ (exact; -4 pi expected); sum B[F] over the 99 steps = 0
+PASS    LN2: f7 = Omega_6 + sum Omega_j (4 ln 2)^(6-j)/(6-j)! + (4 ln 2)^7/7! from the reduction: d f7/d(ln 2) = 0; f7 = 7656704*pi_**6/2835 + 328672*pi_**4*z3/45 - 74752*pi_**4/5 + 30720*pi_**2*z3 - 2176*pi_**2*z5 + 36864*z3**2 + 565248*z3 - 307200*z5 + 974336*z7
+PASS    RD7: Omega_6 of the reduction = 3672259.162594390489657859369620626570276 against the hierarchy's own Omega_6 = 3672259.162594390489645564035841794618678 (grid N = 24, w = 1/1, V = 12): 20.5 digits (bar 12)
+PASS    RD6: G_8(Omega_6 = 0) = quadrature of the Laurent integrand 46146969.6291373727926231907699 against sum B[F] + quadrature of I_final 46146969.6291373728212038454797: 18.2 digits (bar 12)
+PASS    BETA: J~_n = int ln^n(2 cos th) = n! [a^n] (pi/2) Gamma(a+1)/Gamma(a/2+1)^2 (sympy, exact; Beta function) against PSLQ's closed form of <lt^n>, n = 0 .. 7: differ at none
+PASS    C0: the terms N2 lt^k of I_final (lt^3, lt^2, lt^1, lt^0) have the coefficient Q = sum c_k J~_k of the alternating constant c0 = Jn2 - pi^4/160 in <I_final>: Q = 0 (sympy, with J~_0 .. J~_3 of the Beta function)
+PASS    REL: 44 exact IBP relations <F'> = B[F] (F odd, lt-free, weight <= 8) among the 78 even monomials of weight <= 7: every pivot row holds on the panel quadrature values to 99.0 digits; I_final reduces to 20 independent masters plus a constant, and the reduced sum equals the original to 130.0 digits (bar 85, relative to the largest term or to 1; 0 s)
+PASS    MVR: 105 masters of the generators lt, th, C, D3, D4, A5, B6, A7, K2, S12, S13 of weight <= 7 from the exact relations (complex Beta function; mean values of f^a prod L_n^k S12^i S13^j; IBP of odd lt-free F): 54 masters of the data are derived (no free symbol) and agree with the 145-digit quadrature to 118.2 digits (bar 100); 16 depend on the four free weight-7 masters lt^3*th*K2, lt^4*D3, lt^4*P12, lt^4*th*C; the coefficients of the free masters in Omega_6 x pi are rational numbers ['98304', '69632/3', '-24576', '-147456'] (4 s)
+  identified (PSLQ, 100 digits, basis pi x {pi^4 z3, pi^2 z5, z7}): F1: den -384 {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': -48, '(0, 0, 0, 1)': -7560}; F2: den -320 {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': 20, '(0, 0, 0, 1)': -5400}; F3: den 384 {'(2, 1, 0, 0)': -16, '(1, 0, 1, 0)': 48, '(0, 0, 0, 1)': 837}; F5: den 960 {'(2, 1, 0, 0)': -19, '(1, 0, 1, 0)': 120, '(0, 0, 0, 1)': 1050}
+  Omega_6 with the four masters as symbols: 98304*M_3_1_0_0_0_0_0_0_1_0_0_0/pi_ - 24576*M_4_0_0_0_0_0_0_0_0_1_0_0/pi_ + 69632*M_4_0_0_1_0_0_0_0_0_0_0_0/(3*pi_) - 147456*M_4_1_1_0_0_0_0_0_0_0_0_0/pi_ + 155248*pi_**6*q/315 + 7656704*pi_**6/2835 - 704*pi_**4*q**3/135 - 19456*pi_**4*q**2/45 - 157696*pi_**4*q/45 - 56512*pi_**4*z3/15 - 74752*pi_**4/5 - 256*pi_**2*q**5/45 - 1280*pi_**2*q**2*z3 + 1024*pi_**2*q*z3/3 + 30720*pi_**2*z3 - 70528*pi_**2*z5/3 - 1024*q**7/315 + 2560*q**4*z3/3 + 4096*q**3*z3 + 24576*q**2*z3 - 83456*q**2*z5 - 12800*q*z3**2 + 147456*q*z3 - 296960*q*z5 + 36864*z3**2 + 565248*z3 - 307200*z5 + 2618624*z7
+  the independent masters of I_final after the IBP relations (value; provenance):
+    <lt*th^2> (weight 3) = -pi_*z3/4;  complex Beta function
+    <lt*th*C> (weight 4) = -pi_**5/1440;  exact relations (mean values, IBP, Beta)
+    <lt^2*th^2> (weight 4) = 11*pi_**5/1440;  complex Beta function
+    <lt^4> (weight 4) = 19*pi_**5/480;  complex Beta function
+    <lt^2*D3> (weight 5) = -5*pi_**3*z3/96 + 5*pi_*z5/4;  exact relations (mean values, IBP, Beta)
+    <lt^2*th*C> (weight 5) = -pi_**3*z3/16 + 7*pi_*z5/8;  exact relations (mean values, IBP, Beta)
+    <lt^3*th^2> (weight 5) = -pi_**3*z3/8 - 3*pi_*z5/4;  complex Beta function
+    <lt^5> (weight 5) = -5*pi_**3*z3/8 - 45*pi_*z5/4;  complex Beta function
+    <lt^2*C^2> (weight 6) = -19*pi_**7/18144 + 3*pi_*z3**2/4;  exact relations (mean values, IBP, Beta)
+    <lt^2*th*K2> (weight 6) = 23*pi_**7/181440 + 3*pi_*z3**2/16;  exact relations (mean values, IBP, Beta)
+    <lt^3*D3> (weight 6) = -11*pi_**7/3780 + 9*pi_*z3**2/16;  exact relations (mean values, IBP, Beta)
+    <lt^6> (weight 6) = 275*pi_**7/2688 + 45*pi_*z3**2/4;  complex Beta function
+    <lt*th*C*D3> (weight 7) = -pi_**5*z3/1920 + 11*pi_**3*z5/48 - 157*pi_*z7/64;  exact relations + identified free masters
+    <lt*th^2*C^2> (weight 7) = pi_**3*z5/8 - 43*pi_*z7/32;  exact relations + identified free masters
+    <lt^2*C*K2> (weight 7) = -19*pi_**5*z3/960 + pi_**3*z5/8 + 35*pi_*z7/32;  exact relations + identified free masters
+    <lt^2*th*K3> (weight 7) = -41*pi_**5*z3/1920 + 5*pi_**3*z5/64 + 81*pi_*z7/64;  exact relations + identified free masters
+    <lt^3*C^2> (weight 7) = -13*pi_**5*z3/80 + 5*pi_**3*z5/8 + 399*pi_*z7/32;  exact relations + identified free masters
+    <lt^3*th*K2> (weight 7) = -pi_**5*z3/24 + pi_**3*z5/8 + 279*pi_*z7/128;  exact relations + identified free masters
+    <lt^4*D3> (weight 7) = -43*pi_**5*z3/384 + pi_**3*z5/8 + 315*pi_*z7/16;  exact relations + identified free masters
+    <lt^7> (weight 7) = -133*pi_**5*z3/64 - 315*pi_**3*z5/16 - 2835*pi_*z7/8;  complex Beta function
+  X1 on the Omega_6 of the relations route:
+PASS    X1b: the Omega_6 assembled from the exact relations with four identified masters minus #282's closed form: 0
+PASS    X1: the reduction's Omega_6 and f7 against #282's closed forms (omega6.md): (a) exact: Omega_6 difference = 0, f7 difference = 0; (b) numerical at 125 digits: Omega_6 130.0, f7 130.0 digits (bar 100); Omega_6 = 3672259.16259439048965785936962062657027623668409099035239493
+
+15 passed, 1 failed of 16 checks; 86 s
