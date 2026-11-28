@@ -124,3 +124,13 @@ and `fate_swap` for HCJOB (as for JOB6L), `odd_scale` for HCNO.
 | `hcd_off` | HCDEL, HCOFF (±2.0e-5 against 1e-5); HC unchanged | HCDEL, HCOFF |
 
 Each fires exactly its declared set. The offset pair of HCOFF (`runs/pair_B0.15_d1e-08_off1e-9_hk1`, p*ₕ + 1e-9 ∓ 1e-8, out `runs/stall_drift_off`) was started after this table.
+
+# Part 4: the runs of record and their results (2026-11-28 10:42, dh610 clock; all units finished, rc 0 in `runs/SUMMARY.txt`)
+
+- The analysis of record is `notes/wormhole_evolution/drift_b6_long_output.txt` in the repository (`python3 drift_b6_long.py analyze`, exit 1): 16 checks, 14 pass, **HCNO and HCOFF fail**; no bar was moved. The mutations on the frozen record are in `runs/mut/`.
+- B = 0.2: bisection hi − lo = 8.71e-13, p*ₕ = 0.07681202535064943 (`runs/bisect/D6_B0.2_h0.0025`, 3 new runs at X = 72 on top of #228's 36 stored points); pair `runs/stall_drift/stall_D6_B0.2_h0.0025_d1e-10_side±1.npz` (X = 70, T = 33.67, 50.03).
+  B = 0.15: #325's p*ₕ; pair at X = 70 (T = 27.12, 38.80). Controls RP: `runs/rp_*`, 6 of 6 equal bit for bit.
+- HC (B = 0.15): bisection at h = 0.00125 to 1.94e-9 (`runs/bisect_hc`, 29 runs, 5867 s), pairs at ∓ 1e-8 in `runs/stall_drift` (h = 0.0025 centered, h = 0.00125) and `runs/stall_drift_off` (center + 1e-9).
+- **Two things that differ from the text above.** (1) The cap wrapper (`install_cap`) did not update its bracket from new results: the new runs of B = 0.2 ran at X = 72.0 (part 1 declared 63 … 72) and the HC bisection ran at the job's own cap (14 + ln(1/(hi − lo))/W, ×1.4 on fate 0), not at part 3's
+  2.0 ln(2/(hi − lo)) + 1.8: 11 of its 41 runs found no event (2317 s of 5867 s). No fate, T or cell depends on X; only the cost. (2) Part 3 estimated max |odd| at δ = 1e-8 from B = 0.2's (9.3e-7 × 100); B = 0.15's is 3.2e-6 × 100 = 3.2e-4, so HCNO fails (at t = 12.00).
+- The note: `notes/wormhole_evolution/drift_b6_long.md` (answer, tables, proposals for `g_d6.md`, `drift_b6.md`, `throat_drift.md` and Paper V, recommended tasks).
