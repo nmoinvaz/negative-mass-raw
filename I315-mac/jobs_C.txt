@@ -1,0 +1,33 @@
+ctl_chk_nominal|$PY -I order9.py sym struct cache
+ctl_chk_wrong_h|$PY -I order9.py sym struct cache --mutate=wrong_h
+ctl_chk_wrong_c6|$PY -I order9.py sym struct cache --mutate=wrong_c6
+ctl_chk_wrong_c7|$PY -I order9.py sym struct cache --mutate=wrong_c7
+ctl_chk_wrong_c8|$PY -I order9.py sym struct cache --mutate=wrong_c8
+ctl_chk_wrong_c9|$PY -I order9.py sym struct cache --mutate=wrong_c9
+ctl_chk_stale_cache|$PY -I order9.py sym struct cache --mutate=stale_cache
+ctl_chk_ln2_struct|$PY -I order9.py sym struct cache --mutate=ln2_struct
+ctl_zvc_nominal|$PY -I order9.py zv
+ctl_zvc_zeta53_wrong|$PY -I order9.py zv --mutate=zeta53_wrong
+ctl_t1_cnom|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt
+ctl_t1_wrong_h|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_h
+ctl_t1_wrong_c6|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_c6
+ctl_t1_wrong_c7|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_c7
+ctl_t1_wrong_c8|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_c8
+ctl_t1_wrong_c9|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_c9
+ctl_t1_coarse_B|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=coarse_B
+ctl_t1_short_tail|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=short_tail
+ctl_t1_stale_cache|$PY -I order9.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=stale_cache
+dev_13_t2_nominal|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt
+dev_13_t2_pslq_wrong_basis|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=pslq_wrong_basis
+dev_13_t2_pslq_wrong_target|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=pslq_wrong_target
+dev_13_t2_wrong_Om7_series|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_Om7_series
+dev_13_t2_wrong_closed5|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_closed5
+dev_13_t2_wrong_closed6|$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load=$RAW/dev_cgrids.json --ref282=$RAW/inputs_I282_G1.json,$RAW/inputs_I282_G2.json --w2raw=$RAW/inputs_w2_growthD.txt --mutate=wrong_closed6
+dev_15_st_nominal|$PY -I order9.py pslq --bases=F7 --pslq-cap=300 --save-rel=$RAW/dev_st_nominal_rel.json closed7 --rel=$RAW/dev_st_nominal_rel.json --load=$RAW/dev_planted_f8.json
+dev_15_st_ln2_leak|$PY -I order9.py pslq --bases=F7 --pslq-cap=300 --save-rel=$RAW/dev_st_ln2_leak_rel.json closed7 --rel=$RAW/dev_st_ln2_leak_rel.json --load=$RAW/dev_planted_f8.json --mutate=ln2_leak
+dev_15_st_f8_rel|$PY -I order9.py pslq --bases=F7 --pslq-cap=300 --save-rel=$RAW/dev_st_f8_rel_rel.json closed7 --rel=$RAW/dev_st_f8_rel_rel.json --load=$RAW/dev_planted_f8.json --mutate=f8_rel
+dev_15_st_ln2_zl|$PY -I order9.py pslq --bases=F7 --pslq-cap=300 --save-rel=$RAW/dev_st_ln2_zl_rel.json closed7 --rel=$RAW/dev_st_ln2_zl_rel.json --load=$RAW/dev_planted_f8.json --mutate=ln2_zl
+dev_15_st_zeta53_wrong|$PY -I order9.py pslq --bases=F7 --pslq-cap=300 --save-rel=$RAW/dev_st_zeta53_wrong_rel.json closed7 --rel=$RAW/dev_st_zeta53_wrong_rel.json --load=$RAW/dev_planted_f8.json --mutate=zeta53_wrong
+dev_14_t2b_nominal|$PY -I order9.py pslq --no-real --bases=F2,F4,F6,F7,F7m,X1 --pslq-cap=300 --load=$RAW/dev_planted_f8.json
+dev_14_t2b_pslq_wrong_basis|$PY -I order9.py pslq --no-real --bases=F2,F4,F6,F7,F7m,X1 --pslq-cap=300 --load=$RAW/dev_planted_f8.json --mutate=pslq_wrong_basis
+dev_14_t2b_pslq_wrong_target|$PY -I order9.py pslq --no-real --bases=F2,F4,F6,F7,F7m,X1 --pslq-cap=300 --load=$RAW/dev_planted_f8.json --mutate=pslq_wrong_target

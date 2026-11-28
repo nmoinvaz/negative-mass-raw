@@ -240,3 +240,40 @@ Declared silences that are results: `wrong_c9` fires only X5 and `wrong_Om6` fir
 M7 stays silent in every control but `coarse_B` (both grids share the error: `short_tail` too); RES fires only in `stale_cache`.
 
 *Development runs of T2, T2b, ST are made next;* for T2b they use the bases F2, F4, F6, F7, F7m, X1 only (time: X2, X3 at cap 300 take about an hour per control) and the controls of record add X2, X3; the target for X2, X3 is then the same as for the other bases (every PX check of the run fires), to be confirmed by the record.
+
+**A3 (2026-11-28, 09:55 PST, after the controls of record of CHK, ZVC and T1 (without `wrong_Om*`) and the development runs of T2, ST, T2b; before the other controls of record; criteria unchanged):** the targets of T2, ST, T2b, and two scope notes.
+
+*Controls of record read so far:* CHK 8 of 8 (`ctl_chk_*`), ZVC 2 of 2 (`ctl_zvc_*`), T1 9 of 9 (`ctl_t1_*` without the seven `wrong_Om*`) on target against `declared_chk.json`, `declared_zvc.json`, `declared_t1.json` (`ctl_summary.py PREFIX --declared FILE`).
+
+*Targets of the T2 controls* (`declared_t2.json`; read from `dev_13_t2_*` on `dev_cgrids.json` (the control grids' Ω's of `dev_12_t1_cnom`), parts `values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200`; the controls of record use `G1.json`, `G2.json` at the same cap):
+
+| control | fires |
+|---|---|
+| `nominal` | nothing |
+| `pslq_wrong_basis` | PF1, PF3, PF5 |
+| `pslq_wrong_target` | PF1, PF3, PF5 |
+| `wrong_Om7_series` | R8, R9 |
+| `wrong_closed5` | PL5, PL6c, X5 |
+| `wrong_closed6` | PL6c, X5 |
+
+*Targets of the ST controls* (`declared_st.json`; read from `dev_15_st_*` on `dev_planted_f8.json`, parts `pslq closed7 --bases=F7 --pslq-cap=300` (the relation file written by the same run); the planted f₈ is the stand-in for the real one, and the controls of record run on the same file; the real relation is `run_07`):
+
+| control | fires |
+|---|---|
+| `f8_rel` | ID7 |
+| `ln2_leak` | ID7, ZL |
+| `ln2_zl` | ZL |
+| `nominal` | nothing |
+| `zeta53_wrong` | ID7, ZL |
+
+(PF7 passes in every ST run. Under `ln2_leak` PSLQ finds nothing in F7 (f₈ + 1000 ln 2 ζ(7) is not in the span), so ID7 fails because no relation exists and ZL fails because F7 found none; under `f8_rel` the relation is there, ZL passes and ID7 fails; under `ln2_zl` the reverse; under `zeta53_wrong` the basis holds a ζ(5,3) that is off by 10⁻³⁰ relative, so the planted relation is not found: ID7 and ZL fail.)
+
+*Targets of the T2b controls* (`declared_t2b.json`): the development runs (`dev_14_t2b_*` on `dev_planted_f8.json`, `--no-real --bases=F2,F4,F6,F7,F7m,X1 --pslq-cap=300`) fired PF2, PF4, PF6, PF7, PF7m, PX1 under both mutations and nothing in the nominal run; **the record adds X2 and X3, and its target is those six and PX2, PX3** (the same function, the same effect; the record confirms or contradicts it):
+
+| control | fires |
+|---|---|
+| `nominal` | nothing |
+| `pslq_wrong_basis` | PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3 |
+| `pslq_wrong_target` | PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3 |
+
+*Scope notes.* (1) **The T2bxf controls (the two PSLQ mutations on XF) are not made**: XF has no real run (the rule), its planted check `run_06e` takes hours, and a control run at cap 300 would take about as long; the PXF check itself is `run_06e`'s and has no control. (2) The controls of T1 `wrong_Om0` … `wrong_Om6` (the uncached chain, about 14 minutes each) and T2b (X2, X3 at cap 300) are run after the cheaper controls, one process beside `run_06e`; any not finished in the time of the task are reported as not made.
