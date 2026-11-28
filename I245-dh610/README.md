@@ -23,7 +23,7 @@ not a resolved horizon's. #41's own test of it used #41's kernel and lost the ho
 - **Scheme.** First-order dual-null system: state per node (r, f, φ, r₊, r₋, f₊, f₋, φ₊, φ₋). A node N is updated from W (x⁺ − h) and E (x⁻ − h) in two trapezoid routes: along x⁺
   from W (r, f, φ with the x⁺-derivatives; r₋, f₋, φ₋ with the mixed equations) and along x⁻ from E (r, f, φ with the x⁻-derivatives; r₊, f₊, φ₊ with the mixed equations);
   r, f, φ at N are the mean of the two routes; the right-hand sides at (W + N)/2 and (E + N)/2 are iterated `nit` = 4 times (nit = 8 changes M_c by 6e-10, check NI). The
-  structure follows [SH02] Sec. II B (their steps 1 to 5); `dn.py` is a second-difference cell scheme on (r, f, φ) only. The two-route gap is the integrability residual (reported).
+  structure follows [SH02] Sec. II B (their steps 1 to 5); `dn.py` is described in #39's README as a cell update (predictor plus one corrector) on (r, f, φ); its source was not read. The two-route gap is the integrability residual (reported).
 - **Data.** Both rays by RK4 from the corner (8 substeps per cell) with f = 0, from [SH02] (2.35), (3.1): ℘₊ = a/√(2a² + (x⁺)²) + c_a exp(−c_b(l − c_c)²), l = x⁺/√2, c_c = 3
   (variant `l`, as (3.1) is printed; #41's reading); variant `x` puts the Gaussian in x⁺ (the sentence "the pulses will hit the wormhole throat at x⁺ = x⁻ = 3"); the other ray is the
   static wormhole. Table I's six rows were read from the paper's PDF (sha256 04ae107d…, the same file as #41's): (c_a, c_b, E₀, x⁻_H, M) = (−1e-4, 3, 4.39e-5, 8.42, 0.296),
@@ -124,3 +124,42 @@ Results reported, not checks: **AC1** M_c within 5 % of [SH02]'s six values (the
 
 `dev/` (development logs: planted, mutation, read; `runs_dev01` = 48 runs, N = 1600 … 19200, S1, S2, S3 at N = 9600; `scripts/` the scratchpad scripts t1 … t10, `e0_variants.py`;
 `scratch_logs/`), `scripts/` (`run_jobs.sh`, job lists, the launch command), `runs/` (the runs of record: one `.json` and `.npz` per run, logs `runs_logs/`), `mut/` (mutated analyses of record).
+
+## Launch log
+
+- 13:14 first launch of the runs of record: the transient unit ended at once with no run started (the job file was given as a relative path and a user unit does not start in the launcher's
+  directory; `journalctl --user -u nm-i245-rec`). No output was written. The launcher now passes absolute paths.
+
+## Runs of record
+
+Code: `planted`, `run`, `read` at 16ea4e6 (the later 57113ff adds the report commands `coincide` and `graph` and changes nothing else; `git diff 16ea4e6 57113ff` touches only the docstring, `coincide_cmd`, `graph_cmd` and the dispatch).
+
+| what | unit / command | exit codes |
+|---|---|---|
+| 84 runs (`scripts/jobs_record.txt`): the primary set N = 800 … 76800 × six rows (54), S1 and S2 at N = 9600 and 19200 (24), S3 at N = 9600 (6) | `nm-i245-rec` (transient user unit, `scripts/launch_record.sh`, 4 processes, nice 10, `timeout 7200` per run), 13:15 to 13:46 | 84 of 84 rc = 0 (`runs_logs/rc.txt`); none stopped |
+| `planted` | `runs/planted_record.log` | 0 (10 of 10 pass) |
+| `read` | `runs/read_record.log` | 0 (6 of 6 pass; AC1 0 of 6, TR 0 of 6, as results) |
+| `coincide` | `runs/coincide_record.log` | 0 (report; added after the runs of record) |
+| the eight mutated analyses | `mut/*.log`, `mut/analysis_rc.txt` | 8 of 8 rc = 0, each fired set equals its declared set |
+
+Wall time per run of the primary set (one thread, load 14 to 24 of 20 from other users):
+
+| N | runs | wall (s) | total (s) |
+|---|---|---|---|
+| 76800 | 6 | 621 to 982 | 4699 |
+| 38400 | 6 | 168 to 275 | 1274 |
+| 19200 | 6 | 44 to 70 | 322 |
+| 9600 | 6 | 10 to 15 | 76 |
+| 6400 | 6 | 4 to 7 | 33 |
+| 4800 | 6 | 2 to 4 | 19 |
+| 3200 | 6 | 1 to 2 | 10 |
+| 1600 | 6 | 0 to 1 | 3 |
+| 800 | 6 | 0 to 0 | 1 |
+
+The N = 76800 runs were the pilot (heaviest first): the longest took 982 s against the 2 h stop. Memory is a few MB per run (one row of state; only the three columns are kept).
+
+## Results (the note holds the discussion)
+
+- Planted Tangherlini recovered (PL1a to c); the grid-size mutation changes M_c by 0.8 % to 1.8 % (GR).
+- M_c at N = 9600: 0.2159, 0.2145, 0.2176, 0.2502, 0.2406, 0.2356 against [SH02]'s 0.296, 0.310, 0.325, 0.420, 0.38, 0.35: 0 of 6 within 5 % (AC1).
+- Mistakes of the runs of record: the first launch (see Launch log). `dev02` logs (patch aborted). The README's statement that the window [2, end] and [0, last live node] agree was checked only at N = 4800, 9600, 19200.
