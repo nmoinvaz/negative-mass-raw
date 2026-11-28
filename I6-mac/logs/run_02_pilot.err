@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 164, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 160, in main
+    sys.exit({"stars": cmd_stars, "pilot": cmd_pilot}[a.cmd](a))
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 137, in cmd_pilot
+    cs, setup, ds = crate_d(st, l, gammas, rm, lane=lane)
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 117, in crate_d
+    cs, kw = crate_star(st)
+             ~~~~~~~~~~^^^^
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 94, in crate_star
+    return rust("star", **kw)[0], kw
+           ~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i6/phase2/nonradial/compact_polar.py", line 46, in rust
+    raise RuntimeError(f"{' '.join(args)} exited {p.returncode}: {p.stderr[-600:]}")
+RuntimeError: /Users/nathan/Source/negative-mass-i6/phase2/nonradial/taylor_polar/target/release/taylor_polar star omega=0.4328271213017236 eps=-1 lam=10240.0 mu=21845333.333333336 zguess=0.5917159763313609 rnorm=67.65203419739194 rclass=84.29139483411656 exited 101: 
+thread '<unnamed>' (111532520) panicked at src/star.rs:285:5:
+no bracket of the central amplitude for zc = DD { hi: 0.5917159763313609, lo: 0.0 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (111532496) panicked at src/main.rs:391:14:
+called `Result::unwrap()` on an `Err` value: Any { .. }
+
