@@ -44,3 +44,13 @@ with a larger dxp) is not in this folder.
   `I266-mac/runs/stallscan_h<H>.json` (h = 0.005, B = 0.160; h = 0.01, B = 0.160 and 0.165; h = 0.02, B = 0.155 and 0.160). The
   sixth, h = 0.005, B = 0.155, is compared with `I266-mac/runs/stallscan_extra/stallscan_h0.005.json`: the four T and both gains are
   equal, p*ₕ differs by 5.8e-13, one bisection step (0.038255375770095267 here, 0.03825537577067734 there).
+
+## Stage 2 (coordinator, 2026-11-28, after stage 1's table)
+
+Stage 1 (23 groups, the runner's Run history and `gains_table.txt`): 10 stall, 13 prompt, 0 mixed, no stall above a prompt; the
+control holds at all six shared points (five bit for bit; h = 0.005, B = 0.155 has equal T and gains and p*ₕ one bisection step
+from #266's supplementary row). Brackets: h = 0.02 (0.159, 0.160), h = 0.01 (0.160, 0.161), h = 0.005 (0.156, 0.157), h = 0.0025
+(0.155, 0.160) on its coarse grid. Reported: the group h = 0.01, B = 0.160 stopped "static through X" at hi − lo = 2.33e-12, above the
+declared 1e-12, bit for bit #266's stored row (inherited); its gains (a stall) do not depend on that last bracket.
+Stage 2: `jobs2.txt`, h = 0.0025 at B = 0.156, 0.157, 0.158, 0.159, launched by `run_lanes2.ps1` (end marker `lanes2_done`), same
+code and criteria.
