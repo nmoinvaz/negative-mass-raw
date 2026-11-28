@@ -30,7 +30,8 @@ def cmd(group, ctl, dev):
         return f"$PY -I order9.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load={load} {REF}{mut}"
     plant = "$RAW/dev_planted_f8.json"
     if group == "t2b":
-        return f"$PY -I order9.py pslq --no-real --bases=F2,F4,F6,F7,F7m,X1,X2,X3 --pslq-cap=300 --load={plant if dev else load}{mut}"
+        bases = "F2,F4,F6,F7,F7m,X1" if dev else "F2,F4,F6,F7,F7m,X1,X2,X3"        # dev: the cheap bases read the effect (A2); the record adds X2, X3
+        return f"$PY -I order9.py pslq --no-real --bases={bases} --pslq-cap=300 --load={plant if dev else load}{mut}"
     if group == "t2bxf":
         return f"$PY -I order9.py pslq --no-real --bases=XF --pslq-cap=300 --load={plant if dev else load}{mut}"
     if group == "st":
