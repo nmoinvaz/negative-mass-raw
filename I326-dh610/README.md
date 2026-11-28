@@ -88,3 +88,39 @@ Each fires exactly its declared check and no other. The development case does no
 ## What the pilot and the first bisection runs settle (not criteria)
 
 (filled in below as the runs finish)
+
+# Part 3: the resolution check HC at B = 0.15, in a cheaper form (declared 2026-11-28 08:41, dh610 clock; before its runs)
+
+Part 1 said HC would not run, since a bisection of B = 0.15 to 1e-12 at h = 0.00125 is about 3.3 times #325's 3848 s (over the 2 h limit). The B = 0.2 continuation took 1170 s of new work (3 runs, 323 to 460 s each at 0.77 µs per cell) and the pilot 353 s, so
+the machine is faster than #228's and #325's logs suggest, and the cost of a cheaper form fits. **HC is run as follows, a declared deviation from δ = 1e-10:** the pair needs p*ₕ to about a tenth of its δ, not to 1e-12. So at h = 0.00125 the bisection of B = 0.15 runs
+to hi − lo ≤ 2e-9 (`--tol=2e-9`; the same `job_bisect`, from the declared bracket), and the pair is p_mid ∓ 1e-8 with p_mid the bracket's midpoint (|p_mid − p*ₕ| ≤ 1e-9, so the pair's mean carries at most a tenth of its odd part as the unstable mode).
+The h = 0.0025 side of the comparison is the pair at p*ₕ ∓ 1e-8 with #325's p*ₕ (to 1e-12), X = 45 for both (the events at δ = 1e-8 lie at T = 20 to 30; the pair at δ = 1e-10 at B = 0.15 has T near 27 and 39). The X of the bisection runs is
+2.0 ln(2/(hi − lo)) + 1.8 (`--capm=2.0,1.8`: B = 0.15's stored T+ is 2.0 ln(1/d) − 7 over d = 4e-8 … 1.5e-11, so the cap is 6 above T+ at d = (hi − lo)/8), repeated at 1.4 X on fate 0. The time limit is 2 h (`timeout 7200`), stopped and reported.
+
+| id | what | pass if |
+|---|---|---|
+| HCBIS | the bisection at h = 0.00125 finished | hi − lo ≤ 2e-9, not stopped, within 7200 s; otherwise its bracket and cost are reported |
+| HCJOB | the pairs ∓ 1e-8 at h = 0.00125 and at h = 0.0025 | fates (−1, +1), both events inside X = 45 |
+| HCNO | the pair's mean is the tuned member: max \|odd\| over t ∈ [6.5, 12] at δ = 1e-8, both h | ≤ 3e-4 |
+| HCDEL | the pair at p*ₕ ∓ 1e-8 at h = 0.0025 against the pair of record (∓ 1e-10), ṙ at t = 8, 10, 12 | within 1e-5 |
+| HCOFF | the pair at p*ₕ + 1e-9 ∓ 1e-8 at h = 0.0025 (the offset a bracket of 2e-9 allows) against the pair at p*ₕ ∓ 1e-8, ṙ at t = 8, 10, 12 | within 1e-5 |
+| HC | ṙ at t = 8, 10, 12 at h = 0.00125 against h = 0.0025 (both ∓ 1e-8) | within 1e-4 |
+
+If HCDEL or HCOFF fails, HC is not a statement about the pair of record and is reported as such. Mutations (effects computed on the development case before the runs): `hc_off` (the h = 0.00125 ṙ shifted by 2e-4: HC), `hcd_off` (the δ = 1e-8 pairs' ṙ at h = 0.0025 shifted by 2e-5: HCDEL, HCOFF),
+and `fate_swap` for HCJOB (as for JOB6L), `odd_scale` for HCNO.
+
+## Part 3a: the computed effects of the mutations on the development case (2026-11-28 08:43, before the HC pairs were analyzed)
+
+`dev/dev2_baseline.log` (11 of 11 checks pass: BIS, RP, JOB6L, RDOT, NO6L and HCBIS, HCJOB, HCNO, HCDEL, HCOFF, HC; the development case for HC is #228's pairs at B = 0.1 at h = 0.0025 and 0.00125, HC's differences −3.1e-6, −8.0e-6, −9.8e-6) and `dev/dev2_mut_<name>.log`:
+
+| mutation | verdicts changed on the development case | declared |
+|---|---|---|
+| `bis_tol` | BIS | BIS |
+| `rp_shift` | RP | RP |
+| `fate_swap` | JOB6L, HCJOB | JOB6L, HCJOB |
+| `rdot_off` | RDOT | RDOT |
+| `odd_scale` | NO6L, HCNO | NO6L, HCNO |
+| `hc_off` | HC (+2.0e-4 at t = 8, 10, 12 against 1e-4) | HC |
+| `hcd_off` | HCDEL, HCOFF (±2.0e-5 against 1e-5); HC unchanged | HCDEL, HCOFF |
+
+Each fires exactly its declared set. The offset pair of HCOFF (`runs/pair_B0.15_d1e-08_off1e-9_hk1`, p*ₕ + 1e-9 ∓ 1e-8, out `runs/stall_drift_off`) was started after this table.
