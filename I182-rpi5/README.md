@@ -53,7 +53,7 @@ independence of distinct leading exponents and of distinct powers of x, the redu
 |---|---|
 | no relation among R, P, S (dim 3) | f(S²) ≠ 0 |
 | one relation φ(R, P, S) = 0, deg_S φ = 0 or 2 | leading coefficient, f(P²)/f(S²) |
-| S = σ(R, P), σ of weighted degree ≤ 2 (includes the additive family, d_G = 6) | unit ideal; the additive family needs A′ = 0 |
+| S = σ(R, P), σ of weighted degree ≤ 2 (includes the additive family S = ε(P + 2c²), which needs A′ = 0) | unit ideal for A A′ ≠ 0 |
 | R, P, S pairwise dependent (R algebraic): d_G = 5 (R = ρ²), 7 (R = ρ), 8 (R = ρ^(2/3)), 10 (R = ρ^(1/2)), … | poles; f12 = 0; A, B explicit; unit ideal |
 
 The rank bound d_F + d_G ≤ 12 with d_G ≥ 5 is not used in the proof; `strata` records exact d_G of the power-law ρ-sides and
@@ -125,8 +125,16 @@ corrected to require a constant λ (`sum_products_c_dev4.py`), after which `c-x-
 
 ## 7. Runs of record
 
-`launch_record.sh N` runs the checks, then every control, under `nice -n 10`, logs never overwritten (`logs/run_N.*`). Script frozen at `3851a58` (`wip/i182-two-product-c`), sha256 in `logs/run_01.sha256`.
-Timings, the result and the commits are added after the runs.
+`launch_record.sh N` runs the checks, then every control, under `nice -n 10`; logs are never overwritten (`logs/run_N.*`). Script frozen at `3851a58`
+(`wip/i182-two-product-c`, sha256 `d801311a…523c` in `logs/run_01.sha256`), started as the transient unit `nm-i182-record` with `OOMScoreAdjust=500`.
+
+**Run 01** (`logs/run_01.log`, `.time`, `.rc`, `.start`, `.end`, `run_01_ctl/`): exit 0, 7 of 7 checks pass, all 16 controls fire on their target and on no other check, the 2 declared-silent controls are silent.
+Per check, seconds: `engine` 0.7, `plant` 0.2, `case_i` 36.9, `case_ii_p` 0.6, `case_ii_x` 2.7, `strata` 0.0, `cross` 5.5 (47 s). Whole run 5 min 26 s, 70 MB peak resident (`/usr/bin/time -v`).
+The note `notes/warp/sum_products_c.md` and `sum_products_c_output.txt` (a copy of `logs/run_01.log`) are committed at `1b7956c`.
+
+**Result.** Case (c) has no solution: D = 0 for u = A(x)R(ρ) + B(x) + v forces A′ ≡ 0 or R′ ≡ 0, for every v and every B (the additive family is the case A′ = 0).
+Hand steps for an independent read: the Noetherian shrinking to a prime ideal, the three cases of deg_S φ, the passage from dimension 1 to R algebraic, the weighted-degree argument, and the
+valuation (strict-dominance) argument at the places of the algebraic function field.
 
 ## 8. Dev probes kept in `dev/`
 
