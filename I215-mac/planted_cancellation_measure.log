@@ -1,0 +1,7 @@
+$ cargo test --release --test real planted -- --nocapture      (multidouble feat/real-trait, aarch64 NEON, default backend)
+planted cancellation dd: accumulator 1.436e0, plain 4.364e-1
+planted cancellation qd: accumulator 7.900e-1, plain 7.829e-2
+planted cancellation od: accumulator 0.000e0, plain 0.000e0
+Worst of 100 sums of 16 terms (b = 1, a_15 the negated sum of the others, so the exact sum is the rounding of one
+step), error over |Z| + u^n W. Both forms sit at the noise floor u^n W; the accumulator is not the more accurate
+one here (its bound is relative to W, not to |Z|). Not a pass/fail check.

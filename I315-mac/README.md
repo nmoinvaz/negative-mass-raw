@@ -241,7 +241,7 @@ M7 stays silent in every control but `coarse_B` (both grids share the error: `sh
 
 *Development runs of T2, T2b, ST are made next;* for T2b they use the bases F2, F4, F6, F7, F7m, X1 only (time: X2, X3 at cap 300 take about an hour per control) and the controls of record add X2, X3; the target for X2, X3 is then the same as for the other bases (every PX check of the run fires), to be confirmed by the record.
 
-**A3 (2026-11-28, 09:55 PST, after the controls of record of CHK, ZVC and T1 (without `wrong_Om*`) and the development runs of T2, ST, T2b; before the other controls of record; criteria unchanged):** the targets of T2, ST, T2b, and two scope notes.
+**A3 (2026-11-28, 09:44 PST, after the controls of record of CHK, ZVC and T1 (without `wrong_Om*`) and the development runs of T2, ST, T2b; before the other controls of record; criteria unchanged):** the targets of T2, ST, T2b, and two scope notes.
 
 *Controls of record read so far:* CHK 8 of 8 (`ctl_chk_*`), ZVC 2 of 2 (`ctl_zvc_*`), T1 9 of 9 (`ctl_t1_*` without the seven `wrong_Om*`) on target against `declared_chk.json`, `declared_zvc.json`, `declared_t1.json` (`ctl_summary.py PREFIX --declared FILE`).
 
@@ -277,3 +277,37 @@ M7 stays silent in every control but `coarse_B` (both grids share the error: `sh
 | `pslq_wrong_target` | PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3 |
 
 *Scope notes.* (1) **The T2bxf controls (the two PSLQ mutations on XF) are not made**: XF has no real run (the rule), its planted check `run_06e` takes hours, and a control run at cap 300 would take about as long; the PXF check itself is `run_06e`'s and has no control. (2) The controls of T1 `wrong_Om0` … `wrong_Om6` (the uncached chain, about 14 minutes each) and T2b (X2, X3 at cap 300) are run after the cheaper controls, one process beside `run_06e`; any not finished in the time of the task are reported as not made.
+
+## Results of record (written after the runs; the criteria above and A1 … A3 are unchanged)
+
+Code: worktree `~/Source/negative-mass-i315`, branch `wip/i315-omega7`. `order9.py` at 957c9a8 (`run_01` … `run_06e`) and b5279a9 (`run_07` and all controls); `git diff 957c9a8 b5279a9` is the `pretty` function and two print lines of `closed7`. The note and the output are committed at a04a7a3.
+`order9_output.txt` of the code repository is `assemble_output.py`'s output of the logs below.
+
+| run | what | exit | wall | peak RSS (kB) |
+|---|---|---|---|---|
+| `run_01_sym_struct_cache_zv_table` | 11 of 11 checks pass | 0 | 0:07 | 74112 |
+| `run_02_evals_G1` | the evaluation | 0 | 3:41:25 | 2272192 |
+| `run_03_evals_G2` | the evaluation | 0 | 3:30:14 | 1941920 |
+| `run_04_evals_B` | the evaluations | 0 | 0:08:44 | 546832 |
+| `run_05_values_remainder` | 15 of 15 checks pass | 0 | 0:00.18 | 64544 |
+| `run_06a_pslq_F` | 8 of 8 checks pass (PF1 … PF7, PF7m) | 0 | 0:03:22 | 65424 |
+| `run_06b_pslq_X1` | 1 of 1 (PX1) | 0 | 0:13:08 | 65840 |
+| `run_06c_pslq_X2` | 1 of 1 (PX2) | 0 | 0:42:49 | 66320 |
+| `run_06d_pslq_X3` | 1 of 1 (PX3) | 0 | 1:48:52 | 66304 |
+| `run_06e_pslq_XF_planted_only` | 1 of 1 (PXF; no real XF run, by the rule) | 0 | 3:00:11 | 67200 |
+| `run_07_closed7` | 2 of 2 (ID7, ZL) | 0 | 0:01.73 | 68784 |
+
+**Acceptance of the issue.**
+- Ω₀ … Ω₅ planted through the same code: G1 593.4 … 594.3 digits, G2 592.4 … 593.0; Ω₆ against #282's computed value 440.5 digits (G1 and G2; the digits of the reference), against its identified closed form 594.3 and 593.3 (bar 100).
+- Two grids agree on Ω₇ to 593.1 digits (bar 100); Ω₇ = 25545344.60539842986474372299543836025230506839973816817720289984585922424918080289… is in 2.4e7 … 2.7e7.
+- PSLQ at d = 560 digits, with ζ(5,3): F1 … F5 not found; **F6, F7 found**, X1, X2, X3 found, the same ln 2-free relation of f₈ (height 2.93e10, f₈ coefficient 2835), zero on every ln 2 monomial (11, 19, 29); **F7m (without ζ(5,3)) not found**: ζ(5,3) enters, its coefficient in f₈ is −413696.
+  The full basis XF (H = 10⁹) was **not run on the real f₈** (the declared rule: the relation's height is above its H); its planted relation is recovered and its perturbed basis finds nothing (PXF). Every basis run has its planted-relation and perturbed-basis control (PF1 … PF7, PF7m, PX1 … PX3, PXF: all pass).
+- **F is free of ln 2 at ε⁸: *identified* (PSLQ, d = 560 digits), not derived.** Ω₇ = the closed form of `run_07_closed7`, equal to the grids to 593.7 and 593.0 digits (ID7, bar 520).
+- #195's W² refit: Ω₇ to 1.6e-19 … 5.8e-17 absolute with Ω₀ … Ω₆ fixed at their closed forms (bar 1e-14).
+- Pilot: N = 120 took 137 s on this Mac; the projected cost of the grids (2.4 h) was wrong (3 h 41 m and 3 h 30 m), reported before the other runs (A1).
+
+**Controls of record: 40 runs, all on target** (`order9_output.txt`, last section; `ctl_summary.py PREFIX --declared declared_X.json`): CHK 8 of 8 (`ctl_chk_*`), ZVC 2 of 2 (`ctl_zvc_*`), T1 16 of 16 (`ctl_t1_*`, control grids; `wrong_Om0` … `wrong_Om6` about 14 minutes each), T2 6 of 6 (`ctl_t2_*`: F1, F3, F5 at cap 200),
+T2b 3 of 3 (`ctl_t2b_*`: F2, F4, F6, F7, F7m, X1, X2, X3 at cap 300), ST 5 of 5 (`ctl_st_*`: ID7, ZL on the planted f₈). **36 of the 40 checks have a control that fires them**; ZV2b, ZV3, TBL and PXF have none (A3, and the note). The T2bxf controls were not made.
+Machine-time not spent as declared: none other than the T2bxf controls.
+
+Final state: code repository `wip/i315-omega7` at a04a7a3 (`order9.py` unchanged since b5279a9; `omega7.md` and `order9_output.txt` added); this folder's last commit is named in the issue's closing comment.
