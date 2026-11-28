@@ -103,3 +103,15 @@ larger than the offsets D_k/δ, which span −0.10 to −0.19), and P2 fails on 
 Planted-only mutations (`planted` command, `dev/planted_mut_*.1.log`): `m1_sign`, `lam_off`, `trend_off` fire R318 and PL3, `dt_swap` R318, `plant_scale` PL3.
 
 **Open points reported to the coordinator:** (1) the issue's "five centres" lists four distinct ones (0, −4e-14, ±1e-14); I added +4e-14. (2) The extended centres (±7e-14, ±1e-13, ±2e-13) are mine.
+
+## Stage 3: runs of record and results (2026-11-28)
+
+- **Runs of record:** `scripts/run_centres.sh $RAW/runs` (log `logs/run_centres.1.log`), 22 pairs, 22 of 22 rc 0, about 42 s each (two at a time, nice 10, the Mac under load), `runs/centres_done`.
+  The planted check: `logs/planted.1.log` (rc 0). The analysis of record: `record/analyze_record.1.log` (rc 1: 23 checks, 12 reported, **gating S1 and P2 fail**, both as seen in development and stated in stage 2). Mutations of record: `record/mut/<name>.1.log`, 13 of 13 MATCH.
+  The figure: `scripts/graph_mode1.py` → `mode1.svg` (`record/graph.2.log`; `graph.1.log` is the first drawing at an earlier code commit, kept).
+- **Checks:** PL3, PL4, R318, DATA, RUNS2, REP0, DEVREC, V12, P2S pass; S1 and P2 fail. Reported: S1c (all four fail), P2c fails, ZERO, V12m, SCAL, PAIRED, CORR, P2n, P2Sc, P2nc pass.
+- **Results:** V12 met (roundoff): the Mac's e12 m1 −0.0446, −0.0492 are 0.51, 0.56 sd₈ from 0 (sd₈ = 0.0875, σ_D = 8.8e-14). OFF at δ = 1e-12: the ten shifted centres' common offset −0.0102 ± 0.0107 (roundoff); at 1e-11 −0.0027 ± 0.0009 (neither: inside the const's extrapolation error).
+  P2S slope +0.856 ± 0.095 (+0.814 ± 0.070 at 1e-11). S1 slope −0.051 ± 0.868 (probability 0.21 that its window holds for a true slope of 1). Post hoc: PAIRED slope +1.031 ± 0.381; D_eff correlation 0.914 (h = 0.005), 0.936 (h = 0.01).
+- **Discrepancies:** the slope of m1 on s/δ is 0.81 to 0.86, not 1 (cause unknown); the issue's "five centres" list four.
+- **Not changed after seeing data:** every criterion of stages 1 and 2. Added after the first development run of part 1 and declared in stage 2: PL4, POWER, PAIRED, CORR, DEVREC, `s_sign`.
+- **Mistakes of mine:** none that changed a result. Stage 2 says "the second pass … 13 of 13 MATCH" for the development mutations, which was written after the second pass and is true; stage 0 says the planted run of record was preceded by one development run (it was).
