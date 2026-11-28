@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 320, in integrate
+    xs = rref_solve(cols, rhss)
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 180, in rref_solve
+    raise ValueError("inconsistent")
+ValueError: inconsistent
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 679, in <module>
+    mp.mp.dps = 40
+    ^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 653, in main
+    # the dependence of Omega_6 on the four identified masters: linear, coefficients rational / pi, only weight-7 monomials in pi, zeta
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 88, in check_rules
+    ch, stages = build_chain()
+                 ~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 63, in build_chain
+    (ch.Lrule if kind == "L" else ch.Yrule)(m)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 115, in Yrule
+    W = self.prim("W", b, m)
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 59, in <lambda>
+    ch = ch8.Chain(8, lambda kind, tg, m: ch8.make_prim(kind, tg, m, verbose=verbose))
+                                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 338, in make_prim
+    F = integrate(target)
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 322, in integrate
+    raise NotIntegrable(f"no antiderivative in the span of {len(cands)} monomials (weight <= {wt + wextra})")
+order8_reduce_chain.NotIntegrable: no antiderivative in the span of 155 monomials (weight <= 4)

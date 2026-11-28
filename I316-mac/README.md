@@ -73,3 +73,61 @@ Mutations of stage B and C (each runnable with `--mutate=NAME`; targets are decl
 `rd_J7` (the ζ(7) term of J̃₇), `rd_Om5` (a coefficient of Ω₅), `rd_kit` (the sign of q in C's series at π/2), `ln2_leak` (a ln 2 term in the reduction's Ω₆).
 
 The status words: the chain (stage A) and the integrations by parts are *checked symbolically* (sympy or ring residual 0) and numerically; the masters are *identified* (PSLQ) until derived by hand with their Euler sums; Ω₆ is *derived* only if every master is derived.
+
+
+## Amendment A1 (before the controls of record): checks added or changed, and the declared targets
+
+Written after the development runs `dev_*`, `dev2_*`, `dev2A_*`, `dev3B_*`, `dev3D_*` (all kept) and before the controls of record `ctl_*`.
+
+**Changes to the declared checks.**
+- Stage A mutations are 19, not 21: `e1_sign`, `l7_alpha`, `cS_drop` and `P{7,6,5,4}_{const,drop}`, `W{7,6,5,4}_{const,drop}`.
+- New checks, all declared here: **BETA** (J̃_n, n ≤ 7, from the Beta function against PSLQ's closed forms of ⟨lt^n⟩, exact), **C0** (N₂ = Ñ₂ + c₀ with c₀ = Jn₂ − π⁴/160; the coefficient of c₀ in ⟨I_final⟩ is Σ c_k J̃_k, which must be 0, exact),
+  **REL** (the 44 exact IBP relations ⟨F′⟩ = B[F], F odd and lt-free of weight ≤ 8, among the 78 even monomials of weight ≤ 7: every pivot row holds on the 145-digit quadrature values to ≥ 85 digits, and I_final reduces to 20 independent masters with the reduced sum equal to the original to ≥ 85 digits),
+  **MVR** (the exact relations from the complex Beta function, the mean values ⟨Re H⟩ = 0 of holomorphic monomials in f = ln(1+z), L₂ … L₇, S_{1,2}(−z), S_{1,3}(−z), and IBP, solved weight by weight exactly; every master of the data that comes out without a free symbol agrees with the 145-digit quadrature to ≥ 100 digits; four weight-7 masters stay free; the coefficients of the free masters in Ω₆ are rational),
+  **X1b** (Ω₆ assembled from MVR with the four free masters identified by PSLQ against #282's closed form: exact difference 0).
+- RD5: the two masters that are zero (⟨lt⟩, ⟨lt C²⟩) are checked as |value| < 1e-85; the nonzero ones to ≥ 100 digits (PSLQ at 100 digits, the quadrature values have 145 digits, grid N = 80, w = 1/4, V = 34).
+- CF compares only the nodes with l ≤ l_max − 8·bar (the hierarchy lacks the tail beyond V there); RD7's bar is bar + 8 on the nominal grid (38) and bar on the control grid; REL's bars are 85.
+- The mutations of stage B and C are `cf_Y3`, `cf_L3`, `rd_B`, `rd_step`, `rd_master`, `rd_J7`, `rd_Om5`, `rd_kit`, `ln2_leak`, `rel_rhs`, `c0_N2`, `mv_beta`, `mv_mean`, `mv_ibp` (14).
+- X1 was evaluated first in a development run (`dev_*`, after the criteria were declared); the reduction code was not changed in response. MVR and X1b were added after that look. The grids: nominal `EGRID` and control `--cgrid` as above.
+
+**Declared targets** (the set of checks that fire, from the development runs; a control is on target when the set of FAIL lines equals it, the exit status is 1 and stderr is empty; `nominal` has none and exit status 0). `declared_targets.json`:
+
+| control | checks that fire |
+|---|---|
+| P4_const | BND R_L4 S_L4 S_Y4 |
+| P4_drop | BND R_L4 S_L4 S_Y4 XS |
+| P5_const | BND R_L5 S_L4 S_L5 S_Y4 S_Y5 |
+| P5_drop | R_L5 R_Y4 R_Y5 S_L4 S_L5 S_Y4 S_Y5 XS |
+| P6_const | BND R_L6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 |
+| P6_drop | BND R_L6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 XS |
+| P7_const | BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 |
+| P7_drop | BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 XS |
+| W4_const | BND R_Y4 S_Y4 |
+| W4_drop | BND R_Y4 S_Y4 XS |
+| W5_const | BND R_L4 R_Y4 R_Y5 S_L4 S_Y4 S_Y5 |
+| W5_drop | R_Y5 S_L4 S_Y4 S_Y5 XS |
+| W6_const | BND R_L4 R_L5 R_Y4 R_Y5 R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6 |
+| W6_drop | R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6 XS |
+| W7_const | BND R_L4 R_L5 R_L6 R_Y4 R_Y5 R_Y6 R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7 |
+| W7_drop | R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7 XS |
+| c0_N2 | C0 RD2 RD6 RD7 X1 X1b |
+| cS_drop | E1_8 R_L4 R_L5 R_L6 R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 TB |
+| cf_L3 | C0 CF LN2 RD6 RD7 X1 X1b |
+| cf_Y3 | CF RD2 RD5 |
+| e1_sign | E1_8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 |
+| l7_alpha | E1_8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 |
+| ln2_leak | LN2 RD7 X1 |
+| mv_beta | MVR |
+| mv_ibp | MVR |
+| mv_mean | MVR |
+| nominal | (none) |
+| rd_B | LN2 RD6 RD7 X1 |
+| rd_J7 | BETA |
+| rd_Om5 | LN2 RD1 RD7 X1 X1b |
+| rd_kit | RD4 |
+| rd_master | RD5 RD7 X1 X1b |
+| rd_step | LN2 RD2 RD6 RD7 X1 |
+| rel_rhs | REL X1b |
+
+Declared silences that are results: `e1_sign` and `l7_alpha` leave every local rule check R_* silent (each rule is an exact identity for any weights; only E1_8 and the cumulative S_* see a wrong E1); `rd_kit` fires only RD4 (the finite parts of the C terms cancel in ΣB, as at order 7); `rd_J7` fires only BETA (the Beta table is a check, not an input of the assembly);
+`mv_*` fire only MVR (the system is inconsistent at weight 3), because X1 uses the route that identifies every master by PSLQ; `W4_*` fire no R_L*, `P{m}_*` no R_Y at their own level.

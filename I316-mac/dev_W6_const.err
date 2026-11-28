@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 679, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 653, in main
+    check_rules()
+    ~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 88, in check_rules
+    ch, stages = build_chain()
+                 ~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 63, in build_chain
+    (ch.Lrule if kind == "L" else ch.Yrule)(m)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 115, in Yrule
+    W = self.prim("W", b, m)
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 59, in <lambda>
+    ch = ch8.Chain(8, lambda kind, tg, m: ch8.make_prim(kind, tg, m, verbose=verbose))
+                                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 344, in make_prim
+    c0, bad = value_at(F, "pi2")
+              ~~~~~~~~^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_chain.py", line 261, in value_at
+    raise ValueError(f"divergent at {which}: {bad}")
+ValueError: divergent at pi2: {(0, 1): -1/50}
