@@ -15,3 +15,13 @@ Criteria, written before any rerun or any run of `ind36.py`:
 
 Mutations (effects certain by construction): `ctl --mutate=refD4` uses D = 4's μ as D = 5's reference (difference 0.078): K1 fails;
 `counts --mutate=noplant` reads the planted logs as unplanted (expects 0, finds 2): K2 fails.
+
+## Results
+
+| tag | verdict | number |
+|---|---|---|
+| A1 | pass | `ghost_l1_table.py` byte-equal to `ghost_l1_output.txt`, exit 0 |
+| A2 | pass | every stored key line of the three mutations appears in the rerun's output (`rerun_A2_*.log`); a first comparison of mine diffed all PASS/FAIL lines against the stored selection and is not the criterion |
+| A3 | pass | `ctl_D4_xm0.5` rerun: zero −0.365120237825, as recorded |
+| K1 | pass | differences +2.6e-10, −6.2e-10, −5.9e-10 (D = 4), +2.9e-9, +2.9e-9, +2.8e-9 (D = 5), −1.5e-7, −1.6e-7, −1.6e-7 (D = 6) against `ghost_mu.jsonl`; met at D = 4 only; `refD4` fires |
+| K2 | pass | 25 of 25 B0 counts as the note's table; `noplant` fires |
