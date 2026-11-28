@@ -126,3 +126,102 @@ PL6_C (c × 0.8: 1.1e-4 for V3, 1.7e-4 to 1.8e-4 for the triples), PL6_OFF (V3 w
 
 M_pred = r_th (M₀ + a γ₁ + b γ₁² + c ṙ_th), M₀ = 0.223086, bar 6e-5, h = 0.005. The route (x_c, w, B, targets, the h = 0.02 leverages) is in the file; the file also holds the sha256 of the inputs of the triples and of the script.
 Nothing of the route has been evolved at h = 0.01 or 0.005 at this point; the stored h = 0.02 tuning runs were read for γ₁ and ṙ_th' only (no M printed or used).
+
+
+## Stage 2: the development part, the mutations and what is declared (written after the development runs, before any member of the route is run; code at negative-mass `11e47c8`)
+
+**The development part** (`--part=dev --raw=I313-mac`) runs the whole analysis, frozen file included, on the stored Y route of #313 (read only) as a stand-in for the new route: no member of the new route was evolved
+before the freeze (f132e58c) or by the development part. The final development baseline is `dev/ana_dev3.log` (`ana_dev1.log` and `ana_dev2.log` are the same without ORDER6 and the planted checks added after them:
+the code was edited before the mutations of `mut_b`, never during a mutation run): 52 checks, **1 gating check fails: FITQ**, #283's static-profile bar, which fails on Y in #313 as well (rms 6.9e-5, 1.50e-4, 2.33e-4); inherited, not changed.
+Planted cases (also `dev/planted_1.log`, before the freeze): PPRED, PL6_EXACT, PL6_A, PL6_C, PL6_OFF, PBAND6 and #313's eight pass.
+**By-product, seen after the freeze and before the runs of the new route (changes no bar, rule or check):** the four frozen predictors on the stand-in Y1 to Y3 (leverage in V3's design 0.099, 0.498, 0.777; stored runs of #313):
+
+| predictor | Y1 | Y2 | Y3 | note |
+|---|---|---|---|---|
+| V3 | +3.22e-06 | −5.80e-06 | −3.02e-05 | V3's fit did not hold Y (#317's fourteen) |
+| ALL, 24 | +9.98e-07 | −1.82e-05 | −4.92e-05 | Y is in the fit (in-sample, #343's −49.2e-6) |
+| ALL, 23 | +3.49e-06 | −1.51e-05 | −5.25e-05 | Y is in the fit |
+| the fifteen's P4 | +2.87e-05 | +5.28e-05 | +1.83e-05 | #313's, reproduced |
+
+So on Y all four are inside 6e-5; V3 is the closest, and the residual of V3 and of the two ALL triples grows with leverage while P4's does not. My prior for the new route, set after seeing this and not a criterion: V3 inside the bar at all three;
+the ALL triples inside, closest to the bar at the member of highest leverage (they fit Y in-sample); the largest residual at Z3.
+
+**Checks that gate at the record** (the same code as the development part; every id fires under at least one mutation below except FITQ, which fails at baseline so no mutation can newly fire it):
+PV3, PA24, PN23, P15 (the four predictors within 6e-5 at all three members), LEV6, GIT6, ORDER6 (every file of `runs/` was written after the commit of `frozen_342.json`; in the development part, before it), FRZ6, REP317, REP343, RDREF, CFG6, CONS6, SEPY,
+RUNS6, PPRED, PL6_EXACT, PL6_A, PL6_C, PL6_OFF, PBAND6, and #313's CFG, FAM0, RUNS, BR, STL, EVT, RC5, RC4, RC8, RH, TGT, HST, FITQ, LEVB, SEPB, SEPW, SEPC, SEPN, SEPX, P4, REP5, FRZ and its eight planted cases. P4-ph is post hoc.
+The outcome checks (PV3, PA24, PN23, P15, P4, FITQ, LEV6, LEVB, the SEP checks, RH, TGT, HST) can fail at the record without a mutation; a failure is a result and is reported with its numbers. A check that fails without a mutation cannot newly fire
+under one, so at the record the declared set of a mutation is read less the checks failing in the record's own baseline (the script does this, `finish`).
+
+**The mutations** (56 names, effects computed on the development part, `dev/mut_b/` for 55 and `dev/mut_c/` for `pfit_break`; `dev/mut_a/` is the first pass, before ORDER6 and the planted checks were added to the analysis; each log is
+the analysis with `--mutate=NAME --baseline=dev/ana_dev3.log`; runner `scripts/run_muts6.sh`, collector `scripts/collect_muts.py`). New in this issue: `frozen_stale` (V3's a + 1e-6 after loading), `swap_triples`, `git_untracked6`, `rd_eps6` (RDREF reads at ε = 1e-2),
+`sepy_self`, `lev6_hi` (band's upper bound 0.5), `lev6_lo` (lower bound 1.0), `no_member_dep6` (PL6_OFF's planted offset 1.0 times B = 0's), `bar_shift6` (bar 1e-4), `cons_skew6` (M × (1 + 1e-9) in CONS6), `no_run6` (a member read treated as missing),
+`order_skew6` (the commit time shifted by 9.5 years), `pfit_break` (#295's hat-matrix leave-one-out × 1.01); from #317's driver `m0_shift`, `eps_swap`, `no_speed`, `no_subtract`, `sub_sign`, `sub_r_only`, `sub_v_only`, `test_swap`; the other 35 are #313's. Newly fired on the development part:
+
+| mutation | newly fires |
+|---|---|
+| `asym_sign` | FRZ, FRZ6, P15, P4, P4-ph, PA24, PMEM, PN23, PTD, PV3, SEPC, SEPN, SEPW, SEPX, SEPY, TGT |
+| `bar_shift6` | CFG6 |
+| `bisect_early` | BR |
+| `coef_a` | P15, P4, P4-ph, PA24, PL6_A, PL6_EXACT, PN23, PPRED4, PV3 |
+| `coef_c` | P15, P4, P4-ph, PA24, PL6_C, PL6_EXACT, PN23, PPRED, PPRED4, PV3 |
+| `cons_skew6` | CONS6 |
+| `crit_dm` | CFG |
+| `dep_eps` | FRZ, FRZ6, LEV6, P15, P4, P4-ph, PA24, PDEP, PN23, PTD, PV3, RDREF |
+| `drop_point` | FRZ |
+| `eps_h` | FRZ, HST, LEVB, P4, PLEV, PTD, RUNS6, SEPB, SEPC, SEPN, SEPW, SEPX |
+| `eps_swap` | FRZ6, PV3 |
+| `evt_side` | EVT |
+| `fitq_scale` | nothing |
+| `flux_sign` | RC4 |
+| `frozen_stale` | FRZ6, REP317 |
+| `frz_a` | FRZ |
+| `frz_m0` | CONS6, FRZ, PPRED4 |
+| `git_untracked6` | GIT6 |
+| `lev6_hi` | LEV6, PBAND6 |
+| `lev6_lo` | LEV6, PBAND6 |
+| `lev_design` | PLEV |
+| `lev_hi` | LEVB, PBAND |
+| `lev_lo` | LEVB, PBAND |
+| `lev_rdot` | nothing |
+| `loo_off` | FRZ |
+| `m0_shift` | FRZ6, PPRED |
+| `mass_exponent` | CONS6, P4, P4-ph, RC4, REP5 |
+| `no_member_dep6` | PL6_OFF |
+| `no_rscale` | P15, P4, P4-ph, PA24, PL6_EXACT, PN23, PPRED, PPRED4, PV3 |
+| `no_run` | CONS6, HST, LEVB, P4, RH, RUNS, SEPB, SEPC, SEPN, SEPW, SEPX, SEPY, TGT |
+| `no_run6` | RUNS6 |
+| `no_settle` | CONS6, P4, P4-ph, RC5, RC8, REP5 |
+| `no_speed` | FRZ6 |
+| `no_subtract` | FRZ6, PL6_EXACT, PV3 |
+| `normal_drop` | nothing |
+| `order_skew6` | ORDER6 |
+| `pfit_break` | PFIT |
+| `rd_eps6` | RDREF |
+| `rdot_nolapse` | FRZ, FRZ6, PA24, PN23, PTD |
+| `rep_off` | REP5 |
+| `rh_swap` | RH |
+| `sep_k` | PSEP3 |
+| `sep_self` | SEPB, SEPC, SEPN, SEPW, SEPX |
+| `sepx_self` | SEPX |
+| `sepy_self` | SEPY |
+| `short_limit` | CONS6, P4, P4-ph, RC5, RC8, REP5 |
+| `spec_w` | CFG |
+| `stl_flat` | STL |
+| `sub_r_only` | FRZ6, PL6_EXACT, PV3 |
+| `sub_sign` | FRZ6, PL6_EXACT, PV3 |
+| `sub_v_only` | FRZ6, PL6_EXACT |
+| `swap_triples` | CFG6, FRZ6, REP343 |
+| `test_swap` | CONS6, P15, PA24, PL6_EXACT, PN23, PV3 |
+| `tgt_scale` | TGT |
+| `w_scale` | CONS6, FAM0, HST, LEVB, P4, REP5, RH, RUNS, SEPB, SEPC, SEPN, SEPW, SEPX, SEPY, TGT |
+| `xc_offset` | CONS6, FAM0, HST, LEVB, P4, REP5, RH, RUNS, SEPB, SEPC, SEPN, SEPW, SEPX, SEPY, TGT |
+
+Three mutations fire nothing, for the reasons #313 gave: `fitq_scale` (FITQ fails at baseline), `lev_rdot` (with ṙ_th set to 0 the leverages stay in the band) and `normal_drop` (RC4 cannot see the normal field, #283's blind spot).
+Every other mutation newly fires its declared set on the development part; three spot checks with the declared dictionary inserted print MATCH (`coef_a`, `swap_triples`, `pfit_break`); the full pass at the record decides.
+
+## Stage 2: the runs of record (procedure)
+
+`scripts/make_jobs6.py` writes the brackets by the first sign change of the fate over A = 1e-4 · 2^k at each h (`jobs_rec.txt`, h = 0.005 first; `brackets.1.log`) and #305's X2 reproduction job (`jobs_rep.txt`, from #305's stored bracket);
+`scripts/run_jobs6.sh ROOT JOBS LANE 2` runs them on two lanes (`runs/`, `runs_rep/`); `scripts/make_jobs_rn6.py` and the same runner give the second roundoff realization (`runs_rn/runs`, bracket 0.98 and 1.02 p*_h).
+Then `settled_mass_route6.py analyze --part=record --raw=<this folder> --rn=<this folder>/runs_rn` (refuses unless `frozen_342.json` is committed and pushed) and `scripts/run_muts6.sh record <this folder> <this folder>/mut 0|1 2 <baseline log>`.
+No bar, rule or declared effect is changed after the first run of the new route.
