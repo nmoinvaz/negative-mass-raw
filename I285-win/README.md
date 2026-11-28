@@ -76,6 +76,13 @@ Progress: `queue.log`, `logs\lane<L>.log`; the end: `lanes_done`. choptuik-large
   step), at h = 0.005 by 1.14e-13. Before the launch, the probe was rerun with its input hashed (`probe_win3`, `probe_win3.log`,
   exit 0; `compare` against the stored Mac probe into `probe_compare3.txt`, exit 1): Windows `P1.x` = b5b2e5e468890b0b; the stored
   Mac probe has no `P1.x`, so that line reads `None | b5b2e5e468890b0b` until the Mac side is rerun.
+- **The 36 groups at each realization's own p*ₕ (A2), launch 13:47:40** (queue pid 10396, three lanes, `logs\self_lane<L>.log`, code
+  443e25b, `--pstar=self --runs=runs_self`, one thread each, below-normal; output under `runs_self\`). 72 stages, 72 of 72 rc 0 in
+  one launch: `job` 31 to 34 s at h = 0.005 and 9 to 11 s at h = 0.01, `member` 91 to 99 s and 49 to 61 s. `all 3 lanes ended` and
+  `keep-awake end` 14:06:40 (19.0 min, `self_done`). Counts, from a scratch script with the logic of `check_runs.py` minus the
+  #267 gate (`check_runs.py` itself reads `runs\` only): 36 of 36 groups have `chain/series.npz`, `chain/summary.json`,
+  `member/member.json` and `member/locus.npz`; the last rc of all 72 stages is 0; every pair collapses on the - side and expands on
+  the + side; stage time 18.9 to 19.0 min per lane.
 
 ## Probe: where the Windows and Mac runs part (2026-11-28, the coordinator's request after the gate failed)
 
