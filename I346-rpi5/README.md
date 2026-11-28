@@ -125,3 +125,18 @@ above were written before these numbers and are unchanged.
   the stop was for the diagnosed bug, not for memory). δ_t is now evaluated as (−u³(5δ − 2ε(1 + u))/(w + 2u²) + εu²)/(1 − ε), which is the
   same expression without the cancellation (equal to the plain form to 1e-14 at three test states). dev_03_rest.log holds the class-1 numbers
   and the symbolic check from before the stop.
+
+## Runs of record
+
+`record/run_NN/` holds `conical_classes_output.txt` (stdout), `conical_classes_err.txt` (empty), `control_<name>.log`, `rc` (0), `series.json`
+(the series the graph reads), `script_commit.txt` and `sha256.txt` (the script and `conical_eta0.py`). The Pi ran each as a transient systemd
+unit (`nm-i346-record0N`, nice 10, one thread, OOMScoreAdjust 500).
+
+| run | script commit | what differs | result |
+|---|---|---|---|
+| `run_01` | 356d4ca | first run of record (dump grid 60 log-spaced points) | 7 of 7 checks, 10 of 10 controls on target, exit 0 |
+| `run_02` | 50d8a89 | the decades and T = 20, 30, 40 on the dump grid (so the graph reads T = 10⁵ exactly) | the same check lines as run_01, exit 0 |
+| `run_03` | 9fd604c | one information line (`[INFO] sides of the saddle orbit`), not a check | the same check lines as run_02, exit 0; the run quoted in the note |
+
+No criterion or threshold changed between the declaration and the runs of record. `graph/` holds `graph_classes.py` (reads `record/run_03/series.json`),
+the vendored `data_graphs.py` of the arriba graph-data skill (unchanged), `conical_classes_convergence.svg` and `graph_table.txt` (the numbers it draws).
