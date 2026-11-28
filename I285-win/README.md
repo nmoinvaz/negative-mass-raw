@@ -49,3 +49,23 @@ Progress: `queue.log`, `logs\lane<L>.log`; the end: `lanes_done`. choptuik-large
 - `queue.log` lacks the first launch's two end lines ("all 3 lanes ended", "keep-awake end"): a `tail -F` of the runner's own
   monitor held the file against writers. The end of the first launch is `lanes_done.1` and the lane logs. The tail was stopped
   before the second launch.
+- **Ends.** First launch: 14.7 min of wall time per lane (`lanes_done.1`, 13:02:58). Second launch: `all 3 lanes ended` 13:09:34
+  (5.4 min, `lanes_done`), `keep-awake end` 13:09:42. 12 stages per lane, 319 to 321 s of stage time each.
+- **Closing check** (`check_runs.py`, output `check_runs.txt`, exit status 2): 36 of 36 groups have `chain/series.npz`,
+  `chain/summary.json`, `member/member.json` and `member/locus.npz`; the last rc of all 72 stages is 0; every pair collapses on
+  the - side and expands on the + side. Mutated once each: a missing `series.npz` and a job rc of 1 fire the first bit of the
+  status (exit 3 on this folder, whose gate also fails); on a scratch folder holding #267's own files as the noise-free groups the
+  gate passes (4 of 4, exit 0), and one array moved by one ulp makes it fail (0 of 4, exit 2).
+- **The declared gate fails on this laptop.** None of the four noise-free groups reproduces #267's stored `chain/series.npz`,
+  `member/locus.npz` and `member.json` bit for bit (the Mac pilot did, at h = 0.01, E = 12). The series and locus arrays differ in
+  length by a few rows, so the adaptive grid history differs. `t_dep` at ε = 1e-3, this laptop against #267:
+
+  | h | E | this laptop | #267 | difference |
+  |---|---|---|---|---|
+  | 0.005 | 11 | 19.6279347 | 19.6284941 | -5.6e-4 |
+  | 0.01 | 11 | 19.627491 | 19.6298565 | -2.4e-3 |
+  | 0.005 | 12 | 21.6149209 | 21.6130111 | +1.9e-3 |
+  | 0.01 | 12 | 21.6426186 | 21.6636574 | -2.1e-2 |
+
+  The h-difference at E = 12 is 0.0277 here and 0.0506 in #267. Reported, not analyzed; the noisy groups' scatter is the
+  coordinator's.
