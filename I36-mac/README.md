@@ -181,6 +181,7 @@ untruncated problem decides it. Declared, with the consequences fixed in advance
 - Consequence: wherever the count at the larger kf (or untruncated) differs from kf = 21, the kf = 21 count is withdrawn as
   evidence at that D, and the verdict there is 'not resolved'. The literal rule of section 4 required kf = 41 only at D = 4,
   so its D = 5 and 6 lines are reported with this caveat, and replaced by the (ii) outcome.
+- (iii) `ghost_l1.sh G`: the planted pair -0.15 +- 0.5 i added to the untruncated counts of (i), which must come out +2 (C3 untruncated).
 - If the untruncated counts equal the kf = 41 ones at D = 4, the zeros are not an artifact of the truncation at kf = 41,
   and they are reported as found (count only; their Re is not located).
 
