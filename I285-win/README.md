@@ -94,3 +94,25 @@ What differs, in `probe_compare.txt`:
   116528 of 121203 elements (largest relative difference 1.0).
 - P5, #267's `member` stage at h = 0.01, E = 12: the first `dn.ellis_rays` data (N = 4808, the same on both) differ in 9499 (`Sm`)
   and 9524 (`Sp`) of 19236 elements (largest 6.2e-13), and all 300 `row_step` rows differ, from the first.
+
+## Amendment A1 (coordinator, 2026-11-28, after the gate fired; no noisy result read yet)
+
+**Cause of the failed gate.** `settled_mass_rn_probe.py` (wip/i285-roundoff-scatter c6ac2d0; `I285-mac/probe_mac`, `probe_win`,
+`probe_compare.txt`): numpy 2.5.4, scipy 1.18.1 and numba 0.68.1 on both machines, each machine reproduces itself bit for bit, numba's
+a*b + c equals numpy's on both (no contraction). The two machines part at the first static solve: `dn.ellis_dense` (scipy's DOP853 on
+a right-hand side with `y ** (2n - 1)` and `y ** n`) differs by up to 4.4e-13 relative, so every data differs (6.2e-13) and every
+evolution after it. The cause is the platform's math library (arm64 macOS against x86-64 Windows), not the scripts: a noise-free run
+on another machine is another roundoff realization, of a different kind (smooth in the data, about 40 times the per-node size of
+U = 64). The gate as written cannot hold across machines; it held on the Mac (pilot).
+
+**What changes.** The runs of record stay as they are. Their p*ₕ is the Mac's, so each laptop run sits at the Mac's p*ₕ ∓ δ while
+the laptop's own threshold may differ by a few 1e-14 (a Mac pilot: one U = 64 realization moves p*ₕ at h = 0.01 by −2.8e-14, 3 % of
+δ = 1e-12). Added, before any noisy result is read: `jobs_pstar.txt`, 18 bisections with the same code (`settled_mass_rn_jobs.py`
+c4c8b7c, groups "U S H pstar"): the noise-free p*ₕ and the eight U = 64 realizations' p*ₕ at h = 0.01 and 0.005, into
+`runs/n<U>_s<S>/G_B0.1/h<H>/pstar`. Launch `run_pstar.ps1` as `run_lanes.ps1` (end marker `pstar_done`). On the Mac, the noise-free
+bisection at h = 0.01 equals #267's stored p*ₕ (lo and hi; only `secs` differs).
+
+**The analysis, as amended.** Per (δ, h): the noisy realizations' t_dep, r_th, γ₁ and plateau, mean and sample standard deviation
+(unchanged); the laptop's noise-free values against #267's; and the offsets p*ₕ(laptop) − p*ₕ(Mac) and the p*ₕ scatter of the eight
+realizations, read as a shift of the effective δ (δ_eff = δ ± offset on the − and + sides). The issue's question is answered as
+declared, with the realization scatter as measured.
