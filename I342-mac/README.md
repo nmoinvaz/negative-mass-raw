@@ -94,3 +94,35 @@ V3 at other ε; refits including the new route; the change of V3's prediction be
 (its runs are #313's, read only, so no member of the new route is evolved), and the mutations on it; stage 2 declares their effects; post "criteria declared". 5. The runs of record: brackets, `pstar`, `job`,
 `member` at h = 0.005 and 0.01 for the three members, #305's X2 at h = 0.005, then the second realization; the analysis of record; the mutations of record.
 A single run not finished in 1 h of wall time is stopped and reported. Logs are never overwritten; reruns are numbered. Processes are stopped only by PID. Output of the new route goes to `runs/` here.
+
+## Stage 1b: the selection and the frozen file (code: negative-mass branch `wip/i342-blind-route`, commit 7fe01b8, `settled_mass_route6.py` sha256 470f3b6d…d593; stage 1 above is raw commit d67f153d)
+
+`settled_mass_route6.py select` (`dev/select.1.log`, exit 0, 35 s; stored data only, no M used): the design of the fourteen in V3's frame has leverage maximum 0.4153 (W3), mean 0.2143. Of the candidates:
+
+| (x_c, w) | leverage at γ₁ = 0.012, 0.048, 0.075 (stored h = 0.02 run at ε = 1e-2, V3's offsets subtracted) | S | largest \|ṙ_th'\| | counts |
+|---|---|---|---|---|
+| **(4.0, 1.0)** | 0.111, 0.532, 0.763 | **1.406** | 1.08e-3 | yes, selected |
+| (3.5, 1.0) | 0.095, 0.371, 0.522 | 0.987 | 1.37e-3 | yes |
+| (4.5, 0.7) | 0.085, 0.333, 0.518 | 0.935 | 1.40e-3 | yes |
+| (2.5, 0.25), (2.5, 0.35), (3.0, 0.25) | max 0.542, 0.488, 0.454 | 0.740, 0.681, 0.641 | 2.5e-3, 2.5e-3, 2.4e-3 | yes |
+| (4.5, 1.0), (5.0, 1.0) | max 1.200, 1.942 | 2.119, 3.281 | | no: a leverage above 1.0 |
+| (3.5, 0.35), (4.0, 0.35), (4.0, 0.7) | max 0.368, 0.343, 0.367 | | | no: largest below 0.4 |
+| (2.0, 0.25), (2.0, 0.35), (2.5, 0.7) | | | | no: no stall or no member at all three targets |
+
+Not candidates (used): N (3.5, 0.75), X (4.0, 1.5), Y (5.0, 0.7). **Selected: (x_c, w) = (4.0, 1.0), S = 1.406** (runner-up 0.987, no tie), as stage 1 expected from #313's P4-design table
+(0.109, 0.518, 0.714 there). B = 0.06225, 0.1196, 0.1463 (the stored h = 0.02 tuning of #305, γ₁ = 0.01202, 0.04785, 0.07442 at ε = 1e-2). The three members are named Z1, Z2, Z3.
+
+`planted` (`dev/planted_1.log`, exit 0, 14 checks, before the freeze): #314's PPRED through #343's code, PL6_EXACT (planted members following each of the four predictors return 2.8e-17), PL6_A (a × 1.05: 8.6e-4 to 8.7e-4),
+PL6_C (c × 0.8: 1.1e-4 for V3, 1.7e-4 to 1.8e-4 for the triples), PL6_OFF (V3 with a 1.5 times larger offset: 1.1e-4), PBAND6, and #313's PMEM, PDEP, PTD, PFIT, PPRED4, PSEP3, PLEV, PBAND.
+
+**The frozen file `frozen_342.json`** (`freeze`, `dev/freeze.1.log`, exit 0, written before any member of the route exists; `script_git` 7fe01b8, clean):
+
+| predictor | reading | n | (a, b, c) | from |
+|---|---|---|---|---|
+| V3 | ε = 1e-2, B = 0's offsets (r_th − 1 = −1.4115635095e-4, ṙ_th = −3.2396823062e-4) subtracted | 14 | 0.22960639483387427, 0.1315486787876192, 0.5587343497009509 | `I317-mac/frozen_v3.json`, key `V3_1e-2`, copied unchanged (file sha256 in the frozen file) |
+| ALL, 24 members | ε = 1e-3, REF | 24 | 0.2291699593721408, 0.29798259786613746, 0.7156500279731584 | #343's `scan_fit` over its plan `ALL.with`; printed 0.22917, 0.29798, 0.71565 |
+| ALL, 23 (no e12) | ε = 1e-3, REF | 23 | 0.22849014302662907, 0.30720795663109396, 0.7086964018863438 | `ALL.noe12`; printed 0.22849, 0.30721, 0.70870 |
+| the fifteen's P4 | ε = 1e-3, REF | 15 | 0.2296318924, 0.2834170383, 0.7657657062 | #295's frozen constants; printed 0.22963, 0.28342, 0.76577 |
+
+M_pred = r_th (M₀ + a γ₁ + b γ₁² + c ṙ_th), M₀ = 0.223086, bar 6e-5, h = 0.005. The route (x_c, w, B, targets, the h = 0.02 leverages) is in the file; the file also holds the sha256 of the inputs of the triples and of the script.
+Nothing of the route has been evolved at h = 0.01 or 0.005 at this point; the stored h = 0.02 tuning runs were read for γ₁ and ṙ_th' only (no M printed or used).
