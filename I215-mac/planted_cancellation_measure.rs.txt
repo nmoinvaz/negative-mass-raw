@@ -1,0 +1,48 @@
+// A one-off measurement, not part of the pull request: the accumulator against the plain sum on planted cancelling
+// sums (appended to multidouble's tests/real.rs, run as `cargo test --release --test real planted -- --nocapture`).
+// ---- the reason for the accumulator ----
+
+/// A planted cancelling sum: b = 1 and a_k the negated sum of the other a_j rounded to the type, so that the exact
+/// sum Z is the rounding error of that one step, about u^n W below the terms' scale W. The plain sum adds with a
+/// rounding relative to its running value, about W; the accumulator keeps the errors of its additions.
+/// Returns (error of the accumulator, error of the plain sum) over |Z| + u^n W, worst of 100 sums of 16 terms.
+fn planted_cancellation<T: Bits>(seed: u64) -> (f64, f64) {
+    let un = 2f64.powi(-53 * T::PARTS as i32);
+    let mut rng = Rng(seed);
+    let (mut worst_acc, mut worst_plain) = (0.0f64, 0.0f64);
+    for _ in 0..100 {
+        let mut a: Vec<T> = (0..15).map(|_| random(&mut rng, 4)).collect();
+        let mut s = T::ZERO;
+        for &x in &a {
+            s = s + x;
+        }
+        a.push(-s);
+        let b = vec![T::ONE; 16];
+        let mut z = Dy::zero();
+        let mut w = Dy::zero();
+        for &x in &a {
+            z = z.add(&x.exact());
+            w = w.add(&x.exact().abs());
+        }
+        let scale = z.abs().add(&w.mul(&Dy::from_f64(un)));
+        let mut plain = a[0] * b[15];
+        for j in 1..16 {
+            plain = plain + a[j] * b[15 - j];
+        }
+        let err = |x: T| x.exact().sub(&z).abs().ratio(&scale);
+        worst_acc = worst_acc.max(err(T::cauchy(&a, &b, 15)));
+        worst_plain = worst_plain.max(err(plain));
+    }
+    (worst_acc, worst_plain)
+}
+
+#[test]
+fn planted_cancellation_measure() {
+    for (name, r) in [
+        ("dd", planted_cancellation::<DD>(51)),
+        ("qd", planted_cancellation::<QD>(52)),
+        ("od", planted_cancellation::<OD>(53)),
+    ] {
+        println!("planted cancellation {name}: accumulator {:.3e}, plain {:.3e}", r.0, r.1);
+    }
+}

@@ -1,0 +1,36 @@
+// One-off measurement, not part of the pull request: appended to multidouble's tests/real.rs (it uses Bits, random and
+// Rng there), run as `cargo test --release --test real planted_cancellation_products -- --nocapture`.
+fn planted_cancellation_products<T: Bits>(seed: u64) -> (f64, f64, f64) {
+    let un = 2f64.powi(-53 * T::PARTS as i32);
+    let mut rng = Rng(seed);
+    let (mut w_acc, mut w_plain, mut w_exact_products) = (0.0f64, 0.0f64, 0.0f64);
+    for _ in 0..100 {
+        let k = 15;
+        let mut a: Vec<T> = (0..=k).map(|_| random(&mut rng, 4)).collect();
+        let b: Vec<T> = (0..=k).map(|_| random(&mut rng, 4)).collect();
+        // a_k b_0 cancels the rest: a_k = -(sum_{j<k} a_j b_{k-j}) / b_0
+        let mut s = a[0] * b[k];
+        for j in 1..k {
+            s = s + a[j] * b[k - j];
+        }
+        a[k] = -(s / b[0]);
+        let mut z = Dy::zero();
+        let mut w = Dy::zero();
+        for j in 0..=k {
+            let t = a[j].exact().mul(&b[k - j].exact());
+            z = z.add(&t);
+            w = w.add(&t.abs());
+        }
+        let scale = z.abs().add(&w.mul(&Dy::from_f64(un)));
+        let mut plain = a[0] * b[k];
+        for j in 1..=k {
+            plain = plain + a[j] * b[k - j];
+        }
+        let err = |x: T| x.exact().sub(&z).abs().ratio(&scale);
+        w_acc = w_acc.max(err(T::cauchy(&a, &b, k)));
+        w_plain = w_plain.max(err(plain));
+        w_exact_products = w_exact_products.max(z.abs().ratio(&w));
+    }
+    (w_acc, w_plain, w_exact_products)
+}
+// called for DD (seed 61), QD (62) and OD (63)

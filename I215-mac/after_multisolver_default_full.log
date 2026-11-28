@@ -1,0 +1,291 @@
+   Compiling multisolver v0.3.0 (/Users/nathan/Source/negative-mass-i215-libs/multisolver)
+    Finished `release` profile [optimized] target(s) in 47.69s
+     Running unittests src/lib.rs (target/release/deps/multisolver-3501e369db1c7cb8)
+
+running 14 tests
+test anm::tests::radius_of_a_constant_branch ... ok
+test anm::tests::radius_and_eval_of_a_geometric_series ... ok
+test gcr::tests::recip_reaches_the_precision ... ok
+test equil::tests::products_stay_in_range ... ok
+test ladder::tests::stale_factors_are_not_handed_on ... ok
+test newton::tests::norm2_does_not_overflow ... ok
+test newton::tests::norm2_nan_and_zero ... ok
+test locate::tests::lstsq_on_a_planted_polynomial ... ok
+test singularity::tests::pade_of_a_rational_function ... ok
+test subspace::tests::jacobi_on_a_known_matrix ... ok
+test subspace::tests::orthonormalize_at_extreme_scales ... ok
+test subspace::tests::remove_is_exact_in_p_for_an_f64_basis ... ok
+test winding::tests::a_hidden_turn_is_a_mismatch ... ok
+test singularity::tests::roots_of_a_known_polynomial ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/anm.rs (target/release/deps/anm-6331c424f25ee30b)
+
+running 4 tests
+test anm_records_its_solve_residuals ... ok
+test anm_reproduces_a_polynomial_branch ... ok
+test anm_takes_the_orders_from_jet_orders ... ok
+test anm_with_lowered_factors_reaches_the_precision ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/arclength.rs (target/release/deps/arclength-4ab5204f79c3ef01)
+
+running 11 tests
+test continuation_keeps_steps_at_least_ds_min ... ok
+test continuation_accepts_damped_corrections ... ok
+test continuation_refuses_a_singular_prediction ... ok
+test continuation_refuses_the_residual_rule ... ok
+test continuation_stops_at_a_start_that_meets_stop ... ok
+test continuation_passes_a_fold ... ok
+test fold_is_located_with_f64_factors ... ok
+test step_from_corrects_a_given_prediction ... ok
+test tangent_from_f64_factors_is_exact_to_the_precision ... ok
+test tangent_is_the_branch_direction ... ok
+test fold_is_located_to_the_precision ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/chain.rs (target/release/deps/chain-5eaf09045016db26)
+
+running 2 tests
+test chain_halves_a_refused_step ... ok
+test chain_follows_a_planted_branch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/circle.rs (target/release/deps/circle-f25de31d9747d349)
+
+running 2 tests
+test alias_rule_resolves_a_close_pair ... ok
+test circle_locates_planted_zeros ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/deflation.rs (target/release/deps/deflation-365651848eb538cc)
+
+running 8 tests
+test deflated_factors_do_not_overflow_where_m_is_large ... ok
+test deflated_factors_solve_the_deflated_matrix ... ok
+test deflated_jvp_is_the_jacobians ... ok
+test deflated_residual_is_infinite_at_a_known_root ... ok
+test deflated_jacobian_is_exact ... ok
+test deflation_operator_is_finite_far_from_a_root ... ok
+test deflation_finds_every_root_from_one_start ... ok
+test deflation_through_the_problems_factors_finds_every_root ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/equil.rs (target/release/deps/equil-afd4e38280e937fe)
+
+running 5 tests
+test curtis_reid_recovers_a_planted_scaling ... ok
+test curtis_reid_floor_ignores_negligible_entries ... ok
+test pow2_scalings_are_exact ... ok
+test scalings_stay_in_range ... ok
+test ruiz_equilibrates_rows_and_columns ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/floor.rs (target/release/deps/floor-482134c551338f6e)
+
+running 11 tests
+test floor_control_without_the_step_bound_stops_early ... ok
+test floor_rule_forms_reused_factors_again ... ok
+test floor_control_rule_off_runs_on ... ok
+test floor_rule_waits_for_a_small_step ... ok
+test newton_stops_at_the_double_double_floor ... ok
+test quad_double_solve_control_double_double_solve_stalls ... ok
+test quad_double_solve_converges_on_an_ill_conditioned_jacobian ... ok
+test quasi_newton_stops_at_the_floor ... ok
+test residual_ladder_controls ... ok
+test residual_ladder_reaches_octo_double ... ok
+test jacobian_ladder_hands_over_to_the_quad_double_solve ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/gcr.rs (target/release/deps/gcr-0e5f4491264fd60d)
+
+running 5 tests
+test gcr_converges_on_an_exact_residual ... ok
+test gcr_control_inexact_products_miss ... ok
+test gcr_does_not_break_down_where_gmres_stagnates ... ok
+test gcr_does_not_stop_on_a_zero_step_below_the_floor ... ok
+test gcr_reaches_the_planted_solution ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/homotopy.rs (target/release/deps/homotopy-4f8a30a211f52bf3)
+
+running 3 tests
+test homotopy_returns_a_jacobian_error ... ok
+test homotopy_reaches_the_planted_end ... ok
+test homotopy_stops_at_a_fold ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kantorovich.rs (target/release/deps/kantorovich-0eb9f51ccc06719d)
+
+running 3 tests
+test damped_steps_use_the_triangle_bound ... ok
+test approximate_factors_give_no_lower_bound ... ok
+test kantorovich_recovers_a_known_omega ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lm.rs (target/release/deps/lm-5812279d0fb83ee2)
+
+running 7 tests
+test gram_matches_scalar_dot_products ... ok
+test lm_goes_on_where_the_handover_fails ... ok
+test lm_hands_over_to_newton_with_lowered_factors ... ok
+test lm_hands_over_with_its_own_tolerance ... ok
+test lm_returns_the_problems_error ... ok
+test lm_alone_reaches_the_precision_from_double_double_steps ... ok
+test lm_starts_where_the_jacobian_is_singular ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/locate.rs (target/release/deps/locate-b5a62cd37710378d)
+
+running 13 tests
+test controls_dev ... ignored
+test controls_fire ... ok
+test d6_f64_is_not_met ... ok
+test d6_grid_report ... ignored
+test entire_functions_are_unresolved ... ok
+test infeasible_windows_give_none ... ok
+test late_window_controls_fire ... ok
+test late_windows_report ... ignored
+test bitwise_across_backends ... ok
+test planted_suite ... ok
+test noise_only_is_unresolved ... ok
+test weak_sweep ... ignored
+test weak_singularities_are_confidently_wrong_only_at_the_known_cell has been running for over 60 seconds
+test weak_singularities_are_confidently_wrong_only_at_the_known_cell ... ok
+
+test result: ok. 9 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 76.97s
+
+     Running tests/predict.rs (target/release/deps/predict-53e53593a91f2908)
+
+running 2 tests
+test hermite_is_exact_on_a_cubic_branch ... ok
+test lagrange_is_exact_on_a_cubic_branch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/problem.rs (target/release/deps/problem-4663b460571f82c6)
+
+running 14 tests
+test chord_refuses_every_zero ... ok
+test chord_reuses_the_factors ... ok
+test chord_every_step_is_newton ... ok
+test lowered_to_its_own_precision_is_newton ... ok
+test lowered_newton_reaches_the_precision ... ok
+test newton_control_wrong_jacobian_does_not_converge ... ok
+test newton_converges_on_a_problem_that_is_not_shooting ... ok
+test quasi_newton_at_a_tiny_scale ... ok
+test quasi_newton_ends_on_a_linear_system_within_2n_steps ... ok
+test quasi_refuses_the_residual_rule ... ok
+test quasi_without_updates_is_newton ... ok
+test refined_newton_control_wrong_products_do_not_converge ... ok
+test quasi_newton_learns_a_rank_one_change ... ok
+test refined_newton_converges_on_a_wrong_preconditioner ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/projection.rs (target/release/deps/projection-528a6c02eaf052b8)
+
+running 2 tests
+test projection_keeps_its_row_solved ... ok
+test identity_projection_is_newton_with ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scaling.rs (target/release/deps/scaling-f89f6a316c186a16)
+
+running 7 tests
+test scaled_damping_does_not_depend_on_the_units ... ok
+test arclength_corrects_in_the_scaled_norms ... ok
+test scaled_norms_take_iterates_near_the_largest_f64 ... ok
+test scaled_norms_damp_a_small_unknown ... ok
+test scaled_quasi_newton_does_not_depend_on_the_units ... ok
+test scaling_refuses_a_floor_that_is_not_positive ... ok
+test scaled_steps_do_not_depend_on_the_units ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/singularity.rs (target/release/deps/singularity-b82e5d4bd4da4ef7)
+
+running 4 tests
+test no_stable_pole_without_a_singularity ... ok
+test doublets_by_precision ... ok
+test root_radius_and_ratio_method ... ok
+test poles_of_planted_pairs_and_branch_points ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/singularity_type.rs (target/release/deps/singularity_type-5e6e581d3ab3837d)
+
+running 2 tests
+test shafer_continues_through_a_fold ... ok
+test exponents_of_planted_singularities ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/subspace.rs (target/release/deps/subspace-50937e16e05a6863)
+
+running 6 tests
+test condition_estimate_of_the_planted_matrix ... ok
+test condition_estimate_near_overflow ... ok
+test sensitivity_solves_the_transpose ... ok
+test deflated_newton_never_moves_along_the_subspace ... ok
+test weak_subspace_at_extreme_scales ... ok
+test weak_subspace_finds_the_planted_directions ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/winding.rs (target/release/deps/winding-2e24e1d9f7127583)
+
+running 10 tests
+test batched_sampling_is_the_one_by_one ... ok
+test close_pair_between_samples ... ok
+test counts_planted_zeros_in_boxes ... ok
+test errors_name_the_first_point_in_order ... ok
+test initial_grid_beyond_the_budget_is_refused ... ok
+test long_row_along_an_edge ... ok
+test muller_started_at_a_zero ... ok
+test verification_below_hmin_is_unresolved ... ok
+test verification_samples_are_rechecked ... ok
+test budget_in_the_first_grids_comes_after_errors_of_f ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/winding_alloc.rs (target/release/deps/winding_alloc-e877c3453378a426)
+
+running 1 test
+test budget_bounds_the_first_grids_memory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests examples/graphs.rs (target/release/examples/graphs-807b5763d06b19bc)
+
+running 5 tests
+test tests::count_check_fails_a_zero_moved_outside ... ok
+test tests::branch_check_fails_a_cut_branch ... ok
+test tests::fold_check_fails_a_moved_fold ... ok
+test tests::root_check_fails_a_moved_root ... ok
+test tests::solve_check_fails_a_moved_iterate ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests multisolver
+
+running 2 tests
+test src/lib.rs - (line 40) ... ok
+test src/locate.rs - locate (line 34) ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+exit 0
