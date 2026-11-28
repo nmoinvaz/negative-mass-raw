@@ -119,3 +119,20 @@ Each `--mutate=` was run once before this declaration; each fails exactly its ta
 
 Run of record: `launch_record.sh` (`systemd-run --user --unit=nm-i181-record`, `OOMScoreAdjust=500`, nice 10), log, err and rc in `logs/`.
 Then `bessel_closure.py --no-controls` into `logs/`. Nothing here stops on memory. Stop condition: 2 h for any run (expected under 10 min).
+
+## 8. Run of record (run 1)
+
+Started 2026-11-28 13:00:35, transient unit `nm-i181-record` (`launch_record.sh 01`, `OOMScoreAdjust=500`, nice 10), script at `5837cc4`
+(the note and output were committed after it at `9605546`, no change to the script).
+
+| item | result |
+|---|---|
+| `logs/run_01.log` (stdout, copied to `notes/warp/sum_products_cc_output.txt`) | exit 0 (`run_01.rc`), 11 of 11 checks pass, 14 s |
+| controls (`logs/run_01_ctl/`) | 14 of 14 fire on their target only (R1 met) |
+| wall time and memory (`run_01.time`) | 3 min 49 s, 69 MB peak resident |
+| `logs/bessel_closure_ref_01.log` (`bessel_closure.py --no-controls`, read-only, #162) | exit 0, 10 of 10 checks, 1 min 40 s, 71 MB (R2 met) |
+
+Every criterion of §5 held; none was changed after the dev runs. The dev folder keeps the probes `dev1.py` … `dev5.py`, dev runs 1 and 2 of
+the script, the controls of dev runs 1 and 2 (`ctl_dev1/` had three controls firing on two checks because the Singular check reused the
+mutated ideals of `cc_branch` and `dr_top`; `singular` was changed to rebuild its ideals without mutation before dev run 2, `ctl_dev2/`), and
+the reference run `bessel_closure_ref.log`.
