@@ -1,0 +1,70 @@
+settled_mass_mode1.py analyze {'raw': '/Users/nathan/Source/negative-mass-raw/I340-mac', 'runs': '/Users/nathan/Source/negative-mass-raw/I340-mac/runs', 'devref': '/Users/nathan/Source/negative-mass-raw/I340-mac/dev/runs_dev', 'mutate': 'self_as_runs', 'baseline': '/Users/nathan/Source/negative-mass-raw/I340-mac/record/analyze_record.1.log'}: numpy 2.5.4, python 3.14.7, Nathans-MacBook-Air-M5-3.local, 2026-11-28 15:52:59
+    Mac scan at h = 0.005 (my code): lambda 1.1466 (printed 1.1466); e11 +0.0020 +0.0000 (printed +0.0020 +0.0000); e12 -0.0446 -0.0492 (printed -0.0446 -0.0492); in-fit scatter of dT 0.0000, 0.0014
+[pass] R318: this code's LIFE on the Mac's stored scan reproduces #318's printed lambda, m1(e11), m1(e12) (both crossing pairs) to 5e-5
+== PL3: planted first-order mode through the measurement (h = 0.005; lambda 1.1466, beta 0.1, gamma 0.3; levels a (0.05, 0.02), b (0.88, 1.85); planted drift of dT per decade (0.0071, 0.0046); 16 phase seeds)
+    e12 pair 1: planted -0.140, recovered mean -0.1407 (sd 0.0024 over 16 phases), error 0.0007 against 5 % tolerance 0.0070: ok
+    e12 pair 2: planted -0.140, recovered mean -0.1401 (sd 0.0017 over 16 phases), error 0.0001 against 5 % tolerance 0.0070: ok
+    e12 pair 1: planted -0.045, recovered mean -0.0456 (sd 0.0018 over 16 phases), error 0.0006 against 5 % tolerance 0.0022: ok
+    e12 pair 2: planted -0.045, recovered mean -0.0445 (sd 0.0017 over 16 phases), error 0.0005 against 5 % tolerance 0.0022: ok
+    e12 pair 1: planted +0.000, recovered mean -0.0005 (sd 0.0019 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e12 pair 2: planted +0.000, recovered mean +0.0005 (sd 0.0017 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e11 pair 1: planted +0.000, recovered mean -0.0001 (sd 0.0016 over 16 phases), error 0.0001 against tolerance 0.0020: ok
+    e11 pair 2: planted +0.000, recovered mean -0.0000 (sd 0.0018 over 16 phases), error 0.0000 against tolerance 0.0020: ok
+    e12 pair 1: planted +0.045, recovered mean +0.0446 (sd 0.0025 over 16 phases), error 0.0004 against 5 % tolerance 0.0022: ok
+    e12 pair 2: planted +0.045, recovered mean +0.0457 (sd 0.0017 over 16 phases), error 0.0007 against 5 % tolerance 0.0022: ok
+    e12 pair 1: planted +0.140, recovered mean +0.1399 (sd 0.0022 over 16 phases), error 0.0001 against 5 % tolerance 0.0070: ok
+    e12 pair 2: planted +0.140, recovered mean +0.1407 (sd 0.0015 over 16 phases), error 0.0007 against 5 % tolerance 0.0070: ok
+[pass] PL3: the planted first-order mode (m1 = -0.14, -0.045, 0, +0.045, +0.14 at e12; 0 at e11) is recovered to 5 % (0.002 for 0) in the mean over 16 phase seeds, scatter <= 0.004  (worst error/tolerance 0.30; largest scatter 0.0025)
+
+== Part 1: #285's stored runs (the Windows laptop), m1 by the Mac's lambda and c(delta) at the same h
+    Mac scan h = 0.005: lambda 1.1466, in-fit scatter of dT 0.0000, 0.0014; Mac's own m1 e11 +0.0020 +0.0000, e12 -0.0446 -0.0492
+    Mac scan h = 0.01: lambda 1.1474, in-fit scatter of dT 0.0000, 0.0028; Mac's own m1 e11 +0.0041 +0.0041, e12 +0.0081 +0.0150
+[FAIL] DATA: all 2 sets x 9 realizations x 2 h x 2 delta pairs exist; `runs` pairs sit at the Mac's p*_h and `runs_self` pairs at the realization's own; every bisection is one step wide; the Mac's bracket is #318's  (n0_s0 runs h0.005 e12: ps 0.014860254854280011 is not the Mac's 0.014860254854166324; n64_s1 runs h0.005 e12: ps 0.014860254854297067 is not the Mac's 0.014860254854166324; n64_s2 runs h0.005 e12: ps 0.014860254854262959 is not the Mac's 0.014860254854166324; n64_s3 runs h0.005 e12: ps 0.01486025485431412 is not the Mac's 0.014860254854166324)
+
+== Part 2: pairs at the Mac's p*_h + s, h = 0.005 (runs from /Users/nathan/Source/negative-mass-raw/I340-mac/runs)
+[pass] RUNS2: all 11 centres x 2 delta pairs of part 2 exist
+[pass] DEVREC: the 22 pairs of record equal the development pairs (crossing indices, ps, locus arrays) bit for bit
+
+    delta = 1e-12: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta
+      z0      +0.0000e+00  +0.0000  | -0.0446 -0.0492 -0.0469  | -0.0469
+      p1e-14  +1.0001e-14  +0.0100  | -0.0547 -0.0593 -0.0570  | -0.0670
+      m1e-14  -1.0001e-14  -0.0100  | -0.0162 -0.0188 -0.0175  | -0.0075
+      p4e-14  +3.9999e-14  +0.0400  | +0.0041 -0.0006 +0.0017  | -0.0383
+      m4e-14  -3.9999e-14  -0.0400  | +0.0081 +0.0034 +0.0058  | +0.0458
+      p7e-14  +7.0000e-14  +0.0700  | +0.0446 +0.0399 +0.0422  | -0.0278
+      m7e-14  -7.0000e-14  -0.0700  | -0.0809 -0.0855 -0.0832  | -0.0132
+      p1e-13  +1.0000e-13  +0.1000  | +0.1130 +0.1104 +0.1117  | +0.0117
+      m1e-13  -1.0000e-13  -0.1000  | -0.0749 -0.0795 -0.0772  | +0.0228
+      p2e-13  +2.0000e-13  +0.2000  | +0.1627 +0.1582 +0.1605  | -0.0395
+      m2e-13  -2.0000e-13  -0.2000  | -0.1883 -0.1888 -0.1886  | +0.0114
+
+    delta = 1e-11: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta
+      z0      +0.0000e+00  +0.0000  | +0.0020 +0.0000 +0.0010  | +0.0010
+      p1e-14  +1.0001e-14  +0.0010  | -0.0000 -0.0020 -0.0010  | -0.0020
+      m1e-14  -1.0001e-14  -0.0010  | -0.0020 -0.0041 -0.0030  | -0.0020
+      p4e-14  +3.9999e-14  +0.0040  | -0.0020 -0.0041 -0.0030  | -0.0070
+      m4e-14  -3.9999e-14  -0.0040  | -0.0081 -0.0101 -0.0091  | -0.0051
+      p7e-14  +7.0000e-14  +0.0070  | +0.0041 +0.0020 +0.0030  | -0.0040
+      m7e-14  -7.0000e-14  -0.0070  | -0.0041 -0.0081 -0.0061  | +0.0009
+      p1e-13  +1.0000e-13  +0.0100  | +0.0081 +0.0041 +0.0061  | -0.0039
+      m1e-13  -1.0000e-13  -0.0100  | -0.0101 -0.0142 -0.0122  | -0.0022
+      p2e-13  +2.0000e-13  +0.0200  | +0.0162 +0.0142 +0.0152  | -0.0048
+      m2e-13  -2.0000e-13  -0.0200  | -0.0162 -0.0182 -0.0172  | +0.0028
+[pass] REP0: the pair at s = 0 equals the Mac's stored I267 pair (crossing indices, ps, locus arrays) bit for bit, e12 and e11  (e12: equal; e11: equal)
+
+    delta = 1e-12: the four issue shifts: p1e-14 pred +0.0100 got -0.0101 (off 0.0201 vs 0.0020: MISS); m1e-14 pred -0.0100 got +0.0294 (off 0.0394 vs 0.0020: MISS); p4e-14 pred +0.0400 got +0.0486 (off 0.0086 vs 0.0080: MISS); m4e-14 pred -0.0400 got +0.0527 (off 0.0927 vs 0.0080: MISS)
+[FAIL] P2: delta = 1e-12: m1(s) - m1(0) differs from s/delta by at most 20 % of s/delta at each of the four issue shifts (+-1e-14, +-4e-14)  (0 of 4)
+    delta = 1e-12: all 11 centres: slope +0.856 +- 0.095, intercept -0.0135 +- 0.0097, rms residual 0.0321 (n = 11)
+[pass] P2S: delta = 1e-12: over the 11 centres the OLS slope of m1 on s/delta is within 20 % of 1  (slope +0.856 +- 0.095, intercept -0.0135 +- 0.0097, rms residual 0.0321 (n = 11))
+    delta = 1e-12: OFF: mean over the ten shifted centres of m1 - s/delta = -0.0102 +- 0.0107 (sd 0.0340); m1(0) = -0.0469; |O - m1(0)|/se 3.42, |O|/se 0.95: roundoff
+    delta = 1e-12: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts 0.0120, 0.0275, 0.0467, 0.0508; after subtracting s/delta 0.0220, 0.0375, 0.0067, 0.0908
+
+    delta = 1e-11: the four issue shifts: p1e-14 pred +0.0010 got -0.0020 (off 0.0030 vs 0.0002: MISS); m1e-14 pred -0.0010 got -0.0041 (off 0.0031 vs 0.0002: MISS); p4e-14 pred +0.0040 got -0.0041 (off 0.0081 vs 0.0008: MISS); m4e-14 pred -0.0040 got -0.0101 (off 0.0061 vs 0.0008: MISS)
+[FAIL] P2c: REPORTED, gates nothing: delta = 1e-11: m1(s) - m1(0) differs from s/delta by at most 20 % of s/delta at each of the four issue shifts (+-1e-14, +-4e-14)  (0 of 4)
+    delta = 1e-11: all 11 centres: slope +0.814 +- 0.070, intercept -0.0024 +- 0.0007, rms residual 0.0024 (n = 11)
+[pass] P2Sc: REPORTED, gates nothing: delta = 1e-11: over the 11 centres the OLS slope of m1 on s/delta is within 20 % of 1  (slope +0.814 +- 0.070, intercept -0.0024 +- 0.0007, rms residual 0.0024 (n = 11))
+    delta = 1e-11: OFF: mean over the ten shifted centres of m1 - s/delta = -0.0027 +- 0.0009 (sd 0.0029); m1(0) = +0.0010; |O - m1(0)|/se 4.07, |O|/se 2.97: neither
+    delta = 1e-11: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts 0.0440, 0.0420, 0.0420, 0.0359; after subtracting s/delta 0.0430, 0.0430, 0.0380, 0.0399
+
+10 checks (2 reported, gating nothing), 2 gating checks failed, 1 non-gating checks failed; 2 s
+mutation self_as_runs: fired ['DATA', 'P2', 'P2c']; failing without a mutation (--baseline) ['P2', 'P2c', 'S1', 'S1c-h0.005-e11', 'S1c-h0.01-e11', 'S1c-h0.01-e12']; newly fired ['DATA'], declared ['DATA']: MATCH
