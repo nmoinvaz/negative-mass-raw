@@ -62,3 +62,44 @@ roundoff: ±1e-13, ±2e-13 with −7e-14, +7e-14 (the extended set; 22 runs at a
 ## Run log
 
 - Planted check and R318, development run 1 (before stage 0 was written): PL3 passed (worst error/tolerance 0.30, scatter ≤ 0.0025), R318 passed, curvature bias −6.3 per unit curvature.
+
+## Stage 2 (written 2026-11-28 after the development runs and before the runs of record)
+
+**What the development runs showed before this stage was written** (so the reader knows what was seen): `dev/analyze_part1.1.log` (part 1 on #285's stored runs, first code) and
+`dev/analyze_dev.1.log`, `.2.log` (parts 1 and 2 on the development pairs `dev/runs_dev`, 22 pairs, rc 0, 42 s each). The stage 1 criteria were not changed. The runs of record
+(`runs/`, the same script `scripts/run_centres.sh`) are a second run of the same 22 pairs; REP0 compares only s = 0 with the Mac's stored I267 pairs, and the analysis of record
+also reports whether `runs/` equals `dev/runs_dev` bit for bit (check **DEVREC**, added to the record analysis, gating).
+
+**Added after the first development run of part 1 (not in stage 1; none changes a stage 1 criterion):**
+- **PL4** (gating, planted): S1's code on planted data with the real offsets x_k (m1 = x_k, 0, −x_k plus noise of sd 0.005): slope +1 inside [0.8, 1.2], slope 0 and −1 outside. Needed because S1 fails on the baseline and so no mutation can newly fire it.
+- **POWER** (reported): the chance that S1's window holds for the real x_k and the roundoff scatter sd₈, for true slope 1 and 0 (20000 draws).
+- **PAIRED** and **CORR** (post hoc, reported, gate nothing): m1(runs) − m1(runs_self) of the same realization against x_k (the two pairs share the realization's data noise); and the correlation of a realization's
+  effective offset D_eff = m1 δ at δ = 1e-12 and 1e-11 in `runs_self/`.
+- The analysis runs PL3 and R318 as well, so one log holds every check. Mutation `s_sign` added.
+
+**Development result that bears on how to read S1 and P2** (stated here, not a change of criteria): S1 fails on the baseline (slope −0.05 ± 0.87 at h = 0.005, δ = 1e-12; the roundoff scatter 0.0875 is
+larger than the offsets D_k/δ, which span −0.10 to −0.19), and P2 fails on the baseline (the roundoff scatter of the Mac's pairs, 0.03, exceeds 20 % of s/δ = 0.002 to 0.008). A check that fails on the baseline cannot be newly fired by a mutation; PL4 shows S1's code can pass.
+`P2S` passes (slope 0.856 ± 0.095 over the 11 centres), `V12` passes (−0.0446, −0.0492 are 0.5 sd₈ from 0), and `OFF` reads roundoff at e12.
+
+**Mutations and their effects, computed on the development pairs** (`dev/mut/<name>.1.log`; the second pass with the declared sets, `dev/mut/<name>.2.log`, is 13 of 13 MATCH).
+"Newly fires" excludes what fails on the baseline: S1, S1c-h0.005-e11, S1c-h0.01-e11, S1c-h0.01-e12, P2, P2c.
+
+| mutation | what it does | newly fires |
+|---|---|---|
+| `m1_sign` | flips the sign of m1 | R318, PL3, PAIRED, P2S, P2Sc |
+| `lam_off` | λ × 0.5 | R318, PL3, PAIRED, P2S, P2Sc |
+| `trend_off` | c(δ) = dT(e10), no trend | R318, PL3, ZERO |
+| `dt_swap` | dT1 = T_b(e:3.0) − T_a(c:0.5) (levels crossed) | R318 |
+| `plant_scale` | plants 1.2 × D, expects the unscaled m1 | PL3 |
+| `d_sign` | flips the sign of D_k | PAIRED, PL4 |
+| `own_perm` | gives each realization its neighbour's D_k | PAIRED, PL4 |
+| `self_as_runs` | reads `runs_self` pairs as the `runs` set | DATA |
+| `run_miss` | one realization's directory missing | DATA |
+| `v12_sd` | sd₈ × 0.25 in V12 | V12 |
+| `rep_off` | compares s = 0 e12 with the stored e11 | REP0 |
+| `centre_x2` | predicts 2 s/δ | P2S, P2Sc |
+| `s_sign` | flips the sign of s | P2S, P2Sc |
+
+Planted-only mutations (`planted` command, `dev/planted_mut_*.1.log`): `m1_sign`, `lam_off`, `trend_off` fire R318 and PL3, `dt_swap` R318, `plant_scale` PL3.
+
+**Open points reported to the coordinator:** (1) the issue's "five centres" lists four distinct ones (0, −4e-14, ±1e-14); I added +4e-14. (2) The extended centres (±7e-14, ±1e-13, ±2e-13) are mine.
