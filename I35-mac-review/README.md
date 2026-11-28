@@ -14,3 +14,11 @@ Criteria, written before any rerun:
 
 B1's mutation is the runs themselves: five of the seven declare failed criteria, and `parity_test_field.sh` exits 1 if a failed set
 differs from the declared one.
+
+## Results
+
+| tag | verdict | number |
+|---|---|---|
+| B1 | pass | `parity_test_field.sh` exit 0: run_o2, run_o3, ctl_planted exit 0 with no failed criterion; ctl_dc (C3, C5), ctl_cubic34 (C5), ctl_mux (C1, C2, C3, C5), ctl_taunox (C1 to C5) exit 1 with their declared sets (`B1_sh.log`). Each log equals the stored one after its timing field is removed (seven of seven). |
+| B2 | pass | Step 1: the numerator's three terms are in x²E for S̃ ∈ x²E, D̃ ∈ xE, and 1/(c(1 − ε)(1 + B)) is a series in ε over E. Step 2: x²S̃_x, x∂τS̃ ∈ x³E; cBD̃ ∈ x³E; (x∂ₓ − 1) kills xK̃ and maps x^{2m+1} to 2m x^{2m+1}; so R̃ₖ ∈ x³E and D̃ₖ = x∫R̃ₖx⁻² + xK̃ₖ is odd from x³. One point the note leaves implicit: [cBD̃]ₖ₊₁ needs D̃ only to order k − 1 because B₁ = 0 (the B equation at order 1 is (1)B₁ = 0); the code (`B.a[k+1]`, `cBD.a[k + 1]`) relies on the same. No gap. |
+| B3 | pass | `expand_pert.py` lines 128–129 integrate `rhs.a / x`, `rhs.b / x`; `largeD_expand.py` line 92 integrates `-rhs / x` (clone at 82e991a0). CLD fixed it in 01e45764 (its #1113, reported by this project). |
