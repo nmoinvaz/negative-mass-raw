@@ -69,3 +69,28 @@ Progress: `queue.log`, `logs\lane<L>.log`; the end: `lanes_done`. choptuik-large
 
   The h-difference at E = 12 is 0.0277 here and 0.0506 in #267. Reported, not analyzed; the noisy groups' scatter is the
   coordinator's.
+
+## Probe: where the Windows and Mac runs part (2026-11-28, the coordinator's request after the gate failed)
+
+Code `settled_mass_rn_probe.py` at c6ac2d0 (the worktree fast-forwarded to it), run from `notes\wormhole_evolution` in a
+below-normal PowerShell session with `NUMBA_NUM_THREADS=1`. The Mac's probe is `I285-mac/probe_mac`.
+
+- `run --out=I285-win\probe_win --pstar=I267-mac\runs --h=0.01 --e=12 *> probe_win.log`: exit 0, 4 s.
+- `compare I285-mac\probe_mac I285-win\probe_win *> probe_compare.txt`: exit 1, 28 items differ (P0, the versions, not counted).
+- The same `run` into `probe_win2` (`probe_win2.log`): exit 0, 4 s. `compare probe_win probe_win2 *> probe_compare_self.txt`: exit 0,
+  0 items differ. `probe_win2/probe_arrays.npz` (45 MiB, bit-identical to `probe_win`'s) is not committed; `probe_win2/probe.json`
+  is.
+- Redirected with `*>` in Windows PowerShell 5.1, the three text files are UTF-8 with a BOM.
+
+What differs, in `probe_compare.txt`:
+
+- P1 (numpy ufuncs on 1e5 fixed doubles): 12 of 13 entries differ (`dot` is the same), including `sqrt`, which is correctly rounded
+  on both machines. So the P1 input `x` (`default_rng(285).uniform`, which the probe does not hash) may itself differ between the
+  machines, and P1 does not separate a libm difference from an input difference.
+- P2: numba's `a*b + c` equals numpy's on both machines (0 of 10000 differ), so no fused multiply-add contraction in numba kernels.
+- P3, the first static data: `dn.ellis_dense(2, 30)` differs in 2968 of 3000 elements (largest relative difference 4.4e-13);
+  `dn.ellis_rays(2, 200, 0.01)` `Sp` and `Sm` in 298 of 603 elements each, first at (0, 103), largest 6.2e-13.
+- P4: `dn.evolve` of those data: the numba and numpy kernels agree with each other on each machine, and differ between the machines in
+  116528 of 121203 elements (largest relative difference 1.0).
+- P5, #267's `member` stage at h = 0.01, E = 12: the first `dn.ellis_rays` data (N = 4808, the same on both) differ in 9499 (`Sm`)
+  and 9524 (`Sp`) of 19236 elements (largest 6.2e-13), and all 300 `row_step` rows differ, from the first.
