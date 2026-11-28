@@ -1,0 +1,279 @@
+settled_mass_refit24.py analyze ['--part=dryrun']: numpy 2.5.4, mutation None, part dryrun, 2026-11-28 13:11:14
+== part dryrun: 24 members (the fifteen; DRY RUN: nine of them are duplicated under the names of N, X, Y) and B0, h = 0.005, eps = 0.001, bar 6e-05
+[pass] CFG: M_0 = 0.223086; the frozen P4 of #295; the bar 6e-5; the seven routes have 4, 5, 3, 3, 3, 3, 3 members (24) and the fifteen are those of #295; the readings are REF, WJ, REF-V3, WJ-V3 at eps = 1e-3  (M_0 0.223086, P4 (0.2296318924, 0.2834170383, 0.7657657062), route sizes [4, 5, 3, 3, 3, 3, 3])
+[pass] PLAN: 18 fits: fit and predicted sets disjoint and covering, X21 predicts the X role, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (18 fits)
+[pass] PLAN_PLANTED: 18 fits: fit and predicted sets disjoint and covering, X21 predicts the X role, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (18 fits)
+[pass] FRZ: the fifteen's refit at eps = 1e-3 (REF) returns #295's frozen (a, b, c) to 1e-9  (max 3.4e-11)
+[pass] CTRL323: at eps = 1e-3 the refit over the fifteen, REF, WJ, REF-V3 and WJ-V3, has #323's printed (a, b, c), in-sample maximum and leave-one-out maximum, to half a unit of the last printed digit (20 numbers)  (20 numbers compared; differing [])
+[FAIL] CTRL323R: at eps = 1e-3 the fifteen's refit predicts N1 to N3, X1 to X3, Y1 to Y3 as #323 printed, REF, WJ, REF-V3 and WJ-V3 (36 numbers), to half a unit of the last printed digit  (36 numbers compared; differing ['REF N1 -1.122e-06 vs -4.77e-07', 'REF N2 -7.690e-06 vs -2.15e-06', 'REF N3 -2.009e-05 vs +1.21e-06', 'REF X1 -8.863e-06 vs +9.00e-05', 'REF X2 -5.972e-07 vs +2.13e-04', 'REF X3 -1.895e-05 vs +1.98e-04']; the dry run's names are not N, X, Y)
+
+== planted cases
+[pass] PPRED: #314's planted data (15 members following P4 exactly, an X-like row, a point displaced by 1e-4) through this code: coefficients return to 1e-9, the X-like row is predicted to 1e-12, with c x 0.8 it misses by more than 6e-5, the leave-one-out error of the displaced point is within 3e-5 of 1e-4  (coefficients 5.6e-15; planted miss 0.0e+00; with c x 0.8 4.09e-04; displaced point's LOO error 1.00e-04)
+[pass] PL_EXACT: 24 planted members following P4's form exactly: all 18 fits (ALL, X21, seven LO; with and without e12) return the planted coefficients to 1e-09 and every in-sample, leave-one-out and predicted residual is at most 1e-12  (max |coefficient - planted| 6.6e-15; max |residual| 5.6e-17)
+[pass] PL_OFF: 24 planted members with offsets (X +9.0e-5, +2.13e-4, +1.98e-4; e12 +1.5e-4): all 18 fits equal an independent implementation (normal equations, hat matrix) in coefficients and in-sample, leave-one-out and predicted residuals (1e-09), their summary maxima agree, and the fits that leave out X and e12 return the planted offsets (1e-12)  (max difference 2.7e-14; summary maxima 5.1e-17; exact 3.7e-17)
+[pass] MMX: planted minimax: 0 for the 24 members following P4 exactly (1e-9); with offsets the linear program and the exhaustive search over four-member active sets agree to 1e-9, and the minimax lies between 1e-6 and the least-squares in-sample maximum  (exact data 0.0e+00; offsets: LP 7.687241e-05, search 7.687241e-05, least squares 9.914727e-05)
+
+== the members at eps = 1e-3, reference reading (gamma_1, r_th, rdot_th, M)
+    B0.025  +0.002936 0.999446 -9.6904e-05 0.22356345
+    B0.05   +0.011844 0.998356 -3.0256e-04 0.22523526
+    B0.1    +0.048316 1.002878 +6.5048e-05 0.23554841
+    B0.125  +0.075449 1.015883 +1.5945e-03 0.24710048
+    e7      +0.048511 1.003370 -6.3158e-04 0.23519848
+    e9      +0.048159 1.003477 +5.0940e-04 0.23599108
+    e10     +0.048013 1.004787 +8.0517e-04 0.23649657
+    e11     +0.047870 1.006583 +1.0109e-03 0.23705124
+    e12     +0.047732 1.008642 +1.0957e-03 0.23762213
+    W1      +0.012003 0.994956 -5.0483e-04 0.22436705
+    W2      +0.047982 0.989179 -6.6526e-04 0.23174045
+    W3      +0.075022 0.993634 +4.9885e-04 0.24079399
+    C1      +0.011989 0.999623 -3.8877e-04 0.22548919
+    C2      +0.048006 1.006321 -2.9163e-04 0.23599547
+    C3      +0.074833 1.019366 +9.9490e-04 0.24727837
+    N1      +0.002936 0.999446 -9.6904e-05 0.22356345
+    N2      +0.011844 0.998356 -3.0256e-04 0.22523526
+    N3      +0.048316 1.002878 +6.5048e-05 0.23554841
+    X1      +0.075449 1.015883 +1.5945e-03 0.24710048
+    X2      +0.048511 1.003370 -6.3158e-04 0.23519848
+    X3      +0.048159 1.003477 +5.0940e-04 0.23599108
+    Y1      +0.048013 1.004787 +8.0517e-04 0.23649657
+    Y2      +0.047870 1.006583 +1.0109e-03 0.23705124
+    Y3      +0.047732 1.008642 +1.0957e-03 0.23762213
+
+== reading REF: coefficients, in-sample and leave-one-out maxima, M - predicted (bar 6e-05); e12's own residual where it is out of the fit
+    fit            n   a         b         c         cond  in-sample  LOO        predicted: residuals
+    ALL.with       24  +0.22973 +0.28068 +0.77091  10.2  5.12e-05  7.40e-05  
+    X21.with       21  +0.22974 +0.28063 +0.77279   9.7  4.94e-05  7.92e-05  X1 -1.27e-05; X2 +4.98e-06; X3 -2.15e-05
+    LO_B.with      20  +0.22976 +0.28075 +0.77057   9.8  4.96e-05  7.67e-05  B0.025 -1.02e-06; B0.05 -7.41e-06; B0.1 -2.05e-05; B0.125 -1.13e-05
+    LO_delta.with  19  +0.22954 +0.28430 +0.76576  11.1  5.76e-05  8.07e-05  e7 +1.86e-06; e9 -1.65e-05; e10 -9.08e-06; e11 +1.34e-06; e12 +5.76e-05
+    LO_W.with      21  +0.23010 +0.26880 +0.78691  10.6  4.26e-05  5.12e-05  W1 +1.51e-05; W2 +5.27e-05; W3 +8.17e-05
+    LO_C.with      21  +0.22957 +0.28566 +0.76697  10.1  5.18e-05  6.25e-05  C1 -6.93e-06; C2 -2.82e-05; C3 -4.82e-05
+    LO_N.with      21  +0.22982 +0.27967 +0.77001  10.2  5.08e-05  7.35e-05  N1 -1.22e-06; N2 -8.07e-06; N3 -2.06e-05
+    LO_X.with      21  +0.22974 +0.28063 +0.77279   9.7  4.94e-05  7.92e-05  X1 -1.27e-05; X2 +4.98e-06; X3 -2.15e-05
+    LO_Y.with      21  +0.22944 +0.28585 +0.76435  11.0  6.02e-05  8.11e-05  Y1 -6.93e-06; Y2 +3.80e-06; Y3 +6.02e-05
+    ALL.noe12      23  +0.22943 +0.28606 +0.76420  10.4  6.05e-05  7.43e-05  [e12 +6.05e-05]
+    X21.noe12      20  +0.22946 +0.28578 +0.76564   9.8  5.82e-05  7.37e-05  X1 -8.89e-06; X2 +2.28e-06; X3 -1.59e-05  [e12 +5.82e-05]
+    LO_B.noe12     19  +0.22948 +0.28579 +0.76395   9.9  5.92e-05  7.32e-05  B0.025 -8.61e-07; B0.05 -6.73e-06; B0.1 -1.80e-05; B0.125 -7.70e-06  [e12 +5.92e-05]
+    LO_delta.noe12 19  +0.22954 +0.28430 +0.76576  11.1  5.76e-05  8.07e-05  e7 +1.86e-06; e9 -1.65e-05; e10 -9.08e-06; e11 +1.34e-06; e12 +5.76e-05
+    LO_W.noe12     20  +0.22982 +0.27421 +0.78016  10.8  5.12e-05  6.41e-05  W1 +1.43e-05; W2 +4.93e-05; W3 +7.58e-05  [e12 +5.12e-05]
+    LO_C.noe12     20  +0.22925 +0.29130 +0.76014  10.3  6.15e-05  7.55e-05  C1 -6.65e-06; C2 -2.82e-05; C3 -4.96e-05  [e12 +6.15e-05]
+    LO_N.noe12     20  +0.22951 +0.28509 +0.76352  10.5  5.96e-05  7.34e-05  N1 -1.00e-06; N2 -7.18e-06; N3 -1.80e-05  [e12 +5.96e-05]
+    LO_X.noe12     20  +0.22946 +0.28578 +0.76564   9.8  5.82e-05  7.37e-05  X1 -8.89e-06; X2 +2.28e-06; X3 -1.59e-05  [e12 +5.82e-05]
+    LO_Y.noe12     20  +0.22877 +0.29775 +0.74996  11.9  3.94e-05  5.72e-05  Y1 +9.55e-06; Y2 +2.34e-05; Y3 +8.11e-05  [e12 +8.11e-05]
+
+== reading WJ: coefficients, in-sample and leave-one-out maxima, M - predicted (bar 6e-05); e12's own residual where it is out of the fit
+    fit            n   a         b         c         cond  in-sample  LOO        predicted: residuals
+    ALL.with       24  +0.22944 +0.28385 +0.77356  10.2  5.37e-05  7.74e-05  
+    X21.with       21  +0.22944 +0.28408 +0.77525   9.7  5.13e-05  8.20e-05  X1 -1.46e-05; X2 +3.15e-06; X3 -2.00e-05
+    LO_B.with      20  +0.22945 +0.28419 +0.77338   9.9  5.05e-05  7.98e-05  B0.025 -1.11e-06; B0.05 -6.66e-06; B0.1 -1.93e-05; B0.125 -1.33e-05
+    LO_delta.with  19  +0.22924 +0.28757 +0.76821  11.2  5.41e-05  7.60e-05  e7 +5.40e-08; e9 -1.49e-05; e10 -7.47e-06; e11 +3.25e-06; e12 +5.41e-05
+    LO_W.with      21  +0.22984 +0.27139 +0.78973  10.6  3.87e-05  4.66e-05  W1 +1.35e-05; W2 +5.19e-05; W3 +8.50e-05
+    LO_C.with      21  +0.22928 +0.28877 +0.76960  10.1  4.82e-05  6.67e-05  C1 -7.43e-06; C2 -2.84e-05; C3 -4.76e-05
+    LO_N.with      21  +0.22952 +0.28290 +0.77271  10.3  5.32e-05  7.69e-05  N1 -1.35e-06; N2 -7.45e-06; N3 -1.94e-05
+    LO_X.with      21  +0.22944 +0.28408 +0.77525   9.7  5.13e-05  8.20e-05  X1 -1.46e-05; X2 +3.15e-06; X3 -2.00e-05
+    LO_Y.with      21  +0.22915 +0.28895 +0.76716  11.0  5.64e-05  7.60e-05  Y1 -5.54e-06; Y2 +5.41e-06; Y3 +5.64e-05
+    ALL.noe12      23  +0.22916 +0.28888 +0.76732  10.5  5.62e-05  7.22e-05  [e12 +5.62e-05]
+    X21.noe12      20  +0.22917 +0.28888 +0.76861   9.9  5.40e-05  7.70e-05  X1 -1.11e-05; X2 +6.46e-07; X3 -1.48e-05  [e12 +5.40e-05]
+    LO_B.noe12     19  +0.22919 +0.28889 +0.76723  10.0  5.48e-05  7.51e-05  B0.025 -9.61e-07; B0.05 -6.02e-06; B0.1 -1.70e-05; B0.125 -1.00e-05  [e12 +5.48e-05]
+    LO_delta.noe12 19  +0.22924 +0.28757 +0.76821  11.2  5.41e-05  7.60e-05  e7 +5.40e-08; e9 -1.49e-05; e10 -7.47e-06; e11 +3.25e-06; e12 +5.41e-05
+    LO_W.noe12     20  +0.22958 +0.27634 +0.78357  10.9  4.66e-05  5.84e-05  W1 +1.28e-05; W2 +4.88e-05; W3 +7.97e-05  [e12 +4.66e-05]
+    LO_C.noe12     20  +0.22898 +0.29404 +0.76323  10.3  5.72e-05  7.03e-05  C1 -7.17e-06; C2 -2.83e-05; C3 -4.89e-05  [e12 +5.72e-05]
+    LO_N.noe12     20  +0.22923 +0.28796 +0.76667  10.5  5.53e-05  7.19e-05  N1 -1.14e-06; N2 -6.61e-06; N3 -1.70e-05  [e12 +5.53e-05]
+    LO_X.noe12     20  +0.22917 +0.28888 +0.76861   9.9  5.40e-05  7.70e-05  X1 -1.11e-05; X2 +6.46e-07; X3 -1.48e-05  [e12 +5.40e-05]
+    LO_Y.noe12     20  +0.22852 +0.30017 +0.75364  11.9  4.07e-05  6.20e-05  Y1 +9.91e-06; Y2 +2.37e-05; Y3 +7.60e-05  [e12 +7.60e-05]
+
+== reading REF-V3: coefficients, in-sample and leave-one-out maxima, M - predicted (bar 6e-05); e12's own residual where it is out of the fit
+    fit            n   a         b         c         cond  in-sample  LOO        predicted: residuals
+    ALL.with       24  +0.22961 +0.28179 +0.77122  10.2  5.11e-05  7.37e-05  
+    X21.with       21  +0.22962 +0.28183 +0.77324   9.7  4.92e-05  7.88e-05  X1 -1.35e-05; X2 +5.78e-06; X3 -2.12e-05
+    LO_B.with      20  +0.22964 +0.28184 +0.77086   9.8  4.96e-05  7.63e-05  B0.025 -3.50e-06; B0.05 -8.92e-06; B0.1 -2.02e-05; B0.125 -1.18e-05
+    LO_delta.with  19  +0.22941 +0.28546 +0.76611  11.1  5.77e-05  8.08e-05  e7 +2.61e-06; e9 -1.61e-05; e10 -8.85e-06; e11 +1.50e-06; e12 +5.77e-05
+    LO_W.with      21  +0.22998 +0.26991 +0.78721  10.6  4.26e-05  5.12e-05  W1 +1.36e-05; W2 +5.32e-05; W3 +8.15e-05
+    LO_C.with      21  +0.22945 +0.28676 +0.76726  10.1  5.19e-05  6.21e-05  C1 -8.38e-06; C2 -2.77e-05; C3 -4.86e-05
+    LO_N.with      21  +0.22970 +0.28070 +0.77027  10.2  5.06e-05  7.33e-05  N1 -3.71e-06; N2 -9.61e-06; N3 -2.02e-05
+    LO_X.with      21  +0.22962 +0.28183 +0.77324   9.7  4.92e-05  7.88e-05  X1 -1.35e-05; X2 +5.78e-06; X3 -2.12e-05
+    LO_Y.with      21  +0.22932 +0.28698 +0.76462  11.0  6.03e-05  8.12e-05  Y1 -6.73e-06; Y2 +3.95e-06; Y3 +6.03e-05
+    ALL.noe12      23  +0.22931 +0.28717 +0.76451  10.4  6.06e-05  7.44e-05  [e12 +6.06e-05]
+    X21.noe12      20  +0.22933 +0.28696 +0.76608   9.8  5.83e-05  7.33e-05  X1 -9.65e-06; X2 +3.07e-06; X3 -1.56e-05  [e12 +5.83e-05]
+    LO_B.noe12     19  +0.22936 +0.28687 +0.76423   9.9  5.92e-05  7.33e-05  B0.025 -3.32e-06; B0.05 -8.23e-06; B0.1 -1.77e-05; B0.125 -8.25e-06  [e12 +5.92e-05]
+    LO_delta.noe12 19  +0.22941 +0.28546 +0.76611  11.1  5.77e-05  8.08e-05  e7 +2.61e-06; e9 -1.61e-05; e10 -8.85e-06; e11 +1.50e-06; e12 +5.77e-05
+    LO_W.noe12     20  +0.22970 +0.27532 +0.78045  10.8  5.12e-05  6.42e-05  W1 +1.28e-05; W2 +4.99e-05; W3 +7.56e-05  [e12 +5.12e-05]
+    LO_C.noe12     20  +0.22913 +0.29239 +0.76041  10.3  6.15e-05  7.56e-05  C1 -8.09e-06; C2 -2.77e-05; C3 -5.00e-05  [e12 +6.15e-05]
+    LO_N.noe12     20  +0.22940 +0.28611 +0.76377  10.5  5.96e-05  7.35e-05  N1 -3.47e-06; N2 -8.71e-06; N3 -1.77e-05  [e12 +5.96e-05]
+    LO_X.noe12     20  +0.22933 +0.28696 +0.76608   9.8  5.83e-05  7.33e-05  X1 -9.65e-06; X2 +3.07e-06; X3 -1.56e-05  [e12 +5.83e-05]
+    LO_Y.noe12     20  +0.22865 +0.29889 +0.75020  11.8  3.97e-05  5.69e-05  Y1 +9.78e-06; Y2 +2.35e-05; Y3 +8.12e-05  [e12 +8.12e-05]
+
+== reading WJ-V3: coefficients, in-sample and leave-one-out maxima, M - predicted (bar 6e-05); e12's own residual where it is out of the fit
+    fit            n   a         b         c         cond  in-sample  LOO        predicted: residuals
+    ALL.with       24  +0.22933 +0.28480 +0.77382  10.2  5.35e-05  7.72e-05  
+    X21.with       21  +0.22933 +0.28509 +0.77563   9.7  5.11e-05  8.17e-05  X1 -1.53e-05; X2 +3.82e-06; X3 -1.97e-05
+    LO_B.with      20  +0.22935 +0.28511 +0.77362   9.9  5.03e-05  7.95e-05  B0.025 -3.21e-06; B0.05 -7.94e-06; B0.1 -1.91e-05; B0.125 -1.38e-05
+    LO_delta.with  19  +0.22914 +0.28855 +0.76850  11.2  5.42e-05  7.60e-05  e7 +6.81e-07; e9 -1.47e-05; e10 -7.27e-06; e11 +3.39e-06; e12 +5.42e-05
+    LO_W.with      21  +0.22974 +0.27233 +0.78998  10.6  3.88e-05  4.66e-05  W1 +1.23e-05; W2 +5.24e-05; W3 +8.49e-05
+    LO_C.with      21  +0.22918 +0.28970 +0.76983  10.1  4.82e-05  6.64e-05  C1 -8.66e-06; C2 -2.80e-05; C3 -4.79e-05
+    LO_N.with      21  +0.22942 +0.28377 +0.77293  10.3  5.31e-05  7.68e-05  N1 -3.46e-06; N2 -8.75e-06; N3 -1.91e-05
+    LO_X.with      21  +0.22933 +0.28509 +0.77563   9.7  5.11e-05  8.17e-05  X1 -1.53e-05; X2 +3.82e-06; X3 -1.97e-05
+    LO_Y.with      21  +0.22905 +0.28991 +0.76738  11.0  5.65e-05  7.61e-05  Y1 -5.37e-06; Y2 +5.54e-06; Y3 +5.65e-05
+    ALL.noe12      23  +0.22905 +0.28982 +0.76757  10.5  5.63e-05  7.19e-05  [e12 +5.63e-05]
+    X21.noe12      20  +0.22906 +0.28989 +0.76898   9.9  5.41e-05  7.67e-05  X1 -1.17e-05; X2 +1.31e-06; X3 -1.46e-05  [e12 +5.41e-05]
+    LO_B.noe12     19  +0.22909 +0.28980 +0.76747  10.0  5.48e-05  7.48e-05  B0.025 -3.04e-06; B0.05 -7.29e-06; B0.1 -1.67e-05; B0.125 -1.05e-05  [e12 +5.48e-05]
+    LO_delta.noe12 19  +0.22914 +0.28855 +0.76850  11.2  5.42e-05  7.60e-05  e7 +6.81e-07; e9 -1.47e-05; e10 -7.27e-06; e11 +3.39e-06; e12 +5.42e-05
+    LO_W.noe12     20  +0.22948 +0.27728 +0.78382  10.9  4.66e-05  5.85e-05  W1 +1.16e-05; W2 +4.93e-05; W3 +7.95e-05  [e12 +4.66e-05]
+    LO_C.noe12     20  +0.22888 +0.29497 +0.76345  10.3  5.72e-05  7.03e-05  C1 -8.38e-06; C2 -2.80e-05; C3 -4.92e-05  [e12 +5.72e-05]
+    LO_N.noe12     20  +0.22914 +0.28883 +0.76688  10.5  5.54e-05  7.17e-05  N1 -3.23e-06; N2 -7.90e-06; N3 -1.68e-05  [e12 +5.54e-05]
+    LO_X.noe12     20  +0.22906 +0.28989 +0.76898   9.9  5.41e-05  7.67e-05  X1 -1.17e-05; X2 +1.31e-06; X3 -1.46e-05  [e12 +5.41e-05]
+    LO_Y.noe12     20  +0.22842 +0.30114 +0.75383  11.9  4.05e-05  6.17e-05  Y1 +1.01e-05; Y2 +2.39e-05; Y3 +7.61e-05  [e12 +7.61e-05]
+
+== in-sample M - predicted of every member in the ALL fit (x 1e-6), by reading, with e12 / without e12 (e12 out of sample)
+    member                REF |               WJ |           REF-V3 |            WJ-V3
+    B0.025       -0.9/   -0.7 |     -1.0/   -0.9 |     -3.4/   -3.2 |     -3.1/   -2.9
+    B0.05        -6.9/   -6.1 |     -6.3/   -5.6 |     -8.4/   -7.6 |     -7.6/   -6.9
+    B0.1        -18.7/  -16.4 |    -17.7/  -15.5 |    -18.3/  -16.0 |    -17.4/  -15.2
+    B0.125       -8.8/   -6.1 |    -10.3/   -7.8 |     -9.3/   -6.6 |    -10.7/   -8.2
+    e7           +4.4/   +2.0 |     +2.8/   +0.6 |     +5.0/   +2.6 |     +3.3/   +1.1
+    e9          -19.9/  -14.5 |    -18.4/  -13.4 |    -19.6/  -14.2 |    -18.2/  -13.2
+    e10         -14.1/   -6.6 |    -12.5/   -5.6 |    -13.9/   -6.5 |    -12.4/   -5.5
+    e11          -4.7/   +4.1 |     -2.9/   +5.3 |     -4.6/   +4.2 |     -2.9/   +5.4
+    e12         +51.0/  +60.5 |    +47.4/  +56.2 |    +51.1/  +60.6 |    +47.5/  +56.3
+    W1           +9.8/   +9.2 |     +8.4/   +7.9 |     +8.4/   +7.9 |     +7.2/   +6.7
+    W2          +32.9/  +30.5 |    +32.1/  +29.8 |    +33.5/  +31.1 |    +32.6/  +30.3
+    W3          +51.2/  +46.8 |    +53.7/  +49.6 |    +51.0/  +46.6 |    +53.5/  +49.4
+    C1           -6.6/   -6.4 |     -7.1/   -6.9 |     -8.1/   -7.9 |     -8.3/   -8.1
+    C2          -23.4/  -23.3 |    -23.5/  -23.5 |    -22.9/  -22.8 |    -23.1/  -23.1
+    C3          -36.3/  -37.3 |    -35.8/  -36.8 |    -36.6/  -37.6 |    -36.1/  -37.1
+    N1           -0.9/   -0.7 |     -1.0/   -0.9 |     -3.4/   -3.2 |     -3.1/   -2.9
+    N2           -6.9/   -6.1 |     -6.3/   -5.6 |     -8.4/   -7.6 |     -7.6/   -6.9
+    N3          -18.7/  -16.4 |    -17.7/  -15.5 |    -18.3/  -16.0 |    -17.4/  -15.2
+    X1           -8.8/   -6.1 |    -10.3/   -7.8 |     -9.3/   -6.6 |    -10.7/   -8.2
+    X2           +4.4/   +2.0 |     +2.8/   +0.6 |     +5.0/   +2.6 |     +3.3/   +1.1
+    X3          -19.9/  -14.5 |    -18.4/  -13.4 |    -19.6/  -14.2 |    -18.2/  -13.2
+    Y1          -14.1/   -6.6 |    -12.5/   -5.6 |    -13.9/   -6.5 |    -12.4/   -5.5
+    Y2           -4.7/   +4.1 |     -2.9/   +5.3 |     -4.6/   +4.2 |     -2.9/   +5.4
+    Y3          +51.0/  +60.5 |    +47.4/  +56.2 |    +51.1/  +60.6 |    +47.5/  +56.3
+
+== leverage of the predicted members in their fits (a (A^T A)^-1 a^T, y-space), REF with e12
+    X21.with       X1 0.36, X2 0.23, X3 0.08
+    LO_B.with      B0.025 0.00, B0.05 0.04, B0.1 0.08, B0.125 0.36
+    LO_delta.with  e7 0.23, e9 0.12, e10 0.19, e11 0.25, e12 0.29
+    LO_W.with      W1 0.07, W2 0.27, W3 0.47
+    LO_C.with      C1 0.05, C2 0.13, C3 0.32
+    LO_N.with      N1 0.00, N2 0.04, N3 0.08
+    LO_X.with      X1 0.36, X2 0.23, X3 0.08
+    LO_Y.with      Y1 0.17, Y2 0.23, Y3 0.26
+
+== minimax over the members of the ALL fits (the smallest largest |M - predicted| at any coefficients of P4's form; M_0 fixed); LP, and an exhaustive search on the 24 and the 23
+    REF     with   n 24: minimax 4.211e-05 (search 4.211e-05) at (a, b, c) = (+0.23039, +0.27416, +0.76388); least squares in-sample 5.122e-05
+    REF     noe12  n 23: minimax 4.211e-05 (search 4.211e-05) at (a, b, c) = (+0.23039, +0.27416, +0.76388); least squares in-sample 6.052e-05
+    WJ      with   n 24: minimax 4.239e-05 (search 4.239e-05) at (a, b, c) = (+0.22997, +0.27963, +0.76365); least squares in-sample 5.365e-05
+    WJ      noe12  n 23: minimax 4.239e-05 (search 4.239e-05) at (a, b, c) = (+0.22997, +0.27963, +0.76365); least squares in-sample 5.624e-05
+    REF-V3  with   n 24: minimax 4.211e-05 (search 4.211e-05) at (a, b, c) = (+0.23029, +0.27495, +0.76388); least squares in-sample 5.109e-05
+    REF-V3  noe12  n 23: minimax 4.211e-05 (search 4.211e-05) at (a, b, c) = (+0.23029, +0.27495, +0.76388); least squares in-sample 6.059e-05
+    WJ-V3   with   n 24: minimax 4.239e-05 (search 4.239e-05) at (a, b, c) = (+0.22989, +0.28030, +0.76365); least squares in-sample 5.351e-05
+    WJ-V3   noe12  n 23: minimax 4.239e-05 (search 4.239e-05) at (a, b, c) = (+0.22989, +0.28030, +0.76365); least squares in-sample 5.630e-05
+[pass] MMX_REAL: the minimax over each ALL fit set (8 sets) by linear programming equals the exhaustive search to 1e-9  (max difference 7.5e-18)
+
+[pass] P24_REF_with: REF, with e12: the refit over the 24 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.12e-05 at W3)
+[pass] PX21_REF_with: REF, with e12: the refit over the 21 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.27e-05, +4.98e-06, -2.15e-05)
+[pass] PLO_B_REF_with: REF, with e12: the refit over the 20 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -1.02e-06, -7.41e-06, -2.05e-05, -1.13e-05)
+[pass] PLO_delta_REF_with: REF, with e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +1.86e-06, -1.65e-05, -9.08e-06, +1.34e-06, +5.76e-05)
+[FAIL] PLO_W_REF_with: REF, with e12: the refit over the 21 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.51e-05, +5.27e-05, +8.17e-05)
+[pass] PLO_C_REF_with: REF, with e12: the refit over the 21 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -6.93e-06, -2.82e-05, -4.82e-05)
+[pass] PLO_N_REF_with: REF, with e12: the refit over the 21 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -1.22e-06, -8.07e-06, -2.06e-05)
+[pass] PLO_X_REF_with: REF, with e12: the refit over the 21 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.27e-05, +4.98e-06, -2.15e-05)
+[FAIL] PLO_Y_REF_with: REF, with e12: the refit over the 21 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred -6.93e-06, +3.80e-06, +6.02e-05)
+[FAIL] P24_REF_noe12: REF, without e12: the refit over the 23 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 6.05e-05 at Y3)
+[pass] PX21_REF_noe12: REF, without e12: the refit over the 20 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -8.89e-06, +2.28e-06, -1.59e-05)
+[pass] PLO_B_REF_noe12: REF, without e12: the refit over the 19 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -8.61e-07, -6.73e-06, -1.80e-05, -7.70e-06)
+[pass] PLO_delta_REF_noe12: REF, without e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +1.86e-06, -1.65e-05, -9.08e-06, +1.34e-06, +5.76e-05)
+[FAIL] PLO_W_REF_noe12: REF, without e12: the refit over the 20 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.43e-05, +4.93e-05, +7.58e-05)
+[pass] PLO_C_REF_noe12: REF, without e12: the refit over the 20 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -6.65e-06, -2.82e-05, -4.96e-05)
+[pass] PLO_N_REF_noe12: REF, without e12: the refit over the 20 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -1.00e-06, -7.18e-06, -1.80e-05)
+[pass] PLO_X_REF_noe12: REF, without e12: the refit over the 20 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -8.89e-06, +2.28e-06, -1.59e-05)
+[FAIL] PLO_Y_REF_noe12: REF, without e12: the refit over the 20 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred +9.55e-06, +2.34e-05, +8.11e-05)
+[pass] P24_WJ_with: WJ, with e12: the refit over the 24 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.37e-05 at W3)
+[pass] PX21_WJ_with: WJ, with e12: the refit over the 21 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.46e-05, +3.15e-06, -2.00e-05)
+[pass] PLO_B_WJ_with: WJ, with e12: the refit over the 20 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -1.11e-06, -6.66e-06, -1.93e-05, -1.33e-05)
+[pass] PLO_delta_WJ_with: WJ, with e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +5.40e-08, -1.49e-05, -7.47e-06, +3.25e-06, +5.41e-05)
+[FAIL] PLO_W_WJ_with: WJ, with e12: the refit over the 21 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.35e-05, +5.19e-05, +8.50e-05)
+[pass] PLO_C_WJ_with: WJ, with e12: the refit over the 21 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -7.43e-06, -2.84e-05, -4.76e-05)
+[pass] PLO_N_WJ_with: WJ, with e12: the refit over the 21 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -1.35e-06, -7.45e-06, -1.94e-05)
+[pass] PLO_X_WJ_with: WJ, with e12: the refit over the 21 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.46e-05, +3.15e-06, -2.00e-05)
+[pass] PLO_Y_WJ_with: WJ, with e12: the refit over the 21 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred -5.54e-06, +5.41e-06, +5.64e-05)
+[pass] P24_WJ_noe12: WJ, without e12: the refit over the 23 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.62e-05 at Y3)
+[pass] PX21_WJ_noe12: WJ, without e12: the refit over the 20 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.11e-05, +6.46e-07, -1.48e-05)
+[pass] PLO_B_WJ_noe12: WJ, without e12: the refit over the 19 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -9.61e-07, -6.02e-06, -1.70e-05, -1.00e-05)
+[pass] PLO_delta_WJ_noe12: WJ, without e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +5.40e-08, -1.49e-05, -7.47e-06, +3.25e-06, +5.41e-05)
+[FAIL] PLO_W_WJ_noe12: WJ, without e12: the refit over the 20 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.28e-05, +4.88e-05, +7.97e-05)
+[pass] PLO_C_WJ_noe12: WJ, without e12: the refit over the 20 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -7.17e-06, -2.83e-05, -4.89e-05)
+[pass] PLO_N_WJ_noe12: WJ, without e12: the refit over the 20 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -1.14e-06, -6.61e-06, -1.70e-05)
+[pass] PLO_X_WJ_noe12: WJ, without e12: the refit over the 20 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.11e-05, +6.46e-07, -1.48e-05)
+[FAIL] PLO_Y_WJ_noe12: WJ, without e12: the refit over the 20 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred +9.91e-06, +2.37e-05, +7.60e-05)
+[pass] P24_REF-V3_with: REF-V3, with e12: the refit over the 24 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.11e-05 at e12)
+[pass] PX21_REF-V3_with: REF-V3, with e12: the refit over the 21 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.35e-05, +5.78e-06, -2.12e-05)
+[pass] PLO_B_REF-V3_with: REF-V3, with e12: the refit over the 20 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -3.50e-06, -8.92e-06, -2.02e-05, -1.18e-05)
+[pass] PLO_delta_REF-V3_with: REF-V3, with e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +2.61e-06, -1.61e-05, -8.85e-06, +1.50e-06, +5.77e-05)
+[FAIL] PLO_W_REF-V3_with: REF-V3, with e12: the refit over the 21 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.36e-05, +5.32e-05, +8.15e-05)
+[pass] PLO_C_REF-V3_with: REF-V3, with e12: the refit over the 21 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -8.38e-06, -2.77e-05, -4.86e-05)
+[pass] PLO_N_REF-V3_with: REF-V3, with e12: the refit over the 21 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -3.71e-06, -9.61e-06, -2.02e-05)
+[pass] PLO_X_REF-V3_with: REF-V3, with e12: the refit over the 21 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.35e-05, +5.78e-06, -2.12e-05)
+[FAIL] PLO_Y_REF-V3_with: REF-V3, with e12: the refit over the 21 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred -6.73e-06, +3.95e-06, +6.03e-05)
+[FAIL] P24_REF-V3_noe12: REF-V3, without e12: the refit over the 23 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 6.06e-05 at Y3)
+[pass] PX21_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -9.65e-06, +3.07e-06, -1.56e-05)
+[pass] PLO_B_REF-V3_noe12: REF-V3, without e12: the refit over the 19 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -3.32e-06, -8.23e-06, -1.77e-05, -8.25e-06)
+[pass] PLO_delta_REF-V3_noe12: REF-V3, without e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +2.61e-06, -1.61e-05, -8.85e-06, +1.50e-06, +5.77e-05)
+[FAIL] PLO_W_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.28e-05, +4.99e-05, +7.56e-05)
+[pass] PLO_C_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -8.09e-06, -2.77e-05, -5.00e-05)
+[pass] PLO_N_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -3.47e-06, -8.71e-06, -1.77e-05)
+[pass] PLO_X_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -9.65e-06, +3.07e-06, -1.56e-05)
+[FAIL] PLO_Y_REF-V3_noe12: REF-V3, without e12: the refit over the 20 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred +9.78e-06, +2.35e-05, +8.12e-05)
+[pass] P24_WJ-V3_with: WJ-V3, with e12: the refit over the 24 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.35e-05 at W3)
+[pass] PX21_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.53e-05, +3.82e-06, -1.97e-05)
+[pass] PLO_B_WJ-V3_with: WJ-V3, with e12: the refit over the 20 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -3.21e-06, -7.94e-06, -1.91e-05, -1.38e-05)
+[pass] PLO_delta_WJ-V3_with: WJ-V3, with e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +6.81e-07, -1.47e-05, -7.27e-06, +3.39e-06, +5.42e-05)
+[FAIL] PLO_W_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.23e-05, +5.24e-05, +8.49e-05)
+[pass] PLO_C_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -8.66e-06, -2.80e-05, -4.79e-05)
+[pass] PLO_N_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -3.46e-06, -8.75e-06, -1.91e-05)
+[pass] PLO_X_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.53e-05, +3.82e-06, -1.97e-05)
+[pass] PLO_Y_WJ-V3_with: WJ-V3, with e12: the refit over the 21 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred -5.37e-06, +5.54e-06, +5.65e-05)
+[pass] P24_WJ-V3_noe12: WJ-V3, without e12: the refit over the 23 members describes them all within 6e-5 (in-sample maximum)  (in-sample max 5.63e-05 at Y3)
+[pass] PX21_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members that are not X predicts X1, X2, X3 within 6e-5  (M - pred -1.17e-05, +1.31e-06, -1.46e-05)
+[pass] PLO_B_WJ-V3_noe12: WJ-V3, without e12: the refit over the 19 members outside route B predicts B0.025, B0.05, B0.1, B0.125 within 6e-5  (M - pred -3.04e-06, -7.29e-06, -1.67e-05, -1.05e-05)
+[pass] PLO_delta_WJ-V3_noe12: WJ-V3, without e12: the refit over the 19 members outside route delta predicts e7, e9, e10, e11, e12 within 6e-5  (M - pred +6.81e-07, -1.47e-05, -7.27e-06, +3.39e-06, +5.42e-05)
+[FAIL] PLO_W_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members outside route W predicts W1, W2, W3 within 6e-5  (M - pred +1.16e-05, +4.93e-05, +7.95e-05)
+[pass] PLO_C_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members outside route C predicts C1, C2, C3 within 6e-5  (M - pred -8.38e-06, -2.80e-05, -4.92e-05)
+[pass] PLO_N_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members outside route N predicts N1, N2, N3 within 6e-5  (M - pred -3.23e-06, -7.90e-06, -1.68e-05)
+[pass] PLO_X_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members outside route X predicts X1, X2, X3 within 6e-5  (M - pred -1.17e-05, +1.31e-06, -1.46e-05)
+[FAIL] PLO_Y_WJ-V3_noe12: WJ-V3, without e12: the refit over the 20 members outside route Y predicts Y1, Y2, Y3 within 6e-5  (M - pred +1.01e-05, +2.39e-05, +7.61e-05)
+
+== summary: largest |M - predicted| (bar 6e-05); in-sample over the fit set for ALL; over the predicted set otherwise
+    reading   variant |  ALL(ins) |       X21 |      LO_B |  LO_delta |      LO_W |      LO_C |      LO_N |      LO_X |      LO_Y
+    REF       with    |  5.12e-05 |  2.15e-05 |  2.05e-05 |  5.76e-05 |  8.17e-05 |  4.82e-05 |  2.06e-05 |  2.15e-05 |  6.02e-05
+    REF       noe12   |  6.05e-05 |  1.59e-05 |  1.80e-05 |  5.76e-05 |  7.58e-05 |  4.96e-05 |  1.80e-05 |  1.59e-05 |  8.11e-05
+    WJ        with    |  5.37e-05 |  2.00e-05 |  1.93e-05 |  5.41e-05 |  8.50e-05 |  4.76e-05 |  1.94e-05 |  2.00e-05 |  5.64e-05
+    WJ        noe12   |  5.62e-05 |  1.48e-05 |  1.70e-05 |  5.41e-05 |  7.97e-05 |  4.89e-05 |  1.70e-05 |  1.48e-05 |  7.60e-05
+    REF-V3    with    |  5.11e-05 |  2.12e-05 |  2.02e-05 |  5.77e-05 |  8.15e-05 |  4.86e-05 |  2.02e-05 |  2.12e-05 |  6.03e-05
+    REF-V3    noe12   |  6.06e-05 |  1.56e-05 |  1.77e-05 |  5.77e-05 |  7.56e-05 |  5.00e-05 |  1.77e-05 |  1.56e-05 |  8.12e-05
+    WJ-V3     with    |  5.35e-05 |  1.97e-05 |  1.91e-05 |  5.42e-05 |  8.49e-05 |  4.79e-05 |  1.91e-05 |  1.97e-05 |  5.65e-05
+    WJ-V3     noe12   |  5.63e-05 |  1.46e-05 |  1.67e-05 |  5.42e-05 |  7.95e-05 |  4.92e-05 |  1.68e-05 |  1.46e-05 |  7.61e-05
+
+== POST HOC (declared in the raw README, gates nothing): the coefficients of the 24 against the fifteen's, REF with e12
+    ALL.with   (a, b, c) = (+0.22973, +0.28068, +0.77091); the fifteen's (+0.22963, +0.28342, +0.76577); change of c +0.7 %
+    ALL.noe12  (a, b, c) = (+0.22943, +0.28606, +0.76420); the fifteen's (+0.22963, +0.28342, +0.76577); change of c -0.2 %
+    X21.with   (a, b, c) = (+0.22974, +0.28063, +0.77279); the fifteen's (+0.22963, +0.28342, +0.76577); change of c +0.9 %
+    X21.noe12  (a, b, c) = (+0.22946, +0.28578, +0.76564); the fifteen's (+0.22963, +0.28342, +0.76577); change of c -0.0 %
+
+== POST HOC: the ALL and X21 fits at the other thresholds of #323's grid (eps = 2e-3, 5e-3, 1e-2): in-sample maximum over the fit set and the largest |M - predicted| at X, per reading, with / without e12
+    eps     reading   | ALL in-sample (with / without) | X21 at X (with / without)
+    0.002   REF       | 8.23e-05 / 9.65e-05              | 2.83e-05 / 1.93e-05
+    0.002   WJ        | 7.50e-05 / 8.79e-05              | 2.59e-05 / 1.78e-05
+    0.002   REF-V3    | 8.25e-05 / 9.67e-05              | 2.72e-05 / 1.83e-05
+    0.002   WJ-V3     | 7.52e-05 / 8.82e-05              | 2.50e-05 / 1.68e-05
+    0.005   REF       | 1.87e-04 / 2.11e-04              | 5.32e-05 / 3.36e-05
+    0.005   WJ        | 1.68e-04 / 1.89e-04              | 4.79e-05 / 3.03e-05
+    0.005   REF-V3    | 1.89e-04 / 2.13e-04              | 4.82e-05 / 2.86e-05
+    0.005   WJ-V3     | 1.69e-04 / 1.91e-04              | 4.32e-05 / 2.56e-05
+    0.01    REF       | 3.68e-04 / 3.96e-04              | 1.35e-04 / 1.14e-04
+    0.01    WJ        | 3.24e-04 / 3.48e-04              | 1.25e-04 / 1.06e-04
+    0.01    REF-V3    | 3.81e-04 / 4.09e-04              | 7.20e-05 / 3.95e-05
+    0.01    WJ-V3     | 3.36e-04 / 3.61e-04              | 6.35e-05 / 3.48e-05
+
+83 checks (0 post hoc, gating nothing), 17 gating checks failed, 0 post hoc checks failed; 25 s
