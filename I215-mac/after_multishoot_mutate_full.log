@@ -1,0 +1,655 @@
+   Compiling multidouble v6.1.0 (https://github.com/nmoinvaz/multidouble?branch=feat%2Freal-trait#5c978806)
+   Compiling multisolver v0.3.0
+   Compiling multishoot v5.0.0 (/Users/nathan/Source/negative-mass-i215-libs/multishoot)
+    Finished `release` profile [optimized] target(s) in 6m 45s
+     Running unittests src/lib.rs (target/release/deps/multishoot-03921cebbfa9a873)
+
+running 21 tests
+test lane::tests::recip_parts_control_one_ulp_fails ... ok
+test periodic::tests::dmat_control_transposed_differs ... ok
+test periodic::tests::dmat_control_wrong_parity_fails ... ok
+test periodic::tests::dmat_differentiates_harmonics ... ok
+test lane::tests::recip_parts_are_one_over_k ... ok
+test periodic::tests::pi_od_control_quad_parts_fail ... ok
+test periodic::tests::dmat_equals_direct_sums ... ok
+test periodic::tests::pi_od_is_pi ... ok
+test periodic::tests::sin_cos_agree ... ok
+test periodic::tests::resampler_factor_in_double_double ... ok
+test periodic::tests::sin_cos_pi_large_q_control_former_remainder_fails ... ok
+test periodic::tests::sin_cos_pi_od_control_short_series_fails ... ok
+test periodic::tests::sin_cos_pi_reduces_large_p ... ok
+test periodic::tests::sin_cos_pi_reduction_control_half_period_differs ... ok
+test periodic::tests::sin_cos_pi_takes_large_denominators ... ok
+test taylor::tests::kth_root_agrees_with_powf ... ok
+test taylor::tests::kth_root_control_neighbours_fail ... ok
+test taylor::tests::kth_root_follows_its_input ... ok
+test taylor::tests::kth_root_is_correctly_rounded ... ok
+test taylor::tests::steps_within_is_the_largest_count ... ok
+test periodic::tests::sin_cos_pi_od_agrees ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running tests/anm.rs (target/release/deps/anm-d2556b283ab6d166)
+
+running 3 tests
+test anm_follows_the_eigenvalue_through_shooting ... ok
+test anm_series_control_stale_session_differs ... ok
+test anm_series_through_the_session_is_bitwise ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/damping.rs (target/release/deps/damping-8e3d91223da5ce2d)
+
+running 4 tests
+test correction_rule_converges_where_residual_rule_refuses ... ok
+test affine_covariance_control_residual_rule_differs ... ok
+test correction_rule_is_affine_covariant ... ok
+test residual_rule_evaluates_once_per_trial ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+
+     Running tests/dmat_c.rs (target/release/deps/dmat_c-0aaa32c65906003e)
+
+running 11 tests
+test dmat_c_apply_at_control_without_remainder_differs ... ok
+test dmat_c_apply_at_is_apply ... ok
+test dmat_c_differentiates_harmonics_in_wide_lanes ... ok
+test dmat_c_harmonics_control_without_remainder_fails ... ok
+test dmat_c_parts_match_mpmath ... ok
+test dmat_c_row_sums_by_lane ... ok
+test dmat_c_mpmath_control_without_remainder_fails ... ok
+test dmat_c_rows_control_one_remainder_moved_fails ... ok
+test dmat_c_split_control_without_row_sums_fails ... ok
+test dmat_c_split_exact_with_row_sums ... ok
+test dmat_c_rows_sum_to_zero ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests/eigen.rs (target/release/deps/eigen-d16880c8ddd3092f)
+
+running 9 tests
+test eigenpair_control_phase_row_along_amplitude_fails ... ok
+test eigenpair_control_wrong_coefficient_fails ... ok
+test eigenpair_converges_in_double_and_quad ... ok
+test jet_bytes_match_reference ... ok
+test jet_bytes_control_one_ulp_differs ... ok
+test jet_control_frozen_parameter_fails ... ok
+test jet_orders_match_central_differences ... ok
+test jet_precisions_control_wrong_quad_fails ... ok
+test jet_precisions_agree ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/family.rs (target/release/deps/family-09d5471d242c52c2)
+
+running 6 tests
+test bordered_factors_pass_the_fold ... ok
+test controls::border_pin_fails_the_solve ... ok
+test controls::family_column_breaks_the_view ... ok
+test family_is_the_layout_reindexed ... ok
+test continuation_passes_the_bratu_fold ... ok
+test moved_fold_fails_the_fold_checks ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.44s
+
+     Running tests/fast.rs (target/release/deps/fast-69cbfd350fb8c0d6)
+
+running 36 tests
+test assembled_bytes_match_reference ... ok
+test assembled_f64_jacobian_control_unprojected_differs ... ok
+test assembled_bytes_control_one_ulp_differs ... ok
+test controls::dropped_column_fails_the_f64_jacobian ... ok
+test assembled_f64_jacobian_is_the_engines ... ok
+test controls::half_parts_fail_the_quad_double_mixed_newton ... ok
+test controls::staircase_pivot_and_link_fail_the_solve ... ok
+test controls::half_parts_fail_the_quad_double_quasi_mixed_newton ... ok
+test controls::staircase_pivot_slows_the_mixed_newton ... ok
+test dd_columns_are_read_where_the_matrix_is_zero ... ok
+test dd_columns_control_not_given_differ ... ok
+test dd_columns_control_rounded_columns_differ ... ok
+test dd_columns_project_to_the_dd_jacobians_rows ... ok
+test f64_by_double_block_is_the_double_double_jacobian ... ok
+test f64_by_block_lanes_is_jacobian_f64 ... ok
+test f64_by_takes_each_blocks_lanes ... ok
+test f64_jacobian_and_staircase_scale_rows ... ok
+test f64_jacobians_match_the_exact_one ... ok
+test f64_jacobian_projects_its_rows ... ok
+test f64_projection_control_unprojected_fails ... ok
+test f64_scaling_control_wrong_factor_differs ... ok
+test fast_bytes_match_reference ... ok
+test four_tangents_control_base_precision_differs ... ok
+test four_tangents_equal_one ... ok
+test fast_bytes_control_one_ulp_differs ... ok
+test mixed_newton_reaches_quad_double ... ok
+test newton_step_mixed_control_other_storage_differs ... ok
+test newton_step_mixed_is_the_loops_step ... ok
+test pointwise_f64_control_coupled_differs ... ok
+test pointwise_f64_jacobian_equals_per_column ... ok
+test mixed_newton_converges ... ok
+test project_f64_block_refuses_bad_inputs ... ok
+test staircase_refuses_other_layouts ... ok
+test staircase_solves_the_f64_system ... ok
+test zero_dd_column_replaces_the_matrix_entries ... ok
+test quasi_mixed_newton_converges_from_fewer_factorizations ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.56s
+
+     Running tests/frobenius.rs (target/release/deps/frobenius-0d787fe723f36aa0)
+
+running 6 tests
+test bessel_converges_to_its_closed_form ... ok
+test bessel_control_wrong_frobenius_coefficient_fails ... ok
+test bessel_pointwise_jacobian_control_one_side_wrong_differs ... ok
+test bessel_pointwise_jacobian_equals_per_column ... ok
+test prepare_control_counts_each_evaluation ... ok
+test prepare_runs_once_per_evaluation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/gcr.rs (target/release/deps/gcr-eb970397c397fa7a)
+
+running 1 test
+test refined_newton_converges_like_exact_newton ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/implicit.rs (target/release/deps/implicit-52296fac94e1a195)
+
+running 35 tests
+test closed_form_f64 ... ok
+test closed_form_dd ... ok
+test controls::coeffs_controls ... ok
+test controls::controls_dd ... ok
+test controls::controls_f64 ... ok
+test closed_form_qd ... ok
+test controls::edge_controls_dd ... ok
+test controls::edge_controls_f64 ... ok
+test controls::edge_controls_qd ... ok
+test controls_without_hooks ... ok
+test crossings_dd ... ok
+test crossings_f64 ... ok
+test crossings_qd ... ok
+test digest_dd ... ok
+test digest_f64 ... ok
+test controls::controls_qd ... ok
+test digest_od ... ok
+test digest_pinned_fails_on_a_flip ... ok
+test digest_qd ... ok
+test digest_sees_a_checkpoint ... ok
+test digest_sees_a_perturbed_shared_method ... ok
+test edges_dd ... ok
+test edges_f64 ... ok
+test edges_qd ... ok
+test fold_dd ... ok
+test fold_f64 ... ok
+test fold_qd ... ok
+test lanes ... ok
+test lanes_controls ... ok
+test misc_dd ... ok
+test misc_f64 ... ok
+test misc_qd ... ok
+test octo_double ... ok
+test parts_see_a_lower_part ... ok
+test digest_od_sees_the_lower_parts ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 43.13s
+
+     Running tests/interp.rs (target/release/deps/interp-8fe98400e18511c9)
+
+running 7 tests
+test arctan_map_inverts ... ok
+test identity_maps_give_the_uniform_grid ... ok
+test mapped_dmat_differentiates_in_theta ... ok
+test interp_at_evaluates_the_interpolant ... ok
+test resample_in_moves_to_a_mapped_grid ... ok
+test resample_in_keeps_quad_and_octo_double ... ok
+test uniform_interp_keeps_each_precision ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.38s
+
+     Running tests/jacobian_tangents.rs (target/release/deps/jacobian_tangents-f5b17caf0ddc7d43)
+
+running 5 tests
+test jacobian_tangents_control_order ... ok
+test jacobian_tangents_timing ... ignored
+test with_tangents_control_shift ... ok
+test jacobian_tangents_is_jacobian_bitwise ... ok
+test with_tangents_is_the_layout_bitwise ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 45.67s
+
+     Running tests/jet_session.rs (target/release/deps/jet_session-e3e4112ae3faebae)
+
+running 4 tests
+test bits_differ_counts_missing_rows ... ok
+test session_calls_the_order_methods_in_sequence ... ok
+test session_control_stale_orders_differ ... ok
+test session_orders_are_residual_jet_bitwise ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.04s
+
+     Running tests/jet_tangent.rs (target/release/deps/jet_tangent-9952b05d9be8824e)
+
+running 9 tests
+test anm_takes_the_tangent_update_through_jet_orders ... ok
+test anm_tangent_control_fires ... ok
+test tangent_bitwise_check_rejects_a_moved_order ... ok
+test tangent_checks_the_pair_layout ... ok
+test tangent_controls_fire ... ok
+test tangent_forms_again_when_the_seed_underflows ... ok
+test branch_session_is_residual_jet_bitwise ... ok
+test tangent_series_is_the_planted_branch ... ok
+test tangent_orders_agree_with_residual_jet ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.68s
+
+     Running tests/jvp.rs (target/release/deps/jvp-024527849ef830c9)
+
+running 6 tests
+test controls::dropped_node_column_fails ... ok
+test controls::dropped_global_column_fails ... ok
+test jvp_bytes_control_one_ulp_differs ... ok
+test jvp_bytes_match_reference ... ok
+test jvp_residual_control_one_ulp_differs ... ok
+test jvp_matches_the_jacobian ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.17s
+
+     Running tests/lm.rs (target/release/deps/lm-ff9ae4310a75bc9f)
+
+running 1 test
+test lm_converges_on_the_planted_problem ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/mobius.rs (target/release/deps/mobius-b3193e2b1ae1ee35)
+
+running 10 tests
+test affine_series_diverges_where_mobius_converges ... ok
+test affine_series_control_swapped_sizes_fail ... ok
+test controls::constants_in_double_double_fail ... ok
+test controls::sign_flipped_fails ... ok
+test mobius_bytes_control_one_ulp_differs ... ok
+test mobius_bytes_match_reference ... ok
+test controls::recurrence_off_fails ... ok
+test mul_w_is_the_cauchy_product ... ok
+test tau_maps_the_documented_pole ... ok
+test mobius_sum_is_its_closed_form ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+
+     Running tests/mode.rs (target/release/deps/mode-23d32609b324a1ab)
+
+running 43 tests
+test complex_rate_on_quad_tangents_panics - should panic ... ok
+test complex_rate_on_real_tangents_panics - should panic ... ok
+test complex_rate_projects_both_parts ... ok
+test complex_rate_projection_control_real_only_differs ... ok
+test complex_rate_rows_scale_control_wrong_factor ... ok
+test complex_rate_rows_scale ... ok
+test controls::dropped_column_fails_the_jacobian_block ... ok
+test controls::rate_not_in_steps_fails_the_explicit_shift ... ok
+test controls::pointwise_rate_real_differs ... ok
+test controls::rate_not_prepared_fails_the_determinant ... ok
+test mode_bytes_control_one_ulp_differs ... ok
+test mode_bytes_match_reference ... ok
+test controls::rate_real_fails_the_determinant_and_the_count ... ok
+test mode_matrix_refuses_a_wrong_row_scale ... ok
+test mode_winding_counts_and_locates_the_modes ... ok
+test mode_winding_is_the_one_by_one_count ... ok
+test pointwise_mode_control_coupled_differs ... ok
+test pointwise_mode_matrix_equals_per_column ... ok
+test rate_zero_control_unscaled_differs ... ok
+test rate_zero_is_the_jacobian_block ... ok
+test rate_zero_is_the_projected_jacobian_block ... ok
+test rate_zero_is_the_scaled_jacobian_block ... ok
+test rate_zero_projected_controls_differ ... ok
+test real_controls::rate_not_in_steps_fails_the_double_identity ... ok
+test real_controls::rate_not_in_steps_fails_the_quad_agreement ... ok
+test real_controls::rate_not_in_steps_fails_the_quad_explicit_shift ... ok
+test real_controls::rate_not_prepared_fails_the_double_identity ... ok
+test real_controls::rate_not_prepared_fails_the_quad_determinant ... ok
+test real_rate_is_the_explicit_shift ... ok
+test real_rate_is_the_explicit_shift_in_quad_and_octo ... ok
+test real_rate_matrix_control_one_ulp_differs ... ok
+test mode_logdets_are_each_rates_logdet ... ok
+test real_rate_matrix_octo_agrees_with_quad ... ok
+test real_rate_matrix_is_mode_matrix_at_double ... ok
+test shift_control_real_rate_moves_the_tangent ... ok
+test shift_identity_controls_signed_zero_and_value_differ ... ok
+test shift_is_the_identity_without_a_tangent_or_a_rate ... ok
+test shift_quad_and_octo_controls_differ ... ok
+test shift_real_rate_moves_quad_and_octo_tangents ... ok
+test wave_determinant_is_planted ... ok
+test real_rate_matrix_quad_agrees_with_double ... ok
+test wave_quad_determinant_is_planted ... ok
+test winding_counts_the_planted_zeros ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.85s
+
+     Running tests/nan.rs (target/release/deps/nan-db4b28e865aa3997)
+
+running 6 tests
+test max_abs_propagates_nan ... ok
+test max_abs_control_old_fold_drops_nan ... ok
+test newton_nan_control_old_fold_scores_zero ... ok
+test newton_on_nan_residual_does_not_converge ... ok
+test planner_norm_control_amax_skips_nan ... ok
+test planner_norm_propagates_nan ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/newton.rs (target/release/deps/newton-c3edd411d5114336)
+
+running 12 tests
+test controls::shifted_row_fails_newton ... ok
+test controls::dropped_column_fails_central_differences ... ok
+test newton_error_estimate_matches_the_error ... ok
+test jacobian_matches_central_differences ... ok
+test newton_step_solves_the_linear_system ... ok
+test planted_newton_converges ... ok
+test planted_residual_vanishes ... ok
+test pointwise_control_coupled_problem_differs ... ok
+test newton_refuses_options_out_of_range ... ok
+test pointwise_jacobian_equals_per_column ... ok
+test results_bytes_match_reference ... ok
+test results_bytes_control_one_ulp_differs ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+     Running tests/plane.rs (target/release/deps/plane-98b0c06187189d7e)
+
+running 26 tests
+test controls::controls_f64 ... ok
+test controls::controls_dd ... ok
+test controls::shared_method_dd ... ok
+test controls::shared_method_f64 ... ok
+test controls::shared_method_qd ... ok
+test controls::skip_one_dd ... ok
+test controls::skip_one_f64 ... ok
+test controls::controls_qd ... ok
+test controls_orthonormality ... ok
+test controls_wrong_inputs_dd ... ok
+test controls_wrong_inputs_f64 ... ok
+test controls_wrong_inputs_od ... ok
+test controls::skip_one_qd ... ok
+test extreme_scales_in_every_lane ... ok
+test p1_dd ... ok
+test p1_f64 ... ok
+test p1_od ... ok
+test p1_qd ... ok
+test p2_dd ... ok
+test p2_f64 ... ok
+test p2_qd ... ok
+test p3_dd ... ok
+test p3_f64 ... ok
+test p3_qd ... ok
+test p_and_its_inverse ... ok
+test controls_wrong_inputs_qd ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.68s
+
+     Running tests/plane_complex.rs (target/release/deps/plane_complex-837b5cf3b81e55e2)
+
+running 17 tests
+test complex_real_embedding_is_exact ... ok
+test complex_ln_of_a_complex_panics - should panic ... ok
+test complex_sqrt_recip_div ... ok
+test complex_to_f64_of_a_complex_panics - should panic ... ok
+test no_conj_dd ... ok
+test no_conj_f64 ... ok
+test metrics_one_at_a_time ... ok
+test no_conj_qd ... ok
+test p1c_f64 ... ok
+test p1c_dd ... ok
+test real_embedding_dd ... ok
+test real_embedding_f64 ... ok
+test p1c_qd ... ok
+test wrong_inputs_dd ... ok
+test real_embedding_qd ... ok
+test wrong_inputs_f64 ... ok
+test wrong_inputs_qd ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+     Running tests/precision.rs (target/release/deps/precision-80e9e19460e57585)
+
+running 5 tests
+test planted_converges_in_quad_and_octo ... ok
+test precisions_agree_on_the_residual ... ok
+test controls::half_parts_stall_above_the_floors ... ok
+test residual_bytes_control_one_ulp_differs ... ok
+test residual_bytes_match_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.74s
+
+     Running tests/predict.rs (target/release/deps/predict-484d774f2477516f)
+
+running 1 test
+test tangent_is_the_eigenvalue_direction ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/prepare.rs (target/release/deps/prepare-ecf85318060b0487)
+
+running 6 tests
+test block_states_panics_on_a_failed_preparation - should panic ... ok
+test controls::infallible_prepare_hides_the_error ... ok
+test failed_preparation_is_every_entry_points_error ... ok
+test try_block_states_refuses_a_malformed_z ... ok
+test controls::infallible_prepare_changes_the_bits ... ok
+test try_prepare_gives_the_bits_of_prepare ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/projected.rs (target/release/deps/projected-7b2742b5154659f5)
+
+running 15 tests
+test project_rows_refuses_bad_layouts ... ok
+test projected_bytes_control_one_ulp_differs ... ok
+test projected_bytes_match_reference ... ok
+test controls::double_double_projector_misses_the_exact_rows ... ok
+test projected_jacobian_control_unprojected_fails ... ok
+test projected_jet_control_unprojected_fails ... ok
+test projected_jet_is_the_jacobian_product ... ok
+test projected_jacobian_matches_central_differences ... ok
+test projected_jvp_control_unprojected_fails ... ok
+test projected_jvp_is_the_jacobian_product ... ok
+test projected_rows_scale_after_the_projection ... ok
+test projected_rows_scale_control_wrong_factor_fails ... ok
+test projector_control_double_double_fails ... ok
+test projector_is_exact_in_octo ... ok
+test projected_newton_reaches_the_exact_rows ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.97s
+
+     Running tests/raw_reads.rs (target/release/deps/raw_reads-752ccd28cabbff22)
+
+running 9 tests
+test extra_rows_control_renormalized_sum_fails_dd ... ok
+test extra_rows_control_renormalized_sum_fails_qd ... ok
+test extra_rows_read_parts_as_they_are_dd ... ok
+test extra_rows_control_renormalized_sum_fails_od ... ok
+test extra_rows_read_parts_as_they_are_qd ... ok
+test mutate::extra_rows_control_renorm_scalar_fails_dd ... ok
+test extra_rows_read_parts_as_they_are_od ... ok
+test mutate::extra_rows_control_renorm_scalar_fails_qd ... ok
+test mutate::extra_rows_control_renorm_scalar_fails_od ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+     Running tests/relayout.rs (target/release/deps/relayout-84cfbbf5090ad2cb)
+
+running 5 tests
+test planted_solution_moves_to_new_nodes ... ok
+test planted_solution_resamples_to_more_points ... ok
+test renode_does_not_depend_on_threads ... ok
+test resampler_is_exact_on_grids_of_any_size ... ok
+test resampler_moves_resolved_fields_exactly ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/row_scale.rs (target/release/deps/row_scale-4df18a151c6d8dcb)
+
+running 3 tests
+test row_scale_control_wrong_length_fails ... ok
+test row_scale_control_wrong_factor_fails ... ok
+test row_scale_scales_residual_jacobian_and_jet ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/series.rs (target/release/deps/series-3197c041cc6d7caa)
+
+running 12 tests
+test controls::solve_at_coupling_dropped_differs ... ok
+test controls::unshifted_factors_fail_the_rate ... ok
+test controls::unshifted_residual_fails_the_rate ... ok
+test f64_lane_at_a_rate_panics - should panic ... ok
+test controls::coupling_dropped_fails_the_derivative_parts ... ok
+test periodic_solve_control_unrefined_fails ... ok
+test periodic_solve_is_planted_at_a_rate ... ok
+test real_tangent_at_a_complex_rate_panics - should panic ... ok
+test same_bits_control_zero_sign_differs ... ok
+test solve_at_control_fewer_steps_differs ... ok
+test solve_at_is_solve_bitwise ... ok
+test periodic_solve_is_planted_in_every_lane ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/slaved.rs (target/release/deps/slaved-3a1ba2aa67d8baca)
+
+running 10 tests
+test slaved_bvp_converges_to_its_closed_form ... ok
+test slaved_bvp_control_wrong_order_fails ... ok
+test slaved_bytes_match_reference ... ok
+test slaved_jacobian_control_nan_fails ... ok
+test slaved_bytes_control_one_ulp_differs ... ok
+test slaved_jacobian_control_uncoupled_fails ... ok
+test slaved_residual_returns_the_factorization_error ... ok
+test slaved_jacobian_matches_central_differences ... ok
+test slaved_series_is_its_closed_form ... ok
+test slaved_series_controls_fail ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests/spectrum.rs (target/release/deps/spectrum-fc413fb7d27a32e5)
+
+running 1 test
+test spectrum_recovers_planted_coefficients ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/split.rs (target/release/deps/split-90cfd66fa89a622a)
+
+running 7 tests
+test split_bounds ... ok
+test split_control_ulp_and_wrong_piece_break_rows ... ok
+test split_has_the_same_root ... ok
+test split_does_not_depend_on_the_backend ... ok
+test split_is_the_same_on_tasks ... ok
+test split_refuses_a_pin_across_moved_nodes ... ok
+test split_keeps_the_residual_bitwise ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
+
+     Running tests/sub.rs (target/release/deps/sub-34f205fe7ff9153c)
+
+running 4 tests
+test sub_blocks_check_their_input ... ok
+test sub_blocks_control_skip ... ok
+test sub_blocks_evaluate_only_what_they_meet ... ok
+test sub_blocks_are_the_whole_bitwise ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 47.80s
+
+     Running tests/subspace.rs (target/release/deps/subspace-02bbf4210abab77b)
+
+running 1 test
+test factors_and_subspace_do_not_depend_on_threads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/table.rs (target/release/deps/table-352069da64b6201f)
+
+running 31 tests
+test c3_fires ... ok
+test controls_f64 ... ok
+test controls_dd ... ok
+test default_last_fits_small_nb ... ok
+test find_and_headroom ... ok
+test hmax_bounds_the_stored_step ... ok
+test huge_path_ends ... ok
+test pe_last_dd ... ok
+test pe_last_qd ... ok
+test ph_controls_dd ... ok
+test ph_controls_f64 ... ok
+test ph_controls_qd ... ok
+test ph_dd ... ok
+test ph_f64 ... ok
+test ph_qd ... ok
+test piece_end_before_path_end ... ok
+test planted_dd ... ok
+test planted_f64 ... ok
+test controls_qd ... ok
+test planted_od_pc ... ok
+test pole_off_the_path_and_nan ... ok
+test pole_on_the_path_f64 ... ok
+test pole_on_the_path_wide_lanes_recorded ... ok
+test ref_scale_fires ... ok
+test series_index_is_checked - should panic ... ok
+test shift_of_a_polynomial_is_exact ... ok
+test tablejets_names_an_order_beyond_nb - should panic ... ok
+test tablejets_rejects_a_repeated_entry - should panic ... ok
+test tiny_path_is_not_a_stall ... ok
+test width_is_a_point_where_the_test_passes ... ok
+test planted_qd ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.62s
+
+     Running tests/taylor.rs (target/release/deps/taylor-e946c180ccadfb3c)
+
+running 21 tests
+test layout_offsets ... ok
+test plan_points_control_tolerance_differs ... ok
+test plan_points_match_reference ... ok
+test planned_segments_end_at_their_nodes ... ok
+test planner_bound_control_doubled_steps_fails ... ok
+test plan_points_do_not_depend_on_threads ... ok
+test planner_nan_control_finite_plans ... ok
+test planner_one_ulp_control_early_stop_fails ... ok
+test planner_reaches_an_end_one_ulp_away ... ok
+test planner_rejects_infinite_end - should panic ... ok
+test planner_rejects_nan_coefficient - should panic ... ok
+test planner_rejects_zero_tolerance - should panic ... ok
+test planner_reports_an_underflowing_tolerance - should panic ... ok
+test planner_underflow_control_normal_tolerance_plans ... ok
+test planner_bound_holds ... ok
+test rotor_carried_control_wrong_coefficient_fails ... ok
+test rotor_carried_to_double_double ... ok
+test stepping_bytes_match_reference ... ok
+test stepping_bytes_control_one_ulp_differs ... ok
+test taylor_check_estimates_the_paths_error ... ok
+test taylor_check_refuses_a_step_it_cannot_halve ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/taylor_order.rs (target/release/deps/taylor_order-dd4d865294885f6b)
+
+running 6 tests
+test auto_order_control_first_order_fails ... ok
+test auto_order_holds_the_planner_bound ... ok
+test auto_order_is_the_least_cost ... ok
+test order_guess_is_the_cost_model_optimum ... ok
+test refined_orders_control_wrong_range_fails ... ok
+test auto_order_bytes_match_reference ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+
+   Doc-tests multishoot
+
+running 1 test
+test src/shooting.rs - shooting::Shooting<E,B>::plan_segments_auto (line 288) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

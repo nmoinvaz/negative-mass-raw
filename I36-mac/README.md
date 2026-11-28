@@ -191,3 +191,9 @@ untruncated problem decides it. Declared, with the consequences fixed in advance
 evaluations in `counts/`, background tables in `bg/`, the final table in `results/`. Run log below.
 
 ### Run log
+
+- 2026-11-28 18:51 UTC: `ghost_l1.sh A` and `B` first start; C0 failed at D = 4; stopped by PID, logs renamed `*_attempt1` (amendment A1).
+- 2026-11-28 18:55 UTC: restart with K = 48: checks, the l = 0 controls, the real-axis scans, the B0 counts (plain, planted, kf = 41 at D = 4); all jobs exit 0 (the four mutation checks exit 1 as expected).
+- 2026-11-28 about 19:45 UTC: `ghost_l1.sh C` (A2 brackets), `D`, `E` (A3 untruncated l = 1, 2 at D = 4), `F` (kf = 41 at D = 5, 6), `G` (untruncated planted pairs), `loc_D6_l2_xm*` (the flip at the window's edge of D = 6, l = 2).
+- **Incident.** I extended `ghost_l1.sh` (appended branches D, E, F, G and C) while the shells of queues A and B were still running; bash reads a running script incrementally, so those shells executed queue C's jobs as well. Each `cntA2_*` log therefore holds up to three sections (identical windings: l = 1: 2, 0, 0 for aLL = -2.0, -1.2, -0.65; l = 2: 4, 2, 2), the evaluations are shared through `counts/cntA2_*_raw.jsonl`, and the duplicate processes and shells were stopped by PID.
+- Table: `results/ghost_l1_output.txt` (exit 0: every criterion but C1 passes; C1 met at D = 4, not met at D = 5 and 6), mutations in `results/ghost_l1_output_mutations.txt`. Summary and verdicts in `notes/wormhole_next/ghost_l1.md` of the branch.

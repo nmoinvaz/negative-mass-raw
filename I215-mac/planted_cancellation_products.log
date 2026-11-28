@@ -1,0 +1,12 @@
+planted cancellation with products dd: accumulator 2.013e0, plain 9.150e-1, worst |Z|/W 1.68e-32
+planted cancellation with products qd: accumulator 1.269e0, plain 6.764e-1, worst |Z|/W 1.75e-64
+planted cancellation with products od: accumulator 1.328e-15, plain 2.281e-3, worst |Z|/W 6.59e-131
+test planted_cancellation_products_measure ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.02s
+
+$ cargo test --release --test real planted_cancellation_products -- --nocapture   (multidouble 5c97880 + a temporary test, not kept)
+Random multi-part a_j, b_j (j = 0..=15), then a_15 = -(sum_{j<15} a_j b_(15-j)) / b_0 formed in the type, so that the
+exact sum Z is far below W = sum |a_j b_(15-j)| (worst |Z|/W printed). Worst of 100 sums of the error of the plain
+sum of rounded products and of Real::cauchy (the accumulator), both over |Z| + u^n W (u^n = 2^-53 n parts).
+dd and qd: both forms sit at the floor u^n W (the accumulator at 2.0 and 1.3, the plain sum at 0.9 and 0.7 of it).
+od: the accumulator is at 1.3e-15 of the floor, the plain sum at 2.3e-3 of it (a factor 1.7e12 apart).
