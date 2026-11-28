@@ -8,7 +8,7 @@ import time
 import numpy as np
 
 import settled_mass_delta_d56 as dd
-from settled_mass_delta_d56 import (b, d56, mem, tl, th, sm, smg, td, NS, KS, E_ALL, I246, delta_of, member_reading, load_chain, pstar_of, tag_of, set_nd, EPS_DEP, EPS_ALT)  # noqa: F401
+from settled_mass_delta_d56 import (b, d56, mem, tl, th, sm, smg, NS, KS, E_ALL, I246, delta_of, member_reading, load_chain, pstar_of, tag_of, set_nd, EPS_DEP, EPS_ALT)  # noqa: F401
 
 SQ2 = dd.SQ2
 dn = d56.dn
