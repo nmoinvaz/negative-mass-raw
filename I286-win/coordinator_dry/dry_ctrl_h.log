@@ -1,0 +1,14 @@
+settled_mass_b_x40_analysis.py: raw /private/tmp/claude-501/-Users-nathan-Source-negative-mass/df1496ff-7f14-4c3e-a4d9-83f656a7dd64/scratchpad/dry286_1795908498, raw266 /Users/nathan/Source/negative-mass-raw/I266-mac, numpy 2.5.4, mutation ctrl_h, 2026-11-28 15:28:21
+[pass] RUNS: 5 groups: hi - lo 9.10e-15, 9.09e-15, 9.10e-15, 9.09e-15, 5.68e-15; chain status ['limit']; off []
+[FAIL] CTRL: B = 0.1, h = 0.01, laptop minus #266: plateau +9.33e-06 (bar 2e-5), r_th -1.00e-06 (1e-5), gamma_1 -1.08e-06 (1e-6)
+
+#266's relation at each h, refitted on its stored four B, predicting the new members (error = predicted - M; bar 6e-5)
+  h       M_0        a         b         B      gamma_1    r_th       M (plateau)  predicted    error
+  0.01    0.223095  +0.20291  +0.85021  0.15   0.075447  1.015880  0.2471072    0.2471065    -6.87e-07
+  0.01    0.223095  +0.20291  +0.85021  0.155  0.075447  1.015880  0.2471072    0.2471065    -6.87e-07
+  0.005   0.223086  +0.20270  +0.85339  0.15   0.075449  1.015883  0.2471005    0.2471007    +1.93e-07
+  0.005   0.223086  +0.20270  +0.85339  0.155  0.075449  1.015883  0.2471005    0.2471007    +1.93e-07
+[pass] PLANT: planted members on the relation give error 0, and b x 1.1 moves B = 0.15 beyond 6e-5
+[pass] REL: the largest |error| over B = 0.15, 0.155 at h = 0.01, 0.005 is 6.87e-07 (bar 6e-5)
+
+4 checks, 1 failed ['CTRL']; 2 s; mutation ctrl_h

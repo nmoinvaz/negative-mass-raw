@@ -131,3 +131,14 @@ Written after the development runs `dev_*`, `dev2_*`, `dev2A_*`, `dev3B_*`, `dev
 
 Declared silences that are results: `e1_sign` and `l7_alpha` leave every local rule check R_* silent (each rule is an exact identity for any weights; only E1_8 and the cumulative S_* see a wrong E1); `rd_kit` fires only RD4 (the finite parts of the C terms cancel in ΣB, as at order 7); `rd_J7` fires only BETA (the Beta table is a check, not an input of the assembly);
 `mv_*` fire only MVR (the system is inconsistent at weight 3), because X1 uses the route that identifies every master by PSLQ; `W4_*` fire no R_L*, `P{m}_*` no R_Y at their own level.
+
+
+## Result and files (end of the task)
+
+Commit of the scripts: branch `wip/i316-g8-reduction` of nmoinvaz/negative-mass (the note `notes/wormhole_largeD/omega6_reduction.md`, `order8_reduce*.py`, `order8_reduce_output.txt`).
+
+- **Runs of record.** `run_05_nominal` (nominal grid, all parts, 36 of 36 checks pass, exit 0, 254 s); `ctl_*` 34 controls on the control grid, **34 of 34 on target** (`ctl_summary.py ctl --declared declared_targets.json`); `masters_119.json` (the 78 even masters at 145 digits, grid N 80, w 1/4, V 34), `masters_119_ident.json/.txt` (PSLQ at 100 digits);
+  `order8_reduce_output.txt` (assembled by `assemble_output.py`: run_05, the masters, the control table).
+- **Other runs, kept.** `run_01_stageA` (the pilot: 20 of 20), `run_02_masters119`, `run_03_nominal_RD6_precision_leak.*` (RD6 failed: working precision lowered inside the grid block, fixed), `run_04_nominal` (36 of 36 on the code before `show`), `run_05_nominal_NameError_show.*` (`show_chain` was not defined), `dev_*`, `dev2*`, `dev3*` (development controls),
+  `dev_01_masters48`, `dev_02_masters48t` (48-digit master values, with and without N₂ → Ñ₂).
+- **Result.** Ω₆ and f₇ from the reduction equal #282's closed forms coefficient by coefficient and to 130 digits (X1). Derived except four weight-7 masters identified by PSLQ (⟨lt⁴D₃⟩, ⟨lt⁴θC⟩, ⟨lt³θK₂⟩, ⟨lt²CK₂⟩), which supply the π⁴ζ(3), π²ζ(5), ζ(7) parts of Ω₆.
