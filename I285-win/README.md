@@ -123,3 +123,25 @@ bisection at h = 0.01 equals #267's stored p*ₕ (lo and hi; only `secs` differs
 (unchanged); the laptop's noise-free values against #267's; and the offsets p*ₕ(laptop) − p*ₕ(Mac) and the p*ₕ scatter of the eight
 realizations, read as a shift of the effective δ (δ_eff = δ ± offset on the − and + sides). The issue's question is answered as
 declared, with the realization scatter as measured.
+
+## Amendment A2 (coordinator, 2026-11-28, after the bisections; no noisy departure, member or plateau read yet)
+
+**The bisections** (`jobs_pstar.txt`, 18 of 18 rc 0): this laptop's noise-free p*ₕ is above the Mac's by 5.7e-15 at h = 0.01 (one
+bracket step) and 1.14e-13 at h = 0.005 (11 % of δ = 1e-12). The eight U = 64 realizations span 1.02e-13 (h = 0.01) and 9.7e-14
+(h = 0.005). So a run at the Mac's p*ₕ ∓ δ sits at a distance from its own threshold that differs from δ by up to about 10 %.
+
+**The probe's P1, read again.** With the input hashed (P1.x, c4c8b7c), the input itself differs: `default_rng(285).uniform(0.1, 10,
+1e5)` is b5b2e5e468890b0b here and ee9bb27af0ef404f on the Mac, so P1's ufunc hashes do not isolate the math library. The cause
+stated in A1 is widened accordingly: the two machines' compiled arithmetic differs (numpy's own uniform transform already does, by
+contraction, BLAS or libm), and the first static solve is where the runs part. The conclusion of A1 stands: a different machine is a
+different roundoff realization, and the scripts are not at fault.
+
+**Added: each realization at its own threshold.** #267 bisected p*ₕ and evolved p*ₕ ∓ δ on one machine, so its runs are
+self-consistent; the runs of record mix the threshold's scatter into t_dep. `jobs_self.txt` (the 36 groups of `jobs.txt`) runs the
+same chain and member stages with `--pstar=self` (each realization's own bisection, `runs/n<U>_s<S>`) into `runs_self/`
+(`settled_mass_rn_jobs.py` 443e25b; launcher `run_self.ps1`, end marker `self_done`). Mac pilot: noise-free at h = 0.01, E = 12 with
+its own bisection reproduces #267's `chain/series.npz` and `member/locus.npz` bit for bit.
+
+**The analysis, as amended.** As A1, for both sets: the runs of record (at the Mac's p*ₕ) and `runs_self` (at each realization's own
+p*ₕ). The issue's question is answered with the `runs_self` scatter, since #267's runs are of that kind; the runs of record's scatter
+is reported beside it, with the part the threshold explains.
