@@ -83,3 +83,19 @@ Criteria (each can fail):
   of I285-win).
 - The issue's test, by the coordinator from these runs: #266's relation M/r_th − M₀ = 0.2027γ₁ + 0.853γ₁² (M₀ = #266's B = 0 plateau
   at the same h) predicts B = 0.15 and 0.155 within 6e-5 at both h, or the miss is reported.
+
+## Part 1 run history (runner negative-mass-win-i285, 2026-11-28)
+
+- **Pilot** (scratch folder outside this repository, `settled_mass_b_x40_jobs.py` at 2693097): B = 0.1, h = 0.01, three stages rc 0 in
+  138 s (pstar 89 s, chain 14 s, member 35 s). Its three summaries (without `secs` and `maxrss_MB`) and its `series.npz` and `locus.npz` arrays equal the B = 0.1 group of the
+  run of record below bit for bit.
+- **Launch 15:14:30** (`run_p1.ps1`, queue pid 17364, three lanes, `logs\p1_lane<L>.log`, code 2693097, one thread each,
+  below-normal, keep-awake pid 3732). `all 3 lanes ended` 15:25:31 (11.0 min, `p1_done`), `keep-awake end` 15:26:00. 5 groups,
+  15 of 15 stages rc 0, stderr empty on all lanes. Wall time per stage: pstar 104 to 107 s at h = 0.01 and 379 to 383 s at
+  h = 0.005; chain 14 s and 46 to 47 s; member 42 to 43 s and 70 to 71 s.
+- **Check** (`p1_table.py`, output `p1_table.txt`, exit status 0): all five output files of every group present; every bisection ends
+  with hi - lo <= 1e-14 (5.68e-15 for all but B = 0.155, h = 0.01: 5.69e-15) and no stop, 44 or 45 runs; every chain ends with status
+  `limit`; every pair collapses on the - side and expands on the + side. Mutated once each on the pilot's scratch folder (a pretended
+  chain rc of 1, a pretended stop, a pretended chain status `columns exhausted`): each adds a FAIL line.
+- The control and the relation of the Criteria above are the coordinator's to read from these runs; `p1_table.txt` holds the
+  per-group p*ₕ, chain F_end and M_end, and the member's t_dep.
