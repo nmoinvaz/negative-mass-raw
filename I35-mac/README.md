@@ -10,7 +10,8 @@ to. Python 3.14 with sympy 1.14 (`~/Source/negative-mass/.venv`), `PYTHONDONTWRI
 `nice -n 10`. The runner `parity_test_field.sh RAWDIR` writes `NAME_runNN.log`, `.err`, `.rc` here, numbers reruns and
 overwrites nothing. Files named `dev_*` are the development runs that gave the effects of the mutations below.
 
-Status: criteria declared below, before the runs of record (`run_*`, `ctl_*`).
+Status: finished. Criteria declared below, before the runs of record (`run_*`, `ctl_*`). All eight runs of record
+came out as declared. Script of record commit 50e9fa8 for every run; the note and its log are at ba0b615.
 
 ## What is checked
 
@@ -96,7 +97,7 @@ All at N = 2 unless stated, on `parity_test_field.py` as of its first commit; sc
 | `dev_mux.log` | `--mutate=mux` | C1 fails: 2 mu_0^2 f at order 1, mu_0 (2 mu_0 F^2 f + mu_0 Kt_1 + 4 mu_1 f) at order 2; C2, C3, C5 fail, C4 passes |
 | `dev_taunox.log` | `--mutate=taunox` | all five fail; four conditions, background included |
 | `dev_o3.log` (+ `.time`) | N = 3 | C1 to C5 pass, 114 s |
-| `dev_o4.log` (+ `.time`) | N = 4 | see below |
+| `dev_o4.log` (+ `.time`) | N = 4 (run on the script with `mux` added) | C1 to C5 pass, 919 s, so N = 4 is run of record |
 
 Not saved: the first run at N = 1 and the first run at N = 2, which were printed to the terminal. They found two
 faults in the script, both fixed before the logs above: C3's expected order for E1, E2 used the series list length where N + 2 was meant,
@@ -114,4 +115,26 @@ is taken in CLD.
 
 ## Results of record
 
-(filled in after the runs)
+`summary_01.txt`, `summary_02.txt` (runner output: declared failed set against the one that came out), logs
+`NAME_run01.{log,err,rc}`, all stderr empty. Wall times at nice 10 on the loaded Mac.
+
+| run | exit | s | failed | declared | |
+|---|---|---|---|---|---|
+| `run_o2` (N = 2, series printed) | 0 | 20 | none | none | as declared |
+| `run_o3` (N = 3) | 0 | 118 | none | none | as declared |
+| `run_o4` (N = 4) | 0 | 862 | none | none | as declared |
+| `ctl_planted` | 0 | 20 | none | none | as declared |
+| `ctl_dc` | 1 | 20 | C3, C5 | C3, C5 | as declared |
+| `ctl_cubic34` | 1 | 20 | C5 | C5 | as declared |
+| `ctl_mux` | 1 | 18 | C1, C2, C3, C5 | C1, C2, C3, C5 | as declared |
+| `ctl_taunox` | 1 | 16 | C1 to C5 | C1 to C5 | as declared |
+
+Test field: C1 to C5 pass at N = 2, 3, 4. Raw residuals first nonzero at eps^(N+1) for E3, E4 (background and
+perturbation) and eps^(N+2) for E1, E2. First orders: dS_1 = 2 x^2 (L+1) f, dD_1 = x^3 [(L+1)(L+2) f - 2 F^2 f] + x Kt_1,
+dG = dB = 0, as predicted. `run_o2` also printed the RECORD line on `expand_pert.py`'s sign of G.
+
+The `dc` and `cubic34` controls of the issue do not fail C1 (no solvability condition for the full linearization), as
+predicted above. A condition on mu appears with `mux` (2 mu_0^2 f = 0 at order 1) and `taunox`.
+
+Reproduce from the worktree: `notes/wormhole_next/parity_test_field.sh RAWDIR`; the note
+`notes/wormhole_next/parity_test_field.md` lists each command. N = 4 needs about 15 min.
