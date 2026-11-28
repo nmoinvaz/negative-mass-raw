@@ -64,3 +64,22 @@ from #266's supplementary row). Brackets: h = 0.02 (0.159, 0.160), h = 0.01 (0.1
 declared 1e-12, bit for bit #266's stored row (inherited); its gains (a stall) do not depend on that last bracket.
 Stage 2: `jobs2.txt`, h = 0.0025 at B = 0.156, 0.157, 0.158, 0.159, launched by `run_lanes2.ps1` (end marker `lanes2_done`), same
 code and criteria.
+
+## Part 1 (coordinator, 2026-11-28, before any part-1 run here): B = 0.15 and 0.155 through the chain
+
+- `settled_mass_b_x40.py` (wip/i286-stall-end 2693097) runs #266's `settled_mass_b.py` pstar, job and member unchanged but for
+  X = 40 (threshold.CRIT, family G, D = 4) and dxp = 18 (settled_mass.CRIT); B = 0.155 takes B = 0.15's bracket. At B = 0.15 #266
+  found X = 28 stopping the bisection at 9e-14 to 2e-13 and dxp = 12 ending the chain at e^{−f} ≈ 9e5. `settled_mass_b_x40_jobs.py`
+  runs pstar, job, member per group "B H" into `runs/G_B<B>/h<H>/`. Launcher `run_p1.ps1`, end marker `p1_done`.
+- Mac pilots: B = 0.15, h = 0.01: hi − lo 5.7e-15 with no stop (54 s), the chain reaches the limit (F_end 1.572e6, M_end 0.26533;
+  8 s), the member 23 s; the lane runner reproduces the direct run bit for bit. B = 0.1, h = 0.01 with X = 40 and dxp = 18
+  reproduces #266's stored p*ₕ, chain and member bit for bit.
+- `jobs_p1.txt`: B = 0.1 at h = 0.01 (control), B = 0.15 and 0.155 at h = 0.01 and 0.005.
+
+Criteria (each can fail):
+- Every bisection ends with hi − lo ≤ 1e-14 and no stop; every chain ends with status `limit`.
+- Control on this laptop: B = 0.1, h = 0.01 against #266's stored run (Mac): the plateau (mean of M_AH over the last 1.0 of x⁺)
+  within 2e-5, r_th and γ₁ at departure (#266's `member_at`, ε = 1e-3) within 1e-5 and 1e-6 (the machines differ at roundoff, A1
+  of I285-win).
+- The issue's test, by the coordinator from these runs: #266's relation M/r_th − M₀ = 0.2027γ₁ + 0.853γ₁² (M₀ = #266's B = 0 plateau
+  at the same h) predicts B = 0.15 and 0.155 within 6e-5 at both h, or the miss is reported.
