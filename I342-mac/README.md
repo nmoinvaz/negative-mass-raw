@@ -225,3 +225,17 @@ Every other mutation newly fires its declared set on the development part; three
 `scripts/run_jobs6.sh ROOT JOBS LANE 2` runs them on two lanes (`runs/`, `runs_rep/`); `scripts/make_jobs_rn6.py` and the same runner give the second roundoff realization (`runs_rn/runs`, bracket 0.98 and 1.02 p*_h).
 Then `settled_mass_route6.py analyze --part=record --raw=<this folder> --rn=<this folder>/runs_rn` (refuses unless `frozen_342.json` is committed and pushed) and `scripts/run_muts6.sh record <this folder> <this folder>/mut 0|1 2 <baseline log>`.
 No bar, rule or declared effect is changed after the first run of the new route.
+
+## Stage 3: results (runs of record 2026-11-28, 14:46 to 15:20; analysis `analyze_record.1.log`, exit 1, FITQ the only failing check; code negative-mass `fc25296`, driver `11e47c8`)
+
+**The answer.** V3 predicts Z1 to Z3 (Gaussian normal pulse, x_c = 4.0, w = 1.0, B = 0.06225, 0.1196, 0.1463; leverage 0.110, 0.530, 0.760 in V3's design at h = 0.005) to +8.66e-06, +1.456e-05, +9.61e-06 (bar 6e-5). ALL (24): −2.62e-06,
+−1.776e-05, −1.511e-05; ALL (23): −3.14e-07, −1.458e-05, −1.778e-05; the fifteen's P4: +2.64e-05, +5.22e-05, +4.50e-05. The prior of stage 2 (V3 inside the bar at all three, ALL triples inside, the largest at Z3) held for V3 and the ALL triples;
+the largest residual of V3 is at Z2, not Z3.
+
+**Jobs** (all exit 0): the six members at h = 0.005 and 0.01 (`jobs_rec.txt`, 54 to 165 s each on two lanes, `rec_lane*.log`), #305's X2 at h = 0.005 from its stored bracket (`jobs_rep.txt`, 154 s, bit for bit equal), the second realization (`jobs_rn.txt`, bracket 0.98 and 1.02 p*_h,
+130 to 169 s). Brackets by the first sign change of the fate (`brackets.1.log`). The analysis of record `analyze_record.1.log` (43 s) and the 56 mutations `mut/` (`mut_lane*.log`, `mut_effects_record.txt`: 55 MATCH, `rdot_nolapse` DIFFERENT: declared PA24, PN23 as well, not fired at the record).
+`post_hoc_1.log` (design description), `graph_1.log`, `graph_2.log` (the figure, `settled_mass_route6.svg`).
+
+**Discrepancies and defects** (none changed a declared criterion): FITQ fails at the record because its set includes the X2 reproduction run (rms 1.5e-4); the new members' rms are 3.2e-5, 6.5e-5, 6.7e-5. `rdot_nolapse`'s declared set (from the stand-in Y, whose ALL residuals sit near the bar)
+differs at the record. The first development pass of the mutations (`dev/mut_a`) preceded the planted checks and ORDER6 and was rerun in full (`dev/mut_b`), `pfit_break` added after it (`dev/mut_c`). The first attempt to append stage 2 failed (system Python has no numpy; nothing written);
+it was rerun with the project's Python (commit 2eb5e92e). A merge in this repository conflicted in the generated `INDEX.md` and was resolved by regenerating it with `make_index.py`.
