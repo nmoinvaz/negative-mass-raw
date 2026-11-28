@@ -22,3 +22,13 @@ Reported, not gated (no pass criterion; they inform the review text):
   with rho_c = 19.5 and with zero2's own ratio.
 - R-c. mu_5 against the finite-D fits of `notes/wormhole_next/ghost_mu_table.log` (CLD's finite-D determinant; shares no
   code with the inner solver), whose own range is quoted, not refitted.
+
+## Amendment A1 (after the first A2 rerun; no bar changed)
+
+The first A2 rerun (`rerun_A2_result_M3.*`, `rerun_result.jsonl`) omitted `--npts 7`, which the runs of record used (the README's
+"mu grid: 7 points"; the runner's command was `result --M 3 --bg .../bg_M3_run01.json --r1s 0.18,0.2,0.22 --rtols 1e-12,1e-13
+--npts 7`). With the default 11 points Brent starts from other brackets, and its zeros differ from the records by up to 8.1e-9
+(zero1) and 1.9e-7 (zero2); that A2 check fails and is kept (`ind34_cmp.log`). Two runs of one point with 11 points are equal bit
+for bit (`det_r02_t12_run1`, `_run2`), so the code is deterministic on this machine. A2 is rerun with `--npts 7` as
+`rerun_A2b_result_M3` into `rerun_b_result.jsonl`, same bar (1e-12). Finding for the review either way: the zeros depend on the
+sampling grid at the root finder's tolerance, up to 8e-9 for zero1, three times S_3 = 2.6e-9.
