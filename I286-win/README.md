@@ -99,3 +99,10 @@ Criteria (each can fail):
   chain rc of 1, a pretended stop, a pretended chain status `columns exhausted`): each adds a FAIL line.
 - The control and the relation of the Criteria above are the coordinator's to read from these runs; `p1_table.txt` holds the
   per-group p*ₕ, chain F_end and M_end, and the member's t_dep.
+
+## Part 1's analysis (coordinator, 2026-11-29, written and dry-run before the part-1 results were read)
+
+`settled_mass_b_x40_analysis.py` (a841c4a): checks RUNS, CTRL, PLANT and REL as declared above (the relation refitted at each h through
+#267's `fit_relation` on #266's four stored B, M₀ its B = 0 plateau at that h; error = predicted − M). Dry folder: #266's B = 0.125
+standing in for B = 0.15 and 0.155 and its B = 0.1 for the control (`coordinator_dry/`): all pass; ctrl_h fails CTRL, b11 fails REL,
+runs_tol fails RUNS, each alone.
