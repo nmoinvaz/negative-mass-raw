@@ -44,6 +44,16 @@ with a larger dxp) is not in this folder.
   `I266-mac/runs/stallscan_h<H>.json` (h = 0.005, B = 0.160; h = 0.01, B = 0.160 and 0.165; h = 0.02, B = 0.155 and 0.160). The
   sixth, h = 0.005, B = 0.155, is compared with `I266-mac/runs/stallscan_extra/stallscan_h0.005.json`: the four T and both gains are
   equal, p*ₕ differs by 5.8e-13, one bisection step (0.038255375770095267 here, 0.03825537577067734 there).
+- **Stage 2, launch 14:48:56** (`run_lanes2.ps1 -NLanes 4`, queue pid 12412, four lanes with one group each, `logs\lane2_<L>.log`,
+  code 4a31934, one thread each, below-normal, keep-awake pid 18864). `all 4 lanes ended` 15:03:22 (14.4 min, `lanes2_done`),
+  `keep-awake end` 15:03:26. 4 of 4 rc 0 (B = 0.156: 867 s, 0.157: 504 s, 0.158: 559 s, 0.159: 536 s), stderr empty.
+- **Stage 2 check** (`gains_table.py --jobs=jobs2.txt --lanes=lane2_`, output `gains_table2.txt`, exit status 0): 4 of 4 files
+  present, last rc 0, hi - lo = 5.8e-13 and no stop; the same two mutations each add a FAIL line. The two options were added to
+  `gains_table.py` after stage 1; its default output is unchanged (`gains_table.txt` regenerates identical). Classes at h = 0.0025:
+  B = 0.156 stall (gain_m 4.4954, gain_p 5.6462), 0.157 prompt (0.0000, 0.2546), 0.158 prompt (0.0124, 0.2157), 0.159 prompt
+  (0.0000, 0.0283).
+- **h = 0.0025 over both stages:** stall at B = 0.150, 0.155, 0.156; prompt at 0.157, 0.158, 0.159, 0.160, 0.165, 0.170. By the
+  declared rule the end of the stall is bracketed to 1e-3 in (0.156, 0.157), with no mixed point and no stall above a prompt.
 
 ## Stage 2 (coordinator, 2026-11-28, after stage 1's table)
 
