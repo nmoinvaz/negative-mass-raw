@@ -33,7 +33,7 @@ Since p - m = (x/c)(T q + y) is algebraic, (q, y) is a first-order system of dim
 regular singular points at x = 0 (exponents l and -(l + n - 1)) and x = 1.
 
 - **Determinant.** det [Y_c | Y_h] at x_m = 0.5: Y_c the M solutions regular at the centre (q ~ x^l), Y_h the M regular at
-  x = 1 (analytic in u = 1 - x). Both start from Frobenius series (30 terms) at s0 = 0.01 from the end, built from the
+  x = 1 (analytic in u = 1 - x). Both start from Frobenius series (K = 48 terms, amendment A1) at s0 = 0.01 from the end, built from the
   numerical Laurent coefficients of x A(x) on a circle of half the background series' radius, and are integrated to x_m by
   scipy DOP853 (rtol 1e-13) on tables of a and c. The columns are scaled by their norms for the LU, and the scales put back.
   The (q, y) system has the same horizon poles as CLD's (checked, section 8), at -(omega D + diag kappa_kk), and a zero at
@@ -148,6 +148,18 @@ U0, full and the line Im lambda = omega; any zero with Re lambda > aL; l >= 3; D
   reported, not interpreted; the double-double port should settle it.
 - B0 counts at D = 4, aLL = -2.0 (l = 1: 2, l = 2: 4; planted pair -1.0 + 0.5 i adds 2 each) were the pilot of the count
   machinery; they are not the declared counts.
+
+## 8a. Amendment A1 (2026-11-28, before any record was kept)
+
+The first start of `ghost_l1.sh A` failed C0 at D = 4: the boost check evaluated the centre series at x = 0.02, 0.05, 0.1,
+beyond that state's radius of convergence (0.060), and the centre Frobenius start with K = 30 terms differs from K = 36 by
+4e-5, 3e-6, 2e-7 for l = 0, 1, 2 (D = 5 and 6 passed every check). The slow convergence at D = 4 is real (K = 20: 9e-2,
+30: 3e-6, 36: 2e-9, 42: 5e-13 against 48), independent of the circle radius and of Nc. An error of that kind lies mostly
+along the irregular centre solution, which the integration damps, and the control at D = 4 agreed with section 1.3 at K = 30;
+but the check is a check. Changes: **K = 48 in every run**; the boost check's points are 0.15, 0.3, 0.5 of the series radius;
+the limits are unchanged (K against K + 6 below 1e-12; boost 1e-8). The aborted attempt's logs are kept as `*_attempt1.log`
+(the two ctl jobs it had started were stopped by PID). After the change: boost 4.6e-9 (D = 4), 3.5e-10, 4.1e-10; every check
+passes at D = 4, 5, 6; `signT` still fails the boost check (42 against 1e-8).
 
 ## 9. Runs of record
 
