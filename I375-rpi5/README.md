@@ -148,3 +148,18 @@ run_01: `launch_record.sh 1 --only=n_printed,planted_series,planted_ode`. run_02
 (all checks on all 8 members, then the 14 controls). Rerun from `~/Source/negative-mass-i375`:
 `~/Source/negative-mass-venv314/bin/python notes/warp/conical_series_radius.py --no-controls` (5 min with a series cache,
 longer without), `--only=a,b`, `--members=even,1/2`, `--control=NAME`, no flag (checks and controls).
+
+## 7. Runs of record
+
+| run | what | exit | wall | script | files |
+|---|---|---|---|---|---|
+| run_01 | `--only=n_printed,planted_series,planted_ode --no-controls` | 0 | 1 m 52 s | 3539309, sha256 bf6c9b9d… | logs/run_1.{log,err,rc,sha,time} |
+| run_02 | all 8 checks on all 8 members (601 s), then the 14 controls, `--dump` | 0 | 42 m 28 s | 3539309 | logs/run_2.{log,err,rc,sha,time}, logs/series_02/series.json |
+
+run_02: 8 of 8 checks pass; 14 of 14 controls fire on target (declared set = measured set). Its radius table equals the development table
+(`dev/dev_07_full_no_controls.log`) digit for digit. The note and output of record are `notes/warp/conical_series_radius.md` and
+`conical_series_radius_output.txt` on branch `wip/i375-series-radius` (b7ff11a; the output is a copy of `logs/run_2.log`).
+
+The graph: `python3 graph_ratios.py logs/series_02/series.json logs/run_2.log conical_series_radius.svg` (stdout in `logs/graph_run2.txt`), the
+house style of the `/arriba:graph-data` skill with its `data_graphs.py` vendored unchanged. I could not render the SVG on this machine
+(headless Firefox timed out); it was checked structurally (well-formed XML, no overlapping text boxes by the primitives' own text width).
