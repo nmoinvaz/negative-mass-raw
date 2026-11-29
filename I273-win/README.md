@@ -73,3 +73,27 @@ The same three B at hk = 2 (h = 0.00177), so the fit has two h for each new B, a
 `queue_lane<L>_<set>.log` and writes `lane<L>_<set>_done`. Under A1, `queue.log` was locked against writes from 21:28:30 with six
 concurrent appenders, and its rc lines were lost (the Run history says so). The criteria are unchanged; RUNS covers these jobs too.
 The prediction band is read at hk = 1 and hk = 2 separately, both reported.
+
+## A2 run history
+
+Code: `throat_drift.py` (#255) unchanged, on main 8d848fa (the same detached worktree); `run_lane.ps1 -Lane L -Set A2` of raw c3ec2425
+(each lane has its own `queue_lane<L>_A2.log`); Python 3.14.10, numba 0.68.1, numpy 2.5.4. `memsample.ps1` now takes `-Set` (my edit: for A2
+it writes `memlog_A2.csv` and stops when `lane<L>_A2_done` all exist; for A1 it behaves as before, the A1 record's sampler being the older version).
+
+- **Launch** 2026-11-28 21:48:14 through WMI with `conhost.exe --headless` (`run_lane.ps1 -Lane 0, 1, 2 -Set A2`, conhost pids 23928, 11976,
+  18848, their powershells 22296, 7184, 21492; one keep-awake per lane, started 21:48:20 and 21:48:21; `memsample.ps1 -Set A2`), alone on
+  the laptop at below-normal priority; 23.0 GiB free.
+- **Ends**: lane 0 finished 22:22:08, lane 1 at 22:23:16, lane 2 at 22:23:45 (the `lane<L>_A2_done` files, each `done`); the keep-awakes ended
+  22:22:22, 22:23:22 and 22:23:51. 35 min 31 s from launch to the last lane. All `queue_lane<L>_A2.log` lines are present (a start and an `rc=0`
+  line, two per lane); the `.err` files of the three jobs are empty. 22.7 GiB free afterwards.
+
+  | job | lane | rc | wall | bisection runs | hi − lo | stopped | pair: side −1 / side +1 (fate40, T40) | stall npz (MB) | peak working set |
+  |---|---|---|---|---|---|---|---|---|---|
+  | B = 0.01, hk 2 (h = 0.00177) | 0 | 0 | 2033.0 s (33.9 min) | 33 | 5.39e-13 | None | −1, 16.3262 / +1, 21.0637 | 22.9, 27.4 | 0.22 GiB |
+  | B = 0.014, hk 2 | 1 | 0 | 2101.4 s (35.0 min) | 34 | 5.28e-13 | None | −1, 16.1162 / +1, 20.7537 | 22.8, 27.3 | 0.22 GiB |
+  | B = 0.03, hk 2 | 2 | 0 | 2129.8 s (35.5 min) | 36 | 6.06e-13 | None | −1, 17.0137 / +1, 20.0187 | 23.7, 27.1 | 0.21 GiB |
+
+  Wall is each log's last line (the job's total seconds); the bisections took 1720, 1789 and 1820 s, the pair sides 134 and 176 s, 132 and
+  178 s, 142 and 166 s. The peak is the largest `PeakWorkingSet64` of the job's python process over the samples every 10 s (it may miss growth in
+  the last 10 s); the sum of the run's working sets reached 0.65 GiB and free memory stayed at or above 21.98 GiB (209 samples, 21:48:21 to
+  22:23:38). The largest `stall/*.npz` is 27.4 MB (under 90 MB); `runs/` is 230 MB with the A1 jobs.
