@@ -60,3 +60,28 @@ free memory and the run's python processes' working sets into `memlog.csv`; it o
   `settled_mass_s_long.py analyze --raw=<this folder> --raw41=<I41-rpi5> --mutate=pl_shift`. It exits 1 with the same four PL entries. The
   shift moves the differences by +2e-5 to −3.84e-05, −3.82e-05, −3.69e-05, −3.69e-05, still outside 1e-5. Because the unmutated `analyze` already
   exits 1 here, the mutation's exit status does not by itself show that PL can fail; it fires on this data without a clean-run contrast.
+
+## Amendment A1 (coordinator, 2026-11-29, after the K = 28 run of record and before any K = 34 run)
+
+The K = 28 record (above, 718ee15e) failed PL and LIM as declared, both for reasons of the check's design, not the physics:
+- **LIM:** K = 28 reaches its e^{−f} limit at x⁺ − x⁺_f = 12.74 to 12.75. My bar (≥ 15) assumed the limit lay past 15, wrongly.
+- **PL:** it compared the mean over [5, 12.75] with #41's over [5, 9.45]. M still falls between v = 5 and 8, so the longer window's mean
+  is lower by 5.7e-5 to 5.8e-5. On #41's own window the two agree to 4e-8 (h = 0.005) and 5e-8 (h = 0.0025). That reading is post hoc.
+- PL and LIM were one flag, so the record's mutation could not show PL failing alone (the runner's note). A1 gives every check its
+  own line.
+
+A1 (`settled_mass_s_long.py` 136aa4e, `analyze_a1`): K = 34 (e^{−f} to 2.6e10). The Mac pilot at h = 0.02 reached x⁺ − x⁺_f = 15.24, status
+`limit`, 176 MB, and the K = 34 series equals the Mac's K = 28 series bit for bit on K = 28's columns. The planted case at K = 34,
+h = 0.02, reached the limit with e_M 1.44e-4. Runs into `runs_K34\h<h>` and `planted_K34.json` (`run_a1.ps1`). Checks:
+- LIM34: each K = 34 chain at its limit with x⁺ − x⁺_f ≥ 15.
+- PREF: the K = 34 series equals this folder's K = 28 series (same machine) on K = 28's columns to 1e-12.
+- PLc: the mean over [5, 9.45] within 1e-5 of #41's. Post hoc for K = 28; declared here for K = 34.
+- FLAT: max |M(v) − M(8)| over v ∈ [8, 15] ≤ 1e-5 at h = 0.005 and 0.0025, printed at all four h. The window's start and the two h
+  were chosen after the K = 28 readings: M settles by v ≈ 8, and at h = 0.02 the horizon reading scatters by ±5e-5. The new test is
+  the part from v = 12.75 to 15.
+- PT34: the planted Schwarzschild at K = 34 reaches the limit, with e_M ≤ 1e-4 at h = 0.0025.
+- Mutation `pl_shift` (M + 2e-5 for v > 10): FLAT fails, and LIM34, PREF and PLc do not.
+
+Side note: the Mac's and the laptop's K = 28 series at h = 0.02 differ by up to 9.1e-5, from v = 0 on (8.8e-8 at v = 1). The
+cross-machine roundoff of the chain at the coarse h is not small. The note will report it, and h = 0.0025's cross-machine
+difference will be read in review.
