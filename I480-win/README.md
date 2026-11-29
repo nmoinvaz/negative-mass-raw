@@ -79,3 +79,58 @@ Cause: `run_lane.ps1` passes `--i284=<raw>\I284-mac\runs` to every step. `settle
 does not read `--i284` (only `depart` and `repc2` do). The kit and the code are unchanged. The attempt left only its two logs
 (`logs\depart_h<h>\depart_t32.log` and `.err`) and an empty `runs\h<h>\t32`. A rerun numbers its logs (`depart_t32.2.log`), never overwrites.
 Nothing of mine runs; waiting for the coordinator.
+
+### Phase depart, attempt 2: 2026-11-29 09:32:23 to 09:44:00 (11 min 37 s), every step rc 0
+
+Rerun after the kit's fix (raw e1c46bb3: depart gets `--i284=<raw>\I284-mac`; restart's outputs kept, not rerun). Attempt 1's two `depart_lane<L>_done`
+files were moved aside as `depart_lane<L>_done.failed1`; its logs stay and the rerun's are numbered (`depart_t32.2.log`). Lane 0 powershell pid 23396,
+lane 1 pid 16592; keep-awake pids 20524 and 5928; memsample pid 26600. Free memory 16.43 to 20.97 GiB over 70 samples (both attempts); our python
+processes summed at most 0.31 GiB. In the table the first `depart_t32` row of each h (rc 1, 09:27) is attempt 1.
+
+| h | step | start | end | rc | wall | peak GiB |
+|---|---|---|---|---|---|---|
+| 0.01 | depart_t32 | 09:27:47 | 09:27:49 | 1 | 0:00:02 | 0.05 |
+| 0.01 | depart_t32 | 09:32:24 | 09:32:36 | 0 | 0:00:12 | 0.14 |
+| 0.01 | depart_t36 | 09:32:36 | 09:32:50 | 0 | 0:00:14 | 0.14 |
+| 0.01 | depart_t40 | 09:32:50 | 09:33:08 | 0 | 0:00:18 | 0.15 |
+| 0.01 | depart_t44 | 09:33:08 | 09:33:31 | 0 | 0:00:23 | 0.15 |
+| 0.01 | depart_t48 | 09:33:31 | 09:33:59 | 0 | 0:00:28 | 0.15 |
+| 0.01 | depart_t52 | 09:33:59 | 09:35:31 | 0 | 0:01:32 | 0.15 |
+| 0.01 | depart_t56 | 09:35:31 | 09:36:51 | 0 | 0:01:20 | 0.15 |
+| 0.005 | depart_t32 | 09:27:48 | 09:27:49 | 1 | 0:00:01 | 0.04 |
+| 0.005 | depart_t32 | 09:32:24 | 09:32:45 | 0 | 0:00:21 | 0.15 |
+| 0.005 | depart_t36 | 09:32:45 | 09:33:16 | 0 | 0:00:31 | 0.15 |
+| 0.005 | depart_t40 | 09:33:16 | 09:33:58 | 0 | 0:00:42 | 0.15 |
+| 0.005 | depart_t44 | 09:33:58 | 09:34:57 | 0 | 0:00:59 | 0.16 |
+| 0.005 | depart_t48 | 09:34:57 | 09:37:18 | 0 | 0:02:21 | 0.16 |
+| 0.005 | depart_t52 | 09:37:18 | 09:40:44 | 0 | 0:03:26 | 0.16 |
+| 0.005 | depart_t56 | 09:40:44 | 09:44:00 | 0 | 0:03:16 | 0.17 |
+
+Departure state read at each target (`runs\h<h>\t<k>\dep.json`; no plateau exists yet). t_dep − target, r_th, γ₁, ṙ_th and δ″ as written by `depart`.
+
+| target | h | t_dep read | t_dep − target | r_th | γ₁ | ṙ_th | δ″ |
+|---|---|---|---|---|---|---|---|
+| 32 | 0.01 | 31.9991 | -0.0009 | 1.0224589 | 0.046991 | 1.476398e-03 | 2.5362e-18 |
+| 32 | 0.005 | 31.9995 | -0.0005 | 1.0224648 | 0.046993 | 1.476652e-03 | 3.6148e-19 |
+| 36 | 0.01 | 35.9987 | -0.0013 | 1.0283298 | 0.046708 | 1.517738e-03 | 2.8016e-20 |
+| 36 | 0.005 | 35.9993 | -0.0007 | 1.0283371 | 0.046709 | 1.517986e-03 | 3.9925e-21 |
+| 40 | 0.01 | 39.9983 | -0.0017 | 1.0343241 | 0.046428 | 1.540452e-03 | 3.1742e-22 |
+| 40 | 0.005 | 39.9991 | -0.0009 | 1.0343326 | 0.046429 | 1.540676e-03 | 4.5231e-23 |
+| 44 | 0.01 | 43.9980 | -0.0020 | 1.0403834 | 0.046150 | 1.551590e-03 | 3.6901e-24 |
+| 44 | 0.005 | 43.9998 | -0.0002 | 1.0403949 | 0.046151 | 1.552556e-03 | 5.2523e-25 |
+| 48 | 0.01 | 47.9941 | -0.0059 | 1.0464708 | 0.045878 | 1.561998e-03 | 4.4041e-26 |
+| 48 | 0.005 | 48.0133 | +0.0133 | 1.0464570 | 0.045879 | 1.501767e-03 | 6.1709e-27 |
+| 52 | 0.01 | 51.3560 | -0.6440 | 1.0531205 | 0.045597 | 3.290523e-03 | 2.7267e-27 |
+| 52 | 0.005 | 52.1681 | +0.1681 | 1.0559600 | 0.045489 | 5.062923e-03 | 2.4861e-29 |
+| 56 | 0.01 | 52.8060 | -3.1940 | nan | nan | 2.724719e-03 | 4.3770e-36 |
+| 56 | 0.005 | nan | +nan | nan | nan | nan | 1.0518e-38 |
+
+Largest |t_dep − target| over the seven targets: 3.194 at h = 0.01 and 0.1681 at h = 0.005 (t = 56 is NaN there, so not counted; RUNS bar 0.05); over
+t = 32 to 48 only: 0.0059 and 0.0133.
+Targets 32, 36, 40, 44 and 48 are read within 0.05 at both h; 52 and 56 are not. What the logs show for the last three targets:
+
+- t = 48: ṙ_th is 1.5620e-3 at h = 0.01 and 1.5018e-3 at h = 0.005 (t = 44: 1.5516e-3 and 1.5526e-3). h = 0.005 took 4 iterations (140 s), h = 0.01 took 2.
+- t = 52: six δ″ iterations at both h without settling on the target; t_dep read 51.356 (h = 0.01) and 52.168 (h = 0.005), ṙ_th 3.29e-3 and 5.06e-3;
+  intermediate iterations print `r_th = nan, gamma_1 = nan` (h = 0.01: iterations 3 and 4; h = 0.005: iterations 1 and 2).
+- t = 56: no read. h = 0.01 has t_dep 52.806 with r_th and γ₁ NaN; h = 0.005 has t_dep, r_th, γ₁ and ṙ_th NaN (`dep.json` holds `NaN`); δ″ falls to
+  4.4e-36 and 1.1e-38. Both steps still exit rc 0.
