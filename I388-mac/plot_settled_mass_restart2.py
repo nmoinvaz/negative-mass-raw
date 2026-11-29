@@ -110,20 +110,19 @@ for h in hs:
 y3 = y2 + PH + 100
 if len(hs) == 2:
     hdlo, hdhi = -4e-5, 4e-5
-    xm4, ym4 = panel(y3, "The h-difference", f"r_th(h = {hs[0]:g}) - r_th(h = {hs[1]:g}) at the same t, each restart (grid arm)", (hdlo, hdhi), "r_th difference between the h", lambda v: f"{v:+.0e}")
+    xm4, ym4 = panel(y3, "The h-difference", f"r_th(h = {hs[0]:g}) - r_th(h = {hs[1]:g}) at the same t (grid arm); dashed: the first restart (its pair ends at t = 41), solid: the second restart", (hdlo, hdhi), "r_th difference between the h", lambda v: f"{v:+.0e}")
     for rk, dash, w in ((1, "5 4", 1.3), (2, None, 1.6)):
         ta, ra_, _, _, _ = S[(rk, hs[0])]
         tb, rb_, _, _, _ = S[(rk, hs[1])]
         lo_t = max(ta[0], tb[0])
         m = (ta >= lo_t) & (ta <= tb[-1])
         pline(xm4, ym4, ta[m], ra_[m] - np.interp(ta[m], tb, rb_), dg.SERIES[2], dash=dash, width=w, lo=hdlo, hi=hdhi)
-    dg.legend(svg, X0 + PW, y3 - 6, [("first restart", dg.SERIES[2]), ("second restart", dg.SERIES[2])])
     y3 += PH + 100
 try:
     commit = subprocess.check_output(["git", "-C", os.path.expanduser("~/Source/negative-mass-i388"), "log", "-1", "--format=%h", "--", "notes/wormhole_evolution/settled_mass_restart2.py"], text=True).strip()
 except (subprocess.SubprocessError, OSError):
     commit = "?"
 height = dg.footnote(svg, [f"settled_mass_restart2.py at negative-mass {commit}", "settled_mass_restart.py (#284)"], dg.host_specs(),
-                     [f"r_th and speed read at |odd| <= {OM:g}", "grid arm (r = mean + A Q); the resolve arm is in the output"], y3, repo_url="https://github.com/nmoinvaz/negative-mass")
+                     [f"r_th read at |odd| <= {OM:g}, speed at |odd| <= {OS:g}", "grid arm (r = mean + A Q); the resolve arm is in the output", "the Mac was under load from other jobs during the runs (timings are not comparable)"], y3, repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)

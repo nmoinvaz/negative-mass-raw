@@ -113,3 +113,37 @@ speed at t = 36, 40; gamma_1 second minus first on the common profile slices; r_
 - Changes made in development, all before this README: TUNE1's bracket condition removed (above); T3b applied to the grid arm only (the resolve arm's difference is not only the removed mode); END counts the reach
   of the rays (the grid pair is readable to it); PLANT2-SHIFT's bar tightened from 1e-2 to 1e-5 (development value 4e-7 at most); `Unmut` (above); `TUNE1` tests the declared tolerance, not the file's; the analysis
   survives a reading with no slices (a mutated run). `run_h.sh` logged `exit 0` for every command in the first development runs (`$?` read after a command substitution): fixed.
+
+## Results (runs of record h = 0.01 and 0.005; written after reading them; the criteria above were not changed)
+
+All 26 commands of `run_h.sh` exited 0 (13 per h; 2.8 min at h = 0.01, 9.8 min at 0.005 wall, loaded Mac, nice 10, one numba thread each; the first development runs logged `exit 0` for every command, fixed before
+these). `analyze` (output `settled_mass_restart2_output.txt` in the code repository): 51 checks, 49 pass, 2 fail (`T3:resolve` at h = 0.01 and h = 0.005), exit 1.
+
+| check | h = 0.01 grid | h = 0.01 resolve | h = 0.005 grid | h = 0.005 resolve |
+|---|---|---|---|---|
+| REP2 (bit for bit) | pass 0 | pass 0 | pass 0 | pass 0 |
+| REP2b (grid arm) | pass 1.1e-13, 7.2e-14 | (reported 4.1e-5) | pass 3.7e-14, 8.8e-14 | (reported 1.1e-6) |
+| CORNER (r(node) - r_th) | pass +2.2e-5 (bar 2.5e-5) | pass +2.1e-5 | pass +3.8e-6 (bar 6.3e-6) | pass +5.2e-7 |
+| REP2c (r, t on 1729 .. 4759 common slices) | pass 0, 1.4e-14 | pass 0, 1.4e-14 | pass 0, 1.4e-14 | pass 0, 1.4e-14 |
+| REP2d (fates; collapse cell and time) | pass | pass | pass | pass |
+| TUNE1 (42 fate runs, 8.3e-36, bracket x1) | pass, alpha* = +0.719 | pass, -0.129 | pass, -0.235 | pass, +0.521 |
+| TUNE2 (bar 1.8 .. 2.4) | pass 2.107 | pass 2.090 | pass 2.091 | pass 2.090 |
+| TUNE3 (bar 56; median of the last 10) | pass 69.2 | pass 63.7 | pass 67.9 | pass 63.7 |
+| PLANT2-SHIFT (bar 1e-5) | pass 3.3e-8, 4.9e-8 | pass 5.8e-8, 5.4e-8 | pass 4.5e-9, 1.5e-8 | pass 2.1e-8, 5.8e-8 |
+| PLANT2-MOVE (second = first restart alone) | pass 1.5e-5, 1.0e-4, 7.6e-5, 2.1e-4 | pass 2.4e-5, 1.6e-4, 1.1e-4, 3.1e-4 | pass 3.8e-6, 2.5e-5, 1.9e-5, 5.1e-5 | pass 6.0e-6, 3.9e-5, 2.7e-5, 7.6e-5 |
+| T3 (bar 1e-5; t <= 36) | pass 1.3e-7 | **fail** 1.24e-5 | pass 2.8e-7 | **fail** 1.42e-5 |
+| T3b (grid only; bar 1e-6) | pass 5.0e-8 | (reported) | pass 9.9e-8 | (reported) |
+| END (>= first end + 10) | pass, ends at 59.00 (first 42.64) | pass, 55.83 (38.57) | pass, reach 59.32 (first 40.92) | pass, 55.26 (37.99) |
+| HDIFF2 r_th(40) (bar 1e-4) | pass -7.3e-6 | | | pass (resolve -1.5e-5) |
+| PLANT-SERIES2 | pass | | | |
+
+The tuned member (grid arm): r_th(40, 45, 50, 55) = 1.0343351, 1.0419163, 1.0495305, 1.0571370 at h = 0.005 (1.0343278, 1.0419079, 1.0495210, 1.0571248 at 0.01);
+dr_th/dtau = 1.5439e-3, 1.5564e-3, 1.5580e-3, 1.5542e-3 (1.5437e-3, 1.5561e-3, 1.5578e-3, 1.5521e-3); gamma_1 = 0.046429, 0.046083, 0.045743, 0.045411.
+The second pair is readable (|odd| <= 3e-4) to t = 59.00 at h = 0.01 and to the reach of #284's rays, t = 59.32, at h = 0.005 (|odd| = 1.3e-4 there, 3e-4 extrapolated at 60.09);
+the resolve arm's to 55.83 and 55.26. Tables: `settled_mass_restart2_output.txt`; figure: `settled_mass_restart2.svg` (`plot_settled_mass_restart2.py`, output `settled_mass_restart2_graph_output.txt`).
+
+## Post hoc (after the failures; gates nothing)
+
+`T3:resolve`: |odd_1(36)| of #284's resolve pair is 1.68e-5 (h = 0.01) and 3.22e-5 (0.005), and |r_2 - r_1| / |odd_1| = 0.74 and 0.44 at t = 36 (the grid arm: 1.8e-7 and 1.2e-6, the ratio equal to alpha*), so the resolve arm's
+difference lies inside the first mean's own contamination bound, which exceeds the bar. The speed fit a + c exp(-kappa (tau - tau_0)) over t = 36 .. 56 at |odd| <= 1e-5 and the speed's maximum
+(`(post hoc)` lines of `analyze`) were added to `analyze` after the runs of record were read; they change no check. A planted-mode check through the same Q cannot test Q's normalization (REP2b does).
