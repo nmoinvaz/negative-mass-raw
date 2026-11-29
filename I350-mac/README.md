@@ -228,3 +228,32 @@ the truncation's). Not yet a result at two layouts; the runs of record decide.
 Queues of `ghost_dd.sh` (committed at bd50dd6 before the first start; never edited while a queue runs): A (D = 4, then D = 6), B (D = 5,
 then D = 10), C (wide boxes, candidate, sensitivity), D (U0 and `full` at D = 4). Each queue is one shell, one process at 2 threads, nice 10.
 The D = 10 second layout is CLD's resampling to M 32 (`setup(M=32)`, `logs/state_D10_M32.log`), made before queue B reaches it.
+
+Queue E (`ghost_dd_zeros.sh E`, written 2026-11-28 after the wide counts of queue C at D = 4 and before its first start; the queue's own text is the
+record): the zeros of the D = 4 pair at l = 1 and l = 2, layout 1. Both wide counts (aLL = -2.5, both layouts) are 2 with no sign change of det M on
+the real axis, so the zeros are a conjugate pair: the half box (-2.5, 0.08) x (0, omega/2) holds one. `ghost_dd.py --zeros` (Delves-Lyness power sums,
+panels <= 0.5, 8 Gauss-Legendre nodes, Newton polish, candidate poles multiplied out) runs once plain and once with a planted zero at -0.15 + 0.5 i
+in that box (same evaluation cache, so the planted run costs the new nodes only); the planted run must find the planted zero to 1e-8 and the real one
+to the plain run's value. The box is not narrowed first (section 5, C5, said it would be, by counts: the wide boxes bracket enough, and a half box
+costs one contour); the zero's Re is read from the power sums, not bracketed to 0.1. Layout 2 and kt = 60 by `--polish` from that zero (queue F, same
+file; C5b, C6), then C8 at the zero. Any job over 2 h is stopped and reported; its evaluation cache lets a rerun continue (the log is appended).
+
+Events (2026-11-28/29 UTC): `zer_D4_M64_l1` hit the 2 h limit at 111 evaluations (exit 124; the machine's load average was 44 to 83, 40 s per
+determinant at the start, 64 s at the end); the queue went on to `zer_D4_M64_l1_plant` (same cache), which finished the contour and found both
+zeros (exit 0, 3198 s, 30 new evaluations). The plain run is rerun at the end for its own record (all evaluations cached). At 23:30 UTC I
+stopped queue E by PID in `zer_D4_M64_l2` (1 evaluation done, cache kept, log noted) to run the U0 location first.
+
+Queue G (`ghost_dd_zeros.sh G`, written before its start): the U0 count at D = 4 gives 2 at l = 1 (2 -> 4 with two planted zeros) and 0 at l = 2
+(0 -> 2), against 1 at l = 0 (the constant psi, lambda = i omega). The sector's period is 2 i omega (odd k), so the two zeros of the l = 1 count
+are one zero in Im in (omega/2, omega) and its image conj(lambda) + 2 i omega in Im in (omega, 3 omega/2) (a zero at Im = omega would be its own
+image and count once). `ghost_dd.py --zeros` runs on the whole box U0 = (-0.4451, 0.08) x (omega/2, 3 omega/2) (N = 2; panels <= 0.62, 8 nodes),
+plain and with a planted zero at -0.2 + 1.2 i (shared cache). The layout-2 count of U0 at l = 1 follows (tier 2, not yet declared a criterion
+beyond C4's wording: the same count at two layouts).
+
+### Amendments
+
+- **A1 (2026-11-28 22:22 UTC, after the first record `ctl0_D4_M64`).** That job exits 1, not 0: `--control0` also exits 1 when the (q, y) / (p, m) /
+  det T spread exceeds 1e-9, and at CLD's kt = 36 it is 4.5e-4 (section 8: the truncation of the high harmonics). The criterion C0a is the four
+  bit-for-bit equalities, all four hold (`EQUAL` x 4 in the log); the spread at kt = 36 is reported, not a criterion (C0b is at kt = 60, M 48).
+  `ghost_dd_table.py` reads C0a from the `EQUAL` lines. No bar was changed. The queue's other jobs are unaffected; `ctl0_D4_M64` is not rerun (a
+  rerun would repeat the same exit status).
