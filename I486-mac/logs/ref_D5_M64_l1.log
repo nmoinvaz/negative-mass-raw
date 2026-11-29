@@ -1,0 +1,34 @@
+== ref_D5_M64_l1 2026-11-29 20:49 UTC: /Users/nathan/Source/choptuik-large-d/.venv/bin/python /Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py /Users/nathan/Source/negative-mass-i350-cld/states/m64_D5.0000.npz --threads=2 --ell=1 --refine=loc_D5_M32_l1 --samebar=1e-6 --kt60 --data=/Users/nathan/Source/negative-mass-raw/I486-mac/counts --tag=ref_D5_M64_l1
+-- env: {"cld_pin": "794247c8ade28b93352890476585f421bf0e5584", "crate_commit": "9bcc6b3", "crate_dirty": "", "so": {"ghostdd.cpython-313-darwin.so": "58cafecb9cf0", "modecount_cx.cpython-313-darwin.so": "ed76c38cf645", "hpkernel": "17887e8835b6"}, "state": "m64_D5.0000.npz", "state_sha1": "5a19261e1880", "wind": "59ad0fc7ae31", "common": "a04ac0d73a0a", "python": "3.13.15", "time": "2026-11-29 12:49:11"}
+  series truncation (solution): centre 2.7e-47 (ratio 0.246 at 0.02), horizon 6.1e-29 (ratio 0.527 at 0.3)
+D 5.0 M 64 K 10 |F| 1.3e-30 Delta 3.221701944627 omega 1.950268962 ell 1 kt 36 threads 2 (setup 1 s)
+unpaired off-line zeros of the M 32 record (not refined; --which=unpaired adds them): ['-1.548422916+1.993254752j']
+polish from (-0.6975337300837523+1.5775862273206547j): zero -0.6975336918325 +1.5775863082412i, converged in 2 iterations (last step 2.2e-12), moved 8.95e-08
+polish from (-0.6975337307936625+2.322951495136281j): zero -0.6975336918325 +2.3229516156092i, converged in 2 iterations (last step 4.3e-12), moved 1.27e-07
+box Re -0.7175336918324803 .. -0.6775336918324802, Im 1.5575863082412038 .. 1.5975863082412038 (omega 1.950268962); panels <= 0.5, 8 nodes, tol 0.785; layout 5a19261e1880_M64_l1_kt36; mutate None; planted []; 404 candidate poles multiplied out
+    20 evaluations, 18.4 s each
+  boundary: 4 panels of 8 nodes, max step of arg g 0.367 rad, N = 1; trend taken out: p = 421.352 + (269.018+1.402j) mu + (0.689-22.920j) mu^2
+  zero -0.697533691832 +1.577586308241i: estimate moved by 5.8e-14, converged in 1 (last step 5.8e-14), inside True, nearest candidate pole 0.458
+CHECK P1 find PASS: 1 zeros, N = 1, max step 0.367 rad
+CHECK P2 count PASS: N = 1, expected 1
+CHECK P8 ref PASS: -0.697533691832+1.577586308241j: 0.0e+00 (limit 1e-09)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+36 new evaluations, 626 s; PASS
+box Re -0.7175336918324803 .. -0.6775336918324802, Im 2.302951615609223 .. 2.342951615609223 (omega 1.950268962); panels <= 0.5, 8 nodes, tol 0.785; layout 5a19261e1880_M64_l1_kt36; mutate None; planted []; 404 candidate poles multiplied out
+    20 evaluations, 18.8 s each
+  boundary: 4 panels of 8 nodes, max step of arg g 0.367 rad, N = 1; trend taken out: p = 423.239 + (268.879-5.412j) mu + (0.696-18.247j) mu^2
+  zero -0.697533691832 +2.322951615609i: estimate moved by 4.0e-14, converged in 1 (last step 4.0e-14), inside True, nearest candidate pole 0.458
+CHECK P1 find PASS: 1 zeros, N = 1, max step 0.367 rad
+CHECK P2 count PASS: N = 1, expected 1
+CHECK P8 ref PASS: -0.697533691832+2.322951615609j: 0.0e+00 (limit 1e-09)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+36 new evaluations, 683 s; PASS
+polish from (-0.6975336918324803+1.5775863082412038j): zero -0.6975336918325 +1.5775863082412i, converged in 1 iterations (last step 1.1e-16), moved 0.00e+00
+CHECK H1 polish z0 PASS: converged; from the M 32 zero -0.697533730084+1.577586227321j: moved 8.95e-08 (limit 1e-06); -0.6975336918325+1.5775863082412j
+CHECK H1 polish z1 PASS: converged; from the M 32 zero -0.697533730794+2.322951495136j: moved 1.27e-07 (limit 1e-06); -0.6975336918325+2.3229516156092j
+CHECK H2 box z0 PASS: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+CHECK H2 box z1 PASS: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+CHECK H3 image PASS: offsets 0.0e+00 (limit 1e-09)
+CHECK H4 kt60 PASS: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+exit 0  (1692 s)
+== ref_D5_M64_l1 exit 0 2026-11-29 21:17 UTC
