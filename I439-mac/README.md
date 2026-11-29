@@ -55,3 +55,8 @@ Each is run in development before its declared set of firing checks is written (
 | item_dup | that monomial listed twice in layer A |
 
 Rule of this task: a failed check is reported, not repaired; no bar is changed after seeing data.
+
+## A0. Amendment after the first development run (`dev_01_base`, before any contribution was read)
+
+`dev_01_base` passed PL1 and stopped in the table survey (T0) on an assertion of the script: the coefficient of ζ(5,3) of the master `C*D3*K2` is −11π/40, not rational. The declaration of T0 above says "with a rational coefficient"; that clause was a slip in the bookkeeping of weights (the integrand of a weight-8 master has weight 8 and its value weight 9, so its ζ(5,3) coefficient carries one factor π; the same bookkeeping is what gives every item the form απ + βq). Nothing in the table of contributions had been read.
+T0 is kept as declared: the script now evaluates the clause and T0 fails by the number of carriers whose coefficient is not rational, reported as failed. The shape actually expected is declared here as a new check, **T0b**: the coefficient of ζ(5,3) in each carrier is απ with α rational and nonzero (no q). The counts clause of T0 (98 of 124, none below weight 8, first power) is unchanged. No other bar changed. `dev_01_base.*` stay as they are; the next development run is `dev_02_base`.
