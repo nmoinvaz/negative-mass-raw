@@ -1,7 +1,7 @@
 # I299-win: [ST17]'s own pulse through #246's settled-mass chain at D = 5, 6 (#299)
 
 Machine: surface-laptop-4 (Windows), runner `negative-mass-win-i285` (continuing), the i300 worktree
-(`C:\Users\nathan\Source\negative-mass-i300`, `wip/i300-d5-finer` 71a543a; script by the coordinator). Issue:
+(`C:\Users\nathan\Source\negative-mass-i300`, `wip/i300-d5-finer` 2d294e0; script by the coordinator). Issue:
 https://github.com/nmoinvaz/negative-mass/issues/299.
 
 ## Method (coordinator, 2026-11-29, before the runs of record)
@@ -28,5 +28,11 @@ https://github.com/nmoinvaz/negative-mass/issues/299.
   which sx, if any.
 - E = c_D M at x⁺_ST = 5, at formation (the first trapped cell) and settled (plateau over the last 1.0 of x⁺), against [ST17]'s E_f
   = 6.28, 9.87 (#246: their E_f is the static throat's value).
-- Control: #246's planted Tangherlini through the same chain code at n = 3, 4 (`settled_mass_d56.py planted --n=3`, `--n=4`),
-  as #246 ran it.
+- Control: #246's planted Tangherlini (PT1, its four cases at n = 3, 4 and its four h) through the same chain at W1 = 0.8
+  (`settled_mass_st17.py planted`), to #246's bars. Mac pilot: 4 of 4 pass, 113 s. Its mutation `no_zoom` ran in #246.
+
+## Commands (laptop)
+
+From PowerShell: `git -C C:\Users\nathan\Source\negative-mass-i300 pull --ff-only origin wip/i300-d5-finer`, then start
+`run.ps1` and `keepawake.ps1 -QueuePid <its pid>` through WMI with `conhost.exe --headless` as #300's lanes were. `run.ps1` runs
+`planted`, `all` and `analyze` in order, one process at below-normal priority, and writes `run_done` (`done` or `failed`).

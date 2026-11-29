@@ -22,3 +22,8 @@ https://github.com/nmoinvaz/negative-mass/issues/287 (and the coordinator's diag
   after it. The same picture at the three h (the interval's ends within 2 % between h = 0.01 and 0.005) is what the analysis will read.
 - If at some B a trapped crossing persists to the end of level 0, the issue's settled-mass task applies there (a follow-up); if none
   does, the prompt branch shows no lasting apparent horizon at δ = 1e-8, which is the result.
+
+## Commands (laptop)
+
+After the same pull as I299-win, start `run.ps1` and `keepawake.ps1 -QueuePid <its pid>` through WMI with `conhost.exe --headless`.
+`run.ps1` runs `mapall`, one process at below-normal priority, and writes `run_done`.
