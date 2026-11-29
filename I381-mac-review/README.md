@@ -16,3 +16,13 @@ Machine: the coordinator's Mac. Issues: https://github.com/nmoinvaz/negative-mas
     the curve's last crossing;
   - IND3: the curve's last crossing lies within 2 h of the grid's top edge (x⁻ ≥ 30 − 2h), with r₋ there > +0.5.
 - Mutation `rm_sign` (r₋ negated): IND2 fails.
+
+## Result (2026-11-29)
+
+`ind381.log`: 8 of 12. IND1 passes in all four runs: the same crossings as #386's, with r₋ equal to 1.1e-11 to 4.6e-11 between dn's
+two kernels. IND2 passes in all four: one trapped stretch ending at x⁺ 5.22 (B = 0.175) and 4.76 (B = 0.2), then r₋ > 0 to the
+curve's end. **IND3 fails in all four as worded:** the last crossing lies at x⁻ = 29.85 (B = 0.175) and 29.43 (B = 0.2), not within
+2h = 0.04 of the top. My bar was wrong for this curve. It runs nearly along x⁻, so the last sampled column's crossing can sit up to
+(dx⁻/dx⁺)·h below the edge: at B = 0.2 the last crossings step 26.7 → 27.6 → 28.5 → 29.4 in x⁻ per column of 0.02 in x⁺. r₋ at the
+last crossing is +0.705, which passes IND3's second clause. The failure stays recorded. `ind381_rm_sign.log`: IND2 fails in all
+four, as declared.
