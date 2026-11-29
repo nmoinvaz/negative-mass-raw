@@ -143,3 +143,33 @@ tab_entry  C0 MQ RD7 SB
 tr_K3      C0 LN2 MQ RD7 SB TR
 tr_N2      C0 MQ RD7 SB TR
 ```
+
+### A2 (after the runs of record, before step F)
+
+Written before #315's `omega7.md` and `order9.py` were opened.
+
+**Runs of record** (code b452727 for the runs; the diagnostics below are `omega7_g9_diag.py`, `omega7_g9_diag_sb.py`, added after, at the commit named in the closing comment).
+- `ctl_*`: 46 runs on `--cgrid` (24 stage A, 22 stage B/C, the 2 bases, `sym` only for cmg_sign and e0_hk). All 46 fired exactly the declared sets of A1, with the declared exit codes and empty stderr (baseA exit 0; the others exit 1).
+- `run_01_nominal` (EGRID, `sym rules stageA cf rd4 reduce`): 41 checks, 3 failed: SB, C0 (as declared in A1) and **RD6** (28.5 digits, bar 30). Everything else passed, among them RD1 49.5, RD3n 48.3, REL 48.7, RD7 48.7 (bar 40).
+- `run_02_masters` (N 80, 145 digits, `reduce nonum mq`) and `run_03_masters2` (N 76): the same three checks failed (SB, C0, RD6; RD6 runs on EGRID in both); MQ passed on both grids: 116.3 and 110.7 digits at lt*th*C^3 (bar 100), the constants Jn2, Jn3, Jmx at 118.9 to 119.9 and 113.3 to 114.3.
+
+**RD6 failed as declared.** It is not repaired and its bar is not changed. Post hoc diagnostics, kept as logs `diag_01` .. `diag_04`, not declared checks:
+- The constants Jn2, Jn3, Jmx that RD6 takes from the grid's own quadrature agree with their closed forms to 49.5, 47.6, 49.1 digits on EGRID; RD6 with the closed forms gives the same 28.5. They are not the cause.
+- RD6 at N 40, w 1/2, dps 140, by V: 5.8 (V 8), 12.0 (10), 20.3 (12), 30.5 (14), 41.5 (16), 28.4 (18), 11.7 (20), 0.0 (24). Raising the working precision to 200 and 300 digits changes nothing at V 18, 20, 24; N 60 gives 29.4 at V 18; N 80, w 1/4, V 34 gives 0.0. From V 16 the discrepancy grows in proportion to u = tan(theta) at the cutoff, with a coefficient near 1e-90 that does not depend on dps. The cause is not established. The checks that compare the reduction with the hierarchy on the same grid (RD7 48.7, REL 48.7, RD3n 48.3) do not show it.
+
+**SB, post hoc.** The 12 terms of the sum of the boundary terms (diag_05) are in q, pi, zeta(3) and Jmx. With Jmx replaced by its value -49 pi^5/1440 (the table's 2<C^2> - <lt^4>, MQ 119.9 digits) the sum is 0 exactly (sympy). SB as declared (Jmx a free symbol) still fails and is reported as failed.
+
+**Step F** is made from `omega7.md` and `order9.py` of `wip/i315-omega7` (a04a7a3): Omega_7 and f_8 coefficient by coefficient (rational coefficients in ln 2, pi, zeta(3), zeta(5), zeta(7), zeta(5,3)) and numerically at the digits the reduction reaches; the coefficient of zeta(5,3) in f_8 against -2^12 * 101. A difference is reported, not reconciled.
+
+### A3 (after step F)
+
+Written after the comparison was made. `omega7_g9_stepF.py` and `omega7_g9_stepF_num.py` were written after `omega7.md` of `wip/i315-omega7` (a04a7a3) was read for its closed forms of f_8 and Omega_7, and after the `Omega7 =` lines of its `order9_output.txt` were located; `order9.py` was not used. The comparison is the one A2 declared: monomial by monomial in sympy, the zeta(5,3) coefficient against -2^12 * 101, and numerically at the reduction's digits. No criterion was changed.
+
+- Logs: `stepF_01.log` (symbolic, 0 differing monomials), `stepF_02_mutations.log` (3 mutations, each fires), `stepF_03_numeric.log` (200 digits: 215.7), `stepF_04_numeric570.log` (570 digits: 585.2, limited by #315's 576 printed decimals).
+- Two logs were **overwritten by my own reruns** (a `tee` to the same name): the first `stepF_01.log` held a traceback of the parser (the character class of the superscripts missed the two and the three; `ValueError: String "²2" does not denote a Number`), the first `stepF_02_mutations.log` held three tracebacks from a shell loop that passed no arguments (zsh does not split `$m`). Neither held a result.
+- `stepF_02_mutations.log`: the header of the mutation `md_drop` says the term was removed from the f_8 display; the first occurrence of the term in the copy of `omega7.md` is in the Omega_7 display, and the output shows exactly that (Omega_7 differs in one monomial, f_8 in none). The header is wrong, the output is right; the log is not edited.
+- `ctl_summary_01.log` is a mistaken invocation (it compared the controls with `declared_fired.json`, whose entries are objects, and so reports 0 of 46). `ctl_declared_lists.json` is `jq 'map_values(.fired)' declared_fired.json`; `ctl_summary_02.log` is the comparison: 46 of 46 on target, `baseA` exit 0, `baseC` failing {C0, SB}.
+- `graph_rd6.py` draws `rd6_by_V.svg` from `diag_01` .. `diag_04` (`graph_01.log`); `data_graphs.py` is the canonical copy of the arriba graph-data skill, unchanged.
+- **Runnable mutations and exit codes.** The mutations of `stepF_02_mutations.log` were made by editing copies of the inputs, which is not runnable from the repository. `omega7_g9_stepF.py` then got `--mutate=md_coeff|md_drop|log_coeff` (the same three, in memory), and `stepF_05_*` are the runs of that version; it still exited 0 when the comparison differed (the first of them reports differences with exit 0). The script was then changed to exit 1 on any differing monomial or a zeta(5,3) coefficient other than -2^12 * 101, and `stepF_06_*` are the runs of record: `base` exit 0 (`RESULT: equal ...`), `md_coeff`, `md_drop`, `log_coeff` exit 1, each reporting the differing monomials, stderr empty. `stepF_01` .. `stepF_05` are kept; `stepF_01` .. `stepF_04` (the numeric ones included) are not repeated, the numeric scripts being unchanged.
+- **Numeric comparison, bar and mutations.** `omega7_g9_stepF_num.py` first printed the agreement without a pass criterion (`stepF_03`, `stepF_04`). It now exits 1 below min(dps, printed decimals) - 5 digits, and has `--mutate=shift` (value moved by 10^-(dps-60)) and `--mutate=z53conv` (zeta(5,3) evaluated as zeta(3,5)). Runs of record `stepF_07_*`: base at 200 digits 215.7 (bar 195, exit 0) and at 570 digits 585.2 (bar 565, exit 0); `shift` 147.4 and `z53conv` 2.6, both exit 1, stderr empty. The bar was set after the first two runs had printed 215.7 and 585.2; it is a bar on the evaluation's own digits, not tuned to them.
+- `ctl_summary_02.log` has one extra row, `summary_01 ... CRASH`: the prefix `ctl` also matches `ctl_summary_01.rc`, my own file. It is not a control. The 46 control rows are all on target (45 exit 1, `baseA` exit 0).

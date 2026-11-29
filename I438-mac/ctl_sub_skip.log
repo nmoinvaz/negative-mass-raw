@@ -1,0 +1,15 @@
+declared closed forms: Jmx = -49*pi_**5/1440; Jn2 = -c0 + pi_**4/240; Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128; control: sub_skip
+PASS    JT: Jmx = 2 tab[C^2] - tab[lt^4] = -49*pi_**5/1440 against the declared -49*pi_**5/1440: difference 0
+PASS    JT2: Jn2 = value at pi/2 of the translation of N2 - c0 = -c0 + pi_**4/240, Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128, against the declared forms: differences 0, 0
+FAIL    PL1: planted (Jmx + 49 pi^5/1440)(q + 1) -> Jmx*q + Jmx + 49*pi_**5*q/1440 + 49*pi_**5/1440 (0 expected); the same plus (q + 1) pi^5/1000 -> Jmx*q + Jmx + 1261*pi_**5*q/36000 + 1261*pi_**5/36000 ((q + 1) pi^5/1000 expected)
+PASS    K1: closed forms against mp.quad of Jmx = int (2C^2 - lt^4), Jn2 = int K2, Jn3 = int (pi/2 - phi) lt^3 at 60 digits: Jmx 53.7, Jn2 61.0, Jn3 59.9 digits (bar 45; 17 s)
+  chain weights loaded from /Users/nathan/Source/negative-mass-raw/I379-mac/chain_weights_cache.pkl
+  chain 0 s; Laurent integrand 321 monomials; 190 integrations by parts; I_final 76 monomials (7 s)
+FAIL    SB1: sum of the 190 boundary terms (12 terms before the substitution, constants Jn2, Jn3, Jnl, Jmx) with the declared closed forms: 8192*Jmx*pi_**2*q**2/3 + 8192*Jmx*pi_**2*q/3 + 61952*Jmx*q**4/3 + 49152*Jmx*q**3 + 65536*Jmx*q**2 - 81920*Jmx*q*z3 + 12544*pi_**7*q**2/135 + 12544*pi_**7*q/135 + 94864*pi_**5*q**4/135 + 25088*pi_**5*q**3/15 + 100352*pi_**5*q**2/45 - 25088*pi_**5*q*z3/9; free symbols ['Jmx', 'pi_', 'q', 'z3']
+PASS    SBS: sum B - (Jmx - Jmx*) P with P = d(sum B)/dJmx = -512*q*(-16*pi_**2*q - 16*pi_**2 - 121*q**3 - 288*q**2 - 384*q + 480*z3)/3: remainder 0; P != 0, free symbols of P ['pi_', 'q', 'z3']
+  INFO coefficients of the constants in the total (#379's C0 declared them 0): Jn2: -100352*pi_**5/45; Jn3: 0; Jnl: 0; Jmx: -1024*(3*pi_**4 - 40*pi_**2*q**2 - 48*pi_**2*q - 752*q**4 - 1984*q**3 - 4224*q**2 + 480*q*z3 - 8832*q - 20160)/3
+PASS    JNL0: coefficient of Jnl in sum B: 0; in the total: 0
+FAIL    C0r: total with the declared closed forms: Jn symbols left ['Jmx']; coefficient of c0 0, of c3 0; free symbols ['Jmx', 'pi_', 'q', 'w7', 'z3', 'z5', 'z53', 'z7']
+  INFO slope in w7 of the total: -4*pi_ (-4 pi expected); terms of Omega_7 46, of f8 29; coefficient of z53 in f8 -413696
+FAIL    LN2r: f8 = Omega_7 + sum Omega_j (4 ln 2)^(7-j)/(7-j)! + (4 ln 2)^8/8! from the total with the declared closed forms: d f8/d(ln 2) = 20480*Jmx*pi_*q/3 + 4096*Jmx*pi_ + 770048*Jmx*q**3/(3*pi_) + 507904*Jmx*q**2/pi_ + 720896*Jmx*q/pi_ - 40960*Jmx*z3/pi_ + 753664*Jmx/pi_ + 6272*pi_**6*q/27 + 6272*pi_**6/45 + 1179136*pi_**4*q**3/135 + 777728*pi_**4*q**2/45 + 1103872*pi_**4*q/45 - 12544*pi_**4*z3/9 + 1154048*pi_**4/45
+9 checks, 4 failed: PL1, SB1, C0r, LN2r (26 s)
