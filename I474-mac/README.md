@@ -101,10 +101,34 @@ Not covered by a control at V 18: PA2 only by `dps_low --vs=18,20`. PL1 and PL3 
 2. `tail_skip` (g_ind(θ_V) := g(π/2)) of #437's s2 was a planned control. In `devB_tail_skip` it fires nothing in this script (E2_ind 2.4e-49 gives RD6 57.12 ≥ 40), so it is not a control of a check here and was dropped from the list; `no_shift` and `pert_off` were added in its place.
 3. The default of `--part` is `all` for every control (the first draft ran the plant part for plant controls and the production part for production controls).
 
-## Records (planned; this section is amended after they run)
+## A1. Records
 
-- `run_01_nominal`: `omega7_g9_followups_474.py --chain-cache=…`, V 14–24, the output of record (copied to `notes/wormhole_largeD/omega7_g9_followups_474_output.txt`).
-- `ctl_<name>`: each control at `--vs=18`; `ctl_dps_low_pa2` at `--vs=18,20`.
-- At most 2 processes, `nice -n 10`, one fresh process per run, new log names. The records are launched after this README is written; the first dev lanes and the tool setup were read before.
+Script `omega7_g9_followups_474.py` at b8f996c (branch `wip/i474-rd6-plant`; no uncommitted change when the records ran), stored chain only (`I379-mac/chain_weights_cache.pkl`), one fresh process per run, `nice -n 10`, two lanes at most. The README above was committed to this repository (b4a18f90) before the records were launched.
 
-Rule of this task: a failed check is reported, not repaired; no bar is changed after seeing data.
+| run | log | exit | wall | result |
+|---|---|---|---|---|
+| nominal, V 14–24 | `run_01_nominal.log` | 0 | 647 s (07:33:07 to 07:43:55) | 11 of 11 pass |
+| `n_low` | `ctl_n_low.log` | 1 | 73 s | PL0, PR0, PR1, PR1b |
+| `pert_mu` | `ctl_pert_mu.log` | 1 | 91 s | PL2, PL3, PL4, PA1, PR1, PR1b |
+| `shift_k2_sign` | `ctl_shift_k2_sign.log` | 1 | 89 s | PL2, PL4, PA1, PR1, PR1b |
+| `drop_k2_shift` | `ctl_drop_k2_shift.log` | 1 | 87 s | PL2, PL3, PL4, PA1, PR1, PR1b |
+| `no_shift` | `ctl_no_shift.log` | 1 | 90 s | PL2, PL4, PA1, PR1, PR1b |
+| `pert_off` | `ctl_pert_off.log` | 1 | 88 s | PL3 |
+| `dps_low` | `ctl_dps_low.log` | 1 | 67 s | PL2, PL4, PA1, PR1, PR1b, PR2 |
+| `ind_k3` | `ctl_ind_k3.log` | 1 | 85 s | PL4, PR1, PR1b, PR2 |
+| `dps_low`, `--vs=18,20` | `ctl_dps_low_pa2.log` | 1 | 106 s | PL2, PL4, PA1, PA2, PR1, PR1b, PR2 |
+
+Every control fires exactly its declared set (9 of 9; the `.err` files are empty). The run of record is copied to `notes/wormhole_largeD/omega7_g9_followups_474_output.txt` of the repository with the controls' result lines.
+
+Readings of the nominal run, stated as results:
+
+- PL1: at μ = 0 the observed and predicted q1 − q2 agree to 4 digits or better at V 14–24 (log10 ratio 0.0000 in every cell), RD6 30.47, 41.53, 28.40, 11.72, −0.00, −0.00.
+- PL2: 17 cells with μ ≠ 0 above the floor agree, log10 ratio ≤ 1e-4 in each (V 16, μ = 1: 9.53859e-35 observed, 9.53582e-35 predicted, the 3e-4 relative excess is the artifact). The 4 floor cells are μ = 1 at V 18, 20, 22, 24. The 4 cells at V 14 are in PL2 but do not see μ (observed = predicted = the tail, 1.09099e-22 at every μ).
+- PL3: out of the bar at V ≥ 16: 11 of 13 cells for the 1.25 μ predictor, 13 of 13 for K2 at the grid value. The 1.25 μ predictor is within the bar at 2 cells, both at V 16 (μ = 1/2: 0.099; μ = −1: 0.047), and at μ = −1 it leaves the bar by 0.002 (0.102) at every V ≥ 18; K2 at the grid value misses by 0.107 or more. PL3's verdict on the 1.25 μ predictor rests on V ≥ 18.
+- PL4: the quadratic law through the production quadrature, 1.0 at every cell listed (V 18, 20).
+- Floor cells, the disagreement with the aim at μ = 1: observed RD6 46.06 at V 18, 20, 22, 24 (q1 − q2 = 2.77196e-38 each), algebraic 56.43, 52.16, 89.69, 109.03. PA1 (observed − predicted)/A = 0.998251 at each V (A = 2.77681e-38 from node 0); PA2 1.0000001, 1.0, 1.0 against V 18. So the start artifact explains the whole excess to 0.2 % and is V-independent.
+- PR0 28.40; PR1 46.06 (the plant's floor); PR1b 46.06; PR2 56.43 (J at θ_V) and 56.49 (J at π/2). Observed minus algebraic at the independent end values: −10.37 digits.
+
+What the records do **not** show, kept: (1) the production quadrature on the plant at μ = 1 cannot be read above 46.06 digits because of A, so the observation shows RD6 ≥ 40 only up to the plant's floor; the 56.43 is the algebra's. (2) The plant shifts each generator by a constant from θ = 0; the real grid's end error accumulates along θ. The plant therefore tests the algebra E2(g) and the production quadrature's handling of dΦ~, not the real error profile. (3) V 14 does not see μ (the neglected tail is larger than the end error there), so PL2's V 14 cells are insensitive. (4) The 1e-4 relative agreement of the cells is above the floor only; at V 22, 24 the reading is RD6 ≈ 0 (q1 wrong against q2) and the checks there are on the log ratio of the diffs.
+
+Rule of this task: a failed check is reported, not repaired; no bar is changed after seeing data. No bar was changed after the first record; the amendments are those listed above, before any record.
