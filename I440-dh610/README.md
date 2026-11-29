@@ -187,7 +187,11 @@ After a restart (`--resume`) the log says so. A grid that does not give the expe
 
 ## Amendments
 
-(none yet)
+**A1 (2026-11-29, 05:37 PST, after the grids started and before any k-step of them was read; criteria unchanged):**
+- **Started:** `run_02_evals_G1` and `run_03_evals_G2` at 05:34:30 PST (`launch_grid.sh`, units `nm-i440-G1`, `nm-i440-G2`, nice 10), load average 17.2 (`run_02_evals_G1.env`); `watch_grids.sh` logs one line per 30 minutes to `watch_grids.log`. `run_01` passed 16 of 16 first (code f05c491).
+- **PX1's run of record is `dev_13_planted_pslq_F_X1`** (started 05:00, before this README existed): `pslq --no-real --bases=F1 … F8, F8m, X1` on `dev_planted_f9.json` at d = 640, whose PF1 … PF8m and PX1 are the same calls as `run_06a`'s planted checks and `run_06x_planted_X1`'s; the planted check reads no grid data. Its code is the working tree of 05:00 (the chain of e375d64; `--no-planted` was added to `check_pslq10` afterwards and does not change the planted path). `run_06x_planted_X1` is therefore not made.
+- **PX3 was started now** (`launch_px.sh X3`, `run_06x_planted_X3`, unit `nm-i440-PX3`, 05:35) beside the grids, a fifth process of mine for a while, because it is the longest run of the issue: #315's X3 (n = 40, d = 560) took 109 minutes on the Mac for four PSLQ calls; the same scaling (n⁵, with n = 54 and d = 640) and this machine's factor 3 give about 21 hours for the two calls of PX3 (planted and perturbed) and about 10 hours for PX2 (n = 46); **a guess, within a factor 2**.
+  **The stop condition of PX2 and PX3 is moved from 12 h to 36 h** (declared now, before their results); the other PSLQ runs keep 12 h. If PX3 is stopped, it is reported as not finished and X3's tool check is then not made.
 
 ## Results of record (written after the runs; the criteria above and the amendments are unchanged)
 
