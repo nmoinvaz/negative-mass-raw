@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 676, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 652, in main
+    check_stageA()
+    ~~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 140, in check_stageA
+    tot, parts = nm.functional(tmp, fl, cache)
+                 ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_num.py", line 170, in functional
+    cache[key] = fl.values(wexpr)
+                 ~~~~~~~~~^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_num.py", line 104, in values
+    arr = self.monoval(ge, names)
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce_num.py", line 84, in monoval
+    arr = pa if arr is None else [x * y for x, y in zip(arr, pa)]
+                                                    ~~~^^^^^^^^^
+TypeError: 'NoneType' object is not iterable

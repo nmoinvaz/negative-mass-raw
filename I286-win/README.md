@@ -44,6 +44,16 @@ with a larger dxp) is not in this folder.
   `I266-mac/runs/stallscan_h<H>.json` (h = 0.005, B = 0.160; h = 0.01, B = 0.160 and 0.165; h = 0.02, B = 0.155 and 0.160). The
   sixth, h = 0.005, B = 0.155, is compared with `I266-mac/runs/stallscan_extra/stallscan_h0.005.json`: the four T and both gains are
   equal, p*ₕ differs by 5.8e-13, one bisection step (0.038255375770095267 here, 0.03825537577067734 there).
+- **Stage 2, launch 14:48:56** (`run_lanes2.ps1 -NLanes 4`, queue pid 12412, four lanes with one group each, `logs\lane2_<L>.log`,
+  code 4a31934, one thread each, below-normal, keep-awake pid 18864). `all 4 lanes ended` 15:03:22 (14.4 min, `lanes2_done`),
+  `keep-awake end` 15:03:26. 4 of 4 rc 0 (B = 0.156: 867 s, 0.157: 504 s, 0.158: 559 s, 0.159: 536 s), stderr empty.
+- **Stage 2 check** (`gains_table.py --jobs=jobs2.txt --lanes=lane2_`, output `gains_table2.txt`, exit status 0): 4 of 4 files
+  present, last rc 0, hi - lo = 5.8e-13 and no stop; the same two mutations each add a FAIL line. The two options were added to
+  `gains_table.py` after stage 1; its default output is unchanged (`gains_table.txt` regenerates identical). Classes at h = 0.0025:
+  B = 0.156 stall (gain_m 4.4954, gain_p 5.6462), 0.157 prompt (0.0000, 0.2546), 0.158 prompt (0.0124, 0.2157), 0.159 prompt
+  (0.0000, 0.0283).
+- **h = 0.0025 over both stages:** stall at B = 0.150, 0.155, 0.156; prompt at 0.157, 0.158, 0.159, 0.160, 0.165, 0.170. By the
+  declared rule the end of the stall is bracketed to 1e-3 in (0.156, 0.157), with no mixed point and no stall above a prompt.
 
 ## Stage 2 (coordinator, 2026-11-28, after stage 1's table)
 
@@ -54,3 +64,45 @@ from #266's supplementary row). Brackets: h = 0.02 (0.159, 0.160), h = 0.01 (0.1
 declared 1e-12, bit for bit #266's stored row (inherited); its gains (a stall) do not depend on that last bracket.
 Stage 2: `jobs2.txt`, h = 0.0025 at B = 0.156, 0.157, 0.158, 0.159, launched by `run_lanes2.ps1` (end marker `lanes2_done`), same
 code and criteria.
+
+## Part 1 (coordinator, 2026-11-28, before any part-1 run here): B = 0.15 and 0.155 through the chain
+
+- `settled_mass_b_x40.py` (wip/i286-stall-end 2693097) runs #266's `settled_mass_b.py` pstar, job and member unchanged but for
+  X = 40 (threshold.CRIT, family G, D = 4) and dxp = 18 (settled_mass.CRIT); B = 0.155 takes B = 0.15's bracket. At B = 0.15 #266
+  found X = 28 stopping the bisection at 9e-14 to 2e-13 and dxp = 12 ending the chain at e^{−f} ≈ 9e5. `settled_mass_b_x40_jobs.py`
+  runs pstar, job, member per group "B H" into `runs/G_B<B>/h<H>/`. Launcher `run_p1.ps1`, end marker `p1_done`.
+- Mac pilots: B = 0.15, h = 0.01: hi − lo 5.7e-15 with no stop (54 s), the chain reaches the limit (F_end 1.572e6, M_end 0.26533;
+  8 s), the member 23 s; the lane runner reproduces the direct run bit for bit. B = 0.1, h = 0.01 with X = 40 and dxp = 18
+  reproduces #266's stored p*ₕ, chain and member bit for bit.
+- `jobs_p1.txt`: B = 0.1 at h = 0.01 (control), B = 0.15 and 0.155 at h = 0.01 and 0.005.
+
+Criteria (each can fail):
+- Every bisection ends with hi − lo ≤ 1e-14 and no stop; every chain ends with status `limit`.
+- Control on this laptop: B = 0.1, h = 0.01 against #266's stored run (Mac): the plateau (mean of M_AH over the last 1.0 of x⁺)
+  within 2e-5, r_th and γ₁ at departure (#266's `member_at`, ε = 1e-3) within 1e-5 and 1e-6 (the machines differ at roundoff, A1
+  of I285-win).
+- The issue's test, by the coordinator from these runs: #266's relation M/r_th − M₀ = 0.2027γ₁ + 0.853γ₁² (M₀ = #266's B = 0 plateau
+  at the same h) predicts B = 0.15 and 0.155 within 6e-5 at both h, or the miss is reported.
+
+## Part 1 run history (runner negative-mass-win-i285, 2026-11-28)
+
+- **Pilot** (scratch folder outside this repository, `settled_mass_b_x40_jobs.py` at 2693097): B = 0.1, h = 0.01, three stages rc 0 in
+  138 s (pstar 89 s, chain 14 s, member 35 s). Its three summaries (without `secs` and `maxrss_MB`) and its `series.npz` and `locus.npz` arrays equal the B = 0.1 group of the
+  run of record below bit for bit.
+- **Launch 15:14:30** (`run_p1.ps1`, queue pid 17364, three lanes, `logs\p1_lane<L>.log`, code 2693097, one thread each,
+  below-normal, keep-awake pid 3732). `all 3 lanes ended` 15:25:31 (11.0 min, `p1_done`), `keep-awake end` 15:26:00. 5 groups,
+  15 of 15 stages rc 0, stderr empty on all lanes. Wall time per stage: pstar 104 to 107 s at h = 0.01 and 379 to 383 s at
+  h = 0.005; chain 14 s and 46 to 47 s; member 42 to 43 s and 70 to 71 s.
+- **Check** (`p1_table.py`, output `p1_table.txt`, exit status 0): all five output files of every group present; every bisection ends
+  with hi - lo <= 1e-14 (5.68e-15 for all but B = 0.155, h = 0.01: 5.69e-15) and no stop, 44 or 45 runs; every chain ends with status
+  `limit`; every pair collapses on the - side and expands on the + side. Mutated once each on the pilot's scratch folder (a pretended
+  chain rc of 1, a pretended stop, a pretended chain status `columns exhausted`): each adds a FAIL line.
+- The control and the relation of the Criteria above are the coordinator's to read from these runs; `p1_table.txt` holds the
+  per-group p*ₕ, chain F_end and M_end, and the member's t_dep.
+
+## Part 1's analysis (coordinator, 2026-11-29, written and dry-run before the part-1 results were read)
+
+`settled_mass_b_x40_analysis.py` (a841c4a): checks RUNS, CTRL, PLANT and REL as declared above (the relation refitted at each h through
+#267's `fit_relation` on #266's four stored B, M₀ its B = 0 plateau at that h; error = predicted − M). Dry folder: #266's B = 0.125
+standing in for B = 0.15 and 0.155 and its B = 0.1 for the control (`coordinator_dry/`): all pass; ctrl_h fails CTRL, b11 fails REL,
+runs_tol fails RUNS, each alone.

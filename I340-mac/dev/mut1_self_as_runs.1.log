@@ -1,0 +1,93 @@
+settled_mass_mode1.py analyze {'part': '1', 'mutate': 'self_as_runs', 'baseline': '/Users/nathan/Source/negative-mass-raw/I340-mac/dev/analyze_part1.1.log'}: numpy 2.5.4, python 3.14.7, Nathans-MacBook-Air-M5-3.local, 2026-11-28 15:36:33
+    Mac scan at h = 0.005 (my code): lambda 1.1466 (printed 1.1466); e11 +0.0020 +0.0000 (printed +0.0020 +0.0000); e12 -0.0446 -0.0492 (printed -0.0446 -0.0492); in-fit scatter of dT 0.0000, 0.0014
+[pass] R318: this code's LIFE on the Mac's stored scan reproduces #318's printed lambda, m1(e11), m1(e12) (both crossing pairs) to 5e-5
+
+== Part 1: #285's stored runs (the Windows laptop), m1 by the Mac's lambda and c(delta) at the same h
+    Mac scan h = 0.005: lambda 1.1466, in-fit scatter of dT 0.0000, 0.0014; Mac's own m1 e11 +0.0020 +0.0000, e12 -0.0446 -0.0492
+    Mac scan h = 0.01: lambda 1.1474, in-fit scatter of dT 0.0000, 0.0028; Mac's own m1 e11 +0.0041 +0.0041, e12 +0.0081 +0.0150
+[FAIL] DATA: all 2 sets x 9 realizations x 2 h x 2 delta pairs exist; `runs` pairs sit at the Mac's p*_h and `runs_self` pairs at the realization's own; every bisection is one step wide; the Mac's bracket is #318's  (n0_s0 runs h0.005 e12: ps 0.014860254854280011 is not the Mac's 0.014860254854166324; n64_s1 runs h0.005 e12: ps 0.014860254854297067 is not the Mac's 0.014860254854166324; n64_s2 runs h0.005 e12: ps 0.014860254854262959 is not the Mac's 0.014860254854166324; n64_s3 runs h0.005 e12: ps 0.01486025485431412 is not the Mac's 0.014860254854166324)
+
+    h = 0.005, delta = 1e-12: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +1.137e-13  -0.1137  | -0.0041 -0.0067 -0.0054  | -0.0041 -0.0067 -0.0054
+      n64_s1  +1.307e-13  -0.1307  | -0.0809 -0.0855 -0.0832  | -0.0809 -0.0855 -0.0832
+      n64_s2  +9.663e-14  -0.0966  | -0.0324 -0.0371 -0.0347  | -0.0324 -0.0371 -0.0347
+      n64_s3  +1.478e-13  -0.1478  | +0.1310 +0.1264 +0.1287  | +0.1310 +0.1264 +0.1287
+      n64_s4  +1.933e-13  -0.1933  | +0.1726 +0.1680 +0.1703  | +0.1726 +0.1680 +0.1703
+      n64_s5  +9.663e-14  -0.0966  | +0.0889 +0.0843 +0.0866  | +0.0889 +0.0843 +0.0866
+      n64_s6  +1.933e-13  -0.1933  | +0.0182 +0.0136 +0.0159  | +0.0182 +0.0136 +0.0159
+      n64_s7  +1.307e-13  -0.1307  | +0.0466 +0.0419 +0.0443  | +0.0466 +0.0419 +0.0443
+      n64_s8  +1.933e-13  -0.1933  | +0.1290 +0.1244 +0.1267  | +0.1290 +0.1244 +0.1267
+
+    h = 0.005, delta = 1e-11: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +1.137e-13  -0.0114  | +0.0041 +0.0020 +0.0030  | +0.0041 +0.0020 +0.0030
+      n64_s1  +1.307e-13  -0.0131  | -0.0041 -0.0041 -0.0041  | -0.0041 -0.0041 -0.0041
+      n64_s2  +9.663e-14  -0.0097  | -0.0000 -0.0041 -0.0020  | -0.0000 -0.0041 -0.0020
+      n64_s3  +1.478e-13  -0.0148  | +0.0203 +0.0182 +0.0193  | +0.0203 +0.0182 +0.0193
+      n64_s4  +1.933e-13  -0.0193  | +0.0142 +0.0122 +0.0132  | +0.0142 +0.0122 +0.0132
+      n64_s5  +9.663e-14  -0.0097  | +0.0122 +0.0101 +0.0111  | +0.0122 +0.0101 +0.0111
+      n64_s6  +1.933e-13  -0.0193  | +0.0061 +0.0020 +0.0041  | +0.0061 +0.0020 +0.0041
+      n64_s7  +1.307e-13  -0.0131  | +0.0020 +0.0000 +0.0010  | +0.0020 +0.0000 +0.0010
+      n64_s8  +1.933e-13  -0.0193  | +0.0142 +0.0101 +0.0122  | +0.0142 +0.0101 +0.0122
+
+    h = 0.01, delta = 1e-12: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +5.686e-15  -0.0057  | +0.0122 +0.0110 +0.0116  | +0.0122 +0.0110 +0.0116
+      n64_s1  +4.548e-14  -0.0455  | +0.0729 +0.0717 +0.0723  | +0.0729 +0.0717 +0.0723
+      n64_s2  -5.684e-14  +0.0568  | -0.0930 -0.0862 -0.0896  | -0.0930 -0.0862 -0.0896
+      n64_s3  +0.000e+00  +0.0000  | +0.0446 +0.0474 +0.0460  | +0.0446 +0.0474 +0.0460
+      n64_s4  -2.842e-14  +0.0284  | +0.0041 +0.0028 +0.0034  | +0.0041 +0.0028 +0.0034
+      n64_s5  +4.548e-14  -0.0455  | +0.1011 +0.0999 +0.1005  | +0.1011 +0.0999 +0.1005
+      n64_s6  +0.000e+00  +0.0000  | +0.0162 +0.0191 +0.0176  | +0.0162 +0.0191 +0.0176
+      n64_s7  +5.686e-15  -0.0057  | +0.0365 +0.0393 +0.0379  | +0.0365 +0.0393 +0.0379
+      n64_s8  -5.683e-15  +0.0057  | -0.0243 -0.0215 -0.0229  | -0.0243 -0.0215 -0.0229
+
+    h = 0.01, delta = 1e-11: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +5.686e-15  -0.0006  | +0.0041 +0.0041 +0.0041  | +0.0041 +0.0041 +0.0041
+      n64_s1  +4.548e-14  -0.0045  | +0.0081 +0.0081 +0.0081  | +0.0081 +0.0081 +0.0081
+      n64_s2  -5.684e-14  +0.0057  | -0.0081 -0.0041 -0.0061  | -0.0081 -0.0041 -0.0061
+      n64_s3  +0.000e+00  +0.0000  | +0.0081 +0.0122 +0.0101  | +0.0081 +0.0122 +0.0101
+      n64_s4  -2.842e-14  +0.0028  | +0.0041 +0.0041 +0.0041  | +0.0041 +0.0041 +0.0041
+      n64_s5  +4.548e-14  -0.0045  | +0.0081 +0.0122 +0.0101  | +0.0081 +0.0122 +0.0101
+      n64_s6  +0.000e+00  +0.0000  | +0.0000 +0.0041 +0.0020  | +0.0000 +0.0041 +0.0020
+      n64_s7  +5.686e-15  -0.0006  | +0.0081 +0.0081 +0.0081  | +0.0081 +0.0081 +0.0081
+      n64_s8  -5.683e-15  +0.0006  | +0.0000 +0.0041 +0.0020  | +0.0000 +0.0041 +0.0020
+
+    (h 0.005, delta 1e-12) runs: mean of two pairs, nine realizations: slope -1.082 +- 0.676, intercept -0.1059 +- 0.1007, rms residual 0.0773 (n = 9)
+        eight noisy only: slope -1.018 +- 0.756, intercept -0.0937 +- 0.1155, rms residual 0.0828 (n = 8); pair 1: slope -1.084 +- 0.677; pair 2: slope -1.080 +- 0.676
+        runs_self (D = 0): eight noisy m1 mean +0.0568 (pair 1 +0.0591, pair 2 +0.0545), sample sd 0.0875 (pair 1 0.0875, pair 2 0.0876), sd of the nine 0.0845; sd x delta = 8.75e-14
+        runs: mean m1 +0.0499, mean x -0.1440, sd x 0.0404
+
+    (h 0.005, delta 1e-11) runs: mean of two pairs, nine realizations: slope -0.794 +- 0.670, intercept -0.0050 +- 0.0100, rms residual 0.0077 (n = 9)
+        eight noisy only: slope -0.767 +- 0.753, intercept -0.0045 +- 0.0115, rms residual 0.0083 (n = 8); pair 1: slope -0.844 +- 0.673; pair 2: slope -0.744 +- 0.673
+        runs_self (D = 0): eight noisy m1 mean +0.0068 (pair 1 +0.0081, pair 2 +0.0056), sample sd 0.0083 (pair 1 0.0084, pair 2 0.0082), sd of the nine 0.0078; sd x delta = 8.28e-14
+        runs: mean m1 +0.0064, mean x -0.0144, sd x 0.0040
+
+    (h 0.01, delta 1e-12) runs: mean of two pairs, nine realizations: slope -1.579 +- 0.257, intercept +0.0176 +- 0.0078, rms residual 0.0234 (n = 9)
+        eight noisy only: slope -1.588 +- 0.269, intercept +0.0195 +- 0.0086, rms residual 0.0244 (n = 8); pair 1: slope -1.609 +- 0.261; pair 2: slope -1.550 +- 0.254
+        runs_self (D = 0): eight noisy m1 mean +0.0207 (pair 1 +0.0197, pair 2 +0.0216), sample sd 0.0590 (pair 1 0.0601, pair 2 0.0579), sd of the nine 0.0552; sd x delta = 5.90e-14
+        runs: mean m1 +0.0196, mean x -0.0013, sd x 0.0321
+
+    (h 0.01, delta 1e-11) runs: mean of two pairs, nine realizations: slope -1.289 +- 0.364, intercept +0.0046 +- 0.0011, rms residual 0.0033 (n = 9)
+        eight noisy only: slope -1.297 +- 0.389, intercept +0.0047 +- 0.0012, rms residual 0.0035 (n = 8); pair 1: slope -1.347 +- 0.406; pair 2: slope -1.232 +- 0.362
+        runs_self (D = 0): eight noisy m1 mean +0.0048 (pair 1 +0.0035, pair 2 +0.0061), sample sd 0.0055 (pair 1 0.0059, pair 2 0.0053), sd of the nine 0.0052; sd x delta = 5.52e-14
+        runs: mean m1 +0.0047, mean x -0.0001, sd x 0.0032
+[FAIL] S1: runs, h = 0.005, delta = 1e-12, nine realizations: the OLS slope of m1 on D_k/delta is within 20 % of 1  (slope -1.082 +- 0.676, intercept -0.1059 +- 0.1007, rms residual 0.0773 (n = 9))
+[FAIL] S1c-h0.005-e11: REPORTED, gates nothing: runs, h = 0.005, delta = 1e-11: the slope of m1 on D_k/delta within 20 % of 1  (slope -0.794 +- 0.670, intercept -0.0050 +- 0.0100, rms residual 0.0077 (n = 9))
+[FAIL] S1c-h0.01-e12: REPORTED, gates nothing: runs, h = 0.01, delta = 1e-12: the slope of m1 on D_k/delta within 20 % of 1  (slope -1.579 +- 0.257, intercept +0.0176 +- 0.0078, rms residual 0.0234 (n = 9))
+[FAIL] S1c-h0.01-e11: REPORTED, gates nothing: runs, h = 0.01, delta = 1e-11: the slope of m1 on D_k/delta within 20 % of 1  (slope -1.289 +- 0.364, intercept +0.0046 +- 0.0011, rms residual 0.0033 (n = 9))
+[pass] V12: e12's m1 of the Mac (both crossing pairs) is within 2 sd of the roundoff scatter (the eight realizations at their own p*_h, h = 0.005, delta = 1e-12), i.e. roundoff  (Mac -0.0446, -0.0492; sd 0.0875, 0.0876; |m1|/sd 0.51, 0.56)
+[pass] ZERO: REPORTED, gates nothing: the eight realizations' mean m1 at their own p*_h is within 2 sd/sqrt(8) of 0 (the const's zero is right), pair 1 and pair 2  (means +0.0591, +0.0545 against 0.0619, 0.0619)
+[pass] V12m: REPORTED, gates nothing: e12's m1 of the Mac within 2 sd of the realizations' own mean (the verdict centred on the mean)  (differences -0.1037, -0.1037)
+[pass] SCAL: REPORTED, gates nothing: sd(m1) x delta at 1e-11 over that at 1e-12 (h = 0.005) is within a factor 2 of 1 (a roundoff of the threshold in p scales as 1/delta)  (ratio 0.95)
+
+== Part 1, post hoc (added after the first development run; gates nothing)
+    (h 0.005, delta 1e-12) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +0.000 +- 0.000, intercept +0.0000 +- 0.0000, rms residual 0.0000 (n = 9); mean Delta +0.0000 against mean x -0.1440; rms of Delta - x 0.1490
+    (h 0.005, delta 1e-11) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +0.000 +- 0.000, intercept +0.0000 +- 0.0000, rms residual 0.0000 (n = 9); mean Delta +0.0000 against mean x -0.0144; rms of Delta - x 0.0149
+    (h 0.01, delta 1e-12) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +0.000 +- 0.000, intercept +0.0000 +- 0.0000, rms residual 0.0000 (n = 9); mean Delta +0.0000 against mean x -0.0013; rms of Delta - x 0.0303
+    (h 0.01, delta 1e-11) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +0.000 +- 0.000, intercept +0.0000 +- 0.0000, rms residual 0.0000 (n = 9); mean Delta +0.0000 against mean x -0.0001; rms of Delta - x 0.0030
+[FAIL] PAIRED: REPORTED, gates nothing: runs minus runs_self (paired by realization), h = 0.005, delta = 1e-12: the slope of Delta on D_k/delta is within 20 % of 1  (slope +0.000 +- 0.000, intercept +0.0000 +- 0.0000, rms residual 0.0000 (n = 9))
+    h = 0.005, runs_self: D_eff = m1 delta of each realization, delta = 1e-12 against 1e-11 (nine): correlation +0.914, slope +0.983 +- 0.165; mean D_eff +4.99e-14 (1e-12), +6.42e-14 (1e-11); sd 8.45e-14, 7.85e-14
+[pass] CORR: REPORTED, gates nothing: runs_self, h = 0.005: the effective offset D_eff = m1 delta of a realization at delta = 1e-12 and 1e-11 correlates (r > 0.7: the offset is the realization's, not each pair's)  (r = +0.914)
+    h = 0.01, runs_self: D_eff = m1 delta of each realization, delta = 1e-12 against 1e-11 (nine): correlation +0.936, slope +1.000 +- 0.142; mean D_eff +1.96e-14 (1e-12), +4.73e-14 (1e-11); sd 5.52e-14, 5.17e-14
+
+12 checks (8 reported, gating nothing), 2 gating checks failed, 4 non-gating checks failed; 0 s
+mutation self_as_runs: fired ['DATA', 'PAIRED', 'S1', 'S1c-h0.005-e11', 'S1c-h0.01-e11', 'S1c-h0.01-e12']; failing without a mutation (--baseline) ['S1', 'S1c-h0.005-e11', 'S1c-h0.01-e11', 'S1c-h0.01-e12']; newly fired ['DATA', 'PAIRED'], declared []: DIFFERENT

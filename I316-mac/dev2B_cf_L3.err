@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 786, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 768, in main
+    om6, f7, ident, mpx = check_masters(bc)
+                          ~~~~~~~~~~~~~^^^^
+  File "/Users/nathan/Source/negative-mass-i316/notes/wormhole_largeD/order8_reduce.py", line 474, in check_masters
+    om6v = mp.mpf(str(num_consts(om6, 60)))
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 79, in __new__
+    v._mpf_ = mpf_pos(cls.mpf_convert_arg(val, prec, rounding), prec, rounding)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 86, in mpf_convert_arg
+    if isinstance(x, basestring): return from_str(x, prec, rounding)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1331, in from_str
+    man, exp = str_to_man_exp(x, base=10)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1294, in str_to_man_exp
+    float(x)
+    ~~~~~^^^
+ValueError: could not convert string to float: '3709431.70301853417406943474476410878348161221197883266812652 - 115.598765735725549882386369549811867745848499971959395669533*jn2'

@@ -1,0 +1,10 @@
+order8_reduce.py  mutate=cf_Y3  parts=['cf', 'rd4', 'reduce', 'masters', 'rel', 'x1']  cgrid=True  mpmath 1.3.0  sympy 1.14.0
+FAIL    CF: the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at the 164 of 288 nodes with l <= l_max - 8 bar (the neglected tail beyond V): worst 60.0, 60.7, 21.6, 4.5, 60.0, 20.4, 19.7, 5.3 digits (bar 12; 2 s)
+PASS    RD4: the series (order 12) of lt, u, 1/u, th, C, D3, K2, K3, N2, D4, N3 at pi/2 (x, ln x) and at 0 against the functions at x = theta = 1/200: worst 32.4 digits (bar 25)
+  chain, integrand (171 monomials), 99 integrations by parts, boundary terms: 32 s
+FAIL    RD2: 99 integrations by parts I <- I - dF (u^e, e >= 2; u; 1/u^n, n >= 2): I_final + sum dF - I has 0 terms; no u or 1/u in I_final: False; I_final has 55 monomials (32 s)
+PASS    RD1: the Laurent integrand (S = u^2/(1+u^2), exact division by 1 + u^2, Omega_0 .. Omega_5 at their closed forms, Omega_6 = 3/10) against the sum of alpha_m L_m + beta_m Y_m with the closed forms at theta = 0.2, 0.7, 1.1, 1.4: worst 49.2 digits (bar 30)
+PASS    PQ: PSLQ controls for every basis of the masters (weights 0 .. 7): w0 (1): planted recovered, perturbed nothing; w2 (1): planted recovered, perturbed nothing; w3 (1): planted recovered, perturbed nothing; w4 (1): planted recovered, perturbed nothing; w5 (2): planted recovered, perturbed nothing; w6 (2): planted recovered, perturbed nothing; w7 (3): planted recovered, perturbed nothing
+FAIL    RD5: 15 monomials of I_final are not among the 78 masters of weight <= 7 (even parity) computed: ['5,0,1,0,1,0,0,0,0,0,0', '4,0,1,0,1,0,0,0,0,0,0', '3,0,1,0,1,0,0,0,0,0,0', '2,0,1,0,1,0,0,0,0,0,0', '1,0,1,0,1,0,0,0,0,0,0', '0,0,1,0,1,0,0,0,0,0,0']
+
+3 passed, 3 failed of 6 checks; 77 s

@@ -1,0 +1,21 @@
+settled_mass_mode1.py planted {'mutate': 'plant_scale'}: numpy 2.5.4, python 3.14.7, Nathans-MacBook-Air-M5-3.local, 2026-11-28 15:32:54
+    Mac scan at h = 0.005 (my code): lambda 1.1466 (printed 1.1466); e11 +0.0020 +0.0000 (printed +0.0020 +0.0000); e12 -0.0446 -0.0492 (printed -0.0446 -0.0492); in-fit scatter of dT 0.0000, 0.0014
+[pass] R318: this code's LIFE on the Mac's stored scan reproduces #318's printed lambda, m1(e11), m1(e12) (both crossing pairs) to 5e-5
+== PL3: planted first-order mode through the measurement (h = 0.005; lambda 1.1466, beta 0.1, gamma 0.3; levels a (0.05, 0.02), b (0.88, 1.85); planted drift of dT per decade (0.0071, 0.0046); 16 phase seeds)
+    e12 pair 1: planted -0.140, recovered mean -0.1686 (sd 0.0021 over 16 phases), error 0.0286 against 5 % tolerance 0.0070: MISS
+    e12 pair 2: planted -0.140, recovered mean -0.1682 (sd 0.0018 over 16 phases), error 0.0282 against 5 % tolerance 0.0070: MISS
+    e12 pair 1: planted -0.045, recovered mean -0.0544 (sd 0.0020 over 16 phases), error 0.0094 against 5 % tolerance 0.0022: MISS
+    e12 pair 2: planted -0.045, recovered mean -0.0535 (sd 0.0016 over 16 phases), error 0.0085 against 5 % tolerance 0.0022: MISS
+    e12 pair 1: planted +0.000, recovered mean -0.0005 (sd 0.0019 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e12 pair 2: planted +0.000, recovered mean +0.0005 (sd 0.0017 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e11 pair 1: planted +0.000, recovered mean -0.0001 (sd 0.0016 over 16 phases), error 0.0001 against tolerance 0.0020: ok
+    e11 pair 2: planted +0.000, recovered mean -0.0000 (sd 0.0018 over 16 phases), error 0.0000 against tolerance 0.0020: ok
+    e12 pair 1: planted +0.045, recovered mean +0.0536 (sd 0.0024 over 16 phases), error 0.0086 against 5 % tolerance 0.0022: MISS
+    e12 pair 2: planted +0.045, recovered mean +0.0541 (sd 0.0016 over 16 phases), error 0.0091 against 5 % tolerance 0.0022: MISS
+    e12 pair 1: planted +0.140, recovered mean +0.1679 (sd 0.0026 over 16 phases), error 0.0279 against 5 % tolerance 0.0070: MISS
+    e12 pair 2: planted +0.140, recovered mean +0.1688 (sd 0.0015 over 16 phases), error 0.0288 against 5 % tolerance 0.0070: MISS
+[FAIL] PL3: the planted first-order mode (m1 = -0.14, -0.045, 0, +0.045, +0.14 at e12; 0 at e11) is recovered to 5 % (0.002 for 0) in the mean over 16 phase seeds, scatter <= 0.004  (worst error/tolerance 4.18; largest scatter 0.0026)
+    extrapolation bias: a planted curvature of 0.002 per decade^2 in dT (about e8.5) moves m1(e12) by -0.0127 (pair 1), -0.0127 (pair 2); per unit curvature -6.33, -6.37
+
+2 checks (0 reported, gating nothing), 1 gating checks failed, 0 non-gating checks failed; 1 s
+mutation plant_scale: fired ['PL3']; failing without a mutation (--baseline) []; newly fired ['PL3'], declared []: DIFFERENT

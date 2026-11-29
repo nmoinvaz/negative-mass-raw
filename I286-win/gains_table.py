@@ -1,6 +1,7 @@
-# gains_table.py <raw folder> [--mutate=rc|hilo]
+# gains_table.py <raw folder> [--jobs=jobs.txt] [--lanes=lane] [--mutate=rc|hilo]
 # Closing check and table of #286 part 2's stall scans (jobs.txt, one (h, B) per group). Run:
-#   python -I -X utf8 gains_table.py C:\...\I286-win
+#   python -I -X utf8 gains_table.py C:\...\I286-win                                  (stage 1)
+#   python -I -X utf8 gains_table.py C:\...\I286-win --jobs=jobs2.txt --lanes=lane2_   (stage 2)
 # Checks (exit 1 if any fails): every group has runs/stallscan_B<B>_h<H>/stallscan_h<H>.json, its last stallscan rc is 0, the bisection
 # ended with hi - lo <= 1e-12 and no stop, and all four lifetimes are present. Prints the table of the four T, both gains and the class
 # by the declared threshold 2.0 (stall: both gains >= 2.0, prompt: both < 2.0, mixed otherwise), and each lane's stage time.
@@ -13,6 +14,8 @@ import sys
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 mut = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
+JOBS = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--jobs=")), "jobs.txt")      # stage 2: --jobs=jobs2.txt
+LANES = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--lanes=")), "lane")        # stage 2: --lanes=lane2_
 raw = args[0]
 THR = 2.0
 
@@ -24,7 +27,7 @@ def last_rc(d, stem):
     return int(open(os.path.join(d, rcs[-1])).read().strip()) if rcs else None
 
 
-groups = [l.split() for l in open(os.path.join(raw, "jobs.txt")) if l.strip() and not l.startswith("#")]
+groups = [l.split() for l in open(os.path.join(raw, JOBS)) if l.strip() and not l.startswith("#")]
 rows, bad = [], []
 for i, (H, B) in enumerate(groups):
     d = os.path.join(raw, "runs", f"stallscan_B{float(B):g}_h{float(H):g}")
@@ -55,7 +58,7 @@ for b in bad:
     print("  FAIL", b)
 logdir = os.path.join(raw, "logs")
 for f in sorted(os.listdir(logdir)):
-    if re.fullmatch(r"lane\d+(\.\d+)?\.log", f):
+    if re.fullmatch(re.escape(LANES) + r"\d+(\.\d+)?\.log", f):
         n = tot = nz = 0
         last = ""
         for line in open(os.path.join(logdir, f), encoding="utf-8", errors="replace"):
