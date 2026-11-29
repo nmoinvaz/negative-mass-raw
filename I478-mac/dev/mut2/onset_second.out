@@ -1,0 +1,211 @@
+48 stored members at h = (0.02, 0.01) (development)
+== Planted truth first (same code path)
+== Planted truth, part 1: a planted flux at every F_ref
+    PX1 h = 0.02: F=1.01: M 2.1e-06 I 2.4e-06 x 4.8e-08  F=1.05: M 2.1e-06 I 2.2e-06 x 5.5e-08  F=1.1: M 8.2e-07 I 2.0e-06 x 3.1e-08  F=1.2: M 7.5e-07 I 1.4e-06 x 1.4e-08  F=1.5: M 1.0e-06 I 9.9e-07 x 2.4e-06  F=2: M 2.7e-07 I 2.6e-06 x 3.7e-08  F=3: M 6.6e-08 I 2.1e-07 x 1.2e-06  F=5: M 2.0e-07 I 2.1e-07 x 4.9e-09  F=10: M 1.9e-07 I 4.4e-08 x 6.4e-08
+    PX1 h = 0.01: F=1.01: M 1.2e-10 I 5.7e-07 x 5.1e-13  F=1.05: M 1.5e-07 I 5.3e-07 x 9.5e-10  F=1.1: M 5.9e-07 I 4.5e-07 x 3.8e-09  F=1.2: M 5.2e-07 I 4.0e-07 x 5.4e-09  F=1.5: M 1.8e-07 I 2.3e-07 x 1.1e-06  F=2: M 8.6e-07 I 6.7e-07 x 2.2e-09  F=3: M 8.7e-08 I 4.7e-08 x 4.8e-07  F=5: M 5.7e-09 I 2.2e-08 x 5.6e-10  F=10: M 7.4e-09 I 2.3e-08 x 5.6e-09
+    PX1 h = 0.005: F=1.01: M 2.1e-07 I 1.4e-07 x 2.6e-10  F=1.05: M 1.9e-07 I 1.3e-07 x 2.6e-10  F=1.1: M 2.4e-08 I 1.2e-07 x 3.8e-11  F=1.2: M 1.1e-07 I 9.9e-08 x 2.8e-10  F=1.5: M 2.1e-08 I 5.9e-08 x 1.3e-07  F=2: M 1.6e-07 I 2.2e-07 x 1.5e-10  F=3: M 2.2e-08 I 1.3e-08 x 2.0e-07  F=5: M 7.9e-09 I 3.8e-09 x 3.8e-10  F=10: M 1.3e-09 I 5.1e-09 x 2.8e-10
+[pass] PX1: planted narrow pulse (w = 0.15) at each F_ref: M_ref equals the exact M at the root of the spline of ln F = F_ref, every F_ref and h  (max 2.1e-06 (bar 1e-05), h = (0.02, 0.01, 0.005), F_ref = (1.01, 1.05, 1.1, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0))
+[pass] PX2: planted pulse at each F_ref: I_late equals the exact M_end - M(x_ref)  (max 2.6e-06 (bar 1e-05))
+[pass] PX3: planted: x_ref (linear in ln F) equals the root of the spline of ln F = F_ref  (max 2.4e-06 (bar 5e-05))
+[pass] PX4: planted: the split column x_ref is the same point at h = 0.02, 0.01, 0.005 at every F_ref (not a grid column)  (max spread 1.9e-04 (bar 0.0005))
+[pass] PX5: planted series trimmed to start at F = 1.2336: the F_ref below it are flagged undefined (clamping would give the first column's mass), the others are exact  (flagged defined [1.5, 2.0, 3.0, 5.0, 10.0], want [1.5, 2.0, 3.0, 5.0, 10.0]; max error at the defined 2.1e-06 (bar 1e-05))
+    PX6 h = 0.02 A: F=1.01: +1.888/-0.888 formation  F=1.05: +1.888/-0.888 formation  F=1.1: +1.888/-0.888 formation  F=1.2: +1.888/-0.888 formation  F=1.5: +1.878/-0.878 formation  F=2: +1.670/-0.670 formation  F=3: +1.089/-0.089 formation  F=5: +1.071/-0.071 formation  F=10: +1.071/-0.071 formation
+    PX6 h = 0.02 B: F=1.01: +1.930/-0.930 formation  F=1.05: +1.930/-0.930 formation  F=1.1: +1.930/-0.930 formation  F=1.2: +1.930/-0.930 formation  F=1.5: +1.920/-0.920 formation  F=2: +1.702/-0.702 formation  F=3: +1.094/-0.094 formation  F=5: +1.074/-0.074 formation  F=10: +1.074/-0.074 formation
+    PX6 h = 0.02 C: F=1.01: +1.900/-0.900 formation  F=1.05: +1.900/-0.900 formation  F=1.1: +1.900/-0.900 formation  F=1.2: +1.900/-0.900 formation  F=1.5: +1.890/-0.890 formation  F=2: +1.679/-0.679 formation  F=3: +1.091/-0.091 formation  F=5: +1.072/-0.072 formation  F=10: +1.072/-0.072 formation
+    PX6 h = 0.02 D: F=1.01: +0.000/+1.000 flux  F=1.05: +0.000/+1.000 flux  F=1.1: +0.000/+1.000 flux  F=1.2: +0.001/+0.999 flux  F=1.5: +0.013/+0.987 flux  F=2: +0.369/+0.631 flux  F=3: +1.389/-0.389 formation  F=5: +1.420/-0.420 formation  F=10: +1.420/-0.420 formation
+[pass] PX6[0.02]: planted shares recovered at every F_ref: the pipeline's formation and flux shares of ln (M_end / r_th) equal the slopes of the planted ln (M_ref / r_th), ln (M_end / M_ref) over the total (numpy polyfit, exact M(x_true))  (max difference 1.6e-03 (bar 0.002); four families, 9 labels)
+[pass] PX7[0.02]: planted verdicts at every F_ref equal the rule applied to the planted shares (labels at least 0.1 from a threshold)  (mismatches [])
+[pass] PX9[0.02]: planted D (the fall sits in a pulse at x = 3.4): the verdict is flux for F_ref <= 1.2 and formation for F_ref >= 5  (verdicts {1.01: 'flux', 1.05: 'flux', 1.1: 'flux', 1.2: 'flux', 1.5: 'flux', 2.0: 'flux', 3.0: 'formation', 5.0: 'formation', 10.0: 'formation'})
+    PX6 h = 0.01 A: F=1.01: +1.888/-0.888 formation  F=1.05: +1.888/-0.888 formation  F=1.1: +1.888/-0.888 formation  F=1.2: +1.888/-0.888 formation  F=1.5: +1.878/-0.878 formation  F=2: +1.670/-0.670 formation  F=3: +1.089/-0.089 formation  F=5: +1.071/-0.071 formation  F=10: +1.071/-0.071 formation
+    PX6 h = 0.01 B: F=1.01: +1.930/-0.930 formation  F=1.05: +1.930/-0.930 formation  F=1.1: +1.930/-0.930 formation  F=1.2: +1.930/-0.930 formation  F=1.5: +1.920/-0.920 formation  F=2: +1.702/-0.702 formation  F=3: +1.094/-0.094 formation  F=5: +1.074/-0.074 formation  F=10: +1.074/-0.074 formation
+    PX6 h = 0.01 C: F=1.01: +1.900/-0.900 formation  F=1.05: +1.900/-0.900 formation  F=1.1: +1.900/-0.900 formation  F=1.2: +1.900/-0.900 formation  F=1.5: +1.890/-0.890 formation  F=2: +1.679/-0.679 formation  F=3: +1.091/-0.091 formation  F=5: +1.072/-0.072 formation  F=10: +1.072/-0.072 formation
+    PX6 h = 0.01 D: F=1.01: +0.000/+1.000 flux  F=1.05: +0.000/+1.000 flux  F=1.1: +0.000/+1.000 flux  F=1.2: +0.001/+0.999 flux  F=1.5: +0.013/+0.987 flux  F=2: +0.368/+0.632 flux  F=3: +1.389/-0.389 formation  F=5: +1.420/-0.420 formation  F=10: +1.420/-0.420 formation
+[pass] PX6[0.01]: planted shares recovered at every F_ref: the pipeline's formation and flux shares of ln (M_end / r_th) equal the slopes of the planted ln (M_ref / r_th), ln (M_end / M_ref) over the total (numpy polyfit, exact M(x_true))  (max difference 4.3e-04 (bar 0.0005); four families, 9 labels)
+[pass] PX7[0.01]: planted verdicts at every F_ref equal the rule applied to the planted shares (labels at least 0.1 from a threshold)  (mismatches [])
+[pass] PX9[0.01]: planted D (the fall sits in a pulse at x = 3.4): the verdict is flux for F_ref <= 1.2 and formation for F_ref >= 5  (verdicts {1.01: 'flux', 1.05: 'flux', 1.1: 'flux', 1.2: 'flux', 1.5: 'flux', 2.0: 'flux', 3.0: 'formation', 5.0: 'formation', 10.0: 'formation'})
+    PX6 h = 0.005 A: F=1.01: +1.888/-0.888 formation  F=1.05: +1.888/-0.888 formation  F=1.1: +1.888/-0.888 formation  F=1.2: +1.888/-0.888 formation  F=1.5: +1.878/-0.878 formation  F=2: +1.670/-0.670 formation  F=3: +1.089/-0.089 formation  F=5: +1.071/-0.071 formation  F=10: +1.071/-0.071 formation
+    PX6 h = 0.005 B: F=1.01: +1.930/-0.930 formation  F=1.05: +1.930/-0.930 formation  F=1.1: +1.930/-0.930 formation  F=1.2: +1.930/-0.930 formation  F=1.5: +1.920/-0.920 formation  F=2: +1.702/-0.702 formation  F=3: +1.094/-0.094 formation  F=5: +1.074/-0.074 formation  F=10: +1.074/-0.074 formation
+    PX6 h = 0.005 C: F=1.01: +1.900/-0.900 formation  F=1.05: +1.900/-0.900 formation  F=1.1: +1.900/-0.900 formation  F=1.2: +1.900/-0.900 formation  F=1.5: +1.890/-0.890 formation  F=2: +1.679/-0.679 formation  F=3: +1.091/-0.091 formation  F=5: +1.072/-0.072 formation  F=10: +1.072/-0.072 formation
+    PX6 h = 0.005 D: F=1.01: +0.000/+1.000 flux  F=1.05: +0.000/+1.000 flux  F=1.1: +0.000/+1.000 flux  F=1.2: +0.001/+0.999 flux  F=1.5: +0.013/+0.987 flux  F=2: +0.368/+0.632 flux  F=3: +1.389/-0.389 formation  F=5: +1.420/-0.420 formation  F=10: +1.420/-0.420 formation
+[pass] PX6[0.005]: planted shares recovered at every F_ref: the pipeline's formation and flux shares of ln (M_end / r_th) equal the slopes of the planted ln (M_ref / r_th), ln (M_end / M_ref) over the total (numpy polyfit, exact M(x_true))  (max difference 1.0e-04 (bar 0.00015); four families, 9 labels)
+[pass] PX7[0.005]: planted verdicts at every F_ref equal the rule applied to the planted shares (labels at least 0.1 from a threshold)  (mismatches [])
+[pass] PX9[0.005]: planted D (the fall sits in a pulse at x = 3.4): the verdict is flux for F_ref <= 1.2 and formation for F_ref >= 5  (verdicts {1.01: 'flux', 1.05: 'flux', 1.1: 'flux', 1.2: 'flux', 1.5: 'flux', 2.0: 'flux', 3.0: 'formation', 5.0: 'formation', 10.0: 'formation'})
+    PX8 shares of the fall of dM/dr_th (formation/flux, planted truth) and verdict: F=1.01: +1.02/-0.02 formation  F=1.05: +1.02/-0.02 formation  F=1.1: +1.02/-0.02 formation  F=1.2: +1.02/-0.02 formation  F=1.5: +1.02/-0.02 formation  F=2: +1.02/-0.02 formation  F=3: +1.00/-0.00 formation  F=5: +1.00/-0.00 formation  F=10: +1.00/-0.00 formation
+[pass] PX8: planted fall of dM/dr_th at every F_ref: the pipeline's shares equal the planted ones (polyfit of the planted M(x_true), M_end - M(x_true) against r_th)  (max difference 2.2e-05 (bar 0.0001))
+
+== Planted truth, part 2: the level model
+    PP1: planted shift +0.04923; S_LV [0.05885, 0.05901, 0.05892, 0.05906, 0.05909]; S measured [0.0643, 0.0611, 0.0651, 0.058, 0.0553]; S_root [0.05896, 0.05913, 0.05903, 0.05917, 0.05921]
+[FAIL] PP1: planted equal start level, field difference 2e-3 (slope 0.041): S_LV equals the planted level-crossing shift  (max 9.9e-03 (bar 0.001), five grid offsets)
+[pass] PP1b: planted equal start level: the measured shift S is within one column of the coarser h (0.01) of S_LV (what the grid resolves)  (max |S - S_LV| 6.2e-03 (band 0.01))
+[pass] PP1c: planted: S_LV (difference over slope) equals the root-finding shift S_root (the identity LVID)  (max 1.2e-04)
+    PP2: S +0.10430, S_LV +0.05776, planted field part +0.04923, level part +0.04571
+[FAIL] PP2: planted level difference 2e-3 between the two h: S_LV recovers the field part (to 2e-3), S - S_LV the level part (to 5e-3), and the 20 % gate reports a miss  (S_LV error 8.5e-03, level part error 8.4e-04, miss True)
+[FAIL] PP3: planted equal field and level: S_LV = 0  (S_LV +1.0e-02, S +0.0143)
+[FAIL] PP4: planted: halving the crossing slope doubles S_LV (the slope enters)  (ratio 1.833 (want 2 within 0.1))
+[pass] PP6: the ONSET gate on planted pairs (field difference 2.6e-3, |S| = 0.06): equal start levels pass at five grid offsets, a level difference of 2e-3 fails  (equal level: worst miss 0.11 of S (bar 0.2); level difference: miss 0.38)
+[FAIL] PP5: planted difference on the real rm(x+) of the development members (coarse = every second column): S_LV equals the planted level-crossing shift (linear interpolation on a dense grid)  (max 4.6e-02 (bar 0.008), 48 pairs)
+
+== Stored members
+[pass] REPR: this run's M_start, I_flux, plateau, and the F = 2 split equal the reference (#401's output of record; in development the unmutated run's own file), every member  (max 0.0e+00 (bar 1e-12), 48 of 48 rows)
+
+== Part 1: the split at F_ref, h agreement of M_ref and I_late member by member (pairs: 20; #267 e = 7 .. 12 as in HX)
+  F_ref  n_def(h0/h1)   max|dM_ref|  max|dI_late|  max|dx_ref|  med|dM_ref|  max closure(h0, h1)   x_ref range at h1 (min .. max)
+  1.01   24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.2e-04, 1.2e-04   4.812 .. 34.067
+  1.05   24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.2e-04, 1.2e-04   5.093 .. 34.479
+  1.1    24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.3e-04, 1.3e-04   5.325 .. 34.777
+  1.2    24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.2e-04, 1.2e-04   5.619 .. 35.126
+  1.5    24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.3e-04, 1.3e-04   6.056 .. 35.616
+  2      24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.3e-04, 1.3e-04   6.389 .. 35.977
+  3      24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    1.2e-04, 1.2e-04   6.708 .. 36.318
+  5      24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    7.0e-05, 7.0e-05   7.016 .. 36.642
+  10     24/24 24/24  0.00e+00    0.00e+00    0.00e+00    0.00e+00    5.2e-05, 5.2e-05   7.376 .. 37.020
+  cell   (first trapped cell, #401's HX) max|dM_start| 0.00e+00, max|dI_flux| 0.00e+00
+[pass ph] HXF[1.01]: M_ref and I_late of the same member at the two h agree (reported: below the gated labels)  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass ph] HXF[1.05]: M_ref and I_late of the same member at the two h agree (reported: below the gated labels)  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass ph] HXF[1.1]: M_ref and I_late of the same member at the two h agree (reported: below the gated labels)  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass ph] HXF[1.2]: M_ref and I_late of the same member at the two h agree (reported: below the gated labels)  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass ph] HXF[1.5]: M_ref and I_late of the same member at the two h agree (reported: below the gated labels)  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass] HXF[2]: M_ref and I_late of the same member at the two h agree  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass] HXF[3]: M_ref and I_late of the same member at the two h agree  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass] HXF[5]: M_ref and I_late of the same member at the two h agree  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+[pass] HXF[10]: M_ref and I_late of the same member at the two h agree  (max |dM_ref| 0.0e+00, max |dI_late| 0.0e+00 (bar 0.0003); 20 pairs)
+  smallest F_ref from which HXF passes at every larger one: 1.01; passing labels [1.01, 1.05, 1.1, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0]
+
+== Part 1: which part carries the fall (pooled stall members t_dep = 30 .. 54 of #387 and #400, per h; shares of the slope, bootstrap 5 - 95 % in brackets)
+  F_ref 1.01  h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.89 [-0.95, -0.85], flux +1.75 [+1.51, +2.10], closure +0.137; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,1.01]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.25e-04 (bar 0.00015))
+[pass] CLSH[0.02,1.01]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.137, +nan (bar 0.2))
+  F_ref 1.01  h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.89 [-0.95, -0.85], flux +1.75 [+1.51, +2.10], closure +0.137; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,1.01]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.25e-04 (bar 0.00015))
+[pass] CLSH[0.01,1.01]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.137, +nan (bar 0.2))
+  F_ref 1.05  h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.88 [-0.94, -0.83], flux +1.76 [+1.52, +2.08], closure +0.116; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,1.05]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.21e-04 (bar 0.00015))
+[pass] CLSH[0.02,1.05]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.116, +nan (bar 0.2))
+  F_ref 1.05  h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.88 [-0.94, -0.83], flux +1.76 [+1.52, +2.08], closure +0.116; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,1.05]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.21e-04 (bar 0.00015))
+[pass] CLSH[0.01,1.05]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.116, +nan (bar 0.2))
+  F_ref 1.1   h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.85 [-0.92, -0.77], flux +1.73 [+1.48, +2.08], closure +0.127; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,1.1]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.27e-04 (bar 0.00015))
+[pass] CLSH[0.02,1.1]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.127, +nan (bar 0.2))
+  F_ref 1.1   h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.85 [-0.92, -0.77], flux +1.73 [+1.48, +2.08], closure +0.127; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,1.1]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.27e-04 (bar 0.00015))
+[pass] CLSH[0.01,1.1]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.127, +nan (bar 0.2))
+  F_ref 1.2   h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.78 [-0.86, -0.70], flux +1.66 [+1.43, +1.97], closure +0.122; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,1.2]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.21e-04 (bar 0.00015))
+[pass] CLSH[0.02,1.2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.122, +nan (bar 0.2))
+  F_ref 1.2   h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.78 [-0.86, -0.70], flux +1.66 [+1.43, +1.97], closure +0.122; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,1.2]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.21e-04 (bar 0.00015))
+[pass] CLSH[0.01,1.2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.122, +nan (bar 0.2))
+  F_ref 1.5   h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.63 [-0.77, -0.49], flux +1.48 [+1.28, +1.74], closure +0.156; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,1.5]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.34e-04 (bar 0.00015))
+[pass] CLSH[0.02,1.5]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.156, +nan (bar 0.2))
+  F_ref 1.5   h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.63 [-0.77, -0.49], flux +1.48 [+1.28, +1.74], closure +0.156; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,1.5]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.34e-04 (bar 0.00015))
+[pass] CLSH[0.01,1.5]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.156, +nan (bar 0.2))
+  F_ref 2     h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.37 [-0.50, -0.18], flux +1.28 [+1.12, +1.52], closure +0.096; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,2]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.28e-04 (bar 0.00015))
+[pass] CLSH[0.02,2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.096, +nan (bar 0.2))
+  F_ref 2     h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.37 [-0.50, -0.18], flux +1.28 [+1.12, +1.52], closure +0.096; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,2]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.28e-04 (bar 0.00015))
+[pass] CLSH[0.01,2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.096, +nan (bar 0.2))
+  F_ref 3     h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.12 [-0.51, +0.30], flux +1.00 [+0.72, +1.34], closure +0.116; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,3]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.17e-04 (bar 0.00015))
+[pass] CLSH[0.02,3]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.116, +nan (bar 0.2))
+  F_ref 3     h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation -0.12 [-0.51, +0.30], flux +1.00 [+0.72, +1.34], closure +0.116; verdict flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,3]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 1.17e-04 (bar 0.00015))
+[pass] CLSH[0.01,3]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.116, +nan (bar 0.2))
+  F_ref 5     h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation +0.18 [-0.01, +0.48], flux +0.73 [+0.61, +0.93], closure +0.088; verdict undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,5]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 7.05e-05 (bar 0.00015))
+[pass] CLSH[0.02,5]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.088, +nan (bar 0.2))
+  F_ref 5     h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation +0.18 [-0.01, +0.48], flux +0.73 [+0.61, +0.93], closure +0.088; verdict undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,5]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 7.05e-05 (bar 0.00015))
+[pass] CLSH[0.01,5]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.088, +nan (bar 0.2))
+  F_ref 10    h = 0.02: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation +0.46 [+0.14, +1.16], flux +0.43 [+0.35, +0.63], closure +0.105; verdict undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.02,10]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 5.18e-05 (bar 0.00015))
+[pass] CLSH[0.02,10]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.105, +nan (bar 0.2))
+  F_ref 10    h = 0.01: 7 members; ln (M_end/r_th) slope -4.901e-05 +- 4.3e-06: formation +0.46 [+0.14, +1.16], flux +0.43 [+0.35, +0.63], closure +0.105; verdict undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLOSF[0.01,10]: the settled mass is M_ref + I_late: |plat1 - M_ref - I_late| (absolute), every member  (max 5.18e-05 (bar 0.00015))
+[pass] CLSH[0.01,10]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.105, +nan (bar 0.2))
+[pass] VERDH[1.01]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[1.05]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[1.1]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[1.2]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[1.5]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[2]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[3]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[5]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): undetermined / undetermined, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+[pass] VERDH[10]: the two h give no opposite determined verdicts and the shares of ln (M/r_th) agree within 0.1  (ln(M/r_th): undetermined / undetermined, dM/dr_th: - / -; share difference 0.000 (bar 0.1))
+
+  the first trapped cell (#401's split) for comparison
+  cell h = 0.02: ln (M_end/r_th): formation +2.19 [-0.37, +6.18], flux -1.30 [-5.23, +1.16]; verdict undetermined
+  cell h = 0.01: ln (M_end/r_th): formation +2.19 [-0.37, +6.18], flux -1.30 [-5.23, +1.16]; verdict undetermined
+
+  verdict table (ln (M_end/r_th) | dM_end/dr_th), per h
+  F_ref   h = 0.02                             h = 0.01                          
+  1.01    flux          | -                    flux          | -                 
+  1.05    flux          | -                    flux          | -                 
+  1.1     flux          | -                    flux          | -                 
+  1.2     flux          | -                    flux          | -                 
+  1.5     flux          | -                    flux          | -                 
+  2       flux          | -                    flux          | -                 
+  3       flux          | -                    flux          | -                 
+  5       undetermined  | -                    undetermined  | -                 
+  10      undetermined  | -                    undetermined  | -                 
+
+== Part 2: the level model on the stored horizon series (S = x+_0(h = 0.02) - x+_0(h = 0.01); S_LV = Delta / s; level terms; pairs 20)
+  member       x0(h0)   x0(h1)       S        S_LV     S_root    S_LV/S   Delta(xl)    s        cols/1e-4   L(h0)     L(h1)    level term (S - S_LV)
+  267 7        10.3700  10.3500  +0.0200  +0.0200  +0.0200    1.00  -7.94e-04  -0.0397     0.13  -0.02569  -0.02569  +0.0000
+  267 8        11.8500  11.8300  +0.0200  +0.0200  +0.0200    1.00  -7.36e-04  -0.0368     0.14  -0.02318  -0.02318  +0.0000
+  267 9        13.4100  13.3900  +0.0200  +0.0200  +0.0200    1.00  -7.67e-04  -0.0384     0.13  -0.02373  -0.02373  +0.0000
+  267 10       14.9500  14.9300  +0.0200  +0.0200  +0.0200    1.00  -7.69e-04  -0.0384     0.13  -0.02352  -0.02352  +0.0000
+  267 11       16.4900  16.4700  +0.0200  +0.0200  +0.0200    1.00  -7.65e-04  -0.0383     0.13  -0.02323  -0.02323  +0.0000
+  267 12       18.1100  18.0900  +0.0200  +0.0200  +0.0200    1.00  -8.37e-04  -0.0419     0.12  -0.02545  -0.02545  +0.0000
+  387 link     18.1100  18.0900  +0.0200  +0.0200  +0.0200    1.00  -8.54e-04  -0.0427     0.12  -0.02599  -0.02599  +0.0000
+  387 22       18.3700  18.3500  +0.0200  +0.0200  +0.0200    1.00  -8.43e-04  -0.0421     0.12  -0.02562  -0.02562  +0.0000
+  387 24       19.8700  19.8500  +0.0200  +0.0200  +0.0200    1.00  -7.91e-04  -0.0396     0.13  -0.02391  -0.02391  +0.0000
+  387 26       21.4900  21.4700  +0.0200  +0.0200  +0.0200    1.00  -8.92e-04  -0.0446     0.11  -0.02717  -0.02717  +0.0000
+  387 28       22.9900  22.9700  +0.0200  +0.0200  +0.0200    1.00  -8.38e-04  -0.0419     0.12  -0.02543  -0.02543  +0.0000
+  387 30       24.4900  24.4700  +0.0200  +0.0200  +0.0200    1.00  -7.65e-04  -0.0383     0.13  -0.02309  -0.02309  +0.0000
+  387 32    *  26.0900  26.0700  +0.0200  +0.0200  +0.0200    1.00  -8.31e-04  -0.0416     0.12  -0.02528  -0.02528  +0.0000
+  387 34       27.5700  27.5500  +0.0200  +0.0200  +0.0200    1.00  -7.53e-04  -0.0377     0.13  -0.02277  -0.02277  +0.0000
+  387 36       29.1700  29.1500  +0.0200  +0.0200  +0.0200    1.00  -8.16e-04  -0.0408     0.12  -0.02492  -0.02492  +0.0000
+  387 38       30.7700  30.7500  +0.0200  +0.0200  +0.0200    1.00  -8.84e-04  -0.0442     0.11  -0.02720  -0.02720  +0.0000
+  400 36       29.1700  29.1500  +0.0200  +0.0200  +0.0200    1.00  -8.16e-04  -0.0408     0.12  -0.02491  -0.02491  +0.0000
+  400 38       30.7700  30.7500  +0.0200  +0.0200  +0.0200    1.00  -8.85e-04  -0.0442     0.11  -0.02723  -0.02723  +0.0000
+  400 40       32.2500  32.2300  +0.0200  +0.0200  +0.0200    1.00  -8.01e-04  -0.0401     0.12  -0.02455  -0.02455  +0.0000
+  400 42       33.8500  33.8300  +0.0200  +0.0200  +0.0200    1.00  -8.68e-04  -0.0434     0.12  -0.02683  -0.02683  +0.0000
+[SKIP] ONSET: level model on r_- of the horizon: the shift of the first trapped column between the two h equals Delta / s to 20 %, every pair with |S| >= 0.05  (0 of 0 within 20 %; worst nan; band-aware (|S - S_LV| <= max(20 %, 0.01)): 20 of 20)
+[pass] LVID: S_LV (difference over slope) equals the root-finding shift, every pair  (max 4.0e-06; 0 pairs without a root)
+
+  the named members (the issue's: #400 t_dep = 46, 50 and #387 t_dep = 32):
+    387 32: S +0.0200, S_LV +0.0200, miss 0.0000 (0% of S; band 0.01), Delta -8.31e-04, s -0.0416
+
+  other stored horizon fields (post hoc): median and max |S_LV - S| / |S| over the pairs with |S| >= 0.05, and the number within 20 %
+
+80 checks (75 gating, 5 post hoc), 5 gating fail, 0 post hoc fail; 153 s
+
+--- stderr ---
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:691: RuntimeWarning: invalid value encountered in scalar divide
+  return np.abs(h) * err5_norm_2 / np.sqrt(denom * len(scale))
+/Users/nathan/Source/negative-mass-i478/notes/wormhole_evolution/settled_mass_first_law.py:401: RuntimeWarning: overflow encountered in scalar power
+  return -0.5 * (2 * M[0]) ** 2 * math.exp(float(lR(xx)) - float(lF(xx))) * ph * ph
+
+--- exit 1 ---
