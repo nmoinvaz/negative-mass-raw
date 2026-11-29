@@ -108,3 +108,23 @@ detached flag differs) after the first table. Order: pilot (h = 0.005, B = 0.17,
 two processes, `nice -n 10`, one background loop waiting on the markers in `logs/records_exit.txt`.
 
 Readings with no bar: e, w, D per B and h, the flags, B_det, the gains and classes, the second-run start gains at B = 0.155 to 0.17.
+
+Run as launched: `pilot_start.txt`, `pilot_exit.txt` (h = 0.005, B = 0.17, edge only); `run_records.sh 1` and `2` (10 groups, 42 jobs counting the pilot's, `logs/records_exit.txt`); the
+refinement B = 0.1625 (the flag changed between B = 0.16 and 0.165): `settled_mass_b.py stallscan --h=<h> --B=0.1625 --out=stallscan/B0.1625_h<h>` (`logs/stallscan_B0.1625_h*.txt`,
+`logs/refine_exit.txt`), then `run_refine.sh 1 0.005` and `run_refine.sh 2 0.01` (edge, gain at ps, gain at edge, second at edge). The driver reads that p*_h from `stallscan/B*/`
+(commit e9149e2); PS1 has no second source at B = 0.1625 and 0.17 and makes no comparison there. `run_analyze.sh` runs `analyze` (`logs/analyze_record.txt`, `logs/analyze_exit.txt`);
+`run_output.sh` writes the output file of the note (table, report, the p*_h scans of B = 0.1625, the analysis record); `graph_edge_scan.py RAWROOT OUTDIR` writes `edge_vs_B.svg`
+(the arriba graph-data primitives, vendored as `data_graphs.py`).
+
+## Results (records of record; every number is in `notes/wormhole_evolution/settled_mass_prompt_edge_output.txt`)
+
+Exit codes: all 42 record jobs, 2 stall scans and 8 refinement jobs exit 0; `analyze` exits 0 with 112 checks and no gate failing (20 planted checks and 92 on the records, all gates pass).
+One supplementary check fails: SG2 at B = 0.175, h = 0.005 (start gain 4.345 against -s ln 100 = 4.262, bar 0.071; at h = 0.01 it passes, 4.34 against 4.343). Reported, not changed.
+
+- **Edge against p*_h.** At B = 0.155 (both h) and B = 0.16 (h = 0.01) the top of the edge's bracket is p*_h: e = -w/2, the edge is p*_h to the bracket width, the gains at the
+  edge read #286's stall, 4.45 to 5.77. At B = 0.16 (h = 0.005) and from B = 0.1625 up the edge is 7.6e-4 to 9.5e-3 (relative) below p*_h and the gains read prompt (0.0000, 0.0000).
+- **Detachment** (declared rule): lowest detached B = 0.1625, B_det = 0.1625. At B = 0.16 the combined flag is no only because h = 0.01 is at p*_h: h = 0.005 is detached there,
+  |e| = 7.6e-4 against 2 w = 2.7e-9; D(0.16) equals that offset, so the D test is marginal by construction when one h sits at p*_h. The edge leaves p*_h between B = 0.155 and 0.16 at h = 0.005 and
+  between 0.16 and 0.1625 at h = 0.01. The gap 0.16 to 0.1625 is not refined (one level only).
+- **Gains**: B = 0.155 stall at both h (gains 4.4548 and 5.6286 at h = 0.01; 4.4831 and 5.6286 at h = 0.005), B = 0.175 prompt at both h (0.0000 and 0.0000), at the edge and at #382's
+  edge. GC1 passes at both.
