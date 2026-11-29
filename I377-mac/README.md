@@ -135,3 +135,14 @@ Where the first declaration was wrong: `beta_sign` was declared with LOW and F b
 `mid_split` was declared with F (it cannot: the evaluator is not on the path of the closed forms); `mv_coef` with MV (MVq sees it); `G_coef` with LOW (silent: the b³ coefficient enters first at weight 7); `rho_h3` with LOW (silent: H^{(3)} enters first at β⁴).
 `zeta_closed` changes ζ(4, 3) and ζ(6, 1) by ζ(7)/7. In the solver-breaking runs every check that needs the closed forms is marked FAIL ("no closed forms") and the others run.
 A silence is a result and is reported as such. The nominal run has no FAIL.
+
+## Results of record
+
+Commit of the scripts for `run_03_nominal` and `ctl_*`: 2bacd42 (`run_01_nominal` 3d6dc14, `run_02_nominal` d3f4a16; the note and its output are 420cc33 and a later correction of one sentence).
+
+- **Nominal runs.** `run_03_nominal`: 19 checks (MZ1–MZ5, BT1–BT4, BT1odd, BETA, ES, ID, MVq, MV, LOW, QD, XR, F) all pass, exit status 0, no stderr, about 3 min. `run_02_nominal`: 18 (no MZ5), all pass. `run_01_nominal`: all but F's numeric part (my precision bug, A1).
+  The first README said 14 checks; the list grew with ID, MVq, QD, MZ5, BT1odd (A1 and later).
+- **F.** The four derived masters equal #316's identified closed forms coefficient by coefficient; against `masters_119.json`: 120.7, 119.4, 119.6, 117.9 digits (⟨lt⁴D₃⟩, ⟨lt⁴θC⟩, ⟨lt³θK₂⟩, ⟨lt²CK₂⟩); against my own quadrature (QD): 39.9, 44.3, 41.2, 44.3 (and ⟨lt⁴P₁₂⟩ 39.8).
+- **Controls.** 17 mutations of record, 17 on target (`ctl_*.log`, `ctl_summary.py ctl declared_sets.json`).
+- **Not done.** No independent review. ⟨lt²CK₂⟩ is the one master not from a generating function of its own: it follows from #316's exact relation and the other four; it is checked by MVq (my quadrature) and by F against #316's identified value. A second Euler-sum route to it (g = Li₂·S₁,₂) was not built.
+- **Files.** `run_*`, `dev_*` (13 development mutation runs; four of them crashed at the table output and were rerun as `dev2_*`), `ctl_*`, `masters_derived_01.json`, `_02`, `_03`, `declared_sets.json`, `ctl_queue.sh`, `ctl_summary.py`, `assemble_output.py`, `dev_w8_rank_probe.{py,log}` (weight 8: 64 unknowns, rank 63, free ζ(6, 2)).
