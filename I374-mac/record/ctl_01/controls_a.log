@@ -1,0 +1,16 @@
+
+== Controls: each mutation must make its target checks fail, and no others ==
+[FIRED] --mutate=geom-sig (Sigma compared against 4 h S11 with the coefficient 2 in the square's F1^2 eta term replaced by 1): exit 1, failed ['geom']
+[FIRED] --mutate=geom-n (N compared against det_classify.conical_N(c33=3)): exit 1, failed ['geom']
+[FIRED] --mutate=f1l-coef (a3 with the coefficient 3 in place of 2 in the comparison): exit 1, failed ['f1_locus']
+[FIRED] --mutate=ev-f1 (the F' = 0 event is F' - 1e-3): exit 1, failed ['planted_f1']
+[FIRED] --mutate=ev-sig (the Sigma = 0 event uses (F F' + F F'' eta + F'^2 eta) in the square in place of 2 F'^2 eta): exit 1, failed ['planted_sig']
+[FIRED] --mutate=ev-fold (the fold event is N2 - 0.05 sign(N2 at the start)): exit 1, failed ['planted_fold']
+[FIRED] --mutate=loc-q (the F -> 0 locator extrapolates F in place of F/F'): exit 1, failed ['planted_f0']
+[FIRED] --mutate=ev-kappa (the kappa event is F^2 - eta^2 - 1.01): exit 1, failed ['planted_kappa']
+[FIRED] --mutate=s-f3 (the third derivative of F in S = 4 h E has the opposite sign): exit 1, failed ['planted_S']
+[FIRED] --mutate=an-run (the flat-run length is infinite): exit 1, failed ['planted_analyzer']
+[EXTRA] --mutate=real-f1 (route A's F' = 0 event is F' - 0.05): exit 1, failed ['members_A', 'members_C']
+[SILENT] --mutate=crate-sig (route C's Sigma uses the square's F'^2 eta in place of 2 F'^2 eta): exit 0, failed []
+[FIRED] --mutate=real-end (route A's end eta* is shifted by 1e-6): exit 1, failed ['members_C']
+controls: SOME DID NOT FIRE ON TARGET ONLY
