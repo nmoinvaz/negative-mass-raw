@@ -161,3 +161,20 @@ EB1 and GAP1 have no development mutation; they read the stored records and are 
 
 **Reading rules for the note.** The ET edge is a boundary of the reader's classes on X = 30; with end `top` or `dead` beyond it a weaker claim than `reaches`. Neither bisection is a
 bound on the fate: a trapped stretch that starts beyond the top of the grid (x+ ~ 14, where r_+ = 0 leaves X = 30) would read ET.
+
+## Post hoc 2: the start of the second trapped run against the distance to the ET edge (declared before the h = 0.005 edge records were read)
+
+**What was read first.** The two h = 0.01 ET-edge bisections (B = 0.175, 0.2) were read before this text: the RC reads next to the edge have a second trapped run whose start x+ moves out as A
+approaches the edge (B = 0.175: 9.77, 10.59, 11.60, 14.19, 17.97; the log lines `point bise ...`). The reading below was written after seeing that, and is declared before the h = 0.005 edge
+records are read; they are an out-of-sample read of it.
+
+**Added (code at the commit after eac37a7: `edgescale`).** For each (B, h) with an ET-edge bisection: edge A_e = the midpoint of its final bracket; rows = the `bise` records labeled RC with at least two
+merged stretches and 2 bracket widths <= dist = A_e - A <= 1e-4 A_e; a least-squares line start = c + s ln(dist), start = x+ of the second stretch's start. The residual rms is a spread about the line, not an
+error of s; A_e is known to the bracket width, which moves ln(dist) of the nearest row by at most ln(1.5) ~ 0.4.
+
+| id | what | bar |
+|---|---|---|
+| ES1, ES2 | the fit on planted laws start = 3 - ln(dist) and 7 - 0.5 ln(dist), 17 points, dist from 1e-9 to 1e-5 | slope to 1e-9, intercept to 1e-7, rms < 1e-9 |
+
+The real values (s, c, rms, the table of start against dist) carry no bar. **Mutation** `--mutate=es_lin` (the fit regresses against dist, not ln dist) fails ES1 and ES2 (computed in development: slopes -7.6e5 and -3.8e5,
+rms 2.0 and 1.0).
