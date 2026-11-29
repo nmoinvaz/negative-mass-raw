@@ -1,0 +1,27 @@
+01:12:14 base2 --h=0.02 --arm=grid --i284=/Users/nathan/Source/negative-mass-raw/I284-mac/dev/runs --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid
+01:12:14 base2 --h=0.02 --arm=resolve --i284=/Users/nathan/Source/negative-mass-raw/I284-mac/dev/runs --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve
+01:12:16 exit 0 grid_base
+01:12:16 repro2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --i284=/Users/nathan/Source/negative-mass-raw/I284-mac/dev/runs
+01:12:16 exit 0 resolve_base
+01:12:16 repro2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --i284=/Users/nathan/Source/negative-mass-raw/I284-mac/dev/runs
+01:12:19 exit 0 resolve_repro
+01:12:19 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve/tune --rays=resolve
+01:12:19 exit 0 grid_repro
+01:12:19 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid/tune --rays=grid
+01:12:36 exit 0 resolve_tune
+01:12:36 read2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --tune=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve/tune --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve/read --rays=resolve
+01:12:37 exit 0 grid_tune
+01:12:37 read2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --tune=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid/tune --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid/read --rays=grid
+01:12:47 exit 0 resolve_read
+01:12:47 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve/plantp --rays=resolve --plant=0.3
+01:12:48 exit 0 grid_read
+01:12:48 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid/plantp --rays=grid --plant=0.3
+01:13:04 exit 0 resolve_plantp
+01:13:04 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/resolve/plantm --rays=resolve --plant=-0.3
+01:13:04 exit 0 grid_plantp
+01:13:04 tune2 --base=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/grid/plantm --rays=grid --plant=-0.3
+01:13:18 exit 0 grid_plantm
+01:13:19 exit 0 resolve_plantm
+01:13:19 move2 --h=0.02 --out=/Users/nathan/Source/negative-mass-raw/I388-mac/dev/mut/q_scale/runs/h0.02/planted
+01:13:20 exit 0 planted_move2
+01:13:20 done
