@@ -14,7 +14,7 @@ before any run of record is read. The development runs below are not records.
 - Evolution: `dn.evolve(d, store=True, stop=False, rcut=0.05, fcut=1e300)`, no early stop. A cell with r < 0.05 is dead, and dn's dead set
   is closed to the upper right (a dead cell kills its causal future).
 - Records: B ∈ {0.175, 0.2} × h ∈ {0.01, 0.005} × side ∈ {m, p}, each in `runs/G_B<B>_h<h>_<side>/`: `crossings.npz`, `throat.npz`,
-  `dead_first_j.npy`, `run.json`, `log.txt`, `time.txt` (`/usr/bin/time -l`). The planted runs are in `planted/`.
+  `dead_first_j.npy`, `run.json`, `log.txt` (stdout, stderr and `/usr/bin/time -l`), `started.txt`, `ended.txt`, `exit.txt`. The planted runs are in `planted/`.
 - Reader of the r₊ = 0 curve: node differences r₊ = (r[i+1,j] − r[i−1,j])/2h and r₋ = (r[i,j+1] − r[i,j−1])/2h (as
   `I287-mac-review/ind287.py`). A crossing is a + to − zero of r₊ along x⁻ in a column i between two alive nodes (linear in r₊),
   with r, r₋ and e^{−f} interpolated there. A node is alive when it and its four neighbors are not dead.
@@ -104,3 +104,10 @@ Whether the curve leaves the top of the X = 30 grid before x⁺ = 30 is not know
    both sides, both B, h = 0.005), made with `/arriba:graph-data`.
 
 Numbers quoted in the notes come from `settled_mass_prompt_late_output.txt` (the `analyze` output of record).
+
+## Pilot (B = 0.2, h = 0.005, side m, X = 30)
+
+Started 2026-11-29T04:31:09Z (UTC), ended 04:31:37Z, exit 0: 28 s wall, 6.73 GB maximum resident set size (`/usr/bin/time -l`; 6.42 GB by
+`resource`), N = 6000, nf = 4, no dead cell (r never falls below 0.05). The 120 minute stop condition was not reached. The last line of
+the run's log also prints the class of the run (ET, crossings end at x⁺ = 10.055 through the top edge); that is the unreviewed first
+reading, and it does not change the plan below. README commit before the pilot: e5a7d22a.
