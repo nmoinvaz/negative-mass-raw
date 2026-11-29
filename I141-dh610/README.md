@@ -207,3 +207,46 @@ machine took memory during the run. Nothing was started or stopped because of it
   with 12.94 GiB (12 to 13). `shift_p200_lscale` took 29 min 41 s, not about 50: its CPU time was 1642 s user against `shift_p200`'s 2658 s, with the same peak RSS. The
   difference is not explained by these files. Both ran on a machine shared with choptuik-large-d (load average 14 to 19 at `shift_p200`, 12 at the later runs), which may
   be the cause; that was not tested.
+
+### Amendment 1 final result: `shift_p340` (written 2026-11-29T12:40Z)
+
+`shift_p340` ran to the end: start 09:32:51Z with 44 GB available, exit 0, `all checks passed`, wall 2 h 57 min 27 s (10,647 s; `time -v` 2:57:27), peak RSS 12.94 GiB
+(13,568,508 kB), user 10,364 s, system 220 s, 99% of one core. `run2.sh` then wrote `run2 done` at 12:30:19Z. No `waitmem` wait happened in the queue.
+
+| m | top \|μ\| | worst error over levels n ≤ 4 | max \|Re μ\|/\|μ\| |
+|---|---|---|---|
+| 1/2 | 1.0000000000 | 3.1×10⁻¹⁴ | 2.9×10⁻¹⁵ |
+| 3/2 | 0.6000000000 | 2.9×10⁻¹⁵ | 3.5×10⁻¹⁵ |
+| 5/2 | 0.4285714286 | 3.2×10⁻¹⁵ | 3.5×10⁻¹⁵ |
+
+`[PASS] shift: p = 340, 320 panels: worst error over the levels 3.1e-14, rho = 1.0000000000, max |Re mu|/|mu| 3.5e-15`. The bar is 1e-9.
+
+Verdicts for Amendment 1, against the criteria written above:
+
+| criterion | verdict | numbers |
+|---|---|---|
+| R3 shift, P = 340, 320 panels | pass | worst error 3.1×10⁻¹⁴, 3.2×10⁴ times under 1e-9; ρ = 1.0000000000 |
+| R2 planted, P = 340, 320 panels | pass | ρ = 1.000000000000, worst error 7.7×10⁻¹⁵, 1.3×10⁵ times under 1e-10 |
+| R4 `lscale`, P = 200, full sizes | fires | `shift_p200` passes at 2.7×10⁻¹⁴; mutated `[FAIL]` at 1.3×10⁻² (m = ½), exit 1 |
+| R4 `lscale`, P = 340, one sector (m = ½) | fires, weaker form | `shift_p340` passes at 3.1×10⁻¹⁴; the stopped run's first line shows 1.3×10⁻² (4.2×10¹¹ times the baseline's m = ½ error), over 1e-9. No `[FAIL]` line and no exit 1, because it was stopped. The two other m were not run with the mutation at this size |
+| R4 `half`, P = 340 | fires | `planted_p340` passes; mutated `[FAIL] planted`, ρ = 2.000000000000, exit 1 |
+
+Cost at σR = 16 (`/usr/bin/time -v`):
+
+| run | wall | peak RSS |
+|---|---|---|
+| `planted_p340`, `planted_p340_half` | 9 min 21 s, 8 min 18 s | 1.98 GiB |
+| `shift_p340_lscale1` (to the first line) | 1 h 4 min 31 s | 12.94 GiB |
+| `shift_p340` | 2 h 57 min 27 s | 12.94 GiB (13,568,508 kB) |
+
+Against the prediction (scaling of one measurement): shift 3 to 6 h (10,647 s is under the 3 h end), 12 to 13 GiB (12.94), planted 1 to 2 GiB (1.98), errors 1×10⁻¹⁴ to 1×10⁻¹¹
+(3.1×10⁻¹⁴ for shift m = ½, the others about 3×10⁻¹⁵). Time went as p^2.2 and memory as p^1.8 from σR = 8's `shift_p200` (3012 s, 4.57 GiB), but the `lscale` run at P = 200 took 1779 s, so
+the exponent of time depends on which P = 200 run is the base (1.9 from 1779 s to 10,647 s, 2.2 from 3012 s) and its cause was not tested. The time of the first sector of `shift_p340` was 3872 s in the
+pilot; the three sectors took 10,647 s in the full run, so the m = ½ sector is about 36% of the time.
+
+What this shows. At σR = 16's size the planted weight returns ρ = 1 and its levels to 7.7×10⁻¹⁵, and the shifted weight returns the same spectrum to 3.1×10⁻¹⁴, as at σR = 8. Both are
+far under the bars, and the mutations fire at both sizes. These are the same statements as for σR = 8 above and carry the same limits: the code, the Ω basis and the
+angular coupling are right at these radial sizes (m = ½, 3/2, 5/2); they do not show that P = 340 resolves the tanh wall (`conv`, #96), and they do not cover dK = 28 or 38
+(planted uses 12, shift 22). The bullet above, "The σR = 16 size ... is not run here", is superseded by this amendment; its estimates were about right.
+
+Not run: `lscale` at P = 340 for m = 3/2 and 5/2, `half` at P = 340 stopped early (it ran to the end), anything beyond m = 5/2, `conv` and the tanh sectors at dK = 28 and 38.
