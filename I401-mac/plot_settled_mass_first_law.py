@@ -56,18 +56,18 @@ y = 28
 y1 = y
 
 
-def panel(y, title, sub, series, ylabel, yfmt, pad=0.08, ylim=None):
+def panel(y, title, sub, series, ylabel, yfmt, pad=0.08, ylim=None, tmin=0.0):
     """series: list of (name, color index, fn(r) -> value, shapes by set); one marker per member and h, lines between consecutive stall members of the same set at the finest h."""
     y = dg.caption(svg, 16, y, title, sub)
-    vals = [fn(r, h) for h in HS for (_, _, fn) in series for r in mem(h) if fn(r, h) == fn(r, h)]
+    vals = [fn(r, h) for h in HS for (_, _, fn) in series for r in mem(h) if r["t_dep"] >= tmin and fn(r, h) == fn(r, h)]
     lo, hi = (min(vals), max(vals)) if ylim is None else ylim
     sp = (hi - lo) or 1.0
-    xm, ym = dg.axes(svg, X0, y, PW, PH, (8, tmax), (lo - pad * sp, hi + pad * sp), "departure time t_dep (a)", ylabel, xfmt=lambda v: f"{v:g}", yfmt=yfmt)
+    xm, ym = dg.axes(svg, X0, y, PW, PH, ((8 if tmin == 0.0 else tmin - 1.5), tmax), (lo - pad * sp, hi + pad * sp), "departure time t_dep (a)", ylabel, xfmt=lambda v: f"{v:g}", yfmt=yfmt)
     for h in HS:
         for k, (nm, ci, fn) in enumerate(series):
             for r in mem(h):
                 v = fn(r, h)
-                if v == v:
+                if v == v and r["t_dep"] >= tmin:
                     dg.marker(svg, SHAPE[r["set"]], xm(r["t_dep"]) + DX[h] + (k - (len(series) - 1) / 2) * 0.0, ym(v), dg.SERIES[ci] if len(HS) == 1 else (dg.SERIES[ci] if h == HS[-1] else dg.SERIES[ci]),
                               f"{nm}: h = {h:g}, {r['set']} {r['label']}, t_dep {r['t_dep']:.2f}: {v:+.3e}")
     dg.legend(svg, X0 + PW, y - 10, [(nm, dg.SERIES[ci]) for nm, ci, _ in series])
@@ -109,17 +109,26 @@ def lnparts(var, key):
     return fn
 
 
-y = panel(y, "Parts of ln (M_end / r_th) against t_dep, F = 2 split (units of 1e-4, against t_dep = 38)",
-          "ln u = ln (M_ref / r_th) (formation), ln (1 + phi) = ln ((M_ref + I_late) / M_ref) (flux). Their sum is ln (M_end / r_th).",
-          [("ln u (formation)", 0, lnparts(F2, "form")), ("ln (1 + phi) (flux)", 1, lnparts(F2, "flux")), ("ln (M_end / r_th)", 3, lnparts(F2, "end"))], "1e-4 against t_dep = 38", lambda v: f"{v:+.1f}")
+y = panel(y, "Parts of ln (M_end / r_th) against t_dep, F = 2 split, stall members (units of 1e-4, against t_dep = 38)",
+          "ln u = ln (M_ref / r_th) (formation), ln (1 + phi) = ln ((M_ref + I_late) / M_ref) (flux). Their sum is ln (M_end / r_th). #387 and #400 only (t_dep >= 21).",
+          [("ln u (formation)", 0, lnparts(F2, "form")), ("ln (1 + phi) (flux)", 1, lnparts(F2, "flux")), ("ln (M_end / r_th)", 3, lnparts(F2, "end"))], "1e-4 against t_dep = 38", lambda v: f"{v:+.1f}", tmin=21.0)
 y = panel(y, "The member's mass at departure and the closure",
           "M_start - r_th / 2 (r_th / 2 = the static member's mass function at its throat), and plateau - M_start - I_flux.",
           [("M_start - r_th/2", 0, lambda r, h: r["M_start"] - 0.5 * r["r_th"]), ("closure x 20", 1, lambda r, h: 20.0 * r["close"])], "mass (a)", lambda v: f"{v:+.4f}")
+hx_max = 0.0
+_by = {}
+for r in rows:
+    if r["set"] in ("387", "400") and r["label"] != "link":
+        _by.setdefault((r["set"], r["label"]), {})[r["h"]] = r
+for _d in _by.values():
+    if len(_d) == 2:
+        _a, _b = _d.values()
+        hx_max = max(hx_max, abs(_a["M_start"] - _b["M_start"]), abs(_a["I_all"] - _b["I_all"]))
 try:
-    commit = subprocess.check_output(["git", "-C", CODE, "log", "-1", "--format=%h", "--", "notes/wormhole_evolution/settled_mass_first_law.py"], text=True).strip()
+    commit = subprocess.check_output(["git", "-C", CODE, "log", "-1", "--format=%h", "--", "settled_mass_first_law.py"], text=True).strip()
 except (subprocess.SubprocessError, OSError):
     commit = "?"
-height = dg.footnote(svg, [f"settled_mass_first_law.py {commit}; inputs I267-mac, I387-mac, I400-mac, I266-mac (read only)"], dg.host_specs(),
-                     ["panel A: the first trapped cell moves by up to one cell of the grid (|dM/dx+| h): M_start and I_flux jitter oppositely", "closure drawn x 20"], y, repo_url="https://github.com/nmoinvaz/negative-mass")
+height = dg.footnote(svg, [f"settled_mass_first_law.py {commit}; inputs I267-mac, I387-mac, I400-mac, I266-mac"], dg.host_specs(),
+                     [f"panel A: the first trapped column depends on h by up to 9 columns: M_start and I_flux differ oppositely, by up to {hx_max:.1e} between h = 0.01 and 0.005 (HX fails, bar 3e-4)", "closure drawn x 20"], y, repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)

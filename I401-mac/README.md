@@ -103,4 +103,20 @@ Not runs of record; the h = 0.02 stored runs (24 members, t_dep up to 42), with 
 `python settled_mass_first_law.py analyze --states=states_records.json --hs=0.01,0.005 --out=DIR --cache=masses_cache.json` from `notes/wormhole_evolution` (exit 1 if a gating check fails; output `settled_mass_first_law_output.txt`).
 `DIR/first_law_members.json` feeds `plot_settled_mass_first_law.py` (this folder, with the vendored `data_graphs.py`).
 
-(Results are written below after the runs.)
+## Results (runs of record, 2026-11-29)
+
+| step | command (from `notes/wormhole_evolution`) | exit | output |
+|---|---|---|---|
+| states | `settled_mass_first_law.py states --hs=0.01,0.005 --out=runs/records/states_records.json` | 0 | `logs/states_records.log` (30 entries) |
+| analyze | `settled_mass_first_law.py analyze --states=runs/records/states_records.json --hs=0.01,0.005 --out=runs/records --cache=runs/records/masses_cache.json` | **1** (HX) | `logs/analyze_records.log` = `settled_mass_first_law_output.txt` in the code repo; 36 checks, 35 pass, 1 fails, 8 s |
+| figure | `plot_settled_mass_first_law.py runs/records/first_law_members.json settled_mass_first_law.svg` | 0 | `settled_mass_first_law.svg`, `logs/plot_records.log` (the table) |
+
+Code: negative-mass `wip/i401-first-law` 8659fd0 (driver), bd5c7a4 (note, output, figure). The records were read after this README's first commit (e1b44dac); nothing in `CRIT` or the checks changed after it.
+
+- **Answer:** the falling M_end / r_th (slope -5.9e-5 per unit t_dep, t_dep 30 .. 54) is carried by the flux accreted after formation: flux share +0.96 [+0.89, +1.08] at F = 2, +1.14 .. +1.21 at the first trapped cell (formation -0.14 .. -0.21 and +0.04 [-0.07, +0.12]); both h. M_start = r_th / 2 - 0.0052 (u = 0.4950 flat).
+  The falling dM_end / dr_th (0.2296 -> 0.2241 at h = 0.005) is undetermined at the first trapped cell and on M at F = 2 (share +2.3) with the later flux opposing (-1.3).
+- **First law:** FL20 1.25e-4 (h = 0.01), 3.07e-5 (0.005); FLALL 2.09e-4, 4.9e-5; bar 2e-2. CLOS 3.0e-5, 6.9e-6.
+- **HX fails** (4.4e-4, 4.3e-4 against 3e-4): the first trapped column is 0.03 .. 0.09 in x+ away at the other h in 15 of 31 members (the README's "within one cell" is wrong at the records); M_start and I_flux change oppositely, their sum by <= 2e-5.
+  Not changed, reported on the issue.
+- Development before the records: `dev/mut_first_code`, `dev/mut2` (before PLF5), `dev/mut3` (the declared sets), `dev/mut_declared` (declared-vs-fired on the committed code).
+

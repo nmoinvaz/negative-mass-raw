@@ -76,4 +76,18 @@ Not runs of record; h = 0.02, 21 members (S267 9, S387 9, S400 3: t_dep = 38, 40
 `python settled_mass_refit40.py analyze --states=<raw>/I401-mac/runs/records/states_records.json --hs=0.01,0.005 --out=runs/records` from `notes/wormhole_evolution`
 (exit 1 if a gating check fails; output `settled_mass_refit40_output.txt`).
 
-(Results are written below after the runs.)
+## Results (runs of record, 2026-11-29)
+
+| step | command (from `notes/wormhole_evolution`) | exit | output |
+|---|---|---|---|
+| run 1 | `settled_mass_refit40.py analyze --states=<raw>/I401-mac/runs/records/states_records.json --hs=0.01,0.005 --out=runs/records` at e0156eb | 1 | `logs/analyze_records_run1_wrong_h.log`, `runs/records_run1_wrong_h/refit40.json`: **S267 and S387 taken at the coarser h (0.01) by a bug** (`max(hs)`), not the declared P40 |
+| run 2 | the same at 51f425d (S267 and S387 at the finer h, as declared above; nothing else changed) | 1 (8 outcome checks fail, as the data say) | `logs/analyze_records.log` = `settled_mass_refit40_output.txt` in the code repo, `runs/records/refit40.json` |
+
+Code: negative-mass `wip/i401-first-law` e0156eb (driver), 51f425d (fix of the h selection), 0941b49 (note, output). Run 1 was read before the fix; the outcome is the same in both (run 1: rms 2.04e-5 / 1.93e-5, LO2 6.05e-5, LO1 3.4e-4, stall trend 5.9 sigma).
+
+- **Outcome:** the refit does not hold: rms 1.97e-5 (M_0 fixed), 2.11e-5 (free), bar 1e-5; LO2 (fit S267 + S387, predict S400) misses by up to 5.87e-5 / 6.82e-5 (bar 2e-5); LO1 (fit S400, predict S387) by 3.43e-4 / 3.03e-4.
+  Refit coefficients (fixed M_0): a = 0.23102 +- 0.00055, b = 0.2466 +- 0.0096, c = 0.8226 +- 0.0069.
+- **Trend:** stall members (S387 + S400) +1.27e-6 +- 2.0e-7 per unit t_dep (6.2 sigma fixed, 6.7 free); all members 1.7 / 1.8 sigma (TREND fails, TRENDS passes: the second branch of the acceptance is met by the stall reading only).
+- Variants (ALL, H0.005, H0.01, P40-): rms 1.9e-5 .. 2.2e-5, LO2 4.1e-5 .. 6.8e-5, all-member trend 1.7 .. 2.5 sigma, stall trend 4.3 .. 22 sigma.
+- Development before the records: `dev/mut` (before PLR2, PLR4 were tightened), `dev/mut2` (the declared sets).
+
