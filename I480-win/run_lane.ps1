@@ -40,7 +40,7 @@ if ($Phase -eq "restart") {
   $steps += ,@("tune2", @("settled_mass_restart2.py", "tune2", "--base=$G", "--out=$G\tune", "--rays=grid"))
   $steps += ,@("read2", @("settled_mass_restart2.py", "read2", "--base=$G", "--tune=$G\tune", "--out=$G\read", "--rays=grid"))
 } elseif ($Phase -eq "depart") {
-  foreach ($k in $targets) { $steps += ,@("depart_t$k", @("settled_mass_restart_chain2.py", "depart", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--i284=$i284")) }
+  foreach ($k in $targets) { $steps += ,@("depart_t$k", @("settled_mass_restart_chain2.py", "depart", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--i284=$root\I284-mac")) }   # depart joins "runs" itself (#480 fix)
 } elseif ($Phase -eq "chain") {
   if (-not $PredCommit) { "no -PredCommit" | Set-Content "$raw\${Phase}_lane${Lane}_done"; exit 2 }
   foreach ($k in $targets) { $steps += ,@("chain_t$k", @("settled_mass_restart_chain2.py", "chain", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--pred=$raw\blind\prediction.json", "--pred_commit=$PredCommit")) }
