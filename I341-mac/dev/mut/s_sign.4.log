@@ -1,0 +1,31 @@
+settled_mass_projected.py analyze ['--part=dev', '--raw=/Users/nathan/Source/negative-mass-raw/I341-mac/dev', '--mutate=s_sign', '--baseline=/Users/nathan/Source/negative-mass-raw/I341-mac/dev/analyze_dev.4.log']: numpy 2.5.4, mutation s_sign, part dev, 2026-11-28 17:33:08
+== part dev: 24 members, B0, h = 0.005, eps = 0.01 (and 0.001 for #343's table), mutation s_sign
+[pass] CFG: M_0 = 0.223086, the bars 6e-5 and 5e-6, eps = 1e-2, the fifteen of #295, the trend points e7-e10, h = 0.005  (M_0 0.223086, bars 6e-05, 5e-06)
+[pass] PLP0: the planted rows' profile fit (every sixth row, mean and collapse side) returns the planted s to 1e-8  (max |fit - planted| 5.0e-09)
+[FAIL] PLP1: a planted first-order mode m1 = -0.14, -0.05, -0.045, +0.045, +0.05, +0.14 (delta = 1e-12, K = -1.41, eps = 1e-2) shifts the unprojected reading as the analytic model (5 %) and the projection with m1 supplied removes it to 5 % in r_th, rdot_th, gamma_1 and the residual S  (worst unprojected-vs-model 3.7e-02, worst projected remainder 2.0e+00)
+    m1 -0.140: unprojected d(r_th, rdot, g1) -1.47e-03, -1.74e-03, +5.51e-05 (model -1.47e-03, -1.68e-03, +5.51e-05); S +1.23e-03 -> -2.7e-05
+    m1 -0.050: unprojected d(r_th, rdot, g1) -5.24e-04, -6.23e-04, +1.97e-05 (model -5.24e-04, -6.02e-04, +1.97e-05); S +4.40e-04 -> -9.7e-06
+    m1 -0.045: unprojected d(r_th, rdot, g1) -4.71e-04, -5.60e-04, +1.77e-05 (model -4.72e-04, -5.41e-04, +1.77e-05); S +3.96e-04 -> -8.8e-06
+    m1 +0.045: unprojected d(r_th, rdot, g1) +4.72e-04, +5.61e-04, -1.78e-05 (model +4.72e-04, +5.41e-04, -1.77e-05); S -3.97e-04 -> +8.8e-06
+    m1 +0.050: unprojected d(r_th, rdot, g1) +5.24e-04, +6.23e-04, -1.97e-05 (model +5.24e-04, +6.02e-04, -1.97e-05); S -4.41e-04 -> +9.7e-06
+    m1 +0.140: unprojected d(r_th, rdot, g1) +1.47e-03, +1.75e-03, -5.53e-05 (model +1.47e-03, +1.68e-03, -5.51e-05); S -1.24e-03 -> +2.7e-05
+[pass] PLP2: planted m1 = -0.14, -0.045, +0.045, +0.14 through the chain (planted crossing times, 16 phases, #340's measurement, the projection): m1 recovered to 5 % in the mean over phases, scatter <= 0.004, and the mean remainder of the mode's effect on the residual <= 5 %  (worst relative error or remainder 2.7%)
+    m1 -0.140: recovered mean -0.1401 (error 0.1%, sd 0.0015); S unprojected +1.23e-03, projected mean -2.8e-05 (sd 1.3e-05); remainder 2.3%
+    m1 -0.045: recovered mean -0.0452 (error 0.5%, sd 0.0017); S unprojected +3.96e-04, projected mean -1.1e-05 (sd 1.5e-05); remainder 2.7%
+    m1 +0.045: recovered mean +0.0451 (error 0.2%, sd 0.0016); S unprojected -3.97e-04, projected mean +9.5e-06 (sd 1.4e-05); remainder 2.4%
+    m1 +0.140: recovered mean +0.1403 (error 0.2%, sd 0.0013); S unprojected -1.24e-03, projected mean +3.0e-05 (sd 1.2e-05); remainder 2.4%
+[pass] PLREC0: the planted record without the mode: the fit returns the law's in-sample errors under 1e-12  (m1 -0.047: without the mode max |in-sample| 2.8e-17)
+[pass] PLREC_U: the planted record with the mode, unprojected: e12's in-sample error exceeds 6e-5 and the change of the fourteen exceeds 5e-6 (the plant bites)
+[pass] PLREC2: the planted record, mode projected out with m1 supplied: e12's in-sample error is <= 6e-5
+[FAIL] PLREC3: the planted record, mode projected out with m1 supplied: the fourteen's in-sample errors change by <= 5e-6 against the fit of the fourteen
+    m1 -0.047: without the mode max |in-sample| 2.8e-17; with the mode e12 +3.52e-04, fourteen's change max 7.3e-05; projected e12 -7.7e-06, fourteen's change max 1.9e-06
+    m1 +0.047: without the mode max |in-sample| 2.8e-17; with the mode e12 -2.57e-04, fourteen's change max 1.2e-04; projected e12 +7.7e-06, fourteen's change max 1.9e-06
+    m1 -0.140: without the mode max |in-sample| 2.8e-17; with the mode e12 +5.09e-04, fourteen's change max 2.8e-04; projected e12 -2.3e-05, fourteen's change max 5.7e-06
+[pass] PLREC_N: REPORTED, gates nothing: the planted record with m1 = -0.047 measured through the chain (16 phases): e12's in-sample error rms, and the fourteen's largest change  (rms 1.3e-05, max |e12| 3.3e-05; fourteen's change max over phases 8.8e-06)
+[pass] PROJ0: with m1 = 0 the projected reading (t_dep, gamma_1, r_th, rdot_th) of every one of the 24 members at eps = 1e-3 and 1e-2 equals es.ref_read bit for bit  (192 numbers)
+[pass] REP15: the fifteen's refit at eps = 1e-2 (REF) has #296's printed (a, b, c) to 5e-7 and in-sample errors (x1e-6, integers) to 0.5  (max coefficient difference 1.0e-07, in-sample 0.49 x1e-6; e12 +374.3 x1e-6)
+[pass] REP343: the 19 outside the delta route at eps = 1e-3, REF-V3, predict e7, e9, e10, e11, e12 as #343 printed (each within half a unit of its printed last digit)  (max difference 0.98 half-units; misses -2.59e-05, +3.40e-05, +6.19e-05, +8.67e-05, +1.49e-04)
+[pass] REP296V3: T1 and T2 of #296 under V3 at eps = 1e-2 (fixed M_0, no projection): max |M - pred| 7.76e-5 and 3.65e-5 as printed (each within half a unit of the last digit)  (T1 7.762e-05, T2 3.647e-05)
+
+13 checks (1 reported, gating nothing), 2 gating checks failed, 0 non-gating checks failed; 100 s
+mutation s_sign: fired ['PLP1', 'PLREC3']; failing without a mutation (--baseline) []; newly fired ['PLP1', 'PLREC3'], declared ['PLP1', 'PLREC3']: MATCH

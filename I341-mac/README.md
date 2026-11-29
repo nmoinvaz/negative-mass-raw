@@ -51,3 +51,87 @@ s(a) = s(mean) − ds, ds = −0.038 q/r_t (so δγ₁ = −3.8e-4 per unit m1 a
   bar of the second criterion.
 - Baseline development analysis of the whole script (`dev/analyze_dev.1.log`, `.2.log`): the first has REP343 failing at 1.1e-7, because I assumed #343's printed misses (3 significant digits) to 5e-8; the tolerance is
   half a unit of each printed last digit (as #296's parser's `pnum`). The second (rc 0, 119 s) passes all 12; REP343's largest difference is 0.98 of a half-unit, at the edge of the rounding.
+- Development sweep 2 (`dev/mut/*.2.log`, `rc.2.txt`): started on an earlier module, stopped after two complete runs (m1_sign, plant_scale; m1_half and plant_kappa partial) to add REP296V3, T1V3/T2V3, ACC3c and the
+  dry-run partition. Kept, not used.
+- Development baseline 3 (`dev/analyze_dev.3.log`, rc 0, 159 s): 13 checks pass. Sweep 3 (`dev/mut/*.3.log`, `rc.3.txt`, 22 mutations, effects computed; every one DIFFERENT against the empty declaration, as intended;
+  `locus_off` fires nothing). Sweep 4 (`dev/analyze_dev.4.log` rc 0, 150 s; `dev/mut/*.4.log`, `rc.4.txt`): the declared effects in `MUTATIONS`, **22 of 22 MATCH, all rc 0**, module commit 04a0efe.
+- Dry runs of the record path with m1 = 0 for both pairs (`dev/dryrun.1.log`, `dev/dryrun.2.log` with the post hoc print of the locus weights; rc 1, 359 s): 21 checks, ACC2 and ACC3 fail as they must when nothing
+  is projected (e12 +386e-6 in the fifteen, the fourteen's change 7.69e-5 at e11), T1V3 fails (7.76e-5, as #296 printed), the reproductions pass.
+
+## Stage 1: the mutations and their computed effects (written 2026-11-28, after the development sweeps)
+
+Every check can be broken on purpose: `settled_mass_projected.py analyze --part=dev --mutate=NAME --baseline=dev/analyze_dev.4.log` runs the whole script with one input broken and prints the set of checks it
+newly fails, against the declared set (`MATCH` or `DIFFERENT`; the exit code is 1 for DIFFERENT). The effects below were **computed first** in a sweep of the unmutated-declaration module
+(`dev/mut/<name>.3.log`, baseline `dev/analyze_dev.3.log`, 22 runs, every one DIFFERENT because nothing was declared yet) and declared in `MUTATIONS` afterwards; the verification sweep
+(`dev/mut/<name>.4.log`, baseline `dev/analyze_dev.4.log`) reports MATCH for all 22. Reported checks (PLREC_N) count as fired.
+
+| mutation | what it breaks | newly fails |
+|---|---|---|
+| `m1_sign` | m1 → −m1 in every part of the reading | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `m1_half` | m1 → m1/2 | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `proj_off` | no projection (m1 = 0) | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `rdot_off` | the speed's weights not projected | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `rows_off` | r_th of the rows not projected | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `w_swap` | the weights w_a, w_b exchanged | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `plant_scale` | planted m1 × 1.2, the reading takes the nominal | PLP1, PLP2, PLREC2, PLREC3, PLREC_N |
+| `s_off` | s of the rows not projected | PLP1 |
+| `s_sign` | s projected with the opposite sign | PLP1, PLREC3 |
+| `plant_kappa` | the planted odd part of s × 1.2 | PLP1 |
+| `s_fit_radius` | the profile fit at 1.001 × the throat radius | PLP0, PROJ0 |
+| `w_bias` | the locus weights biased by 1e-9 | PROJ0 |
+| `m1_trend_off` | #340's calibration without its trend in log δ | PLP2 |
+| `m1_lam_off` | #340's growth rate λ halved | PLP2, PLREC_N |
+| `m1_plant_scale` | the chain's planted crossing-time offset × 1.2 | PLP2, PLREC_N |
+| `plant_off` | the planted record without its mode | PLREC2, PLREC3, PLREC_N, PLREC_U |
+| `plateau_kick` | one plateau M of the planted record off by 1e-4 | PLREC0 |
+| `cfg_off` | e12's bar 7e-5 instead of 6e-5 | CFG |
+| `rep15_drop` | B0.05 dropped from the fifteen | REP15 |
+| `rep343_ref` | #343's table read as REF, not REF-V3 | REP343 |
+| `rep296_ref` | #296's T1, T2 read as REF, not REF-V3 | REP296V3 |
+| `locus_off` | the locus weights (the departure time) not projected | **nothing: blind** |
+
+- **Blind spots, stated.** `locus_off` moves the departure time by about m1 ε (4e-4 in t at e12), below every bar of the planted checks; the record prints its real effect (post hoc, below). The weights of τ (the speed's
+  clock) are not exercised by the plant either (its two sides share τ); the record prints the speed with τ weighted and unweighted. `s_off` is detected by PLP1's per-quantity check only (γ₁ is about 1 % of the
+  form's shift). The first-order s correction is checked against the plant's formula, which is the formula it implements; PLP0 checks the fit, not the physics.
+- **ACC2 and ACC3** act on the real e11 and e12 with m1 ≠ 0, which the development partition refuses to read, so they are not in the sweep. Their mutation effects are declared equal to PLREC2's and PLREC3's, the same
+  functions (`acc_eval`) on the planted record, whose mutations are in the table. After the record, the effect of the reading's mutations on ACC2 and ACC3 themselves is reported (not declared).
+- **A dry run** (`--part=dryrun`: the record's code path with m1 = 0 for both pairs, `dev/dryrun.1.log` and `.2.log`) was made before this stage. As expected, ACC2, ACC3 and T1V3 fail in it, since nothing is projected: it
+  shows the criteria can fail on the real members.
+
+## Stage 2: criteria declared (written 2026-11-28, before the record run)
+
+**What was and was not read.** The real projected e11 and e12 readings have not been computed: the development partition refuses them, and the dry run
+(`--part=dryrun`, `dev/dryrun.1.log`) takes m1 = 0 for both, so it prints only unprojected numbers that #296 and #343 already printed (the fifteen's REF-V3 in-sample errors, e12 +386e-6; T1 7.76e-5 and
+T2 3.65e-5; the 19-outside-delta misses, e12 +1.49e-4 at 1e-3 and +4.61e-4 at 1e-2). It also showed one number that bears on the third criterion: with e12 in the fifteen *unprojected*,
+the fourteen's in-sample errors differ from the fourteen-alone fit by up to 7.69e-5 (e11). m1 itself is #340's: e11 +0.00203 and 0.0, e12 −0.04456 and −0.04921.
+
+**Predictions (made before the record; the model is #318's, at ε = 1e-2).** The shift of the form's residual per unit m1 at e12 is S = −8.68e-3, so removing m1 = −0.0469 moves e12's residual by about +4.1e-4. Added to the
+unprojected in-sample error (+386e-6 under V3) that leaves about −2e-5 to −3e-5, ± 3e-5 (the model's own scatter), before the refit moves the coefficients. So ACC2 is expected to pass, narrowly. e11 (m1 = +0.001)
+shifts by about 9e-6 on its own, so the reading of "change" as unprojected-against-projected (ACC3b) is expected to fail on e11 alone. The gating reading (ACC3) is not predicted; the plant's measurement noise
+of m1 alone (sd 0.0016) gives a largest change of 6.7e-6 (PLREC_N), above the 5e-6 bar, and a nonzero residual of e12 pulls the fourteen further.
+
+**The record** (`analyze --part=record --raw=RAW/record`; refuses to start unless this README with the line "Stage 2: criteria declared" is committed and pushed). It repeats every check of the development run,
+then reads e11 and e12 with m1 = the mean of each pair's two crossing-pair measurements (#340's code), at ε = 1e-2 (and 1e-3 for T3).
+
+Gating (the exit code is non-zero if any fails; a failure is the result and no threshold is changed):
+- CFG, PLP0, PLP1, PLP2, PLREC0, PLREC_U, PLREC2, PLREC3, PROJ0, REP15, REP343, REP296V3: as in Stage 0 and the table above. REP296V3 is the reproduction of #296's printed T1 7.76e-5 and T2 3.65e-5 under V3.
+- **ACC2** (the issue's second criterion, first half): e12's in-sample error in the fifteen's refit at ε = 1e-2 (REF-V3, P4, M₀ = 0.223086), e11 and e12 projected, is ≤ 6e-5.
+- **ACC3** (second half): "the other fourteen change by ≤ 5e-6" is read as: the fourteen's in-sample errors in the fifteen's fit (e12 projected) differ from their in-sample errors in the fit of the fourteen alone
+  (e12 left out) by ≤ 5e-6 each, the effect of bringing e12 back. The issue is ambiguous; the two other readings are reported below, and the ambiguity is flagged in the closing comment.
+- The first criterion, **the planted m1 recovered to 5 %**, is PLP2 (gating, run first and posted).
+
+Reported, gate nothing (printed with the same `[pass]/[FAIL]` marks):
+- **ACC3b**: the fourteen's in-sample errors change by ≤ 5e-6 between the unprojected fifteen and the projected fifteen.
+- **ACC3c**: the fourteen's readings change the fifteen's prediction by ≤ 5e-6 (only e11's reading changes; the other thirteen are bit-identical, PROJ0).
+- **T1V3, T2V3**: #296's T1 (fit the nine of #267, predict #283's six) and T2 (fit the fifteen, predict #295's three), V3 at ε = 1e-2, with e11 and e12 projected: max |M − pred| ≤ 6e-5.
+  Printed unprojected 7.76e-5 and 3.65e-5. The issue's "Why" says the fit without e12 passes T1 and T2 at 2e-5 and with it fails at 8e-5.
+- **T3_0.001, T3_0.01** (the coordinator's #343 task 3): the 19 outside the δ route predict e7, e9, e10, e11, e12, V3, with e11 and e12 projected, at ε = 1e-3 and 1e-2; e12's miss against
+  #285's roundoff scatter of e12's P4 residual, 9.6e-5 (h = 0.005). Unprojected #343 misses at 1e-3: −2.59e-5, +3.40e-5, +6.19e-5, +8.67e-5, +1.49e-4.
+- **PLREC_N**: the planted record with m1 = −0.047 measured through the chain.
+
+Post hoc (printed, gates nothing; declared here): e12's in-sample error and its leave-δ-out miss against the m1 projected out (0, each crossing pair's, the mean, twice the mean, −0.02, −0.07, −0.10) and the m1 at
+which e12's in-sample error vanishes; the speed read with τ unweighted (the plant does not exercise the τ weights, see the blind spots above), the departure time with the locus weighted and unweighted (`locus_off`'s real effect); e12's
+in-sample error at the other ε of #296's grid. Not done: the WJ reading is not projected; the chain's plateau M of e11 and e12 is unprojected (a settled value of the run, not a locus).
+
+**Reading the verdict.** m1(e12) is within 0.5 sd of 0 of the realizations' scatter (#340, sd 0.0875 at δ = 1e-12), so a pass of ACC2 says the projection removes the offset of this realization; it does not say the
+settled-mass form holds at δ = 1e-12 in general. Neither does a fail say it does not: it says this realization's offset is not (all of) the first-order mode.

@@ -19,6 +19,6 @@ lane() {
   done
 }
 lane m1_sign m1_half proj_off locus_off rdot_off rows_off s_off s_sign w_swap w_bias cfg_off &
-lane plant_scale plant_kappa m1_plant_scale m1_trend_off m1_lam_off s_fit_radius plant_off plateau_kick rep15_drop rep343_ref &
+lane plant_scale plant_kappa m1_plant_scale m1_trend_off m1_lam_off s_fit_radius plant_off plateau_kick rep15_drop rep343_ref rep296_ref &
 wait
 echo done >> "$RAW/dev/mut/rc.$N.txt"
