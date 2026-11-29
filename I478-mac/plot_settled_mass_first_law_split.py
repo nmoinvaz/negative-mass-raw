@@ -20,11 +20,12 @@ CODE = sys.argv[3] if len(sys.argv) > 3 else os.path.expanduser("~/Source/negati
 FR = D["F_refs"]
 HS = sorted({float(k.split("_")[0]) for k in D["shares"]}, reverse=True)           # 0.01, 0.005
 SHAPE = {HS[0]: "circle", HS[-1]: "diamond"}
-DX = {HS[0]: 0.985, HS[-1]: 1.015}
+DX = {HS[0]: 0.94, HS[-1]: 1.06}
+CX = {HS[0]: 0.80, HS[-1]: 0.88}                                                  # x positions of the first-trapped-cell markers (left of F_ref = 1)
 X0, PW, PH = 86, 600, 190
 svg = dg.Svg(760)
 y = 28
-LOGX = (0.9, 12.0, "log")
+LOGX = (0.7, 13.0, "log")
 xfmt = lambda v: f"{v:g}"                                                          # noqa: E731
 
 
@@ -47,12 +48,13 @@ lo, hi = 10 ** math.floor(math.log10(min(v for v in vals if v > 0))), 10 ** math
 xm, ym = dg.axes(svg, X0, y, PW, PH, LOGX, (lo, hi, "log"), "label F_ref = e^{-f} on the horizon", "difference between the h (mass units)", xfmt=xfmt, yfmt=lambda v: f"{v:.0e}")
 svg.line(X0, ym(3e-4), X0 + PW, ym(3e-4), dg.INK, 1)
 svg.text(X0 + PW - 4, ym(3e-4) - 4, "bar 3e-4", size=10, anchor="end")
-for key, nm, ci, dxs in (("dM", "M_ref", 0, 0.985), ("dI", "I_late", 1, 1.015)):
+for key, nm, ci, dxs in (("dM", "M_ref", 0, 0.94), ("dI", "I_late", 1, 1.06)):
     for Fr in FR:
         v = D["hxf"][str(Fr)].get(key)
         if v:
             dg.marker(svg, "circle", xm(Fr * dxs), ym(v), dg.SERIES[ci], f"{nm}: F_ref {Fr:g}: max difference {v:.2e}")
-    dg.marker(svg, "square", xm(0.97 * dxs), ym(D["cell"][key]), dg.SERIES[ci], f"{'M_start' if key == 'dM' else 'I_flux'} (first trapped cell): max difference {D['cell'][key]:.2e}")
+    dg.marker(svg, "square", xm(0.84 * dxs), ym(D["cell"][key]), dg.SERIES[ci], f"{'M_start' if key == 'dM' else 'I_flux'} (first trapped cell): max difference {D['cell'][key]:.2e}")
+svg.text(xm(0.84), y + PH - 6, "cell", size=10, anchor="middle")
 dg.legend(svg, X0 + PW, y - 10, [("M_ref", dg.SERIES[0]), ("I_late", dg.SERIES[1])])
 y += PH + 70
 
@@ -80,9 +82,10 @@ def share_panel(y, title, sub, which, ylim):
         if r:
             for key, ci in (("form", 0), ("flux", 1)):
                 lo_, hi_ = max(r["ci"][key][0], ylim[0]), min(r["ci"][key][2], ylim[1])
-                xp = xm(0.97 * DX[h])
+                xp = xm(CX[h])
                 whisker(xp, ym(lo_), ym(hi_), dg.SERIES[ci])
                 dg.marker(svg, "square", xp, ym(max(min(r["shares"][key], ylim[1]), ylim[0])), dg.SERIES[ci], f"first trapped cell, h = {h:g}: {key} {r['shares'][key]:+.2f} [{r['ci'][key][0]:+.2f}, {r['ci'][key][2]:+.2f}], verdict {r['verdict']}")
+    svg.text(xm(0.84), y + PH - 6, "cell", size=10, anchor="middle")
     dg.legend(svg, X0 + PW, y - 10, [("formation", dg.SERIES[0]), ("flux", dg.SERIES[1]), (f"circle h = {HS[0]:g}, diamond h = {HS[-1]:g}, square cell", dg.SERIES[-1])])
     return y + PH + 70
 
@@ -97,11 +100,11 @@ y = share_panel(y, "Shares of the fall of dM_end / dr_th (window 30 .. 38 agains
 
 # panel D ---------------------------------------------------------------------------------------------------------------------------------------
 rows = D["onset"]
-y = dg.caption(svg, 16, y, "Onset shift between the two h: measured and predicted by the level model", "S = x+_0(h = 0.01) - x+_0(h = 0.005) of the first stored column; S_LV = Delta / s from the difference of r_- on the horizon between the h and its slope. Lines: S_LV = S and +-20 %.")
+y = dg.caption(svg, 16, y, "Onset shift between the two h: measured and predicted by the level model", "S = x+_0(0.01) - x+_0(0.005), the first stored column; S_LV = Delta / s from r_- on the horizon. Lines: S_LV = S, +-20 %.")
 sv = [r["S"] for r in rows] + [r["S_LV"] for r in rows]
 lo, hi = min(sv + [0.0]), max(sv + [0.0])
 pad = 0.08 * (hi - lo)
-xm, ym = dg.axes(svg, X0, y, PH + 40, PH, (lo - pad, hi + pad), (lo - pad, hi + pad), "measured shift S (x+)", "predicted shift S_LV (x+)", xfmt=lambda v: f"{v:+.2f}", yfmt=lambda v: f"{v:+.2f}")
+xm, ym = dg.axes(svg, X0, y, 380, PH, (lo - pad, hi + pad), (lo - pad, hi + pad), "measured shift S (x+)", "predicted shift S_LV (x+)", xfmt=lambda v: f"{v:+.2f}", yfmt=lambda v: f"{v:+.2f}")
 a, b = lo - pad, hi + pad
 for k, dash in ((1.0, dg.INK), (1.2, dg.INK_SOFT), (0.8, dg.INK_SOFT)):
     svg.line(xm(a), ym(k * a), xm(b), ym(k * b), dash, 1)
@@ -111,14 +114,15 @@ for r in rows:
     dg.marker(svg, "circle" if abs(r["S"]) >= 0.05 else "diamond", xm(r["S"]), ym(r["S_LV"]), dg.SERIES[0] if abs(r["S"]) >= 0.05 else dg.SERIES[-1],
               f"{key[0]} {key[1]}: S {r['S']:+.4f}, S_LV {r['S_LV']:+.4f}, Delta {r['D']:+.2e}, s {r['s']:+.4f}")
     if named:
-        dg.callout(svg, xm(r["S"]), ym(r["S_LV"]), f"{key[0]} {key[1]}", dx=30, dy=-20 if r["S"] < 0 else 20)
-dg.legend(svg, X0 + PH + 40, y - 10, [("|S| >= 0.05 (gated)", dg.SERIES[0]), ("smaller", dg.SERIES[-1])])
+        off = {("400", 46): (-34, 34), ("387", 32): (34, 30), ("400", 50): (40, 26)}[(key[0], key[1])]
+        dg.callout(svg, xm(r["S"]), ym(r["S_LV"]), f"{key[0]} t_dep {key[1]}", dx=off[0], dy=off[1])
+dg.legend(svg, X0 + 380, y - 10, [("|S| >= 0.05 (gated)", dg.SERIES[0]), ("smaller", dg.SERIES[-1])])
 y += PH + 70
 try:
     commit = subprocess.check_output(["git", "-C", CODE, "log", "-1", "--format=%h", "--", "settled_mass_first_law_split.py"], text=True).strip()
 except (subprocess.SubprocessError, OSError):
     commit = "?"
-height = dg.footnote(svg, [f"settled_mass_first_law_split.py {commit} on settled_mass_first_law.py (#401); inputs I267-mac, I387-mac, I400-mac"], dg.host_specs(),
+height = dg.footnote(svg, [f"settled_mass_first_law_split.py {commit} on settled_mass_first_law.py (#401); stored runs of I267-mac, I387-mac, I400-mac; raw I478-mac (this folder)"], dg.host_specs(),
                      ["bars are bootstrap 5 - 95 % over members; shares beyond the axis are clipped"], y, repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)

@@ -134,3 +134,65 @@ Targets 32, 36, 40, 44 and 48 are read within 0.05 at both h; 52 and 56 are not.
   intermediate iterations print `r_th = nan, gamma_1 = nan` (h = 0.01: iterations 3 and 4; h = 0.005: iterations 1 and 2).
 - t = 56: no read. h = 0.01 has t_dep 52.806 with r_th and γ₁ NaN; h = 0.005 has t_dep, r_th, γ₁ and ṙ_th NaN (`dep.json` holds `NaN`); δ″ falls to
   4.4e-36 and 1.1e-38. Both steps still exit rc 0.
+
+### Phase chain: three launches, the third ran: 2026-11-29 09:52:51 to 09:54:51 (2 min 0 s), 10 of 10 steps rc 0
+
+The prediction commit is 33e4f0f8c7efaf1a359c4b03b281409e70f3b536 (`blind\prediction.json`, on `origin/main`); the kit chains only the five gating
+targets 32, 36, 40, 44, 48. Every launch used `-PredCommit 33e4f0f8c7efaf1a359c4b03b281409e70f3b536`.
+
+- Launch 1, 09:47:37 (lane 0 powershell pid 20692, lane 1 pid 3236; keep-awake 26552, 4316; memsample 20776): `chain_t32` rc 3 after 1 s on both lanes,
+  `GATE: I480-win\blind\prediction.json is not the content of the pushed commit 33e4f0f8...: no chain is run`. No chain step ran. I found the checked-out
+  `prediction.json` had CRLF endings (5505 bytes, 196 CR; the raw clone has `core.autocrlf=true`) against the committed LF blob (5309 bytes) and took that
+  for the cause. I restored the file with `git -c core.autocrlf=false checkout-index -f -- I480-win/blind/prediction.json`, as the coordinator directed
+  (the first run changed nothing, because git skips an entry whose stat matches the index; after a `touch` of the file's mtime the same command rewrote it):
+  5309 bytes, 0 CR, sha256 be6812e2fc05008e9f79842e50057d0a36dd74ae2b633e28433d301261cf6c57, equal to `git cat-file -p 33e4f0f8:I480-win/blind/prediction.json`.
+  The file is not committed from this clone.
+- Launch 2, 09:50:10 (lane 0 pid 22508, lane 1 pid 11120; keep-awake 21004, 10568; memsample 22340): the same GATE refusal, rc 3 after 1 s, with the file
+  now byte-equal to the blob. The CRLF mismatch was real but not the cause. I replayed `verify_pred`'s three git calls in a scratch script (lengths only):
+  `settled_mass_restart_chain2.py` lines 235-236 built `rel = os.path.relpath(...)`, which is `I480-win\blind\prediction.json` on Windows, and ran
+  `git show <commit>:<rel>`. Git answered `fatal: path 'I480-win\blind\prediction.json' exists on disk, but not in '33e4f0f8...'` (rc 128), so the blob was
+  empty and `gate_ok` returned False; the same call with forward slashes returns the 5309-byte blob, equal to the file, and the commit is on `origin/main`.
+  The gate stayed shut; the code was not edited by the runner.
+- The coordinator fixed `verify_pred` (it passes git a `/` path; origin/main f71ecd37b0208d08eba87c2d56e7f79327528a01). I moved worktree `negative-mass-i480`
+  to it (detached; the diff to e938771 is that one line and a new `settled_mass_corner3.py`, unused here) and moved `chain_lane<L>_done` aside after each
+  refusal (`.failed1`, `.failed2`).
+- Launch 3, 09:52:51 (lane 0 pid 18372, lane 1 pid 9616; keep-awake 13232, 16496; memsample 26292): gate open, all five chains on both lanes rc 0, every
+  `.err` empty. Free memory 16.36 to 21.70 GiB over 14 samples (all three launches); our python processes summed at most 0.67 GiB. The steps are short, so
+  a peak is the largest of at most a few 10 s samples (a lower bound; chain_t44 at h = 0.01 fell between two samples). The two rc 3 rows of
+  each h are launches 1 and 2.
+
+| h | step | start | end | rc | wall | peak GiB |
+|---|---|---|---|---|---|---|
+| 0.01 | chain_t32 | 09:47:38 | 09:47:39 | 3 | 0:00:01 | 0.05 |
+| 0.01 | chain_t32 | 09:50:10 | 09:50:11 | 3 | 0:00:01 | 0.05 |
+| 0.01 | chain_t32 | 09:52:51 | 09:52:59 | 0 | 0:00:08 | 0.05 |
+| 0.01 | chain_t36 | 09:52:59 | 09:53:05 | 0 | 0:00:06 | 0.13 |
+| 0.01 | chain_t40 | 09:53:05 | 09:53:13 | 0 | 0:00:08 | 0.27 |
+| 0.01 | chain_t44 | 09:53:13 | 09:53:22 | 0 | 0:00:09 | n/a (under one sample) |
+| 0.01 | chain_t48 | 09:53:22 | 09:53:33 | 0 | 0:00:11 | 0.35 |
+| 0.005 | chain_t32 | 09:47:38 | 09:47:39 | 3 | 0:00:01 | 0.04 |
+| 0.005 | chain_t32 | 09:50:11 | 09:50:12 | 3 | 0:00:01 | 0.05 |
+| 0.005 | chain_t32 | 09:52:51 | 09:53:08 | 0 | 0:00:17 | 0.28 |
+| 0.005 | chain_t36 | 09:53:08 | 09:53:29 | 0 | 0:00:21 | 0.40 |
+| 0.005 | chain_t40 | 09:53:29 | 09:53:51 | 0 | 0:00:22 | 0.14 |
+| 0.005 | chain_t44 | 09:53:51 | 09:54:21 | 0 | 0:00:30 | 0.52 |
+| 0.005 | chain_t48 | 09:54:21 | 09:54:51 | 0 | 0:00:30 | 0.67 |
+
+The chain logs' plateau lines, copied (the final JSON line of each step's last log, verbatim in `plateau_lines.txt`; `status` and `plat1` as printed; no
+comparison with the prediction is made here):
+
+| target | h | status | t_dep | r_th | plat1 |
+|---|---|---|---|---|---|
+| 32 | 0.01 | limit | 31.9991 | 1.0224589 | 0.240992229387077 |
+| 32 | 0.005 | limit | 31.9995 | 1.0224648 | 0.24098155961081594 |
+| 36 | 0.01 | limit | 35.9987 | 1.0283298 | 0.24234015238576653 |
+| 36 | 0.005 | limit | 35.9993 | 1.0283371 | 0.24233437077470454 |
+| 40 | 0.01 | limit | 39.9983 | 1.0343241 | 0.24370936127973766 |
+| 40 | 0.005 | limit | 39.9991 | 1.0343326 | 0.24369915422447483 |
+| 44 | 0.01 | limit | 43.9980 | 1.0403834 | 0.245079461119761 |
+| 44 | 0.005 | limit | 43.9998 | 1.0403949 | 0.2450678929288147 |
+| 48 | 0.01 | limit | 47.9941 | 1.0464708 | 0.24644663823538515 |
+| 48 | 0.005 | limit | 48.0133 | 1.0464570 | 0.24642860834572533 |
+
+Files written by the runner beyond the kit's outputs: `plateau_lines.txt`, `memlog_<phase>.csv`, `queue_<phase>_lane<L>.log`, `queue.log`, and the `.failed1` and
+`.failed2` copies of the refused launches' lane files.

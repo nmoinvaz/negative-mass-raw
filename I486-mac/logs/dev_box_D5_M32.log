@@ -1,0 +1,18 @@
+== dev_box_D5_M32 2026-11-29 19:24 UTC: /Users/nathan/Source/choptuik-large-d/.venv/bin/python /Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py /Users/nathan/Source/negative-mass-i350-cld/hp/data/modecount_state_D5.0000_M32.npz --threads=2 --ell=1 --locate --data=/Users/nathan/Source/negative-mass-raw/I486-mac/counts --tag=dev_box_D5_M32 --re=-1.0295,-0.9895 --im=1.9303,1.9703 --expectN=1 --lines=-1.0095223063487 --npairs=0 --ref=-1.0095223063487+1.9502688609037j
+-- env: {"cld_pin": "794247c8ade28b93352890476585f421bf0e5584", "crate_commit": "bef10bb", "crate_dirty": "", "so": {"ghostdd.cpython-313-darwin.so": "58cafecb9cf0", "modecount_cx.cpython-313-darwin.so": "ed76c38cf645", "hpkernel": "17887e8835b6"}, "state": "modecount_state_D5.0000_M32.npz", "state_sha1": "85b7280475a8", "wind": "59ad0fc7ae31", "common": "a04ac0d73a0a", "python": "3.13.15", "time": "2026-11-29 11:24:43"}
+  series truncation (solution): centre 1.9e-56 (ratio 0.120 at 0.02), horizon 9.4e-40 (ratio 0.415 at 0.3)
+D 5.0 M 32 K 10 |F| 1.5e-30 Delta 3.221702111512 omega 1.950268861 ell 1 kt 36 threads 2 (setup 0 s)
+box Re -1.0295 .. -0.9895, Im 1.9303 .. 1.9703 (omega 1.950268861); panels <= 0.5, 8 nodes, tol 0.785; layout 85b7280475a8_M32_l1_kt36; mutate None; planted []; 404 candidate poles multiplied out
+    20 evaluations, 2.7 s each
+  boundary: 4 panels of 8 nodes, max step of arg g 0.366 rad, N = 1; trend taken out: p = 832.124 + (142.528-2.128j) mu + (-1.843-20.731j) mu^2
+  zero -1.009522306349 +1.950268860904i: estimate moved by 4.7e-11, converged in 2 (last step 7.0e-17), inside True, nearest candidate pole 0.046
+CHECK P1 find PASS: 1 zeros, N = 1, max step 0.366 rad
+CHECK P2 count PASS: N = 1, expected 1
+CHECK P8 ref PASS: -1.009522306349+1.950268860904j: 4.2e-14 (limit 1e-09)
+CHECK P4 lines PASS: 1 on the line (expected 1), Im - omega +3.0e-12; distance to the expected 3.0e-12 (limit 1e-08)
+CHECK P5 pairs PASS: 0 below and 0 above the line (expected 0 pairs); image offsets - (limit 1e-09)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+CHECK P7 account PASS: N = 1 = 1 on the line + 2 x 0 pairs = 1
+39 new evaluations, 101 s; PASS
+exit 0  (102 s)
+== dev_box_D5_M32 exit 0 2026-11-29 19:26 UTC
