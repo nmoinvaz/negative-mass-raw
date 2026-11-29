@@ -272,6 +272,201 @@ where D = 4's l = 1 zero is, at the other D and at l = 2 -- U0 with aLL = mu_0 -
 at D = 4, l = 2 (the least-damped l = 2 zero may lie there). The D = 4 finding makes these the counts without which no "least damped" claim at
 D = 5, 6, 10 stands; they are tier 2 and reported as run.
 
+Result of `zer_D4_M64_l2` and `zer_D4_M64_l2_plant` (exit 0 and 0; 166 + 12 new evaluations, 5863 s + 329 s): the half box (-2.5, 0.08) x (0, omega/2)
+holds N = 1 zero at l = 2, D = 4, -0.640689550604 + 0.863581773322 i (inside, converged in 2 Newton steps, the power-sum estimate moved by 2.7e-9),
+and the planted -0.15 + 0.5 i is found. Its conjugate and its images under lambda + 2 i omega are the other members of its orbit; none in U0 (the
+U0 count at l = 2 is 0). Queue H's `zer_D5_M48_l2` (-1.250319846341 + 0.784632275012 i, 135 evaluations, 1511 s) and `zer_D10_M48_l1`
+(-1.065425807770 + 0.788066258198 i, 151 evaluations, 994 s) also exit 0 with their planted controls found.
+
+Queue Q (`ghost_dd_polish2.sh Q`, written before its start, in the slot beside queue H): Newton from each of these three zeros at layout 2
+(D = 4, l = 2: M 48; D = 5, l = 2: M 64; D = 10, l = 1: M 32) and at kt = 60 on layout 1 (C5b, C6), at M 80 for the D = 4 zero, then the floor test
+(C8) at two neighbours of each zero, offset by 1e-4 in Re and in Im. Same pass rules as queue P. Order: the D = 4 layout-2 and kt = 60 polishes, the
+layout-2 polishes at D = 5 and 10, the kt = 60 polishes at D = 5 and 10, M 80, the floor tests. Two processes at most: queue H is the other chain.
+
+Result of queue Q (all ten jobs exit 0, 12 minutes in all): see `logs/pol_*` and `logs/floor_*`; the table reads them. At D = 5 and 10 the layouts agree
+with layout 1 to the 12 digits the start was given in (5.5e-12 and 3.9e-13: the polish converged in one step from a start rounded to 12 digits), at D = 4
+M 48 differs by 1.55e-7, M 80 by 1.0e-9.
+
+Queue R (`ghost_dd_split.sh R`, written before its start, in the slot queue Q left free): the last four jobs of queue H (U0 at D = 10 l = 2, l = 1 and
+D = 6 l = 2, l = 1, M 48, aLL = mu_0 - 0.08), in reverse order, so that H (going forward) and R (going back) meet. The tags are H's; `done_` in
+the shared prelude makes the second queue skip a finished job. If H reaches a job R is running, I stop H's copy by PID (cache shared).
+
+Result of queues H and R (all jobs exit 0): the U0 counts (layout 1, aLL = mu_0 - 0.08) are 0 at l = 1 and 2 at D = 5, 6, 10, as at D = 4 for l = 2; the
+wide U0 count at D = 4, l = 2 (aLL = -2.5; `cnt_D4_M64_U0wide_l2`, 143 determinants) is **1**, not 0. A single zero in U0 is a zero on the symmetry line
+Im lambda = omega (the map lambda -> conj(lambda) + 2 i omega fixes the line and maps U0 to itself), or an artifact of a candidate pole there that is no
+pole: four candidates lie inside, at Re = -2.0693, -1.4554, -0.8416 (new in the wide box) and -0.2277 (in the narrow box too, which counts 0 at l = 2,
+so it is a pole), all at Im = omega.
+
+Queue S (`ghost_dd_probe.sh S`, `ghost_dd_poleprobe.py`, written before its start): at each candidate pole p on that line, ln|det| at p +- 1e-2 and
+p +- 1e-3 (D = 4, M 64, l = 2, then l = 1); S = d(sum of the two / 2) / d ln delta is -1 at a pole and 0 where the determinant is regular. Controls:
+the pole -0.2277 must read -1 and the midpoint of two poles 0, or the probe fails (exit 1). Declared reading: S in (-1.15, -0.85) a pole, S in
+(-0.15, 0.15) regular, else unresolved. If a candidate reads regular, the count of 1 is that candidate's spurious zero (the count then needs that
+candidate not multiplied out: reported, the wide U0 count withdrawn); if all four are poles the zero is real and is located next (Delves-Lyness in
+the wide U0 box, planted control, then the layout-2 and kt = 60 polishes).
+
+Queue W (`ghost_dd_wide2.sh W`, written before its start, in the slot beside queue S): the same wide U0 count at l = 2, D = 4 at layout 2 (M 48,
+`cnt_D4_M48_U0wide_l2`); it must equal layout 1's 1 or the count is withdrawn.
+
+Result of queue S (`probe_D4_M64_l2`, `probe_D4_M64_l1`, both exit 0, 8 and 7 minutes): all four candidates on Im = omega (Re -2.0693, -1.4554, -0.8416,
+-0.2277) read S = -1.0 to 3 digits (-1.0102 at the worst) at l = 2 and at l = 1, the midpoint of two of them +0.0003 and -0.0006, controls ok. They are poles,
+so the wide U0 count of 1 at l = 2 is not a candidate's spurious zero; it waits for the layout-2 count (queue W).
+
+Queue L (`ghost_dd_line.sh L`, `ghost_dd_line.py`, written before its start, beside queue W): the zero of the wide U0 box at l = 2, D = 4, looked for on the
+symmetry line Im lambda = omega: ln|g| and arg g at Re = -2.5 .. -0.4451 in steps of 0.1 (g = det with the candidate poles multiplied out), the phase
+must stay constant mod pi (else the premise fails: exit 1 and the zero is looked for off the line by Delves-Lyness), sign changes of Re(g e^{-i theta})
+refined by Illinois to 1e-12. A single sign change is the zero; none, or more than one, contradicts the count and is reported as such.
+
+Queues A2 and B2 (`ghost_dd_wide3.sh A2|B2`, written before their start; A2 waits for queue W, B2 for queue L, so two processes at most): the wide U0 counts
+(aLL = -2.5, layout 1, M 48) at l = 1, 2 and D = 5, 6, 10. A claim that the half-box zero of a (D, l) is its least-damped one needs the strip
+Im in (omega/2, 3 omega/2) as far left as the zero; the D = 4 finding (a zero on the line Im = omega at l = 2) is why. A count of 0 stands alone (a
+non-pole candidate can only add a zero); a nonzero count gets the pole probe, a second layout and a located zero as at D = 4. Order: A2: D = 5 l = 2, l = 1,
+D = 6 l = 1; B2: D = 10 l = 1, D = 6 l = 2, D = 10 l = 2.
+
+Events: `line_D4_M64_l2` exit 1 at the first grid point (OverflowError in `ghost_dd_line.py`, which formed exp(ln g) with ln|g| near 1e3: my code, not the
+determinant); the script now works with (ln|g|, arg g) and rescales; the queue is rerun (the log appends). Queue B2 had started when queue L failed
+(chain waiting on L's absence); I stopped it by PID after one minute inside `cnt_D10_M48_U0wide_l1` (log noted, cache kept) to give L the slot, and it
+restarts after L.
+
+Incident found at the end (2026-11-29, from the doubled header and result lines in `pol_*`, `floor_*`, `zer_D4_M64_l1`, `zer_D4_M64_l2`, `zer_D4_M64_l2_plant`):
+from 08:23 UTC two chains (`queue_G_E.out` and `queue_P_E.out`) each ran queue P and then queue E, in lock-step, so every job of P and of E from `pol_D4_M48_l1_U`
+on ran in two identical copies (same command, same cache files, same minute) until 10:35 UTC. With queue H beside them that was up to three processes of 2
+threads each (6 threads) instead of the two allowed, for about 2 h 10 min. The determinants are deterministic and the copies appended the same
+evaluations to the same caches, so the results are the same as one copy's (the zeros agree to every digit printed); the cost was load, which also
+lengthens the times of those jobs and of queue H's. `counts/*_raw.jsonl` of those tags may hold an evaluation twice (the readers key on the point),
+`counts/zeros.jsonl` and `counts/polish.jsonl` hold their records twice (the table drops exact duplicates). Not repeated: queue H, Q, R, S, W, L ran once each.
+
+Queue L revised (written before its rerun; the two earlier attempts stay in `line_D4_M64_l2.log`: exit 1 by my overflow, then killed by me after five grid
+points): the phase of g (candidate poles multiplied out) drifts along the line, because the poles inside |Im| < 4 omega are not a symmetric set under
+the map, so the premise is tested on the raw determinant. Its phase along Re = -2.5 .. -2.2 steps by +0.020 rad per 0.1 and jumps by pi between -2.2 and -2.1,
+where no candidate pole lies (the nearest is -2.0693): a zero or an unlisted pole in (-2.2, -2.1) is what the count of 1 should be. `ghost_dd_line.py`
+now: raw ln|det| and arg det on the grid; drift s = median step mod pi; every step within 0.2 rad of s (else exit 1); steps with a jump of pi are
+assigned to the candidate pole inside them or refined by Illinois (1e-12) as zeros; exit 1 also if a candidate pole shows no jump. Expected for the count
+of 1 with the four poles inside: five jumps, one of them a zero. Evaluations of the earlier attempts are cached and reused.
+
+Result of queue L (`line_D4_M64_l2`, exit 0, 51 min incl. the cached points) and of the layout-2 count (`cnt_D4_M48_U0wide_l2`, exit 0, 1398 s: **1**, as layout 1):
+the raw determinant's phase on Im = omega drifts by +0.171 rad per unit Re and every step stays within 0.004 rad of that; four jumps of pi in
+Re in (-2.5, -0.4451): three at the candidate poles (-2.0693, -1.4554, -0.8416) and one at -2.1159374776091 (+ i omega), a zero. That is the wide U0
+count's one zero at l = 2, D = 4, 0.5 left of the B0 zero (-0.6407): it is the more damped. The pole -0.2277 is outside the scanned range (the narrow U0 has no zero).
+Wide U0 counts of queue A2 (layout 1, M 48, aLL = -2.5; exit 0): D = 5, l = 2: **1** (619 s), l = 1: **4** (814 s); D = 6, l = 1: **6** (1029 s). Not zero.
+A count of 0 stands alone; these need locating before any "least damped" claim at those (D, l). B2 (D = 10 l = 1, D = 6 l = 2, D = 10 l = 2) runs on.
+
+Queue T (`ghost_dd_line2.sh T`, written before its start, beside B2): (1) the line scan at l = 0 at D = 4 as a control with known truth: with `--qy` the (q, y)
+determinant has the zero of det T at lambda = i omega (Re = 0 to 1e-9) and the candidate pole -0.2277, two jumps; CLD's (p, m) form (no `--qy`) has the
+pole only, one jump and no zero (a scan that invents a zero there fails); (2) the l = 2 zero on the line at layout 2 (M 48), at M 80 and kt = 60 by 2-D
+Newton from (-2.1159374776091, omega) and under the floor test at neighbours offset 1e-4; (3) the line scan at layout 2 (same jumps expected: three poles
+and one zero); (4) the line scans of the nonzero wide U0 counts: D = 5 l = 2, l = 1 and D = 6 l = 1 (Re -2.5 .. 0.1 / 0.3, step 0.1). Zeros on the line count
+once, an off-line zero counts together with its image conj(lambda) + 2 i omega, so count - (zeros on the line) must be even; what is left is located by
+Delves-Lyness in the wide box (queue to be declared).
+
+Result of the first two jobs of queue T: `line_D4_M64_l0_pm` (CLD's form): one jump of pi, at the pole -0.2277, no zero, exit 0 (as declared). `line_D4_M64_l0_qy`
+((q, y) form): exit 1, inconclusive, not a pass: the grid point Re = 0 is exactly the zero of det T, where ln|det| = -332.6 against -298 on the trend (a
+dip of e^-34, the exact zero in double-double) and arg det is a random -2.05, so both steps around it measure 1.57 rad (the step test's 0.2 limit
+fails, the jump test's pi/2 threshold is not exceeded) and the pole's jump is found alone. The control is rerun with the grid shifted by 0.05
+(queue T2, `ghost_dd_line3.sh`, written before its start: `line_D4_M64_l0_qy_shift`, Re -0.45 .. 0.25): declared expectation two jumps, the pole -0.2277 and a
+zero at Re = 0 to 1e-9 (Illinois), exit 0. If it finds no zero at 0, the line scan is not trusted and the l = 2 line zero is reported as a finding that
+only the wide U0 count supports.
+
+Results of T2 and of the rest of queue T (all exit 0): `line_D4_M64_l0_qy_shift` finds two jumps of pi, the pole -0.2277105494 and a zero at Re = -0.0000000000000
+(bracket 9e-22) + i omega: the control has its known truth, so the line scan finds a zero and a pole where they are. Line scans at layout 2 and the polishes of
+the l = 2 line zero (layouts M 48, M 80, kt = 60, floor) are in the table; D = 4 M 48 l = 2: -2.1159374828035 (jumps: that zero and the poles -2.0693, -1.4554,
+-0.8416); D = 5 l = 2: zero -2.0281069587249 and four poles; D = 5 l = 1: zeros -1.9283364989936, -1.0095223058198 and four poles; D = 6 l = 1: zeros
+-1.9541094600971, -1.0023984723947 and five poles. Wide U0 counts of B2 (layout 1): D = 10 l = 1: **3**, D = 6 l = 2: **5**, D = 10 l = 2: **4**.
+
+Accounting of the wide U0 counts so far (count minus zeros on the line must be even and >= 0):
+
+| D | l | count | line zeros | left | status |
+|---|---|-------|------------|------|--------|
+| 4 | 2 | 1 | 1 | 0 | accounted |
+| 5 | 2 | 1 | 1 | 0 | accounted |
+| 5 | 1 | 4 | 2 | 2 (one pair off the line) | open |
+| 6 | 1 | 6 | 2 | 4 (two pairs) | open |
+| 6 | 2 | 5 | not scanned | odd: >= 1 on the line | scan |
+| 10 | 1 | 3 | not scanned | odd: >= 1 on the line | scan |
+| 10 | 2 | 4 | not scanned | even | scan |
+
+Queue V (`ghost_dd_line4.sh V1 | V2`, written before its start; two processes): the three line scans still missing, layout 1 (M 48), step 0.1, Re from -2.5
+to the box's aL (D = 6: 0.3, D = 10: 0.25): V1 = D = 6 l = 2 then D = 10 l = 2, V2 = D = 10 l = 1. Declared expectations from the parity rule: D = 6 l = 2 and
+D = 10 l = 1 show an odd number of zero jumps (1, 3 or 5 / 1 or 3), D = 10 l = 2 an even number (0, 2 or 4), none more than the count; each candidate pole shows its
+jump. A result outside that (a parity violation or more line zeros than the count) is reported as a disagreement between count and scan, not adjusted. Zeros
+off the line (the "left" column) are not located in this run: a Delves-Lyness run in a wide U0 box was 1.7 h at D = 4 (narrow U0 at M 64) and is left as a
+recommended task; the least-damped claim at D = 5 l = 1, D = 6 and D = 10 stays open to the extent of the "left" column and is worded so.
+
+
+Queue Y (`ghost_dd_line5.sh Y1`, written before its start, in the slot queue V2 leaves free): the mutation of the line scan (C9 for ghost_dd_line.py). The scan's
+checks are the step test (every step of the raw phase within 0.2 rad of the drift), the jump assignment (a candidate pole needs its jump) and the zero
+search; the planted-truth controls are `line_D4_M64_l0_pm` (a pole, no zero) and `line_D4_M64_l0_qy_shift` (a pole and a zero at 0). Mutation: the second control
+with `--mutate=signT` (T -> -T in the map from (q, y); at l = 0 it loses the zero of mu_0, C1) on the same shifted grid. Its effect is not known before a run:
+`dev_line_D4_M64_l0_qy_signT` computes it (8 grid points at M 64, the same grid as the control). Then the recorded job `line_D4_M64_l0_qy_signT` replays
+those evaluations with the effect written here. If the mutated scan still exits 0 with one pole and a zero at Re = 0, the line scan is blind to signT and C9 is
+reported unmet for it.
+
+Result of queue V (layout 1, M 48, step 0.1; all exit 0, `line_D6_M48_l2`, `line_D10_M48_l1`, `line_D10_M48_l2`): D = 6, l = 2: five candidate poles each with a
+jump, one zero at -2.0091659889236 (count 5 = 1 + 4, two image pairs off the line: parity ok, open). **D = 10, l = 1: two zeros on the line, -1.9935644961723
+and -0.9997960374704, four poles; count 3 = 2 + 1: parity violated. D = 10, l = 2: one zero, -1.9999913964834, four poles; count 4 = 1 + 3: parity violated.**
+Off-line zeros come in image pairs, so count - (zeros on the line) must be even; the count and the scan disagree at D = 10 (in both l). Reported as such, not adjusted. The
+phase of the scan at D = 10 is the least smooth of all (largest step deviation from the drift 0.161 and 0.168 rad against the 0.2 limit; 0.003 at D = 5, 0.078 at D = 6;
+the drift is -0.72 rad per unit Re). A zero pair closer than the step is invisible to the scan; a single hidden zero would need an unlisted pole in the same step; or the
+count is off by one.
+
+Queue Z (`ghost_dd_line6.sh Z1 | Z2`, written after that result, before its start; two processes): (a) the line zeros at D = 5, 6 (Z1) and D = 10 (Z2) polished by 2-D
+Newton at kt = 60 from the scan's values (a Newton iteration reaches a zero, not a pole; C6: shift below 1e-9; the start's Im is omega to 10 digits, so the shift
+includes up to 1e-10 from that); (b) the wide U0 counts at D = 10 at layout 2 (M 32), l = 1 and 2 (3 and 4 if layout 1's counts hold; a different count withdraws
+them); (c) the line scans of D = 10 at step 0.025 (l = 1 in Z1, l = 2 in Z2). Declared reading of (c): if the finer scan finds more zeros on the line than the
+step 0.1 did, the coarse scan hid them (pairs closer than 0.1 and so on) and the accounting is redone with them; if it finds the same, the disagreement stays open and
+is reported with its candidate causes. Queue Y's dev run is the other process meanwhile; Z2 starts when it ends.
+
+Result of queue Z (all jobs exit 0): the kt = 60 Newton polishes of the nine line zeros of D = 5, 6, 10 converge in 2 iterations each (a pole would not), shifts 7e-11
+(D = 5), 4e-10 (D = 6), 2.3e-10 (D = 10): the Im of the start was omega to 10 digits, so these are that rounding, below the 1e-9 limit. **The wide U0 counts at D = 10 at
+layout 2 (M 32) are 2 (l = 1) and 3 (l = 2), layout 1 (M 48) gave 3 and 4: the layouts disagree.** (Both are consistent with parity against the line scan: 2 = 2 + 0, 3 = 1 + 2 at M 32;
+the M 48 counts leave an odd remainder.) The finer line scans (step 0.025, D = 10) find the same zeros as step 0.1 (2 at l = 1, 1 at l = 2; step deviation from the drift
+0.04 rad), so the coarse scan hid nothing. By the resolution rule a count that differs between layouts is not a count at that D.
+
+Queue M (`ghost_dd_wide4.sh M1 | M2`, written after that result, before its start; two processes): a third D = 10 layout to decide which of the two disagreeing counts
+the determinant supports, M 64 (made from `up_D10.0000` by `setup(M=64)` in the extract after `ghost_dd.boot()`: |F| 6.6e-31, series truncation 7.8e-63 and 7.3e-43; M 40
+was refused by the kernel, "M must be one of 8, 16, 32, 48, 64, ..."; the first M 64 attempt imported the wrong `modecount_cx`, both in `logs/state_D10_M40.log`,
+`state_D10_M64.log`): the wide U0 counts l = 1 (M1) and l = 2 (M2). Then the second layout (M 64) of the wide U0 counts at D = 5 and 6 (they have one layout so far): D = 5 l = 2, l = 1
+(M1), D = 6 l = 2, l = 1 (M2). Declared reading: D = 10: M 64 equal to M 32 (2, 3) supports the parity-consistent counts and M 48's extra zero is its own; equal to M 48 (3, 4) means
+M 32 lost a zero; neither: the D = 10 wide U0 counts are unresolved. D = 5, 6: a layout-2 count that differs from layout 1's (1, 4, 6, 5) withdraws that count. Any job over 2 h is
+stopped and reported; if the queue is not done when the note is written, the missing jobs are reported as not done.
+
+Result of the dev run of queue Y (`dev_line_D4_M64_l0_qy_signT`, exit 0, 8 grid points): the line scan **does not see** `--mutate=signT`: the mutated (q, y) determinant at l = 0 has
+the same pole (-0.2277105494) and the same zero at Re = 0 (bracket 1.6e-13), exit 0, with ln|det| = +630 at the zero against -332.6 unmutated and a different drift (+0.221 against
++0.096 rad per unit Re). The scan reads positions of jumps, which T -> -T leaves where they are (det T is even in T). So signT is not a mutation the line scan's checks fire on:
+C9 for the scan is not met by it, and the scan is blind to the operator in the way C0d is (it tests the phase structure and the pole bookkeeping, not the determinant's
+content; the located line zeros are therefore confirmed by the Newton polishes (a zero of det, shifts below 1e-9 at kt = 60) and by the counts). The scan's own premise
+is mutated instead (queue Y2, `ghost_dd_line7.sh Y2`, written before its start, to run when a slot is free): the control `line_D4_M64_l0_pm` (no zero, one pole) with the candidate list
+moved by +0.3 (`--poleshift=0.3`, a new option of `ghost_dd_line.py`, default off; the other runs do not use it; the script was edited while no queue was running it) and `--tol=1e-3`
+(few new evaluations for the Illinois refinement of the jump that is no longer at a listed pole). Expected from the code: that jump is refined as an invented zero near -0.2277, the shifted
+candidate (+0.0723) has no jump in its step: "poles without a jump" and exit 1.
+
+Result of queue M (finished 2026-11-29 16:19 UTC, every job exit 0, 1616-2060 s): the wide U0 counts at the other layouts.
+
+| D | l | M 32 | M 48 | M 64 | reading |
+|---|---|---|---|---|---|
+| 10 | 1 | 2 | 3 | 2 | M 64 = M 32: the declared reading holds, M 48's extra zero is its own |
+| 10 | 2 | 3 | 4 | 3 | same |
+| 5 | 1 | | 4 | 4 | the two layouts agree |
+| 5 | 2 | | 1 | 1 | the two layouts agree |
+| 6 | 1 | | 6 | 4 | DISAGREE: layout 1's count is withdrawn, layout 2's stands alone; not a count at D = 6 |
+| 6 | 2 | | 5 | 3 | DISAGREE: same |
+
+The table keeps C4 failed at D = 6 and D = 10 (a count is not the same at every layout), and the parity rows at D = 10 for M 48 stay failed. Nothing is dropped from the table. D = 6 has two
+layouts that differ and so no majority: a third layout, queue W1 (`ghost_dd_wide5.sh W1`, declared here before its start; the state is CLD's resampling to M 32,
+`setup('states/down_D6.0000.npz', M=32)` after `ghost_dd.boot()`, as the D = 10 M 32 and M 64 states were made, `logs/state_D6_M32.log`): the wide U0 counts at D = 6 l = 1, then l = 2, one process beside Y2. Reading, declared:
+M 32 equal to (6, 5) means M 64 lost two zeros in each; equal to (4, 3) means M 48 has two extra in each (as at D = 10); anything else: the D = 6 wide U0 counts are unresolved. The line
+zeros at D = 6 (2 for l = 1, 1 for l = 2, from the M 48 scan) are unaffected by the reading except that the off-line remainder is 2 pairs (M 48) or 1 pair (M 64) for each l.
+
+Result of queue W1 (2026-11-29 16:24 and 16:27 UTC, exit 0 both, 187 and 176 s; state `modecount_state_D6.0000_M32`, `logs/state_D6_M32.log`: |F| 2.0e-31, series gates passed): the wide U0 counts at D = 6
+are **4 (l = 1) and 3 (l = 2)**, equal to M 64's and not to M 48's (6, 5). By the declared reading, M 48 has two extra zeros in each box; D = 6 and D = 10 now have the same pattern: M 32 and M 64 agree, M 48
+(CLD's production layout `down_D6` / `up_D10`) holds extra zeros whose cause is not found (not tested). C4 stays failed at D = 6 and D = 10 in the table (three layouts, two agree), as it should: a count is not
+the same at every layout. At D = 5 the two layouts agree (4, 1). The accounting at the agreeing layouts: D = 6 l = 1: 4 = 2 on the line + 1 image pair; l = 2: 3 = 1 + 1 pair; D = 10 l = 1: 2 = 2 + none (accounted);
+l = 2: 3 = 1 + 1 pair. The M 48 counts at D = 10 violate the parity rule; those at D = 6 (6, 5) satisfy it, so the parity rule did not catch M 48's extra zeros at D = 6.
+
+Result of queue Y2 (`line_D4_M64_l0_pm_poleshift`, exit 1 as expected, 2026-11-29 16:51 UTC): with the candidate list moved by +0.3 the scan reports the real jump (the pole at -0.2277105) as "a zero on the line at -0.2278270012492 + i omega
+(bracket 6.1e-04)" and "poles without a jump: [0.07228945061818404]", exit 1. The check fires; the effect is the one computed before the run. The unmutated control (`line_D4_M64_l0_pm`) finds the pole and no zero, exit 0.
+
+Final table: `results/table_final_2026-11-29.txt` (exit 1, 7 FAIL: C1 D = 4 M 48; C4 wide U0 at D = 6 (l = 1, 2) and D = 10 (l = 1, 2); wide U0 accounting D = 10 M 48 (l = 1, 2)).
+
 ### Amendments
 
 - **A1 (2026-11-28 22:22 UTC, after the first record `ctl0_D4_M64`).** That job exits 1, not 0: `--control0` also exits 1 when the (q, y) / (p, m) /

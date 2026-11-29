@@ -1,0 +1,27 @@
+  chain weights loaded from /Users/nathan/Source/negative-mass-raw/I379-mac/chain_weights_cache.pkl
+control: shift_k2_sign; part: all; V list: (18,); chain ready (8 s)
+
+== plant: observed (production quadrature on the shifted nodes) against predicted (algebra), N 40, J end ==
+  V 18: grid and independent end values at 140 digits (35 s)
+  V 18: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 18 mu    0: RD6 observed    28.40 predicted    28.40; q1 - q2 observed -1.26763e-20 predicted -1.26763e-20, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped 0.000 (8 s)
+  V 18 mu  1/2: RD6 observed    28.09 predicted    29.01; q1 - q2 observed -2.62795e-20 predicted -3.16908e-21, log10 ratio 0.9187; perturbed: mu*1.25 1.169, K2 dropped 0.343 (9 s)
+  V 18 mu    1 (floor): RD6 observed    27.86 predicted    56.43; q1 - q2 observed -4.47261e-20 predicted 1.18789e-48, log10 ratio 28.5758; perturbed: mu*1.25 1.752, K2 dropped 0.602 (9 s)
+  V 18 mu    2: RD6 observed    27.52 predicted    28.40; q1 - q2 observed -9.61494e-20 predicted -1.26763e-20, log10 ratio 0.8800; perturbed: mu*1.25 0.528, K2 dropped 0.997 (9 s)
+  V 18 mu   -1: RD6 observed    41.46 predicted    27.80; q1 - q2 observed 1.11175e-33 predicted -5.07053e-20, log10 ratio -13.6590; perturbed: mu*1.25 -13.761, K2 dropped -13.105 (8 s)
+PASS    PL0: production RD6 at N 40: V 18: 28.40 (recorded 28.4); bar 0.1
+PASS    PL1: plant at mu = 0, observed / predicted RD6: V 18: 28.40 / 28.40 (log10 diff ratio +0.0000); bar 0.1 digit on both
+FAIL    PL2: 3 cells with mu != 0 above the floor (1 floor cells left out); out of bar: [(18, '1/2'), (18, 2), (18, -1)]; bar 0.1 digit on RD6 and on log10 of the diff ratio
+PASS    PL3: 3 cells V >= 16, mu != 0, above the floor; a perturbed predictor (mu*1.25 'pp', K2 at the grid value 'pk') fails the PL2 bar when some cell is out of it; cells out of the bar: pp 3, pk 3; |log10 diff ratio| per cell: pp [((18, '1/2'), 1.169), ((18, 2), 0.528), ((18, -1), 13.761)], pk [((18, '1/2'), 0.343), ((18, 2), 0.997), ((18, -1), 13.105)]
+FAIL    PL4: observed diff(mu) / [diff(0) (1 - mu)^2]: V 18 mu 1/2: 8.2924804; V 18 mu 2: 7.5849607; V 18 mu -1: -2.1925785e-14; bar 1e-3
+FAIL    PA1: (observed - predicted) / A at mu = 1: V 18: -1.6107e+18; bar 0.01 (A from the first node)
+INFO    PA2 needs two V >= 18; not evaluated
+
+== production: RD6 at N 40, V 18 ==
+PASS    PR0: production RD6 with the grid's end values: 28.40 (#437 28.40; bar 0.15)
+FAIL    PR1: RD6 on the nodes shifted to the independent end values, J at theta_V: 27.86 (bar 40); q1 - q2 = -4.47261e-20
+FAIL    PR1b: same with J at the pi/2 values: 27.86 (bar 40); q1 - q2 = -4.47261e-20
+PASS    PR2: RD6 from E2 at the independent end values by algebra: J theta_V 56.43 (E2 1.18789e-48), J pi/2 56.49 (E2 1.04101e-48); bar 40
+INFO    observed minus algebraic RD6 at the independent end values: -28.58 digits; the plant's start artifact A = 2.77681e-38
+
+10 checks, 5 failed: PL2, PL4, PA1, PR1, PR1b (98 s)

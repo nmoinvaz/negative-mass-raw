@@ -1,0 +1,191 @@
+== Planted exact Schwarzschild with a planted flux
+    PLF0 h = 0.02: I_flux +0.00e+00, M_start 0.29999983, plat1 0.30007458, r_0/2 0.29999983
+    PLF0 h = 0.01: I_flux +0.00e+00, M_start 0.29999996, plat1 0.30001994, r_0/2 0.29999996
+    PLF0 h = 0.005: I_flux +0.00e+00, M_start 0.29999999, plat1 0.30000484, r_0/2 0.29999999
+[pass] PLF0: exact Schwarzschild (M = 0.3, #41's chain, no field): no flux, M_start = plateau = r_0 / 2 = 0.3  (max deviation 7.5e-05 (bar 0.0001), h = (0.02, 0.01, 0.005))
+    PLF h = 0.02: planted dM -0.260230640 (to F = 20 -0.260000000); found I_all -0.268037559, I20 -0.267800000, tail -2.376e-04; first law 3.0e-02 (to F = 20 3.0e-02); plat1 - M_end 6.0e-15
+    PLF h = 0.01: planted dM -0.260230640 (to F = 20 -0.260000000); found I_all -0.268037559, I20 -0.267800000, tail -2.376e-04; first law 3.0e-02 (to F = 20 3.0e-02); plat1 - M_end 7.2e-15
+    PLF h = 0.005: planted dM -0.260230640 (to F = 20 -0.260000000); found I_all -0.268037559, I20 -0.267800000, tail -2.376e-04; first law 3.0e-02 (to F = 20 3.0e-02); plat1 - M_end 6.6e-15
+[FAIL] PLF1: planted flux (dM = -0.260 before F = 20, -1e-3 after, exact ODE): the bookkeeping's whole-series integral equals the planted change of M and the first law closes  (max relative error 3.0e-02 (bar 1e-06); ['3.0e-02', '3.0e-02', '3.0e-02'] at h = (0.02, 0.01, 0.005))
+[FAIL] PLF2: planted flux: the split at F = 20 (I20, I_tail) equals the planted split  (max relative error 3.0e-02 (bar 1e-05); ['3.0e-02', '3.0e-02', '3.0e-02'])
+[pass] PLF3: planted flux: the plateau equals the planted M_end  (max |plat1 - M_end| 7.2e-15)
+    PLF4 h = 0.02: x_ref 3.34669, M_ref 0.24203373 (exact 0.24203633), I_late -0.00233196, closure +6.8e-05
+    PLF4 h = 0.01: x_ref 3.34660, M_ref 0.24203674 (exact 0.24203733), I_late -0.00233523, closure +6.8e-05
+    PLF4 h = 0.005: x_ref 3.34658, M_ref 0.24203741 (exact 0.24203758), I_late -0.00233607, closure +6.8e-05
+[FAIL] PLF4: planted flux (a narrow pulse of width 0.15 at F = 2): the split at F = 2 (interpolated M_ref, I_late) equals the exact M(x_ref) and M_end - M(x_ref), second order in h  (max error 6.8e-05 (bar 1e-05); ['6.8e-05', '6.8e-05', '6.8e-05'] at h = (0.02, 0.01, 0.005); orders [-0.01, -0.0] in (1.75, 2.25))
+[pass] PLF5: planted flux: the split column x_ref (where F = 2) is the same point at every h: its spread over h = 0.02, 0.01, 0.005, not a grid column  (spread 1.1e-04 (bar 0.0005); x_ref [3.34669, 3.3466, 3.34658] at h = (0.02, 0.01, 0.005))
+    PLS A: shares formation +1.0708, flux -0.0755, closure +4.6e-03; slope of ln(M/r_th) -4.672e-05 +- 2.7e-08; verdict formation
+    PLS B: shares formation +0.0000, flux +1.0653, closure -6.5e-02; slope of ln(M/r_th) -4.614e-05 +- 2.8e-08; verdict flux
+    PLS C: shares formation +0.5361, flux +0.4942, closure -3.0e-02; slope of ln(M/r_th) -4.665e-05 +- 2.6e-08; verdict both
+[pass] PLS-A: planted shares: the verdict is 'formation'  (got 'formation', shares +1.071 / -0.075)
+[pass] PLS-B: planted shares: the verdict is 'flux'  (got 'flux', shares +0.000 / +1.065)
+[pass] PLS-C: planted shares: the verdict is 'both'  (got 'both', shares +0.536 / +0.494)
+    PLS A truth: shares formation +1.0708, flux -0.0708
+    PLS B truth: shares formation +0.0000, flux +1.0000
+    PLS C truth: shares formation +0.5361, flux +0.4639
+[FAIL] PLS-SH: planted shares recovered: the pipeline's shares equal the slopes of the planted ln u, ln (1 + phi) over the slope of ln (M_end / r_th) (numpy polyfit on the planted numbers)  (max difference 6.5e-02 (bar 1e-4))
+    PLS N1: shares form +1.050 (5-95 % +0.90 .. +1.17), flux -0.054; verdict formation
+    PLS N2: shares form +0.412 (5-95 % +0.19 .. +0.58), flux +0.619 (+0.45 .. +0.84); verdict undetermined
+[pass] PLS-N1: planted formation carries the slope, anticorrelated jitter 1e-4 in M_start / I_flux: the verdict is still 'formation'  (got 'formation')
+[pass] PLS-N2: planted 0.5 / 0.5, anticorrelated jitter 3e-4: the verdict is 'both' or 'undetermined', never 'formation' or 'flux'  (got 'undetermined')
+[pass] PLD: planted fall of dM/dr_th carried by the flux (M_start follows r_th linearly): the verdict is 'flux'  (verdict flux, shares form -0.000, flux +1.030; fall -2.875e-01)
+
+== Stored members
+48 stored members at h = (0.02, 0.01) (development)
+no departure state (gamma_1 unreadable): 400 36 h 0.02, 400 36 h 0.01 -- kept for the first law, left out of the decomposition
+
+== The first law and the plateau, every member (bars: first law 2e-2, closure, M_start = r_0 / 2)
+  set  h      label  t_dep    r_th      M_start   r_0/2-M_s   I_flux     I_tail     plat1     closure    first law (F=20 / all)   XFL
+  267  0.01   3       6.010  1.017942  0.508068  +0.0e+00  -0.280063  -1.3e-02  0.236270  +8.26e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   4       6.010  1.018235  0.500697  +0.0e+00  -0.273430  -1.3e-02  0.235346  +8.08e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.01   5       7.585  1.010912  0.496800  +0.0e+00  -0.269736  -1.3e-02  0.235037  +7.97e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   6       9.601  1.005630  0.495438  +0.0e+00  -0.268319  -1.3e-02  0.235036  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   7      11.610  1.003368  0.494354  +0.0e+00  -0.266982  -1.3e-02  0.235269  +7.90e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   8      13.614  1.002873  0.495217  +0.0e+00  -0.267510  -1.4e-02  0.235606  +7.90e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.01   9      15.618  1.003469  0.495657  +0.0e+00  -0.267508  -1.3e-02  0.236060  +7.91e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.01   10     17.622  1.004777  0.496554  +0.0e+00  -0.267908  -1.3e-02  0.236562  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   11     19.629  1.006570  0.497656  +0.0e+00  -0.268470  -1.3e-02  0.237120  +7.93e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.01   12     21.649  1.008726  0.498270  +0.0e+00  -0.268496  -1.4e-02  0.237694  +7.92e-03   3.1e-02 / 3.1e-02   3e-02
+  387  0.01   link   21.639  1.008707  0.498126  +0.0e+00  -0.268349  -1.4e-02  0.237710  +7.93e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   22     21.988  1.009103  0.498433  +0.0e+00  -0.268554  -1.3e-02  0.237803  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   24     23.987  1.011505  0.500109  +0.0e+00  -0.269646  -1.4e-02  0.238416  +7.95e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   26     25.984  1.014071  0.500633  +0.0e+00  -0.269532  -1.4e-02  0.239059  +7.96e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   28     27.980  1.016761  0.502432  +0.0e+00  -0.270716  -1.4e-02  0.239694  +7.98e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   30     30.000  1.019578  0.504434  +0.0e+00  -0.272092  -1.4e-02  0.240354  +8.01e-03   3.0e-02 / 3.0e-02   3e-02
+  387  0.01   32     32.000  1.022438  0.505331  +0.0e+00  -0.272326  -1.3e-02  0.241058  +8.05e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   34     34.000  1.025352  0.507404  +0.0e+00  -0.273778  -1.4e-02  0.241701  +8.07e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   36     36.000  1.028306  0.508350  +0.0e+00  -0.274047  -1.4e-02  0.242376  +8.07e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.01   38     37.998  1.031291  0.509269  +0.0e+00  -0.274289  -1.4e-02  0.243053  +8.07e-03   3.0e-02 / 3.0e-02   3e-02
+  400  0.01   36     36.000  1.028306  0.508352  +0.0e+00  -0.274046  -1.4e-02  0.242403  +8.10e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.01   38     38.000  1.031290  0.509261  +0.0e+00  -0.274282  -1.4e-02  0.243062  +8.08e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.01   40     40.000  1.034297  0.511418  +0.0e+00  -0.275803  -1.4e-02  0.243744  +8.13e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.01   42     42.000  1.037319  0.512350  +0.0e+00  -0.276057  -1.4e-02  0.244443  +8.15e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   3       6.010  1.017942  0.508068  +0.0e+00  -0.280063  -1.3e-02  0.236270  +8.26e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   4       6.010  1.018235  0.500697  +0.0e+00  -0.273430  -1.3e-02  0.235346  +8.08e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.02   5       7.585  1.010912  0.496800  +0.0e+00  -0.269736  -1.3e-02  0.235037  +7.97e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   6       9.601  1.005630  0.495438  +0.0e+00  -0.268319  -1.3e-02  0.235036  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   7      11.610  1.003368  0.494354  +0.0e+00  -0.266982  -1.3e-02  0.235269  +7.90e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   8      13.614  1.002873  0.495217  +0.0e+00  -0.267510  -1.4e-02  0.235606  +7.90e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.02   9      15.618  1.003469  0.495657  +0.0e+00  -0.267508  -1.3e-02  0.236060  +7.91e-03   3.1e-02 / 3.1e-02   3e-02
+  267  0.02   10     17.622  1.004777  0.496554  +0.0e+00  -0.267908  -1.3e-02  0.236562  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   11     19.629  1.006570  0.497656  +0.0e+00  -0.268470  -1.3e-02  0.237120  +7.93e-03   3.0e-02 / 3.1e-02   3e-02
+  267  0.02   12     21.649  1.008726  0.498270  +0.0e+00  -0.268496  -1.4e-02  0.237694  +7.92e-03   3.1e-02 / 3.1e-02   3e-02
+  387  0.02   link   21.639  1.008707  0.498126  +0.0e+00  -0.268349  -1.4e-02  0.237710  +7.93e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   22     21.988  1.009103  0.498433  +0.0e+00  -0.268554  -1.3e-02  0.237803  +7.92e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   24     23.987  1.011505  0.500109  +0.0e+00  -0.269646  -1.4e-02  0.238416  +7.95e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   26     25.984  1.014071  0.500633  +0.0e+00  -0.269532  -1.4e-02  0.239059  +7.96e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   28     27.980  1.016761  0.502432  +0.0e+00  -0.270716  -1.4e-02  0.239694  +7.98e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   30     30.000  1.019578  0.504434  +0.0e+00  -0.272092  -1.4e-02  0.240354  +8.01e-03   3.0e-02 / 3.0e-02   3e-02
+  387  0.02   32     32.000  1.022438  0.505331  +0.0e+00  -0.272326  -1.3e-02  0.241058  +8.05e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   34     34.000  1.025352  0.507404  +0.0e+00  -0.273778  -1.4e-02  0.241701  +8.07e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   36     36.000  1.028306  0.508350  +0.0e+00  -0.274047  -1.4e-02  0.242376  +8.07e-03   3.0e-02 / 3.1e-02   3e-02
+  387  0.02   38     37.998  1.031291  0.509269  +0.0e+00  -0.274289  -1.4e-02  0.243053  +8.07e-03   3.0e-02 / 3.0e-02   3e-02
+  400  0.02   36     36.000  1.028306  0.508352  +0.0e+00  -0.274046  -1.4e-02  0.242403  +8.10e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.02   38     38.000  1.031290  0.509261  +0.0e+00  -0.274282  -1.4e-02  0.243062  +8.08e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.02   40     40.000  1.034297  0.511418  +0.0e+00  -0.275803  -1.4e-02  0.243744  +8.13e-03   3.0e-02 / 3.1e-02   3e-02
+  400  0.02   42     42.000  1.037319  0.512350  +0.0e+00  -0.276057  -1.4e-02  0.244443  +8.15e-03   3.0e-02 / 3.1e-02   3e-02
+[pass] REPL[0.02]: plateau recomputed here equals the stored one (member.json / #267's reader / #253's summary)  (max 0.0e+00, #253's 0.0e+00)
+[FAIL] XFL[0.02]: this file's flux integral equals #253's flux_integral_g  (max relative 2.9e-02)
+[FAIL] FL20[0.02]: first law from the first trapped cell to F = 20 (RC4), every member (#267: e = 7 .. 12 gating)  (max 3.05e-02 (bar 0.02); all members 3.05e-02)
+[FAIL] FLALL[0.02]: first law over the whole series, M_last - M_start against the integral of the flux, every member  (max 3.09e-02 (bar 0.02); all members 3.09e-02)
+[FAIL] CLOS[0.02]: the settled mass is M_start + I_flux: |plat1 - M_start - I_flux| (absolute)  (max 8.15e-03 (bar 0.00015); all members 8.26e-03)
+[pass] MCELL[0.02]: M_start (M = r / 2 on the horizon column) equals the cell-centered mass r (1 + 2 e^f r_+ r_-) / 2 of the first cell  (max relative 3.3e-05 (bar 0.0001))
+[pass] TH[0.02]: the static member's mass function at its throat radius is r_th / 2 (#225's member_M)  (max relative 1.0e-09 (bar 0.0001))
+[pass] REPL[0.01]: plateau recomputed here equals the stored one (member.json / #267's reader / #253's summary)  (max 0.0e+00, #253's 0.0e+00)
+[FAIL] XFL[0.01]: this file's flux integral equals #253's flux_integral_g  (max relative 2.9e-02)
+[FAIL] FL20[0.01]: first law from the first trapped cell to F = 20 (RC4), every member (#267: e = 7 .. 12 gating)  (max 3.05e-02 (bar 0.02); all members 3.05e-02)
+[FAIL] FLALL[0.01]: first law over the whole series, M_last - M_start against the integral of the flux, every member  (max 3.09e-02 (bar 0.02); all members 3.09e-02)
+[FAIL] CLOS[0.01]: the settled mass is M_start + I_flux: |plat1 - M_start - I_flux| (absolute)  (max 8.15e-03 (bar 0.00015); all members 8.26e-03)
+[pass] MCELL[0.01]: M_start (M = r / 2 on the horizon column) equals the cell-centered mass r (1 + 2 e^f r_+ r_-) / 2 of the first cell  (max relative 3.3e-05 (bar 0.0001))
+[pass] TH[0.01]: the static member's mass function at its throat radius is r_th / 2 (#225's member_M)  (max relative 1.0e-09 (bar 0.0001))
+[pass] HX: the two h agree on M_start and on I_flux, member by member  (max |dM_start| 0.0e+00, max |dI_flux| 0.0e+00 (bar 0.0003); 20 members)
+
+== The member's mass at departure and M_start, per t_dep (reports): M_th = r_th / 2; m_+, m_- the member's asymptotic masses (#225)
+  h = 0.02
+   set  label t_dep   r_th      M_th=r_th/2   M_start    M_start-M_th   r_0/r_th   m_+       m_-       I_flux     plat1      u=M_s/r_th  1+phi     plat1/r_th
+   267  3       6.01 1.017942  0.508971   0.508068   -0.000903   0.998226   +0.02906  -0.03192  -0.280063  0.236270   0.499113   0.448769  0.232105
+   267  4       6.01 1.018235  0.509117   0.500697   -0.008420   0.983461   +0.02907  -0.03193  -0.273430  0.235346   0.491731   0.453901  0.231132
+   267  5       7.58 1.010912  0.505456   0.496800   -0.008656   0.982875   +0.03230  -0.03591  -0.269736  0.235037   0.491437   0.457053  0.232500
+   267  6       9.60 1.005630  0.502815   0.495438   -0.007377   0.985328   +0.04517  -0.05259  -0.268319  0.235036   0.492664   0.458420  0.233720
+   267  7      11.61 1.003368  0.501684   0.494354   -0.007330   0.985389   +0.04515  -0.05258  -0.266982  0.235269   0.492694   0.459938  0.234479
+   267  8      13.61 1.002873  0.501437   0.495217   -0.006220   0.987596   +0.04496  -0.05233  -0.267510  0.235606   0.493798   0.459811  0.234931
+   267  9      15.62 1.003469  0.501735   0.495657   -0.006078   0.987886   +0.04485  -0.05218  -0.267508  0.236060   0.493943   0.460295  0.235244
+   267  10     17.62 1.004777  0.502388   0.496554   -0.005835   0.988386   +0.04478  -0.05207  -0.267908  0.236562   0.494193   0.460464  0.235437
+   267  11     19.63 1.006570  0.503285   0.497656   -0.005629   0.988816   +0.04474  -0.05200  -0.268470  0.237120   0.494408   0.460531  0.235572
+   267  12     21.65 1.008726  0.504363   0.498270   -0.006093   0.987919   +0.04471  -0.05194  -0.268496  0.237694   0.493959   0.461144  0.235638
+   387  link   21.64 1.008707  0.504353   0.498126   -0.006227   0.987653   +0.04469  -0.05191  -0.268349  0.237710   0.493827   0.461282  0.235659
+   387  22     21.99 1.009103  0.504552   0.498433   -0.006118   0.987874   +0.04468  -0.05190  -0.268554  0.237803   0.493937   0.461205  0.235658
+   387  24     23.99 1.011505  0.505752   0.500109   -0.005643   0.988842   +0.04469  -0.05189  -0.269646  0.238416   0.494421   0.460825  0.235705
+   387  26     25.98 1.014071  0.507036   0.500633   -0.006403   0.987372   +0.04468  -0.05185  -0.269532  0.239059   0.493686   0.461617  0.235741
+   387  28     27.98 1.016761  0.508381   0.502432   -0.005949   0.988298   +0.04467  -0.05182  -0.270716  0.239694   0.494149   0.461188  0.235743
+   387  30     30.00 1.019578  0.509789   0.504434   -0.005355   0.989495   +0.04467  -0.05180  -0.272092  0.240354   0.494748   0.460599  0.235738
+   387  32     32.00 1.022438  0.511219   0.505331   -0.005888   0.988483   +0.04467  -0.05178  -0.272326  0.241058   0.494241   0.461094  0.235767
+   387  34     34.00 1.025352  0.512676   0.507404   -0.005272   0.989716   +0.04467  -0.05176  -0.273778  0.241701   0.494858   0.460434  0.235725
+   387  36     36.00 1.028306  0.514153   0.508350   -0.005803   0.988714   +0.04468  -0.05174  -0.274047  0.242376   0.494357   0.460909  0.235704
+   387  38     38.00 1.031291  0.515645   0.509269   -0.006377   0.987634   +0.04468  -0.05172  -0.274289  0.243053   0.493817   0.461406  0.235678
+   400  36     36.00 1.028306  0.514153   0.508352   -0.005801   0.988717   +nan  +nan  -0.274046  0.242403   0.494358   0.460912  0.235731
+   400  38     38.00 1.031290  0.515645   0.509261   -0.006384   0.987618   +0.04464  -0.05167  -0.274282  0.243062   0.493809   0.461411  0.235687
+   400  40     40.00 1.034297  0.517149   0.511418   -0.005731   0.988918   +0.04469  -0.05170  -0.275803  0.243744   0.494459   0.460708  0.235662
+   400  42     42.00 1.037319  0.518660   0.512350   -0.006310   0.987835   +0.04469  -0.05169  -0.276057  0.244443   0.493917   0.461195  0.235648
+  h = 0.01
+   set  label t_dep   r_th      M_th=r_th/2   M_start    M_start-M_th   r_0/r_th   m_+       m_-       I_flux     plat1      u=M_s/r_th  1+phi     plat1/r_th
+   267  3       6.01 1.017942  0.508971   0.508068   -0.000903   0.998226   +0.02906  -0.03192  -0.280063  0.236270   0.499113   0.448769  0.232105
+   267  4       6.01 1.018235  0.509117   0.500697   -0.008420   0.983461   +0.02907  -0.03193  -0.273430  0.235346   0.491731   0.453901  0.231132
+   267  5       7.58 1.010912  0.505456   0.496800   -0.008656   0.982875   +0.03230  -0.03591  -0.269736  0.235037   0.491437   0.457053  0.232500
+   267  6       9.60 1.005630  0.502815   0.495438   -0.007377   0.985328   +0.04517  -0.05259  -0.268319  0.235036   0.492664   0.458420  0.233720
+   267  7      11.61 1.003368  0.501684   0.494354   -0.007330   0.985389   +0.04515  -0.05258  -0.266982  0.235269   0.492694   0.459938  0.234479
+   267  8      13.61 1.002873  0.501437   0.495217   -0.006220   0.987596   +0.04496  -0.05233  -0.267510  0.235606   0.493798   0.459811  0.234931
+   267  9      15.62 1.003469  0.501735   0.495657   -0.006078   0.987886   +0.04485  -0.05218  -0.267508  0.236060   0.493943   0.460295  0.235244
+   267  10     17.62 1.004777  0.502388   0.496554   -0.005835   0.988386   +0.04478  -0.05207  -0.267908  0.236562   0.494193   0.460464  0.235437
+   267  11     19.63 1.006570  0.503285   0.497656   -0.005629   0.988816   +0.04474  -0.05200  -0.268470  0.237120   0.494408   0.460531  0.235572
+   267  12     21.65 1.008726  0.504363   0.498270   -0.006093   0.987919   +0.04471  -0.05194  -0.268496  0.237694   0.493959   0.461144  0.235638
+   387  link   21.64 1.008707  0.504353   0.498126   -0.006227   0.987653   +0.04469  -0.05191  -0.268349  0.237710   0.493827   0.461282  0.235659
+   387  22     21.99 1.009103  0.504552   0.498433   -0.006118   0.987874   +0.04468  -0.05190  -0.268554  0.237803   0.493937   0.461205  0.235658
+   387  24     23.99 1.011505  0.505752   0.500109   -0.005643   0.988842   +0.04469  -0.05189  -0.269646  0.238416   0.494421   0.460825  0.235705
+   387  26     25.98 1.014071  0.507036   0.500633   -0.006403   0.987372   +0.04468  -0.05185  -0.269532  0.239059   0.493686   0.461617  0.235741
+   387  28     27.98 1.016761  0.508381   0.502432   -0.005949   0.988298   +0.04467  -0.05182  -0.270716  0.239694   0.494149   0.461188  0.235743
+   387  30     30.00 1.019578  0.509789   0.504434   -0.005355   0.989495   +0.04467  -0.05180  -0.272092  0.240354   0.494748   0.460599  0.235738
+   387  32     32.00 1.022438  0.511219   0.505331   -0.005888   0.988483   +0.04467  -0.05178  -0.272326  0.241058   0.494241   0.461094  0.235767
+   387  34     34.00 1.025352  0.512676   0.507404   -0.005272   0.989716   +0.04467  -0.05176  -0.273778  0.241701   0.494858   0.460434  0.235725
+   387  36     36.00 1.028306  0.514153   0.508350   -0.005803   0.988714   +0.04468  -0.05174  -0.274047  0.242376   0.494357   0.460909  0.235704
+   387  38     38.00 1.031291  0.515645   0.509269   -0.006377   0.987634   +0.04468  -0.05172  -0.274289  0.243053   0.493817   0.461406  0.235678
+   400  36     36.00 1.028306  0.514153   0.508352   -0.005801   0.988717   +nan  +nan  -0.274046  0.242403   0.494358   0.460912  0.235731
+   400  38     38.00 1.031290  0.515645   0.509261   -0.006384   0.987618   +0.04464  -0.05167  -0.274282  0.243062   0.493809   0.461411  0.235687
+   400  40     40.00 1.034297  0.517149   0.511418   -0.005731   0.988918   +0.04469  -0.05170  -0.275803  0.243744   0.494459   0.460708  0.235662
+   400  42     42.00 1.037319  0.518660   0.512350   -0.006310   0.987835   +0.04469  -0.05169  -0.276057  0.244443   0.493917   0.461195  0.235648
+
+== Which part carries the fall (the pooled stall members t_dep = 30 .. 54, #387's grid and #400's, per h; shares of the slope, bootstrap 5 - 95 % in brackets)
+  h = 0.02, formation at the first trapped cell: 7 members; ln (M_end/r_th) slope in t_dep -4.901e-05 +- 4.3e-06: formation (ln u) -1.072e-04 +- 9.0e-05 (share +2.19 [-0.37, +6.18]), flux (ln (1+phi)) +6.780e-05 +- 9.8e-05 (share -1.38 [-5.57, +1.24]), closure share +0.195; verdict: undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[FAIL] CLSH[0.02,cell]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.195, +nan (bar 0.15))
+  h = 0.02, formation at the F = 2: 7 members; ln (M_end/r_th) slope in t_dep -4.901e-05 +- 4.3e-06: formation (ln u) +1.822e-05 +- 3.8e-06 (share -0.37 [-0.50, -0.18]), flux (ln (1+phi)) -6.558e-05 +- 1.4e-06 (share +1.34 [+1.18, +1.59]), closure share +0.034; verdict: flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLSH[0.02,2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.034, +nan (bar 0.15))
+  h = 0.01, formation at the first trapped cell: 7 members; ln (M_end/r_th) slope in t_dep -4.901e-05 +- 4.3e-06: formation (ln u) -1.072e-04 +- 9.0e-05 (share +2.19 [-0.37, +6.18]), flux (ln (1+phi)) +6.780e-05 +- 9.8e-05 (share -1.38 [-5.57, +1.24]), closure share +0.195; verdict: undetermined
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[FAIL] CLSH[0.01,cell]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.195, +nan (bar 0.15))
+  h = 0.01, formation at the F = 2: 7 members; ln (M_end/r_th) slope in t_dep -4.901e-05 +- 4.3e-06: formation (ln u) +1.822e-05 +- 3.8e-06 (share -0.37 [-0.50, -0.18]), flux (ln (1+phi)) -6.558e-05 +- 1.4e-06 (share +1.34 [+1.18, +1.59]), closure share +0.034; verdict: flux
+        dM_end/dr_th windows: fewer than 3 members in a window (a 5, b 0)
+[pass] CLSH[0.01,2]: the closure carries no slope (its share of the slope of ln (M/r_th) and of the fall of dM/dr_th)  (+0.034, +nan (bar 0.15))
+[pass] VERDDEC[0.02]: the two decompositions (first trapped cell, F = 2) never give opposite determined verdicts  (ln(M/r_th): undetermined / flux; dM/dr_th: - / -)
+[pass] VERDDEC[0.01]: the two decompositions (first trapped cell, F = 2) never give opposite determined verdicts  (ln(M/r_th): undetermined / flux; dM/dr_th: - / -)
+[pass] VERDH[cell]: the two h do not give opposite determined verdicts  (ln(M/r_th): undetermined / undetermined, dM/dr_th: - / -; share difference (ln ratio, formation) nan)
+[pass] VERDH[2]: the two h do not give opposite determined verdicts; for the smooth split (F = 2) the shares agree within 0.1  (ln(M/r_th): flux / flux, dM/dr_th: - / -; share difference (ln ratio, formation) 0.000)
+
+== Other ranges (post hoc, reports): slope of ln (M_end/r_th) in t_dep and its parts, formation at the first trapped cell / at F = 2
+  h = 0.02, #267 e = 7 .. 12     cell   n =  6: total +4.787e-04 +- 7.4e-05; formation +2.422e-04 (share +0.51 [+0.06, +0.75]), flux +2.585e-04 (share +0.54 [+0.28, +1.05]), closure share -0.046; undetermined
+  h = 0.02, #267 e = 7 .. 12     F = 2  n =  6: total +4.787e-04 +- 7.4e-05; formation +6.399e-04 (share +1.34 [+1.28, +1.50]), flux -1.621e-04 (share -0.34 [-0.48, -0.28]), closure share +0.002; formation
+  h = 0.02, #387 t_dep 22 .. 38  cell   n =  8: total -1.002e-05 +- 9.1e-06; formation +9.083e-06 (share -0.91 [-24.10, +20.56]), flux -1.619e-05 (share +1.62 [-21.37, +25.80]), closure share +0.291; none
+  h = 0.02, #387 t_dep 22 .. 38  F = 2  n =  8: total -1.002e-05 +- 9.1e-06; formation +6.785e-05 (share -6.77 [-30.53, +24.03]), flux -7.774e-05 (share +7.76 [-23.72, +32.14]), closure share +0.012; none
+  h = 0.02, #387 t_dep 30 .. 38  cell   n =  4: total -6.112e-05 +- 7.0e-06; formation -1.796e-04 (share +2.94 [-1.59, +10.79]), flux +1.529e-04 (share -2.50 [-10.81, +2.27]), closure share +0.563; undetermined
+  h = 0.02, #387 t_dep 30 .. 38  F = 2  n =  4: total -6.112e-05 +- 7.0e-06; formation +2.920e-05 (share -0.48 [-0.54, -0.44]), flux -6.828e-05 (share +1.12 [+1.02, +1.29]), closure share +0.361; flux
+  h = 0.01, #267 e = 7 .. 12     cell   n =  6: total +4.787e-04 +- 7.4e-05; formation +2.422e-04 (share +0.51 [+0.06, +0.75]), flux +2.585e-04 (share +0.54 [+0.28, +1.05]), closure share -0.046; undetermined
+  h = 0.01, #267 e = 7 .. 12     F = 2  n =  6: total +4.787e-04 +- 7.4e-05; formation +6.399e-04 (share +1.34 [+1.28, +1.50]), flux -1.621e-04 (share -0.34 [-0.48, -0.28]), closure share +0.002; formation
+  h = 0.01, #387 t_dep 22 .. 38  cell   n =  8: total -1.002e-05 +- 9.1e-06; formation +9.083e-06 (share -0.91 [-24.10, +20.56]), flux -1.619e-05 (share +1.62 [-21.37, +25.80]), closure share +0.291; none
+  h = 0.01, #387 t_dep 22 .. 38  F = 2  n =  8: total -1.002e-05 +- 9.1e-06; formation +6.785e-05 (share -6.77 [-30.53, +24.03]), flux -7.774e-05 (share +7.76 [-23.72, +32.14]), closure share +0.012; none
+  h = 0.01, #387 t_dep 30 .. 38  cell   n =  4: total -6.112e-05 +- 7.0e-06; formation -1.796e-04 (share +2.94 [-1.59, +10.79]), flux +1.529e-04 (share -2.50 [-10.81, +2.27]), closure share +0.563; undetermined
+  h = 0.01, #387 t_dep 30 .. 38  F = 2  n =  4: total -6.112e-05 +- 7.0e-06; formation +2.920e-05 (share -0.48 [-0.54, -0.44]), flux -6.828e-05 (share +1.12 [+1.02, +1.29]), closure share +0.361; flux
+
+36 checks (36 gating, 0 post hoc), 14 gating fail, 0 post hoc fail; 2 s
+
+--- exit 1 ---

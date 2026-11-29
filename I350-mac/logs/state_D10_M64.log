@@ -1,0 +1,18 @@
+== state_D10_M64 2026-11-29 14:40 UTC: setup('data/states/up_D10.0000.npz', M=64) in the extract (M 40 refused by the kernel: M must be one of 8, 16, 32, 48, 64, ...; see state_D10_M40.log)
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    st = setup('data/states/up_D10.0000.npz', M=64, threads=2)
+  File "/Users/nathan/Source/negative-mass-i350-cld/hp/modecount_common.py", line 230, in setup
+    s, c = build_pair(meta, zh, zl, M, kf, threads)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i350-cld/hp/modecount_common.py", line 73, in build_pair
+    c = modecount_cx.CSolver(M, float(nh[0]), float(nl[0]), dh, dl, ph, pl, list(meta["nodes"]), s.get_segs(),
+        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modecount_cx' has no attribute 'CSolver'
+rc 1
+== state_D10_M64 retry 2026-11-29 14:40 UTC: the first attempt imported a modecount_cx without CSolver; this one runs ghost_dd.boot() first (the build the M 32 state was made with)
+  |F| 7.1e-12 in this layout: Newton
+  |F| 6.6e-31; saved modecount_state_D10.0000_M64.npz
+  series truncation (solution): centre 7.8e-63 (ratio 0.121 at 0.02), horizon 7.3e-43 (ratio 0.385 at 0.3)
+D 10.0 M 64 K 10
+rc 0

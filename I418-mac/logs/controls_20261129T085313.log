@@ -1,0 +1,14 @@
+nominal run of groups class_numeric,contraction,iv_fuzz,kg,kzeta,kzeta_aff,mp_deriv,mp_root,planted,planted_newton,symbolic: exit 0, all PASS
+FIRED  iv-nearest       groups iv_fuzz                    must fail iv_fuzz                            failed iv_fuzz
+FIRED  phi-sign         groups symbolic,mp_root           must fail symbolic,mp_root                   failed symbolic,mp_root
+FIRED  deriv-sign       groups mp_deriv                   must fail mp_deriv                           failed mp_deriv
+FIRED  newton-nocheck   groups planted_newton             must fail planted_noroot                     failed planted_noroot
+FIRED  newton-midderiv  groups planted_newton             must fail planted_root                       failed planted_root
+FIRED  newton-nozero    groups planted_newton             must fail planted_double                     failed planted_double
+FIRED  bnb-drop         groups planted                    must fail planted_ratio,planted_affine       failed planted_ratio_plant1_g1,planted_ratio_plant1_g100,planted_ratio_plant1_g16384,planted_affine_plant1,planted_ratio_plant2_g1,planted_ratio_plant2_g100,planted_ratio_plant2_g16384,planted_affine_plant2
+FIRED  halve-kz         groups kzeta_aff,kzeta,contraction,class_numeric must fail kzeta_affine,kzeta_g,contraction_pin,class_fz failed kzeta_affine,kzeta_g0.001,kzeta_g1,kzeta_g100,kzeta_g16384,class_fz,contraction_pin
+FIRED  halve-kg         groups kg,class_numeric           must fail kg,class_numeric                   failed kg,class_numeric
+FIRED  halve-k1         groups contraction,class_numeric  must fail contraction_pin,class_numeric      failed class_numeric,contraction_pin
+FIRED  eps-t1           groups contraction                must fail eps_quad,contraction_pin           failed eps_quad,contraction_pin
+FIRED  eps-drop2        groups contraction                must fail eps_quad                           failed eps_quad
+controls: 12 mutations, 0 missed: []
