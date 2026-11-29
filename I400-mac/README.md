@@ -105,3 +105,30 @@ Per h in (0.01, 0.005): `scripts/run_depart.sh ROOT H I388 I284` (11 departure r
 check fails; output `settled_mass_restart_chain2_output.txt` in the code repository). `ROOT/runs/h<h>/t<T>/{dep.json,pair.npz,rows.json,member.json,series.npz}`, `runs/h<h>/repc2`, `blind/prediction.json`.
 
 (Results are written below after the runs.)
+
+## Results (runs of record h = 0.01 and 0.005; written after reading them; the criteria above were not changed)
+
+Order, with commits: README `6669de6b` (criteria) -> 22 departure reads of record, all exit 0 (4 min wall, loaded Mac, nice 10, one numba thread each) -> `blind/prediction.json` committed and pushed in `53ca6dd8` ->
+22 chains and REPC2 at both h, all exit 0 (`run_chain.sh`, each refused to run without the pushed prediction; <= 4 s at h = 0.01, <= 13 s at 0.005), committed in `3df6df39`. `analyze` (code `41d8612`; output
+`settled_mass_restart_chain2_output.txt` in the code repository): 225 checks (120 post hoc), 205 pass, 20 fail, exit 1.
+
+| check | h = 0.01 | h = 0.005 |
+|---|---|---|
+| PLC1P, PLC2P, PLD2, PLB1, PLB2, PLG | pass (6.0e-6; 1.8e-5, 1.2e-4; first guess <= 5.7e-6, 1 read; 0; 1.5e-4; as stated) | (planted: h-independent) |
+| REPC2 (#387 t_dep = 38 through corner 2) | pass, 1082 columns, max abs 7.1e-15, M exactly, event equal | pass, 2168 columns, 7.1e-15, exactly, equal |
+| FATE, CHL, CHF, CHS (gating) | pass; F_end 1.55e6 .. 1.57e6, first law <= 1.2e-4, plateau change <= 9.1e-6, flux <= 2.1e-7 | pass |
+| DEPT (gating) | pass, <= 0.012 | pass |
+| TRAJ | pass, -1.3e-6 .. +4.6e-6 (gating); t_dep = 56 FAILS (+3.1e-5, post hoc) | pass, -1.7e-6 .. -1.2e-6 (56: -1.7e-5, pass) |
+| PREDREP, BLINDORD (22 members each) | pass | pass |
+| **BLIND** (42, 46, 50, 54; bar 6e-5) | **FAIL** +6.04e-5, +6.65e-5, +7.58e-5, +7.24e-5 | **FAIL** +6.22e-5, +6.73e-5, +7.23e-5, +7.61e-5 |
+| **CIND** (38; bar 3e-5) | pass +9.1e-6 (36: -4.6e-7) | pass -1.3e-6 (36: -2.0e-6) |
+| CINDr (38; bar 2e-5) | pass +2.0e-5 (bar 2e-5: inside by 2e-7; #387's t_dep(38) = 37.9913) | pass -5.9e-6 |
+| HDM (bar 5e-5) | pass, <= 1.8e-5 (all 11), <= 1.4e-5 gating | |
+
+The 8 gating failures are BLIND at t_dep = 42, 46, 50, 54 at both h; the first failing t_dep is 42 at both h. Post hoc failures (12): BLIND at 36, 38, 44, 48, 52 (both h) and 56 (h = 0.005), TRAJ at 56 (h = 0.01).
+Corrections to the text above: gamma_1 at t_dep = 36 exists at the runs of record (3 radii; the development set at h = 0.02 had none), so a prediction was made for it (post hoc, not new).
+Mutations on the runs of record: the 12 analysis-level ones (`mut_records/analyze_<name>.log`) fire the declared checks at every gating t_dep (the declared sets list the two t_dep of the development set); m_off fires CIND:38 only
+(BLIND already fails). The 7 run-level ones were run in the development set only.
+Added after the runs of record were read, in the code (post hoc, gate nothing): the post hoc summaries (straight-line fits of M against t_dep, r_th and log delta'', the relation's residual over t_dep = 42 .. 54) and the table at the
+gating t_dep. Post hoc: dM/dt_dep = 3.417e-4 (h = 0.005), 3.419e-4 (0.01) over t_dep = 38 .. 54, rms 1.7e-6, 3.1e-6; dM/dlog10(delta'') = -7.11e-4; the residual of the relation over 42 .. 54: mean +7.0e-5, +7.1e-5,
+slope +1.1e-6, +1.3e-6 per unit t_dep. Graph: `plot_settled_mass_restart_chain2.py` and `settled_mass_restart_chain2.svg` (printed table in `settled_mass_restart_chain2_graph_output.txt`).
