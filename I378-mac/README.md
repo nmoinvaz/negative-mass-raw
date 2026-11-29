@@ -118,6 +118,7 @@ Development runs (not of record) were made with the mutations before this README
 - **A7.** The other devA jobs (`base`, `es_*`, `beta`, `ibp`, `ab_*`, `nd_*`, `pslq_*`, `hoffman_sign`) were on their declared sets in devA; all 23 mutations and `base` are rerun in the runs of record (`ctl_*`).
 - **A8. `devC`** was started by mistake (a second queue for `sol_perturb`, which the first `devA` queue was already running). It was stopped after three seconds by its PIDs; `devC_sol_perturb.log` and `.err` are the stub. The dev run of `sol_perturb` is `devA_sol_perturb`. At the time of this commit it had fired RES0 and RES1 (its declared set) and was still running.
 - **A9. `ctl_queue.sh` ran jobs I had emptied.** `NODE=""` and `PSLQ=""` fell back to their defaults under `${VAR:-default}`, so `devB` also ran `nd_G6`, `nd_S22`, `pslq_value` and `pslq_noz53`. The two node runs are a repeat of `devA`'s and fire the same checks; the two PSLQ runs had no masters file (`masters_145.json` did not exist yet) and ended in a traceback (stderr, rc 1), so they are not evidence and are not counted. The script now uses `${VAR-default}` (an empty list stays empty).
+- **A10. A second `devA` queue** (launched earlier in the session with the default lists, so it ran `mid_split`, `sol_perturb`, then the node and PSLQ jobs) was still running when the runs of record started. It rewrote `devA_nd_G6_values.log` and `devA_nd_S22_values.log` (the node values of the same mutations, a rerun). I stopped it by its PIDs before it reached the PSLQ jobs and restored the two logs from the raw commit 1f475a03; the rerun's content is not kept. `devA_sol_perturb.log` and `.rc` are that queue's own (the job ended after 1f475a03).
 
 ## Runs of record (numbered; every log kept)
 
@@ -132,5 +133,17 @@ Development runs (not of record) were made with the mutations before this README
 | `factor_*.log` | `order9_reduce_factor.py table_270.json` (prime factors of the ζ(5,3) coefficients; reads no #315 data) |
 | `digits_per_master.svg`, `graph_digits.py` | the graph of digits of agreement per master (`data_graphs.py` is the vendored arriba copy) |
 | `devA_*`, `devB_*`, `devC_*` | development runs of the mutations (not of record; see the amendments) |
+
+Commit of the scripts of the runs of record: **db6a12c** (`record_commit.txt`); `order9_reduce_zeta62.py` (02abb25) was added afterwards and takes no part in them. Started 2026-11-29T02:32:15Z by `run_record.sh` (two lanes, `nice -n 10`); phase 1 (quadratures, exact, numeric) ended 2026-11-29T02:56:50Z (`record_phase1.done`), then `ctl_queue.sh` ran the mutations.
+
+| job | command (from `notes/wormhole_largeD`) | rc | result |
+|---|---|---|---|
+| `masters_145` | `order9_reduce_num.py values --grid=80,1,4,34,145 --out=masters_145.json` | 0 | 270 masters, 10880 nodes, 242 s |
+| `masters_150` | `order9_reduce_num.py values --grid=96,1,3,36,150 --out=masters_150.json` | 0 | 270 masters, 10368 nodes, 239 s |
+| `run_01_exact` | `order9_reduce.py exact w7 --nq=45` | 0 | 16 checks PASS; PL8 2.45e-37 (bar 1e-30, 1192 s); W7A … W7E 0 differences |
+| `run_02_num` | `order9_reduce.py num pslq table --masters=masters_145.json --masters2=masters_150.json --digits=100 --out=table_270.json --stats=stats_270.json` | 0 | 16 checks PASS; SOL 117.3 digits, GRID 117.3, PC1 found, PS 6 of 6, ZW 98 of 124 |
+| `factor_01` | `order9_reduce_factor.py table_270.json` | 0 | the zeta(5,3) coefficients: prime factors 2 … 41 in numerators and denominators, none divisible by 101 |
+| `zeta62_01` | `order9_reduce_zeta62.py` | 0 | zeta(6,2) = 2 z3 z5 - (42/125) z2^4 - (2/5) zeta(5,3); every double value of weight 8 to 1e-71 |
+| `graph_01`, `graph_02` | `graph_digits.py stats_270.json digits_per_master.svg` | 0 | graph_01 drew a first version with an overlapping legend and a clipped line; `digits_per_master.svg` is graph_02's |
 
 Stop condition per run: 2 h. Memory is reported, never a stop condition.
