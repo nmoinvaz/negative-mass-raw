@@ -193,6 +193,58 @@ After a restart (`--resume`) the log says so. A grid that does not give the expe
 - **PX3 was started now** (`launch_px.sh X3`, `run_06x_planted_X3`, unit `nm-i440-PX3`, 05:35) beside the grids, a fifth process of mine for a while, because it is the longest run of the issue: #315's X3 (n = 40, d = 560) took 109 minutes on the Mac for four PSLQ calls; the same scaling (n⁵, with n = 54 and d = 640) and this machine's factor 3 give about 21 hours for the two calls of PX3 (planted and perturbed) and about 10 hours for PX2 (n = 46); **a guess, within a factor 2**.
   **The stop condition of PX2 and PX3 is moved from 12 h to 36 h** (declared now, before their results); the other PSLQ runs keep 12 h. If PX3 is stopped, it is reported as not finished and X3's tool check is then not made.
 
+**A2 (2026-11-29, 09:55 PST; before any grid result beyond the planted Ω₀, Ω₁ lines of the k = 2, 3 steps; no check, bar or mutation changed):** the targets of the controls, read from development runs on stand-ins that never touch the grids of record, and one regrouping.
+- **Regrouping.** The development run `dev_23_t2_nominal` (control grids, which agree to 121.6 digits, so PSLQ at d = 89) **fired PF5** with no mutation: F5's budget 74.1 + slack 30 is above 89. That is the stand-in's digits, not the code; PF5 at d = 640 passes in `dev_13`. The record's T2 loads G1/G2 (d capped at 200), where F5 would fit, but a control must be the same job in development and in the record, so **T2 now runs `--bases=F1,F3` and F5 moves to T2b** (planted f₉, d = 300), whose bases are F2, F4, F5, F6, F8, F8m, X1 in development and **X1, X2, X3 in the record**. The first runs are kept (`dev_23_*`, `dev_24_*`, `dev_jobs_t2_v1.txt`, `dev_jobs_t2b_v1.txt`, `make_jobs_v1.py`); the new ones are `dev_26_t2_*` and `dev_27_t2b_*` (nominal: nothing fires).
+- **Targets declared** (`declared_{chk,zvc,t1,t2,t2b,st}.json`, written by `declare.py` from the development logs; `ctl_summary.py PREFIX --declared FILE` compares). A control of record is **on target** when exactly this set fires and its nominal run fires nothing. **PX2 and PX3 in `declared_t2b.json` are predictions, not read from a development run** (X2, X3 at d = 300 were not run in development; the mutation acts on the basis the same way for X1): if they differ in the record, that is reported as off target.
+
+| group | control | fires (declared target) | from |
+|---|---|---|---|
+| CHK | `ln2_struct` | LN2, TR6, LN2b, TR7, LN2c | `dev_20_chk` |
+| CHK | `md_f8_coeff` | TR7, LN2c | `dev_20_chk` |
+| CHK | `stale_cache` | CACHE, CKPT | `dev_20_chk` |
+| CHK | `stale_ckpt` | CKPT | `dev_20_chk` |
+| CHK | `wrong_c10` | E0 | `dev_20_chk` |
+| CHK | `wrong_c6` | E0 | `dev_20_chk` |
+| CHK | `wrong_c7` | E0 | `dev_20_chk` |
+| CHK | `wrong_c8` | E0 | `dev_20_chk` |
+| CHK | `wrong_c9` | E0 | `dev_20_chk` |
+| CHK | `wrong_h` | E0 | `dev_20_chk` |
+| ZVC | `zeta53_wrong` | ZV1, ZV2, ZV4 | `dev_21_zvc` |
+| ZVC | `zeta9_wrong` | ZV6 | `dev_21_zvc` |
+| ZVC | `zv5_wrong` | ZV5 | `dev_21_zvc` |
+| T1 | `coarse_B` | PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, SL, M8, PF1, PF3, R9, R10, X6 | `dev_22_t1` |
+| T1 | `short_tail` | PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, SL, RNG, R9, R10, X6 | `dev_22_t1` |
+| T1 | `stale_cache` | PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, RES, RNG, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om0` | PL1, PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om1` | PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om2` | PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om3` | PL4, PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om4` | PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om5` | PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_Om6` | PL7, PL7c, X6 | `dev_22_t1` |
+| T1 | `wrong_Om7` | X6 | `dev_22_t1` |
+| T1 | `wrong_c10` | X6 | `dev_22_t1` |
+| T1 | `wrong_c6` | PL4, PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_c7` | PL5, PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_c8` | PL6, PL6c, PL7, PL7c, R9, R10, X6 | `dev_22_t1` |
+| T1 | `wrong_c9` | PL7, PL7c, X6 | `dev_22_t1` |
+| T1 | `wrong_h` | PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, PL7, PL7c, RNG, R9, R10, X6 | `dev_22_t1` |
+| T2 | `pslq_wrong_basis` | PF1, PF3 | `dev_26_t2` |
+| T2 | `pslq_wrong_target` | PF1, PF3 | `dev_26_t2` |
+| T2 | `wrong_Om8_series` | R9, R10 | `dev_26_t2` |
+| T2 | `wrong_closed5` | PL5, PL6c, X6 | `dev_26_t2` |
+| T2 | `wrong_closed6` | PL6c, X6 | `dev_26_t2` |
+| T2 | `wrong_closed7` | PL7c, X6 | `dev_26_t2` |
+| T2b | `pslq_wrong_basis` | PF2, PF4, PF5, PF6, PF8, PF8m, PX1, PX2, PX3 | `dev_27_t2b (+ PX2, PX3, predicted)` |
+| T2b | `pslq_wrong_target` | PF2, PF4, PF5, PF6, PF8, PF8m, PX1, PX2, PX3 | `dev_27_t2b (+ PX2, PX3, predicted)` |
+| ST | `f9_rel` | ID8 | `dev_25_st` |
+| ST | `ln2_leak` | ID8, ZL | `dev_25_st` |
+| ST | `ln2_zl` | ZL | `dev_25_st` |
+| ST | `zeta53_wrong` | ID8, ZL | `dev_25_st` |
+
+- **What the development runs show about sensitivity** (reported, nothing changed): `wrong_c10` (the sign of the l⁹/R term of c₁₀) moves Ω₈ by 0.0028 (2.6e−12 relative) on the control grids and `wrong_Om7` (Ω₇ fed into the chain wrong) by 0.028. **Only X6 (the #195 extrapolation, bar 1e−10, nominal differences 2.6e−15 … 7.8e−13) sees them in the grid controls**, and E0 sees `wrong_c10` symbolically; M8 (grid against grid), RNG, R9 and R10 cannot, and the PLk see nothing above their own order. M8 agrees with any error both grids share, so it is a check on the grids, not on the equations.
+- **Timing so far:** PX3 (planted relation and perturbed basis in X3, n = 55, d = 640) **finished at 09:31, exit 0, PASS, 3 h 56 min** (relation recovered in 3906 s); my estimate of 21 h was 5× high. G2's panel setup ended at about 07:23 (1 h 50 min), then k = 2 took 2641 s and k = 3 took 4129 s; G1's k = 2 took 3249 s. The stop condition is unchanged.
+
 ## Results of record (written after the runs; the criteria above and the amendments are unchanged)
 
 (not yet)
