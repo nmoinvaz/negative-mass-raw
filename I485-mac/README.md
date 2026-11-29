@@ -92,9 +92,9 @@ The count's own bars are CLD's (a step of arg g within the alias rule, verified 
 | CR | the rebuilt value compared with M 64's instead of the native M 48's | differs by 2e-7 .. 3e-8: FAIL (table `--mutate=cr_m64`) | table |
 | K1 | M 80 reference moved by 1e-6 (`--mutate=refshift`, table) | rho_Q near 1 or 1e-1: FAIL | table |
 | W0 | `--kt=35` | table `--mutate=kt35` on the same point (run once with the mutation at the stored point) | `dev_repro_kt35` |
-| W1 | planted pair outside the box (Re -3.0 < aLL = -2.5) | N unchanged: the +2 check fails | dev run on the rebuilt M 48 cache, below |
+| W1 | planted pair outside the box (Re -3.0 < aLL = -2.5) | D = 6, l = 1, M 32: N = 4, unchanged (inside: 6 = 4 + 2): the +2 check fails | `dev_w1_D6_M32_l1_plant`, `dev_w1_D6_M32_l1`, `dev_w1_D6_M32_l1_plantout` |
 | W2 | the M 32 state in place of the rebuilt M 48 (`--mutate=swap32` in the table: the stored M 32 count) | 4 against 6: FAIL | table |
-| W3, W4 | **kt = 8 has no effect** on the count (D = 6, l = 1, M 32: 4 at kt 8, 4 at kt 36, `dev_cnt_D6_M32_U0wide_l1_kt8`); a mutation of the determinant is used instead: `--mutate=noL`, `--mutate=signL` | see section 7 (queue 3) | `dev_cnt_D6_M32_U0wide_l1_noL`, `_signL` |
+| W3, W4 | `--mutate=signL` (the angular term with the wrong sign), D = 6, l = 1, M 32 | N = 3 against 4: fires. (**kt = 8 has no effect** on the count: 4 at kt 8 and at kt 36, `dev_cnt_D6_M32_U0wide_l1_kt8`; `--mutate=noL` has none either: 4, `dev_cnt_D6_M32_U0wide_l1_noL`: not used) | `dev_cnt_D6_M32_U0wide_l1_signL` |
 | L1, E1, E2 | `ghost_dd_m48_locate.py --mutate=` noimage, wrongimage, shiftref, lineshift, coarse, fakepole | effects as #486 README §6 (the script is a byte copy); the box of E1 shifted by 0.1 has N = 0 | #486 `dev_mut_*`; E1 shifted: section 7 |
 
 Controls that need no mutation: the planted pair is found to the bit by the locator; the line zeros of #350 are recovered by a box around each.
@@ -109,3 +109,5 @@ Controls that need no mutation: the planted pair is found to the bit by the loca
   D = 10: M 32 2 2 2 2 2 3 3 4 4, M 48 2 2 2 2 3 4 4 5 6, M 64 2 2 3 3 4 6 6 7 8: the plan grows smoothly with M.
 - `dev_rb_D6_from64`: the D = 6 M 48 rebuilt from `m64_D6.0000` (|F| 3e-8 at the start, Newton, 55 s): |F| 4.2e-30, same nodes, **|Delta - Delta_native| 0.0, max |z - z_native| 2.9e-24** (limit 3e-14). S1 passes; and the two mutations fail it (section 6).
 - `dev_cnt_D6_M32_U0wide_l1_kt8`: the count at kt 8 is 4 (as at kt 36): kt 8 is no mutation of the count (a prediction of mine, that a short Taylor order would change it, failed).
+- `dev_cnt_D6_M32_U0wide_l1_noL`, `_signL` (queue 3, M 32 kt 36): N = 4 (noL, no effect), N = 3 (signL: fires). A second prediction of mine failed (that noL would change the count).
+- S1 and K2 (rebuilds of record, run 1, section 8) are read by `ghost_dd_m48_table.py`; `dev_w1_D6_M32_l1*` (queue 4, M 32 kt 36, D = 6, l = 1, planted pair -1.30 + 1.50 i and its image Im 2.675590856): planted inside N = 6, plain N = 4, planted outside the box N = 4 (W1's mutation fires). `dev_repro_kt35` (queue 5, W0 mutation) runs next.
