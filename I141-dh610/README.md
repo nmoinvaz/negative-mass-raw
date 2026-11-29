@@ -142,3 +142,44 @@ In "The σR = 8 sectors", after "They show that the code and the Ω basis are ri
 
 and in the acceptance table, the cell "planted and shift checks pass at the sizes used": σR = 8 "pass at P = 200, 160 panels (#141): 7.1×10⁻¹⁵
 and 2.7×10⁻¹⁴", σR = 16 "not run at P = 340".
+
+## Amendment 1: `lscale` at full sizes, P = 200, and the σR = 16 size (written before any of these runs)
+
+At the coordinator's request (t2x), after the σR = 8 part above, on the same branch (`wip/i141-tanh-sizes` 44c3c25, no code change) and the same
+machine and rules. `run2.sh` and `lib.sh` hold the queue; the logs of `run.sh` are untouched, and a log is never overwritten.
+
+Sizes of the σR = 16 record: `--sigmas=16 --p=16:340 --npan=320`, so p = 340, 320 panels, m = 1/2, 3/2, 5/2, dK = 12 (planted) and 22 (shift),
+Lmap = 2, levels n ≤ 4, Lw = 26. The bars are the σR = 8 ones: R2 (planted: ρ = 1 and the worst level error of each m below 1e-10, exit 0,
+`real_identity` reported) and R3 (shift: worst level error of each m below 1e-9, ρ = 1 to 1e-9, exit 0).
+
+Rules.
+- **One process at a time**: no two `tanh_spectrum.py` solves run together. The memory sampler and the stop watcher below are not solves.
+- **Memory**: before each run `free -g` must show at least 20 GB available, else `run2.sh` waits in one loop (`waitmem`, a line every 120 s
+  in `run.log`) and the wait is reported on the issue. `mem.log` is a report-only sampler (every 120 s: available GB and the resident size of the
+  `tanh_spectrum.py` processes). Nothing stops or kills a process because of memory.
+
+Runs, in this order:
+
+| name | command | what it is |
+|---|---|---|
+| `shift_p200_lscale` | `--part=shift --sigmas=8 --p=8:200 --npan=160 --mutate=lscale` | `lscale` at P = 200, **full sizes** (dK 22, Lw 26, levels n ≤ 4, tolerance 1e-9), run to the end. The part has no option that restricts m, so this is all three m, a superset of the one sector asked. Baseline `shift_p200` (exit 0, 2.7×10⁻¹⁴) |
+| `planted_p340` | `--part=planted --sigmas=16 --p=16:340 --npan=320` | R2 at σR = 16's size |
+| `planted_p340_half` | the same with `--mutate=half` | `half` at P = 340, full sizes, all three m, run to the end |
+| `shift_p340_lscale1` | `--part=shift --sigmas=16 --p=16:340 --npan=320 --mutate=lscale`, stopped after one sector | `lscale` at P = 340, full sizes, one sector (m = 1/2); also the pilot of `shift_p340` |
+| `shift_p340` | `--part=shift --sigmas=16 --p=16:340 --npan=320` | R3 at σR = 16's size |
+
+Verdicts. A mutation fires when the baseline passes and the mutated run fails the target check.
+- `shift_p200_lscale` and `planted_p340_half`: exit 1 with `[FAIL] shift` / `[FAIL] planted`. Baselines: `shift_p200` and `planted_p340`.
+- `shift_p340_lscale1` (stopped by `run2.sh` with SIGTERM once the line `s = 1.2, a = 0.5 m = 0.5: top ...` is in the log, so no
+  `[FAIL]` line and no exit 1): it fires if that line's worst error is above 1e-9 (the check is the maximum over m, so `shift` would fail) while
+  `shift_p340` passes. This is weaker than a `[FAIL]` line and is said so in the report. The wall time to that line is the pilot's time.
+
+Stop conditions. `shift_p340` starts only if the pilot reached its first line within 9000 s (the full run is then projected at three times that,
+at most 7.5 h), and has a wall limit of 10 h. The other runs have a wall limit of 3 h. A run that hits a limit is a result, reported as it is.
+
+Predictions (expectations, not criteria). `shift_p200_lscale`: `shift` fails with the m = 1/2 error near 1×10⁻² (quick sizes at p = 60 gave
+1.3×10⁻², at p = 200 1.3×10⁻²), about 50 min, 4.6 GiB. `planted_p340`: worst errors about 1×10⁻¹⁴, 5 to 10 min, 1 to 2 GiB. `shift_p340`:
+errors about 1×10⁻¹⁴ to 1×10⁻¹¹, 3 to 6 h, 12 to 13 GiB (σR = 8's 3012 s and 4.57 GiB scaled by (340/200)^2.5 to ^3 and ^1.8 to ^2; the doubled panels
+add to the assembly). The pilot to the first line: 1 to 2 h. These are scalings of one measurement, not measurements.
+
+Not run: σR = 16 `shift_p340` at full m if the pilot is over 9000 s; anything beyond m = 5/2.
