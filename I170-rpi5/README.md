@@ -189,3 +189,9 @@ rule, fixed before its first run:
   exactly, which tests the refactor) and `run_04_band-narrow` (`--mutate=band-narrow`). The script commit of record for
   these two is named below once it is pushed.
 
+- Control effect computed (`dev/dev3_mut_band-narrow.log`, exit 1): `band-narrow` fires P8.band, max |L'(margin 0.05,
+  144 panels) - L'(margin -0.3, 136 panels)| = 1.425e-05 against the tolerance 1e-10 (the bands are s in [-6.226, 5.000]
+  and [-5.876, 4.650]). The same run reproduced P7's fit history (4.37e-05, 5.24e-08, 2.80e-09, 2.85e-09, 2.86e-09) and
+  max |L'| = 2.762e-09, so the `fit_x` refactor leaves P7's numbers unchanged there.
+- Script of record for `run_03_P7P8` and `run_04_band-narrow`: commit 1e59af0 (branch `wip/i170-planar-equal-limits`),
+  `script_diff_A1.patch` is its diff against c220346. P0 to P6 and the other 22 controls stand as run_02 (script c220346).
