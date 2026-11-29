@@ -50,3 +50,10 @@ Code: `wip/i297-route-order` at 62867aa (worktree `C:\Users\nathan\Source\negati
   member rc missing, five output files missing); the seven other groups pass all checks (hi − lo 5.82e-15, no stop, `limit`, pair
   collapse/expand). The check can fail: `--mutate=rc` (a chain rc of 1), `--mutate=stop` ('static through X') and
   `--mutate=status` ('columns exhausted') each added one FAIL line on the first group (checked on the pilot's folder and on this one).
+
+## Amendment A1 (coordinator, 2026-11-29, after the lanes; no criterion changed)
+
+C1 at h = 0.02 failed at its bisection: `jobs.txt` gave it #283's bracket (0.0004, 0.0008), which #283 used at h = 0.01 and 0.005,
+and both ends collapse at h = 0.02 (p*ₕ there is about 0.0008025 by the laptop's three finer h: differences 4.45e-6 and 1.78e-5,
+ratio 4.00). The coordinator's mistake. `jobs2.txt` reruns that one group with (0.0004, 0.0016); the lane runner reruns its pstar
+stage as `pstar.2.log` (the first failure is kept) and then the chain and the member.
