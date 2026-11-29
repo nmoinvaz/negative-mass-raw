@@ -47,17 +47,18 @@ Each check can fail; each has a mutation below that fires it. The exact checks h
 | N2 | rows (1, 1, −1/2) of each family sum to Q′G with G′ = 0 | exact |
 | N3 | N1 = ⟨(lt⁴ − 6lt²θ² + θ⁴)G⟩ = 0 and N2 = ⟨P₁₃G⟩ = 0 with the old ring's values give (A) and (C) | exact |
 | N4 | the same two combinations against `masters_145.json` | 1e-100 |
+| N6 | the six typed rows of the extended ring against `masters_145.json` (added by A1) | 1e-100 |
 | N5 | (A), (B) independent: the old ring's four free masters reduce to the extended ring's two | exact rank 2 |
 
 What the numeric bars mean: the two stored grids agree to 1e-118 on the masters used (checked on θ⁵C, θ⁴P₁₂, θ⁴D₃: 1e-118), so 1e-100 is a bound on roundoff of the stored quadrature, not on a fit. R7 is an independent 36-digit quadrature; its bar 1e-28 is a bound on that quadrature's error.
 
 ## Mutations (each changes one typed coefficient) and the checks each must fire
 
-Firing sets computed in development (runs `dev_mut_*` before this README); a mutation firing a different set, or none, is reported.
+Firing sets computed in development (before this README, with A1 applied); a mutation firing a different set, or none, is reported.
 
 | mutation | what is changed | fires |
 |---|---|---|
-| `der_C` | C′ = 3 lt instead of 2 lt | D1, D2, R1, R2, R6a, N1, N2 |
+| `der_C` | C′ = 3 lt instead of 2 lt | D1, D2, R1, R2, R6a, N1, N2, N6 |
 | `G_coef` | D₃/3 in G instead of D₃/2 | D2, D3b, D4, R2, R6b, N2, N3, N4 |
 | `end_P12_0` | P₁₂(0) = ζ(3)/4 | D3b |
 | `beta_lt4` | ⟨lt⁴⟩ = 17π⁵/480 | B1, B2, R3 |
@@ -69,12 +70,16 @@ Firing sets computed in development (runs `dev_mut_*` before this README); a mut
 | `target_const` | 91 → 90 in (A) | R3, R4, R5, R6b, N3, R7 |
 | `closed377` | 837 → 838 in #377's ⟨lt³θK₂⟩ | R5 |
 | `N1_coef` | −1/2 → −1/3 for the D₃Q₁₄ row in the combination | N2 |
-| `der_Q23` | Q₂₃′ = 3 P₁₃ | D1, N1 |
+| `der_Q23` | Q₂₃′ = 3 P₁₃ | D1, N1, N6 |
 
-The base run fires nothing (21 of 21 PASS in development, rc 0).
+The base run fires nothing (22 of 22 PASS in development, rc 0).
 
 ## Run commands (from `~/Source/negative-mass-i415/notes/wormhole_largeD`)
 
     nice -n 10 ~/Source/negative-mass/.venv/bin/python omega7_weight7_trace.py [--mutate=NAME] > <log> 2>&1
 
 The script exits 1 when a check fails. Status words used in the note: *proved* (the pointwise identity, by hand), *checked symbolically* (relations against the solver), *numerical evidence* (the quadrature checks). No novelty claim; the rows used are #316's and #378's.
+
+## Amendments (made before the run of record, stated here)
+
+- **A1 (2026-11-29).** The first queue (`run_01`, `ctl_01_*`, script at cc7cddc, 21 checks) ran every mutation on its declared set. Afterwards I saw that the six rows of the extended ring (the Q₁₄ and Q₂₃ rows) had an exact check (N1) but no numeric one, and that the note needs the typed rows printed. Changes: check N6 added (the six rows against `masters_145.json`, bar 1e-100: 1.4e-118 in development); `TRACE` lines added to the output; the sets of `der_C` and `der_Q23` gain N6 (computed in development), all other sets unchanged. The logs of the first queue stay as they are; the runs of record are `run_02` and `ctl_02_*` from the committed script of the final commit.
