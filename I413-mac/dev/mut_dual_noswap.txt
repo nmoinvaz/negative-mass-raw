@@ -1,0 +1,40 @@
+omega7_weight8_review.py parts=tab,alg,id,plant,plant7 mutate=dual_noswap  2026-11-29 05:28:26
+== tab: the Data Mine table and my own duality, evaluator ==
+PASS TAB1 sha256 of mzvlow.h  eb5a2bc80b975ff3
+PASS TAB1 entries per weight 2..8 = 1,1,3,4,10,16,36  [1, 1, 3, 4, 10, 16, 36]
+FAIL TAB2 every admissible word of weight 2..8 is direct or dual to a direct one (127 = 71 + 56)  direct 71, by duality 0, missing 56
+PASS TAB3 evaluator against 7 classical values  1.58e-45
+PASS TAB3b evaluator against brute-force partial sums (N = 4000), 7 values with outer power >= 4  5.63e-12
+FAIL TAB4 all 127 admissible values (table or my duality) against the evaluator, 40 digits  1.0
+PASS TAB6 stuffle products of table values at weight 8 (7 products, exact)
+FAIL CRASH-tab  KeyError: 'no value for word 00100111'
+== alg: stuffle, shuffle, Taylor coefficients, the n-th term, G ==
+PASS ALG1 stuffle products against exact nested sums, N = 7, 11 (776 products)  bad 0
+PASS ALG2 shuffle products against Cauchy convolutions of the series, n <= 14 (1872)  bad 0
+PASS ALG3 Taylor coefficients of the monomials of weight <= 8 against the series of the definitions, n <= 14 (490)  bad 0
+PASS ALG4 the n-th term (v/n) exp(E) against direct expansion of the product, n <= 6, degree <= 7 (210 coefficients)  bad 0
+PASS ALG5 G(b, eps) through degree 8 against Gamma ratio at (0.013, 0.021)  2.75e-18
+== id: the polynomial forms of the generators against the definitions (numerical) ==
+PASS ID C  0
+PASS ID D3  4.59e-41
+PASS ID P12  4.63e-41
+PASS ID K2  4.73e-41
+PASS ID f=lt+i th  1.15e-41
+PASS ID L = Re L - iC  5.74e-42
+PASS ID Li3 = Re + i Im  1.62e-41
+PASS ID conj f  0
+PASS ID conj L  2.87e-41
+PASS ID conj Li3  8.04e-41
+PASS ID conj S  4.63e-41
+PASS ID K2(pi/2) = pi^3/24  2.09e-39
+== plant: exact controls with known answers (no master of weight 7 or 8 enters) ==
+FAIL CRASH-plant  KeyError: 'no value for word 011'
+== plant7: the five weight-7 masters of #377 (closed forms from omega6_masters.md, planted truth) ==
+FAIL CRASH-plant7  KeyError: 'no value for word 0001111'
+== summary: 27 checks, 5 FAIL  [10 s] ==
+FAILED TAB2 every admissible word of weight 2..8 is direct or dual to a direct one (127 = 71 + 56)
+FAILED TAB4 all 127 admissible values (table or my duality) against the evaluator, 40 digits
+FAILED CRASH-tab
+FAILED CRASH-plant
+FAILED CRASH-plant7
+exit 1
