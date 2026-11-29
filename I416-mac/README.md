@@ -113,3 +113,23 @@ missed control; `terms` and `probe` carry those mutations.
 
 Development controls of this exact script (before the real run): nominal run of the declared checks passes, and
 27 of 27 mutations fire their declared checks (`--controls`). The real run repeats them and is recorded in `logs/`.
+
+## Result (added after the real run, 2026-11-29; nothing above was changed)
+
+Real run of the frozen script (sha256 above), exit codes in `conical_params_review_output.txt` of the repository branch:
+
+| file in `logs/` | what | exit |
+|---|---|---|
+| `main_20261129T055552.log`, `eta_review.csv` | the 10 checks and my 980-pair table | 0 (10 run, 0 failed) |
+| `compare_20261129T055552.log` | my table against `I180-rpi5/logs/eta_table.csv` | 1: `eta_equal` fails, 953 of 980 equal |
+| `controls_20261129T055552.log` | `--controls` | 0: 27 mutations, 0 missed |
+| `table_R-*_20261129T055552.log`, `eta_review_R-*.csv` | the ten R-breaks on the full grid | 0 each |
+| `xcheck_{nominal,off1,n0-ceil}_20261129T064507.log`, `..._20261129T065543.log` | post hoc cross-check (reference `certificate` at my η_R); the second set is a rerun after a docstring-only edit (script sha256 d34f7198…933c9) | 0, 1, 1 both times |
+| `rbreaks_20261129T074954.log` | pairs moved by each R-break | 0 |
+
+The 27 pairs that differ (all one lower in mine): F_inf = 1.5, C from -300 to 100 (12 pairs, 57 against 58) and F_inf = 3,
+C from -1000 to 1000 (15 pairs, 100 against 101). Cause: the reference search starts at `isqrt(1000(1 + f^2)) + 1`.
+Its certificate holds at my eta_R and fails one below at all 980 pairs (X1, X2). R_i, R_iv, R_v moved 0 of 980 pairs under
+a halving or a drop; R_ii 5 and 10; R_iii 637. Disclosure: the first xcheck run (064507) and the rerun (065543) use
+`conical_params_review_xcheck.py` before and after a docstring correction; `conical_params_review_rbreaks.py` sha256
+0539410a…f603c. The `.rc` files hold the exit codes.
