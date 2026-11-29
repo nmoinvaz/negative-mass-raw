@@ -113,3 +113,19 @@ K = 12 the orders it over-claims lie beyond the compared range.
   `.rc`; controls' logs in `logs/ctl_N/`.
 - `dev/`: development scaffolding (`d1`–`d4`), the full no-controls development run, the 14 control runs, #349's output.
 - `logs/`: runs of record.
+
+## 7. Addendum before run_03: a check without a control
+
+Found while writing the note, after run_01 and run_02. `product` reads the typed series directly, not through `tval`,
+so `tgt-sign` does not reach it and no control fired it. Run_02 (script 9880c35): 13 of 13 checks and 14 of 14
+controls as declared, with `product` in none of the 14 declared sets. The project rule is that every check can fail.
+
+Added the control `tgt-prod`: the typed η³ coefficient of #349's printed ρ³O₊ with the opposite sign inside `product`.
+Effect computed before it was declared: `dev/mut_tgt_prod_product.log` (`--only=product`) and
+`dev/mut_tgt_prod_all.log` (all 13 checks): exactly `product` fails (η² = −16g⁴(f² + 1), η³ changed). The declared set
+is that measured set. The script diff, commit b2e294a (sha256
+1009f0fae4652b37cd37de116c0a409395b6806d2c6e5f2fb7529432f09950fa), is the MUTATIONS entry and two lines in `product`;
+nothing else changed. No criterion changed.
+
+Run_01 and run_02 stay in `logs/` as the runs of the script at 9880c35. Run_03 (all 13 checks, then 15 controls) from
+b2e294a is the run of record that the note quotes.
