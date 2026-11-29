@@ -155,9 +155,50 @@ Two processes. Each job is `ghost_dd_pairs.py STATE --ell=L --locate` on the wid
 Pass: P1, P2, P3, P4, P5, P6, P7 of section 5 in each control (the planted run also lists the real zeros in its log; they are read from the plain runs of 8.2 after all four controls pass). Estimated 12 to 20 min a box at 3 s a determinant.
 If a control fails, nothing else is run until the cause is understood.
 
-### 8.2 Declaration: the plain runs (`ghost_dd_pairs_run2.sh`, queue L) and the M 64 chain (`ghost_dd_pairs_run3.sh`, queues R1 and R2)
+### 8.1 Results (2026-11-29 19:35 to 19:58 UTC; logs `ctl_*`, `mut_*`)
 
-(Written after 8.1's results and before the plain runs.)
+| job | N (expected) | P1 | P2 | P3 | P4 | P5 | P6 | P7 | exit | s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `ctl_D5_M32_l1` | **7 (6)** | pass | **FAIL** | pass (0.0, 0.0) | pass (5.3e-10, 5.4e-9) | **FAIL** (2 below, 3 above) | pass | **FAIL** | 1, not as planned | 534 |
+| `ctl_D6_M32_l1` | 6 (6) | pass | pass | pass | pass (6.0e-13, 1.3e-11) | pass (0, 7.9e-12) | pass | pass | 0 | 458 |
+| `ctl_D6_M32_l2` | 5 (5) | pass | pass | pass | pass (9.5e-13) | pass (5.9e-12, 0) | pass | pass | 0 | 479 |
+| `ctl_D10_M32_l2` | 5 (5) | pass | pass | pass | pass (3.6e-14) | pass (8.9e-16, 0) | pass | pass | 0 | 399 |
+| `mut_D5_M32_l1_noimage` | 6 (6) | pass | pass (by coincidence: the unpaired zero below makes up the count) | **FAIL** (image 0.52 away) | pass | **FAIL** | pass | pass | 1 (expected) | 72 |
+| `mut_D10_M32_l2_fakepole` | | | | | | | | | 1 (expected) | **crashed**: `math domain error`, log(0) (Newton landed exactly on the spurious factor), not a CHECK failure |
+
+**Deviation: the D = 5, l = 1 box at M 32 holds 7 zeros with the planted pair, so 5 without it, against #350's count 4 at M 48 and M 64.** The planted pair is found to the bit (P3), the two line zeros are #350's to 5.3e-10 and 5.4e-9 (Im - omega 7.7e-11, 3.0e-12),
+and one pair is -0.6975337301 + 1.5775862273 i with its image -0.6975337308 + 2.3229514951 i (offset 9.7e-10); the fifth zero is **-1.548422915828 + 1.993254752359 i**: 0.043 above the line Im = omega (1.950268861), 0.053 from the candidate pole
+-1.579501 + i omega, and its image conj(z) + 2 i omega = -1.5484 + 1.9073 i has no zero. P2, P5 and P7 fail on it; they are reported as failed and are not changed. The Newton polish converged in 2 steps from an estimate that moved 3.6e-8.
+The layouts at D = 5: M 48 and M 64 count 4, M 32 counts 5 (its background's Delta is 1.7e-7 off). This resembles #350's unexplained extra zeros of the M 48 layout in the wide box at D = 6 and 10 (a layout-dependent zero), and bears on #485.
+The other three boxes are clean: N = lines + 2 x pairs, planted zeros found to the bit, the real pairs found with image offsets of 1e-11 or less (D = 6) and 1e-15 (D = 10).
+
+I read the real zeros off these planted logs, which list every zero (the plain runs of 8.2 read the same evaluations). The three clean controls passed, so their boxes proceed as declared; **the D = 5 box is not taken on to the M 64 chain until the diagnostics of 8.3 are read** (a control that fires on real data stops the work).
+
+The `fakepole` rerun on the real determinant crashed: with the spurious factor multiplied out, Newton landed exactly on it and `log(lam - p)` raised. That is a flaw in the mutation's path, not a failure of P6; the guard (a point on a factor multiplied out has g = 0, as for the planted zeros) is added to `ghost_dd_pairs.py`,
+and the mutation is rerun in 8.2 as `mut_D10_M32_l2_fakepole2`. The first log stays.
+
+### 8.2 Declaration: queue L (`ghost_dd_pairs_run2.sh`), the plain runs at M 32
+
+One process. Each plain run reads the cache of its box (no new determinant) and applies P1, P2, P4, P5, P6, P7 with the stored count and the line zeros of section 4, `--npairs=1`, `--symtol=1e-8`. Expected: exit 0 at D = 6 (l = 1, 2) and D = 10; **exit 1 at D = 5, l = 1**
+(the same N = 5 as in the control, P2, P5 and P7 failing). Then the rerun of the `fakepole` mutation on the D = 10 box (new log tag, planted pair as the control; expected exit 1 with P2, P5, P6, P7 failing as in `dev_mut_fakepole`).
+These plain records are the readings of record; the zeros of section 9 come from them.
+
+### 8.3 Declaration: queue G (`ghost_dd_pairs_run2.sh G`), diagnostics for the D = 5, l = 1 extra zero (not criteria; whatever they show is reported, no bar moves)
+
+z_x = -1.548422915828 + 1.993254752359 i. Predictions, fixed now:
+
+| job | what | prediction |
+|---|---|---|
+| `dg_D5_M32_pole` | M 32, kt 36, box (-1.68, -1.48) x (1.85, 2.05) around the pole -1.5795 + i omega and z_x | N = 1, its zero within 1e-9 of z_x (the zero does not depend on the contour) |
+| `dg_D5_M32_pole_kt60` | the same at kt = 60 | N = 1, the zero within 1e-9 of z_x (not a Taylor-order effect) |
+| `dg_sercheck_D5_M32` | `--sercheck` at z_x: det with kc + 20, ks + 50 | change below 1e-10 (not a series-order effect) |
+| `dg_D5_M64_pole` | M 64, the same box | **N = 0** (the zero is a feature of the M 32 layout, as the stored M 64 count of 4 = 2 line zeros + 1 pair says) |
+| `dg_polish_D5_M64` | Newton at M 64 from z_x | no prediction (moves far or does not converge if no zero is near) |
+
+### 8.4 Declaration: the M 64 chain (`ghost_dd_pairs_run3.sh`, queues RB and RA)
+
+`ghost_dd_pairs.py --refine=loc_D<D>_M32_l<l>` at the M 64 state, on the members of each matched image pair of the plain M 32 record (matched to 1e-6; an unmatched zero is listed in the log and not refined), with `--kt60`: H1 (bar 1e-9 at D = 6 and 10, 1e-6 at D = 5), H2, H3 (1e-9), H4 (1e-9), P1, P2, P6, P8
+of the small boxes. RB (D = 6 l = 1, then l = 2) runs after queue L; RA (D = 5 l = 1, then D = 10 l = 2) after the diagnostics G are read. Per zero 790 s at M 64 were measured (dev). The table `ghost_dd_pairs_table.py` then gives the criteria rows (A1, A2 included).
 
 ## 9. Incidents
 

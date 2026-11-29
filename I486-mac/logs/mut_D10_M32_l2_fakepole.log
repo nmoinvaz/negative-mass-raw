@@ -1,0 +1,38 @@
+== mut_D10_M32_l2_fakepole 2026-11-29 19:55 UTC: /Users/nathan/Source/choptuik-large-d/.venv/bin/python /Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py /Users/nathan/Source/negative-mass-i350-cld/hp/data/modecount_state_D10.0000_M32.npz --threads=2 --ell=2 --locate --data=/Users/nathan/Source/negative-mass-raw/I486-mac/counts --tag=loc_D10_M32_l2 --re=-2.5,0.2593 --imw=0.5,1.5 --plantpair=-1.45+1.80j --expectN=5 --lines=-1.9999913964834 --npairs=2 --symtol=1e-8 --mutate=fakepole
+-- env: {"cld_pin": "794247c8ade28b93352890476585f421bf0e5584", "crate_commit": "a33eedf", "crate_dirty": "", "so": {"ghostdd.cpython-313-darwin.so": "58cafecb9cf0", "modecount_cx.cpython-313-darwin.so": "ed76c38cf645", "hpkernel": "17887e8835b6"}, "state": "modecount_state_D10.0000_M32.npz", "state_sha1": "59444b3acf5e", "wind": "59ad0fc7ae31", "common": "a04ac0d73a0a", "python": "3.13.15", "time": "2026-11-29 11:55:14"}
+  series truncation (solution): centre 7.4e-81 (ratio 0.064 at 0.02), horizon 4.7e-43 (ratio 0.378 at 0.3)
+D 10.0 M 32 K 10 |F| 8.0e-31 Delta 2.521078919562 omega 2.492260460 ell 2 kt 36 threads 2 (setup 0 s)
+box Re -2.5 .. 0.2593, Im 1.2461302298841443 .. 3.738390689652433 (omega 2.492260460); panels <= 0.5, 8 nodes, tol 0.785; layout 59444b3acf5e_M32_l2_kt36; mutate fakepole; planted ['-1.450000+1.800000j', '-1.450000+3.184521j']; 405 candidate poles multiplied out
+  boundary: 22 panels of 8 nodes, max step of arg g 0.669 rad, N = 6; trend taken out: p = 698.069 + (91.254-2.930j) mu + (-0.091+0.043j) mu^2
+  zero -1.895880863594 +1.506658419564i: estimate moved by 8.7e-10, converged in 2 (last step 9.4e-17), inside True, nearest candidate pole 1.011
+  zero -1.895880863594 +3.477862499973i: estimate moved by 8.6e-10, converged in 2 (last step 1.4e-16), inside True, nearest candidate pole 1.011
+  zero -1.450000000000 +1.800000000000i: estimate moved by 6.1e-11, converged in 2 (last step 0.0e+00), inside True, nearest candidate pole 0.692
+  zero -1.999991396483 +2.492260459768i: estimate moved by 1.6e-10, converged in 2 (last step 1.3e-16), inside True, nearest candidate pole 0.122
+  zero -1.450000000000 +3.184520919537i: estimate moved by 1.0e-10, converged in 2 (last step 0.0e+00), inside True, nearest candidate pole 0.657
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py", line 319, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py", line 309, in main
+    rc |= cmd_locate(st, det, o, multi, log)
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py", line 192, in cmd_locate
+    rec, fails = find(lng, box, panel, ng, tol, log=log, poles=Q)
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i350-cld/hp/modecount_test_zeros.py", line 189, in find
+    z, status, its, last = polish(B["lt"], z0)
+                           ~~~~~~^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i350-cld/hp/modecount_test_zeros.py", line 162, in polish
+    L0, Lp, Lm = lng(z), lng(z + h), lng(z - h)
+                 ~~~^^^
+  File "/Users/nathan/Source/negative-mass-i350-cld/hp/modecount_test_zeros.py", line 108, in lt
+    v = lng(lam) - (coef[0] + coef[1] * mu + coef[2] * mu * mu)
+        ~~~^^^^^
+  File "/Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py", line 185, in lng
+    v = complex(r["lnabs"], r["arg"]) + sum(cmath.log(lam - p) for p in Q)
+                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py", line 185, in <genexpr>
+    v = complex(r["lnabs"], r["arg"]) + sum(cmath.log(lam - p) for p in Q)
+                                            ~~~~~~~~~^^^^^^^^^
+ValueError: math domain error
+== mut_D10_M32_l2_fakepole exit 1 (expected) 2026-11-29 19:55 UTC
