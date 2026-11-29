@@ -14,3 +14,13 @@ Machine: the coordinator's Mac. Issue: https://github.com/nmoinvaz/negative-mass
     zeta, `mp.nsum`), checked against its first 20 digits printed in the literature value 0.037707672984847544011.
   - Criterion IND: closed form and quadrature agree to 25 digits (relative 1e-25) for both masters.
 - Mutation `c4_sign` (c₄ negated): IND fails for both.
+
+## Result (2026-11-29)
+
+- Rerun: `masters_145.json`, `masters_150.json`, `table_270.json`, `stats_270.json` byte-equal to the record (`cmp`). `rerun_num.log`
+  equals `run_03_num.log` except the paths; `rerun_exact.log` has the record's 16 CHECK lines with the same numbers (timings aside;
+  PL8 2.45e-37). SUMMARY all checks pass in both.
+- `ind378_run1.txt`: IND passes for both masters. ⟨lt³ C K₂⟩ = −0.37395967599746376249838455616 (closed form and quadrature,
+  relative 4.9e-33); ⟨lt⁴ θ K₂⟩ = 19.955295647418220910542379927 (2.5e-29). ζ(5, 3) by the Hurwitz sum = 0.03770767298484754401130.
+  The quadrature carries a spurious imaginary part ≤ 3e-30 from ln(2 cos θ) at θ = π/2 in mpmath; it is below the bar.
+- `ind378_mut_c4_sign.txt`: the mutation fires for both.
