@@ -151,4 +151,37 @@ against their derivatives or a direct quadrature at 3 nodes is `dev/gen_defs_che
 
 ## Real reading
 
-(filled in after the runs)
+Runs of record are in `real/`. The 124 forms were committed in this repository as `real/forms_all124.json` (sha256
+6eb5937d6ac6649b77f4545c4072291a634a041fbade89479f92fe2c0ac5beec, RAW commit 16df9f4e) before any value of #378's table was opened.
+The only other runs between the README and the forms were the mutation and regression runs in `dev/`.
+
+| stage | entries | agree | differ | zeta(5,3) in | file |
+|---|---|---|---|---|---|
+| 1: only lt, th, C, D3, K2, P12 | 43 | 43 | 0 | 36 | `stage1_cmp8_output.txt` |
+| 2: contrib_B masters, 7 new (10 were in stage 1) | 7 | 7 | 0 | 7 | `stage2_cmp8_output.txt` |
+| 3: the rest | 74 | 74 | 0 | 55 | `stage3_cmp8_output.txt` |
+| all | 124 | 124 | 0 | 98 | `omega7_weight8_review_all_output.txt` |
+
+- CMP8: exact equality of the four coefficients for all 124. CMP8-CTL: 496 of 496 (172, 28, 296 by stage). CMP8-Z53: mine 98, #378 98.
+  `--mutate=cmp_perturb8` on stage 2 (`stage2_cmp8_mutate_cmp_perturb8_output.txt`): CMP8 fires on `lt^2*C*Q13`, 6 agree, 1 differs.
+- ID8 (conj maps and generator forms at 3 nodes) and PL-CONJ8 (83 monomials, 284 identities): all pass (`forms_id8_plant8_all8_output.txt`:
+  264 checks, 0 FAIL, including E-Z on 124 entries and E-AB on the 98 with at most one Nielsen factor).
+- QUAD of all 124 (`quad_all124_and_spot_output.txt`, 357 checks, 0 FAIL, 630 s): worst 1.5e-29 (`lt^8`), next 3.0e-33 (`lt^6*th^2`), all others
+  below 1.4e-34; bar 1e-25. SPOT with seed 475 drew `D3*P23, C*D3*K2, th*G4*P12, lt^3*th^2*D3, lt^2*th^3*K2, lt^4*P13, lt^2*C*G4,
+  th*D3*G4, th^4*P22, th^2*C*G4`: worst 2.4e-37 (`lt^4*P13`). The final run in `omega7_weight8_review_all_output.txt` repeats SPOT: 0 FAIL.
+- Regression of the unchanged #413 parts: 68 checks, 0 FAIL, the same check ids as #413's run of record. 13 of the 14 #413 mutations
+  fire in `id plant plant7 masters` (table above); `compare_perturb` was not rerun.
+
+What was read after the forms were committed (none of it entered a form): the format of #378's values, from entries of weight 0-7
+(`1, lt, lt^2, th^2, D3, P12, G5, P14, C*G4, D3^2, G7, lt^7`); the symbol list of the parser; and lines of `I378-mac/README.md` matching the zeta(5,3)
+symbol search (lines 97, 122, 125, 127, 150-153), among them #378's statement that the 98 zeta(5,3) coefficients range over -81/10 ... 81/5
+with 46 negative and 52 positive, and the planted combination of its control A11. After the comparison I did not change any form.
+
+Notes on the checks: CMP8-CTL shifts the parsed #378 coefficients and compares them with themselves; where an entry agrees that is my form.
+`conjgen_anti` fires through the derivation's own guard (the value at pi/2 must be real), as a crash in id8, plant8 and every entry.
+`half_factor` and `quad_G4_sign` fire only in QUAD (and PLANT7 for the first).
+
+Not tested here: the rank 63 of 64 of #378's relation system as such (the 124 values it produced agree, which is the test of its
+consequences at weight 8), the 146 masters of lower weight, and #379's step from G9 to the masters.
+
+Quoted numbers come from the files named above and from `omega7_weight8_review_all_output.txt` in the repository (`notes/wormhole_largeD`).
