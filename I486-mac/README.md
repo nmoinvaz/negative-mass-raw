@@ -223,3 +223,28 @@ of the small boxes. RB (D = 6 l = 1, then l = 2) runs after queue L; RA (D = 5 l
 
 The same box, state, line zeros and planted pair as `ctl_D5_M32_l1` and `loc_D5_M32_l1` with `--kt=60` (new cache `loc_D5_M32_l1_kt60`, about 200 determinants at 5 to 7 s): the planted run (N + 2 = 6, `--npairs=2`) then the plain run (N = 4, `--npairs=1`), the same bars (P1–P7, `--symtol=1e-8`).
 **Prediction:** both pass, N = 4 = 2 line zeros + 1 pair, and the pair is within 1e-9 of the kt = 36 pair (-0.6975337301 + 1.5775862273 i). It does not replace the kt = 36 rows (the production order); it is reported beside them.
+
+#### 8.2 Results (queue L, 2026-11-29 20:00 to 20:01 UTC; logs `loc_*`, `mut_D10_M32_l2_fakepole2`)
+
+| box | N (expected) | line zeros (distance from #350's) | pair (M 32) | image offset | P1 P2 P4 P5 P6 P7 | exit |
+|---|---|---|---|---|---|---|
+| D5 l1 | **5 (4)** | 2 (5.3e-10, 5.4e-9) | -0.697533730084 + 1.577586227321 i | 9.7e-10 | P2, P5, P7 **FAIL** | 1 (expected) |
+| D6 l1 | 4 (4) | 2 (6.0e-13, 1.3e-11) | -0.843835662360 + 1.276986238063 i | 7.9e-12 | all pass | 0 |
+| D6 l2 | 3 (3) | 1 (9.5e-13) | -1.518587422473 + 1.681215911272 i | 5.9e-12 | all pass | 0 |
+| D10 l2 | 3 (3) | 1 (3.6e-14) | -1.895880863594 + 1.506658419564 i | 8.9e-16 | all pass | 0 |
+
+`mut_D10_M32_l2_fakepole2` (the planted D = 10 box with a spurious factor): exit 1 (expected) by the checks this time: P2 (N = 6 against 5), P5, P6 (a zero at the spurious factor, distance 0) and P7 fail.
+
+#### 8.5 Results (queue S, kt = 60 at M 32, D = 5, l = 1; logs `ctl_D5_M32_l1_kt60`, `loc_D5_M32_l1_kt60`)
+
+Prediction held. The planted run: N = 6, P1–P7 pass, planted pair found to the bit (1172 s: 197 determinants at 5.9 s). The plain run: **N = 4 = 2 line zeros + 1 pair**, P1, P2, P4, P5, P6, P7 pass; the pair, -0.697533730084 + 1.577586227321 i and -0.697533730794 + 2.322951495136 i, equals the kt 36 pair to the bit.
+The unpaired zero of kt 36 is not in the box. So at kt = 60 the M 32 count at D = 5 is 4, as at M 48 and M 64.
+
+#### 8.4 Results, queue RB (D = 6; logs `ref_D6_M64_l1`, `ref_D6_M64_l2`, 1616 s and 1659 s) and the mutated chain on a real record
+
+| zero | H1 (M 32 to M 64) | H2 | H3 (image offset) | H4 (kt 60) |
+|---|---|---|---|---|
+| D6 l1: -0.8438356623930 + 1.2769862379828 i, image + 2.8986046172142 i | 8.7e-11, 1.6e-10 (pass, bar 1e-9) | pass, pass (N = 1, 0.0 from the polish) | 8.9e-16 | 0.0 |
+| D6 l2: -1.5185874225310 + 1.6812159111900 i, image + 2.4943749440069 i | 1.0e-10, 1.6e-10 (pass) | pass, pass | 8.9e-16 | 0.0 |
+
+`mut_ref_D6_M64_l2_shiftref` (the same chain with the reference moved by 1e-6, on the cached evaluations; run after the fact, queue M of `ghost_dd_pairs_run5.sh`): P8 fails 1.0e-6 at both boxes, H2 fails, exit 1 (expected).
