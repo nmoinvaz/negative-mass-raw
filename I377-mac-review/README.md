@@ -11,3 +11,10 @@ Machine: the coordinator's Mac. Issues: https://github.com/nmoinvaz/negative-mas
   and ⟨lt²CK₂⟩ (lt = ln(2 cos θ), C = Cl₂(π − 2θ), D₃ = Cl₃(π − 2θ) + ¾ζ(3), K₂(θ) = ∫₀^θ lt², ⟨f⟩ = ∫₀^{π/2} f dθ) it compares
   #377's closed forms (note table) with its own nested tanh-sinh quadrature at 34 digits. Criterion IND: relative 1e-25 for all four.
 - Mutation `z7_scale` (the ζ(7) coefficient × 1.001): IND fails for all four.
+
+## Result (2026-11-29)
+
+- `rerun_316_run05.log` (`order8_reduce.py sym show rules stageA cf rd4 reduce masters rel x1`) and `rerun_377_run03.log`
+  (`order8_masters.py`): every check line equals `I316-mac/run_05_nominal.log` and `I377-mac/run_03_nominal.log` (timings aside).
+- `ind377_run1.txt`: IND passes for all four masters, relative 2.05e-29, 5.97e-34, 1.34e-30, 1.15e-33. `ind377_mut_z7_scale.txt`: the
+  mutation fires for all four.

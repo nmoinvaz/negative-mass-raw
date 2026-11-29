@@ -159,4 +159,46 @@ waits on the exit markers in `logs/`. Every log is kept; a rerun gets a new name
 
 ## Results
 
-(to be filled)
+Written after the records. The note with every number, the error bars and the proposed text is
+`notes/wormhole_evolution/settled_mass_prompt_x60.md` on branch `wip/i394-edge-x60` of nmoinvaz/negative-mass.
+
+**What ran.** `run_records.sh` (detached, one X = 60 process at a time, nice 10, `NUMBA_NUM_THREADS=1`), exit codes in
+`logs/records_exit.txt`: px3 (h = 0.01), the four controls, tier-1 re-reads, bisection (declared 1e-10 and fine 1e-16), ladder,
+fine30 and tier-2 re-reads at both B, all exit 0. `analyze` exits 1 (K10), `report` and `graph_x60.py` exit 0.
+**Aborted launch.** The first b0.2 RC control passed `--stored=.../bisend_dn_et_rc`, a directory that does not exist (the stored end is
+`out`). It was stopped (my own PID, exit 143), its logs are `logs/ctl_b0.2_rc_aborted_wrong_stored.*`, and the driver got an
+in|out guard. The rerun (`logs/ctl_b0.2_rc.log`) used `out`.
+**Records.** 125 (B = 0.175) and 126 (B = 0.2) X = 60 records, 20 fine X = 30 points per B; 1086 s and 931 s of evolve + read in
+total; peak resident 7.79 GB and 6.87 GB.
+
+**Checks.** 70 in `analyze` (`logs/analyze_record.txt`): 60 pass and 10 fail. Gated failures: K10 at both B. Supplementary
+failures: K9 (both B), K10lit (B = 0.175), K10b and K10o (both B), SH (B = 0.175). No bar, check or code line was changed after any
+X = 60 record (driver 5881c09). K12 prints only on failure, so it is not among the 70; K7 covers it.
+
+| check | B = 0.175 | B = 0.2 |
+|---|---|---|
+| K1 to K5, K4b, K3b (four stored ends, bit for bit) | pass | pass |
+| K6 (77 re-reads equal X = 30 on x+, x- <= 30) | pass | pass |
+| K13 (3 ET, 3 RC, 1 LTd) | pass | pass |
+| K7, K11, K8, LAW0, SH0 | pass | pass |
+| K10 (gate, frozen law, bar 0.0714 / 0.0527) | FAIL, max residual 4.57 (3 records) | FAIL, 2.04 (18 records) |
+| K9 (supplementary, monotone labels) | FAIL, ET in the RC window at 5 ladder points | FAIL, 8 points |
+| SH (supplementary, shift within factor 4 of the law) | FAIL, shift 0, law 4.27e-16 | pass, +4.968e-15, law 9.309e-15 |
+| K8f (supplementary, fine bracket width) | pass, 5.55e-17 | pass, 8.33e-17 |
+| PX1, PX1b, PX2a to c, PX3, PX3b, PX3c, PX4, PX4b, PX5 | pass | |
+
+**Results.** Control: X = 60 on [0, 30]^2 equals X = 30 bit for bit (max |dG| = 0.0). Re-reads: every tier-1 and stored label
+equals its X = 30 label; two fine points at B = 0.2 (within 5.3e-15 of the edge) change from U and ET to RC. Edge: the declared
+bracket (6.0e-11, 8.1e-11) holds on X = 60 with 0 new runs, shift 0; to 1e-16 the shift is 0 (B = 0.175) and +4.968e-15 (B = 0.2).
+Log law: fails out of sample, residuals 0.4 and 0.9 by dist 1e-13 and 1.3 to 4.6 below 1e-15, starts stay at 26 to 34. Ends:
+ET `top`, RC `dead`, LTd `dead`, no ET point with a stretch after x+ = 30; RC second-stretch starts to 34.1.
+
+**Mutations on the real records** (`logs/mut_real_*.log`, analysis side only, K10 fails unmutated): `fate_swap` adds PX5; `edge_flip` and
+`bracket_swap` add PX2a, PX2b; `shift_sign` adds PX2a; `law_s` adds PX4, PX4b; `es_lin` adds LAW0, PX4; `store_xless` adds nothing
+(it acts in `reads`, K12). The `x_as_30`, `A_shift`, `ray_noise`, `filter_*`, `throat_full` and `family_B` effects were measured in
+development at h = 0.02 only.
+
+**Graphs.** `labels_x30_x60.svg`, `start_vs_dist.svg`, script `graph_x60.py` (vendored `data_graphs.py`, byte-identical to the
+arriba 1.4.0 canonical), stdout `logs/graph_x60_output.txt`. Opened in Safari; the dark-mode QuickLook renders were inspected. Light
+mode was not.
+
