@@ -57,3 +57,26 @@ The failed forms of #379 stay failed in #379's record: SB (ΣB = 0 with the cons
 | jnl_leak | Jnl added to the total with coefficient 1 |
 
 Rule of this task: a failed check is reported, not repaired; no bar is changed after seeing data.
+
+## A1. Declared firing sets (written after the development runs `dev_02_*`, before any run of record)
+
+Development runs (`dev_01_base` and `dev_02_<name>`, chain weights from `I379-mac/chain_weights_cache.pkl`, one fresh process each) gave, for the script as it stands:
+
+| control | checks that fire |
+|---|---|
+| (none) | none: 9 of 9 PASS |
+| jmx_pert | JT, PL1, K1, SB1, SBS, LN2r |
+| jmx_sign | JT, PL1, K1, SB1, SBS, LN2r |
+| jmx_tab | JT, C0r, LN2r |
+| jn2_pert | JT2, K1 |
+| jn3_pert | JT2, K1 |
+| c0_shift | JT2, K1, C0r |
+| sb_drop | SB1, SBS, LN2r |
+| sub_skip | PL1, SB1, C0r, LN2r |
+| jnl_leak | JNL0, C0r |
+
+These sets are what the runs of record must reproduce: a control of record that fires a different set is a failure of this task, reported as such. Each check fires under at least one control: JT (jmx_pert, jmx_sign, jmx_tab), JT2 (jn2_pert, jn3_pert, c0_shift), PL1 (jmx_pert, jmx_sign, sub_skip), K1 (jmx_pert, jmx_sign, jn2_pert, jn3_pert, c0_shift), SB1 and SBS (jmx_pert, jmx_sign, sb_drop; SB1 also sub_skip), JNL0 (jnl_leak), C0r (jmx_tab, c0_shift, sub_skip, jnl_leak), LN2r (jmx_pert, jmx_sign, jmx_tab, sb_drop, sub_skip).
+
+Blind spots, found in development and kept as declared: C0r and LN2r do not fire under jn2_pert or jn3_pert. A shift of Jn2 by π⁴/480 moves only the π⁹ coefficient of f₈, so f₈ stays free of ln 2; Jn3 does not enter the total (coefficient 0). The values of Jn2 and Jn3 are guarded by JT2 (translation of N2, N3) and K1 (quadrature), not by C0r or LN2r. C0r does not fire under jmx_pert or jmx_sign: it tests which symbols are left, not their values; the value of Jmx is guarded by JT, K1, SB1, SBS. The table-side control jmx_tab does not reach SB1 (the declared Jmx* is not read from the table), only JT, C0r, LN2r.
+
+Run of record: `python omega7_g9_followups_438.py` without `--chain-cache` (fresh chain, `run_01_nominal.log`). Controls of record: each `--mutate=` with `--chain-cache=<I379-mac pickle>` (no mutation of this script touches the chain; the cache holds only the chain's weights), `ctl_<name>.log`.
