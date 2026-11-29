@@ -14,3 +14,12 @@ Machine: the coordinator's Mac. Issue: https://github.com/nmoinvaz/negative-mass
     may differ.
 - Criteria IND1 (label equal) and IND2 (stretch ends and last x⁺ within 0.03) at the two gated points. One process at a time (about
   7 GB each).
+
+## Result (2026-11-29)
+
+- `rerun_analyze.txt` (70 checks, K10 the gating failure) and `rerun_report.txt`: identical to the output of record's sections apart from
+  the worktree path in one warning line.
+- `ind394.log`: 4 of 4 gated checks pass. The two reported points agree too: at A = 0.0676319331457026 one stretch (3.65, 6.25) and the
+  curve reaching x⁻ = 59.81 (ET), and 2.8e-15 above it two stretches (3.65, 6.25), (31.18, 38.02) ending dead (RC), as #394 recorded. So
+  the interleaving of ET and RC within 1e-14 of the edge is the same on both kernels: dn's kernels differ by about 1e-11 in r₋ and yet
+  give the same labels there. It belongs to the data at that A, not to the kernel's rounding.
