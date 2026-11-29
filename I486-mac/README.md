@@ -248,3 +248,28 @@ The unpaired zero of kt 36 is not in the box. So at kt = 60 the M 32 count at D 
 | D6 l2: -1.5185874225310 + 1.6812159111900 i, image + 2.4943749440069 i | 1.0e-10, 1.6e-10 (pass) | pass, pass | 8.9e-16 | 0.0 |
 
 `mut_ref_D6_M64_l2_shiftref` (the same chain with the reference moved by 1e-6, on the cached evaluations; run after the fact, queue M of `ghost_dd_pairs_run5.sh`): P8 fails 1.0e-6 at both boxes, H2 fails, exit 1 (expected).
+
+#### 8.4 Results, queue RA (D = 5 l = 1, D = 10 l = 2; logs `ref_D5_M64_l1` 1692 s, `ref_D10_M64_l2` 1185 s)
+
+| zero | H1 (M 32 to M 64) | H2 | H3 (image offset) | H4 (kt 60) |
+|---|---|---|---|---|
+| D5 l1: -0.6975336918325 + 1.5775863082412 i, image + 2.3229516156092 i | 8.9e-8, 1.3e-7 (pass, bar 1e-6) | pass, pass | 0.0 | 0.0 |
+| D10 l2: -1.8958808635935 + 1.5066584195641 i, image + 3.4778624999725 i | 3.7e-15, 3.0e-15 (pass, bar 1e-9) | pass, pass | 4.4e-16 | 0.0 |
+
+At D = 5 the log lists the unpaired zero of the kt 36 record as not refined, as declared. The M 32 to M 64 move of 9e-8 and 1.3e-7 is the size the D = 5 M 32 background predicts (Delta off by 1.7e-7; dev: 8.8e-8); D = 10, whose two backgrounds agree to 12 digits, moves 3e-15.
+
+## 10. Final table (`results/table_final_2026-11-29.txt`, `ghost_dd_pairs_table.py`, exit 1)
+
+**86 PASS, 7 FAIL.** The 7 FAIL rows are all the D = 5, l = 1 box at M 32 and the production Taylor order kt = 36: the planted run and the plain run each fail P2, P5, P7 (one unpaired zero, section 8.1), and A1 (N = 5 against 4). Everything else passes: the four planted controls, P1–P7 at the other three boxes,
+the M 64 chain H1–H4 at all four, A1 and A2 at D = 6 and D = 10, A2 at D = 5, the kt 60 box at D = 5 (N = 4, the pair equal to the kt 36 pair to the bit), and every mutation fires on the real determinant. The first run of the table (`results/table_first_run_2026-11-29.txt`, 85 PASS, 8 FAIL) also failed A2 at D = 5: my comparator
+compared the number of zeros with 2 x the pair count of the kt 36 record, which is -1 there because of the unpaired zero (a bug of the table script); the declared criterion (stored N at M 64 = the line zeros + the two polished zeros, both inside the box) holds, the comparator now tests it as declared, nothing else changed.
+
+Graph: `wide_strip_zeros.svg` (`ghost_dd_pairs_graph.py`).
+
+## 11. Further incidents
+
+- `ghost_dd_pairs_table.py` first looked for the raw folder one level too high (path bug, no records found); fixed before any result was read from it.
+- The first `fakepole` run on the real determinant (`mut_D10_M32_l2_fakepole`) exited 1 by an exception, not by the checks (section 8.1); rerun as `mut_D10_M32_l2_fakepole2`. The first log stays and counts as an exit-1 log in the tally below.
+- Four logs exit 1 not as planned: `ctl_D5_M32_l1` (the deviation), `dg_D5_M32_pole_kt60` and `dg_polish_D5_M64` (diagnostics whose prediction did not hold or that found no zero), `dev_per_D5_M32_l2_kt12` (the image polish at kt 12 did not converge in 12 iterations, noise 3e-11 against the step bound 1e-11; the zero itself moved 1.2e-12).
+- Some of my own wait loops were started twice; the older copy was stopped each time (my own PIDs only).
+- 51 logs: 33 exit 0, 13 exit 1 as computed (8 development mutation runs, 3 mutation runs on the real determinant, one of them the crashed one, the D = 5 plain run, the shiftref chain on D = 6 l = 2), 4 exit 1 not as planned (above), the build log.

@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
-from data_graphs import INK, INK_SOFT, SERIES, Svg, axes, callout, caption, footnote, host_specs, legend, marker  # noqa: E402
+from data_graphs import INK, INK_SOFT, SERIES, Svg, axes, better_hint, callout, caption, footnote, host_specs, legend, marker  # noqa: E402
 
 TARGETS = [(5, 1, 0.08), (6, 1, 0.30), (6, 2, 0.30), (10, 2, 0.2593)]
 
@@ -32,11 +32,11 @@ def line_poles(D):
 
 def main():
     pairs, refs = jl("pairs.jsonl"), jl("refine.jsonl")
-    W, PW, PH = 960, 330, 215
+    W, PW, PH = 1010, 330, 215
     svg = Svg(W)
     y0 = caption(svg, 16, 24, "Zeros of the wide upper strip of the l = 1, 2 ghost test field, D = 5, 6, 10",
                  "lambda plane, Im lambda from omega/2 to 3 omega/2; the odd sector's period 2 i omega maps a zero off the line Im = omega to its image conj(z) + 2 i omega")
-    pos = [(100, 78), (560, 78), (100, 78 + PH + 90), (560, 78 + PH + 90)]
+    pos = [(100, 112), (580, 112), (100, 112 + PH + 90), (580, 112 + PH + 90)]
     print(f"{'D':>3} {'l':>2} {'kind':>10} {'Re':>16} {'Im / omega':>14}  source")
     for (D, l, aL), (X, Y) in zip(TARGETS, pos):
         plain = [r for r in pairs if r["tag"] == f"loc_D{D}_M32_l{l}" and r["mutate"] is None and not r["plants"]]
@@ -46,6 +46,7 @@ def main():
         om = (ref or plain or {"omega": 1.0})["omega"]
         xmap, ymap = axes(svg, X, Y, PW, PH, (-2.6, aL + 0.05), (0.5, 1.5), "Re lambda", "Im lambda / omega", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}")
         svg.text(X, Y - 8, f"D = {D}, l = {l}", size=12, fill=INK, weight="bold")
+        better_hint(svg, X, Y, PW, PH, "axis", label="faster decay*", reverse=True)
         svg.add(f'<line x1="{X}" y1="{ymap(1.0):.1f}" x2="{X + PW}" y2="{ymap(1.0):.1f}" stroke="{INK_SOFT}" stroke-dasharray="5 4"/>')
         for re_ in line_poles(D):
             if -2.6 <= re_ <= aL + 0.05:
@@ -73,9 +74,10 @@ def main():
                 marker(svg, "triangle", xmap(z[0]), ymap(z[1] / plain["omega"]), SERIES[3], f"unpaired zero at M 32, kt 36: {z[0]:+.9f} {z[1]:+.9f} i")
                 callout(svg, xmap(z[0]), ymap(z[1] / plain["omega"]), "unpaired (M 32, kt 36)", dx=40, dy=-48)
                 print(f"{D:>3} {l:>2} {'unpaired':>10} {z[0]:>16.12f} {z[1] / plain['omega']:>14.10f}  loc_D{D}_M32_l{l} (M 32, kt 36)")
-    legend(svg, W - 20, 36, [("zero on the line Im = omega", SERIES[0]), ("image pair (M 64 polish)", SERIES[1]), ("unpaired, M 32 at kt 36 only", SERIES[3]), ("candidate horizon pole", SERIES[-1])])
+    legend(svg, W - 20, 78, [("square: zero on the line Im = omega", SERIES[0]), ("diamond: image pair (M 64 polish)", SERIES[1]), ("triangle: unpaired, M 32 at kt 36 only", SERIES[3]),
+                             ("cross: candidate horizon pole", SERIES[-1])])
     h = footnote(svg, ["ghost_dd_pairs.py --locate (Delves-Lyness, M 32) and --refine (M 64), crate ghost_dd at 794247c8-pinned CLD states", "counts/pairs.jsonl, counts/refine.jsonl"], host_specs(),
-                 ["zeros known to the layout and Taylor-order spread, not a bound", "the unpaired zero is absent at kt 60 and at M 64"], y0 + 2 * (PH + 90) + 20,
+                 ["* left = faster decay, not better or worse", "zeros known to the layout and Taylor-order spread, not a bound", "the unpaired zero is absent at kt 60 and at M 64"], 112 + 2 * PH + 90 + 50,
                  "https://github.com/nmoinvaz/negative-mass-raw/tree/main/I486-mac")
     open(os.path.join(HERE, "wide_strip_zeros.svg"), "w").write(svg.finish(h))
 

@@ -15,3 +15,20 @@ CHECK P8 ref PASS: -0.697533691832+1.577586308241j: 0.0e+00 (limit 1e-09)
 CHECK P6 poles PASS: none within 1e-3 of a candidate pole
 36 new evaluations, 626 s; PASS
 box Re -0.7175336918324803 .. -0.6775336918324802, Im 2.302951615609223 .. 2.342951615609223 (omega 1.950268962); panels <= 0.5, 8 nodes, tol 0.785; layout 5a19261e1880_M64_l1_kt36; mutate None; planted []; 404 candidate poles multiplied out
+    20 evaluations, 18.8 s each
+  boundary: 4 panels of 8 nodes, max step of arg g 0.367 rad, N = 1; trend taken out: p = 423.239 + (268.879-5.412j) mu + (0.696-18.247j) mu^2
+  zero -0.697533691832 +2.322951615609i: estimate moved by 4.0e-14, converged in 1 (last step 4.0e-14), inside True, nearest candidate pole 0.458
+CHECK P1 find PASS: 1 zeros, N = 1, max step 0.367 rad
+CHECK P2 count PASS: N = 1, expected 1
+CHECK P8 ref PASS: -0.697533691832+2.322951615609j: 0.0e+00 (limit 1e-09)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+36 new evaluations, 683 s; PASS
+polish from (-0.6975336918324803+1.5775863082412038j): zero -0.6975336918325 +1.5775863082412i, converged in 1 iterations (last step 1.1e-16), moved 0.00e+00
+CHECK H1 polish z0 PASS: converged; from the M 32 zero -0.697533730084+1.577586227321j: moved 8.95e-08 (limit 1e-06); -0.6975336918325+1.5775863082412j
+CHECK H1 polish z1 PASS: converged; from the M 32 zero -0.697533730794+2.322951495136j: moved 1.27e-07 (limit 1e-06); -0.6975336918325+2.3229516156092j
+CHECK H2 box z0 PASS: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+CHECK H2 box z1 PASS: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+CHECK H3 image PASS: offsets 0.0e+00 (limit 1e-09)
+CHECK H4 kt60 PASS: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+exit 0  (1692 s)
+== ref_D5_M64_l1 exit 0 2026-11-29 21:17 UTC
