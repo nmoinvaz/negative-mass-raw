@@ -84,10 +84,59 @@ come from `conical_eta0.regime_alg` and `regime_big` (shared N). Shared by every
 Balances: checked symbolically (#185). Orbits: numerical evidence. Existence of the class-1 orbit is **numerical evidence** of a
 stable-manifold orbit (the bracket shows it to the double-precision limit); not certified.
 
-## Effects of the mutations (development runs)
+## Effects of the mutations (development run dev_05_full: all 7 checks pass, 10 of 10 controls fire on their target only)
 
-(to be filled)
+Computed in `dev/dev_05_full/` (`output.txt`, `control_<name>.log`, `rc`), before the runs of record.
+
+| control | effect in the development run | target |
+|---|---|---|
+| `sym-b` | x⁰ part of B x¹⁰ is 3φπ³ − q²; fixed point (φ, π) = (√6/2, √6/4) against c = 3/2 of `regime_alg`; the class-2 form of B/F⁴ differs | `symbolic` FAIL |
+| `pl-root` | all three planted orbits stop (status −1) at T = 87.0, 443.2, 57.5 with F = −1 (the pole of 1/(1 − F²)), P ~ 5e4, 5e3, 2e5 | `planted_iia` FAIL |
+| `pl-coef` | P₀ off by 5.0e-1 (threshold 1e-9), F at T = 10⁵ off by 1.8e-1 (threshold 1e-6) | `planted_selfsim` FAIL |
+| `pl-exp` | fitted ln c off by 6.67e3 (threshold 1e-9) | `planted_big` FAIL |
+| `alg-exp` | F, P, Q over the T^(−1/3) balance at T = 10⁵: 0.1468, 0.2201, 0.2476 (F0 = 0.5); 0.0681, 0.1022, 0.1150 at T = 10⁷ | `alg_class` FAIL |
+| `alg-coef` | ratios at T = 10⁵: 1.4999, 1.4998, 1.4996 (F0 = 0.5), the 3/2 over 1 | `alg_class` FAIL |
+| `alg-root` | both bracket ends fold-side ("low") for all four F₀: no separatrix is found | `alg_class` FAIL |
+| `big-exp` | F/(c η^(−1/3)) − 1 at T = 10², 10³, 10⁴: 5.4e1, 6.2e27, 2.4e288, then inf at 10⁵ (ln ratio (2/5 − 1/3)(T − 40) = 6.7e3) | `big_class` FAIL |
+| `big-root` | orbits go to u → 0, v → 0 (exponent ~2e-9): ratio to the balance −1.000 at T = 10⁵ | `big_class` FAIL |
+| `drop-s` | worst relative residual 2.9e-7 (threshold 1e-9) | `dropped` FAIL |
+
+Kinds of failure: a threshold crossed by a large factor (`sym-b`, `pl-coef`, `pl-exp`, `alg-exp`, `alg-coef`, `big-exp`, `drop-s`); orbits
+that do not reach T = 4·10⁵ or have no separatrix to bracket (`pl-root`, `alg-root`); a different limit (`big-root`). In dev_05 the
+unmutated run showed class-1 ratios of 0.9945 to 0.9999 at T = 10⁵, class 2 within 1e-5 of 1, and dropped terms ≤ 3e-13. The criteria
+above were written before these numbers and are unchanged.
 
 ## Log numbering
 
 `dev/dev_NN_<what>.log` development runs; `record/run_NN/` runs of record (output, `control_*.log`, `*.rc`). No log is overwritten.
+
+## Amendments (method only; no threshold changed; all before the runs of record)
+
+- A1 (2026-11-28, before any run). Class 2 is integrated in (λ, δ) = (L + (2/5)t, u + 2/5) in place of (L, u): L = ln F reaches 4·10⁴ at
+  T = 10⁵, and a relative tolerance on it leaves an absolute error of 1e-8. The balance exponent enters only the coordinate; the check reads
+  δ → 0 and the ratio F/(c η^(−2/5)) = exp(λ(T) − λ(T_ref)). The comparison with a mutated exponent p′ uses λ + (2/5 − p′)T, so `big-exp`
+  does not change the coordinates. The (F, P) orbit to T = 30 is the formulation-independent check.
+- A2 (after dev_01, P2 failed). The shooter stopped when the midpoint orbit survived T = 10¹²; P₀ was then resolved only to ~1e-8
+  (saddle: error × (T/T₀)^(3/4)), so P2 failed its declared 1e-9 and 1e-6 (dev_01_planted.log: P₀ error 1.5e-8, F error 1.6e-6). The shooter
+  now runs to T_max = 10²⁰ with atol 1e-50 (P ~ T^(−3/2) stays resolved) and bisects until the midpoint survives T_max. P2 then passes
+  (dev_02_selfsim.log: 2.0e-14, 1.8e-12). The README's "bisected to adjacent doubles, T = 10¹²" is replaced by this.
+- A3 (after dev_03 hung in `big_class`). The class-2 right-hand side computed δ_t = v − u² with a cancellation floor of ~1e-17, which
+  against the relative tolerance on δ ~ 1e-8 collapsed the step size (past T ≈ 40; the run reached 1.9 GB before I stopped it by PID, 14 min;
+  the stop was for the diagnosed bug, not for memory). δ_t is now evaluated as (−u³(5δ − 2ε(1 + u))/(w + 2u²) + εu²)/(1 − ε), which is the
+  same expression without the cancellation (equal to the plain form to 1e-14 at three test states). dev_03_rest.log holds the class-1 numbers
+  and the symbolic check from before the stop.
+
+## Runs of record
+
+`record/run_NN/` holds `conical_classes_output.txt` (stdout), `conical_classes_err.txt` (empty), `control_<name>.log`, `rc` (0), `series.json`
+(the series the graph reads), `script_commit.txt` and `sha256.txt` (the script and `conical_eta0.py`). The Pi ran each as a transient systemd
+unit (`nm-i346-record0N`, nice 10, one thread, OOMScoreAdjust 500).
+
+| run | script commit | what differs | result |
+|---|---|---|---|
+| `run_01` | 356d4ca | first run of record (dump grid 60 log-spaced points) | 7 of 7 checks, 10 of 10 controls on target, exit 0 |
+| `run_02` | 50d8a89 | the decades and T = 20, 30, 40 on the dump grid (so the graph reads T = 10⁵ exactly) | the same check lines as run_01, exit 0 |
+| `run_03` | 9fd604c | one information line (`[INFO] sides of the saddle orbit`), not a check | the same check lines as run_02, exit 0; the run quoted in the note |
+
+No criterion or threshold changed between the declaration and the runs of record. `graph/` holds `graph_classes.py` (reads `record/run_03/series.json`),
+the vendored `data_graphs.py` of the arriba graph-data skill (unchanged), `conical_classes_convergence.svg` and `graph_table.txt` (the numbers it draws).
