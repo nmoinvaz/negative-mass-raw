@@ -19,3 +19,14 @@ Machine: the coordinator's Mac. Issue: https://github.com/nmoinvaz/negative-mass
   - IND1: the label equals the record's at all five points;
   - IND2: each stretch's ends equal the record's within 0.03 in x⁺ (3 h), and the last crossing's x⁺ within 0.03.
 - Mutation `rm_sign` (r₋ negated): IND1 fails at every point.
+
+## Result (2026-11-29)
+
+`ind382.log`: 10 of 10. At all five points the own label equals the record's (ET, ET, RC, RC, LTd), and every stretch's ends and the
+last crossing's x⁺ equal the record's to the printed 0.01 (e.g. 1.6e-9 in A below the edge: stretches (3.65, 6.26) and
+(14.59, 20.19), last x⁺ 20.19; 1.3e-8 above: one stretch (3.65, 6.25), last x⁺ 22.53, the curve reaching x⁻ = 29.80). The numpy
+kernel takes 4 to 5 s per point.
+
+`ind382_rm_sign.log`: the mutation fails 8 of 10. **IND1 fails at 3 of 5 points, not at all five as declared.** At the two RC points,
+negated r₋ still gives two or more stretches, so the label stays RC and only IND2 fires there. My declared effect was wrong; the
+mutation still fires at every point (IND1 or IND2).
