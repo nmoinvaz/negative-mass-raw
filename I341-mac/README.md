@@ -135,3 +135,13 @@ in-sample error at the other ε of #296's grid. Not done: the WJ reading is not 
 
 **Reading the verdict.** m1(e12) is within 0.5 sd of 0 of the realizations' scatter (#340, sd 0.0875 at δ = 1e-12), so a pass of ACC2 says the projection removes the offset of this realization; it does not say the
 settled-mass form holds at δ = 1e-12 in general. Neither does a fail say it does not: it says this realization's offset is not (all of) the first-order mode.
+
+## Stage 3: the record and after (written 2026-11-28, after the runs)
+
+- **Record:** `record/analyze_record.1.log` (module 04a0efe, exit 0, 563 s): 21 checks, 7 reported, 0 gating failures; ACC2 +1.96e-6, ACC3 8.5e-7 (met); ACC3b 8.18e-5 and ACC3c (e11 −9.5e-6) and T3_0.001 (e12 +9.76e-5)
+  fail, reported; T1V3 2.40e-5, T2V3 2.05e-6, T3_0.01 e12 +4.69e-5. `record/projected_data.json` holds the table behind the graph. m1(e11) +0.00101, m1(e12) −0.04689.
+- **Prediction against result** (Stage 2 predicted ACC3b to fail on e11's shift alone, 9e-6): it fails at 8.18e-5, mostly the fourteen's refit moving when e12's unprojected pull (7.69e-5, seen in the dry run) is removed.
+- **Reading mutations on the record** (reported, not declared; `scripts/run_record_mutations.sh 1`, `record_mut/<name>.1.log`, `rc.1.txt`): `m1_sign` (rc 1), `m1_half` (rc 1), `rdot_off` (rc 1) fire ACC2 and ACC3; their
+  extra newly fired reported checks (T1V3, T2V3, T3_0.01) are outside the declared sets, hence DIFFERENT. `s_off` (rc 0, MATCH) fires PLP1 only: ACC2 −1.01e-6, ACC3 4.4e-7.
+- **Graph:** `projected.svg`, `scripts/graph_projected.py` (off-scale points drawn at the plot edge and labeled).
+- **Note:** `notes/wormhole_evolution/settled_mass_projected.md` and its output, negative-mass branch `wip/i341-mode-projected` at 2df0e53.

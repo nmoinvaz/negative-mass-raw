@@ -1,0 +1,44 @@
+order9_reduce.py exact w7 --nq=20 --mutate=mid_split  mutate=mid_split
+  MZV weight 3: unknowns 2, relations 2, rank 1, free []
+  MZV weight 4: unknowns 4, relations 5, rank 4, free []
+  MZV weight 5: unknowns 8, relations 16, rank 7, free []
+  MZV weight 6: unknowns 16, relations 36, rank 16, free []
+  MZV weight 7: unknowns 32, relations 96, rank 31, free []
+  MZV weight 8: unknowns 64, relations 208, rank 63, free []
+CHECK MZ1 PASS consistent and determined through weight 8; weight 8: 64 unknowns, rank 63 (zeta(5,3) the one free value)
+CHECK MZ2 FAIL 127 admissible values of weight 2 .. 8 against the iterated-integral evaluator: worst relative difference 0.0972 (3 s)
+CHECK TB1 PASS A_n, B_n (n = 1 .. 8) of the exact tables against clcos, clsin at three angles: 7.46e-41
+CHECK TB2 PASS the derivative law of every generator (mp.diff of the direct function) at theta = 0.9: worst 4.59e-41 (G5)
+CHECK TB3 PASS the value of every generator at theta = pi/2 against the direct evaluators: 1.92e-38
+CHECK TB4 PASS the holomorphic blocks f, L_2 .. L_8, six Nielsen functions (real and imaginary parts of the tables) at three angles: 7.46e-41
+  weight 0: 0 masters, 1 relations, rank 0, free 0: []
+  weight 1: 1 masters, 2 relations, rank 1, free 0: []
+  weight 2: 0 masters, 4 relations, rank 0, free 0: []
+  weight 3: 3 masters, 10 relations, rank 3, free 0: []
+  weight 4: 7 masters, 18 relations, rank 7, free 0: []
+  weight 5: 18 masters, 31 relations, rank 18, free 0: []
+  weight 6: 34 masters, 52 relations, rank 34, free 0: []
+  weight 7: 64 masters, 89 relations, rank 62, free 2: ['lt^4*D3', 'lt^4*th*C']
+  weight 8: 119 masters, 151 relations, rank 113, free 6: ['lt^2*th*C*P12', 'lt^3*C*K2', 'lt^3*th^3*C', 'lt^4*th*K2', 'lt^5*D3', 'lt^5*th*C']
+  masters left free without Euler sums: [(7, 'lt^4*D3'), (7, 'lt^4*th*C'), (8, 'lt^2*th*C*P12'), (8, 'lt^3*C*K2'), (8, 'lt^3*th^3*C'), (8, 'lt^4*th*K2'), (8, 'lt^5*D3'), (8, 'lt^5*th*C')]
+  per weight (unknowns, relations, rank, free): {0: (0, 1, 0, 0), 1: (1, 2, 1, 0), 2: (0, 4, 0, 0), 3: (3, 10, 3, 0), 4: (7, 18, 7, 0), 5: (18, 31, 18, 0), 6: (34, 52, 34, 0), 7: (64, 89, 62, 2), 8: (119, 151, 113, 6)}
+  weight 0: 0 masters, 1 relations, rank 0, free 0: []
+  weight 1: 1 masters, 2 relations, rank 1, free 0: []
+  weight 2: 0 masters, 5 relations, rank 0, free 0: []
+  weight 3: 3 masters, 13 relations, rank 3, free 0: []
+  weight 4: 7 masters, 25 relations, rank 7, free 0: []
+  weight 5: 18 masters, 46 relations, rank 18, free 0: []
+  weight 6: 34 masters, 81 relations, rank 34, free 0: []
+  weight 7: 64 masters, 140 relations, rank 64, free 0: []
+  weight 8: 119 masters, 237 relations, rank 119, free 0: []
+CHECK CONS PASS no relation inconsistent (Beta, MV, IBP, ES) through weight 8 (1 s)
+CHECK FULL PASS with the Euler-sum relations 0 masters of weight <= 8 stay free (unknowns, relations, rank by weight: {0: (0, 1, 0), 1: (1, 2, 1), 2: (0, 5, 0), 3: (3, 13, 3), 4: (7, 25, 7), 5: (18, 46, 18), 6: (34, 81, 34), 7: (64, 140, 64), 8: (119, 237, 119)})
+CHECK RES0 PASS without Euler sums: 358 relations (Beta, MV, IBP) with the solution substituted, 0 nonzero residuals (1 s) 
+CHECK RES1 PASS with Euler sums: 550 relations (Beta, MV, IBP and ES) with the solution substituted, 0 nonzero residuals (1 s) 
+CHECK PL8 FAIL 74 weight-8 relations (MV, ES; every holomorphic factor f, L_2 .. L_8, S_12 .. S_32 among them) against mp.quad of the defining integrand: worst 8.95e-5 at ES j=1 f^3*S22^1; by kind {'pure': '3.64e-5', 'S': '8.95e-5'} (224 s)
+CHECK W7A PASS the old ring without Euler sums: 4 free masters ['lt^3*th*K2', 'lt^4*P12', 'lt^4*D3', 'lt^4*th*C'] (#316: 4); 109 masters of weight <= 7 (105 determined in #316), 0 differ from order8_reduce_mv2.py after substituting its free masters
+CHECK W7B PASS old ring with Euler sums: all 109 masters of weight <= 7 determined (free 0); 63 of #316's identified closed forms (2 zero) compared exactly, 0 differ
+CHECK W7C PASS #377's 5 derived weight-7 masters equal the closed forms of this system exactly (0 differ)
+CHECK W7E PASS the extended ring without Euler sums leaves 2 masters of weight 7 free (lt^4*D3, lt^4*th*C); all 5 of #377's weight-7 masters, with the Euler-sum values of the free masters substituted, equal #377's closed forms (0 differ)
+CHECK W7D PASS the extended ring (Li_8, G8 and the six Nielsen functions added) leaves the 109 masters of weight <= 7 of the old ring unchanged (0 differ)
+SUMMARY FAIL: MZ2,PL8

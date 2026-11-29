@@ -182,3 +182,17 @@ On (2, -100) A and the crate then agree to 8.6e-14. (3) Run 01 had no F'=0 event
 `scan-pole` are defined on shifted or planted features (`real-f1`: F' - 0.05, a crossing that exists on members reaching eta ~ 10; `scan-pole`: S changes sign at |eta| = 1), and
 `real-rtol` is replaced by `real-stab` (stab = 0). Run 02 writes `record/sides_<side>_02.jsonl`, logs `record/run_<side>_02.log`, checks `record/run_checks_02.log`. After run 01 the
 sides (0.1, -0.01), (2, -100), (0.5, -0.1), (3, 10), (1.5, 100), (3, 0.1) were rerun to test A3 (A and C at 1e-13 at the ends and in the states). Run 01's files are kept as they are.
+
+**Run 02 of record and A4.** Run 02 (`record/sides_plus_02.jsonl`, `sides_minus_02.jsonl`, `record/run_<side>_02.log`, 376 member-sides, 45 min wall at nice 10 on a loaded Mac; the logs of
+run 01 are kept) and its checks `record/run_checks_02.log`: 13 of 14 checks pass (`members_A` passes: N drift 3.8e-13 at worst, 208 symmetry pairs; `S_scan`, `near0`, `coord_s`, the planted checks and
+the new `f1_locus` pass). `members_C` FAILS on 2 sides: (4, -30) plus side and (4, 30) minus side (mirror images): the crate labels the end `a3->0`, route A `other`, and the ends are 7.5e-14 apart
+(the label tests use the last state of each route: A at |F''| = 1e12, the crate at R ~ 1e-8, and F^2 - eta^2 - 1 is relatively 1e-3 at the threshold). It is a failure of (ii) as written and is
+reported as one; no threshold was changed after run 02. Everything else of `members_C`: events none on 376 sides; 198 fold, F->0 and other ends within 2.6e-12; 112 a3->0 ends within 7.0e-9 (median 8.1e-14);
+states within (1.7e-12, 2.6e-12, 9.0e-12). Run 02's S: 320 simple zeros, no pole, no flat run.
+
+A4, added after run 02, no criterion changed: (1) the check `f1_locus` (N(F' = 0) = a3 F''^3, Sigma(F' = 0) = -(F F'' eta)^2) and its control `f1l-coef`: run 01 and 02 had no F'=0 event, and the
+identity explains it. (2) The control subset CTL_SIDES grew from 6 to 12 sides (the wrong partner of the mirror pairs for `sym-mirror`, and (3, +-100) for the controls that need |g| >= 10), the
+controls are run on it (`record/ctl_01`, `record/ctl_02`). (3) Development results of controls that were replaced before being declared: `real-f1` as first defined (F' - 0.05, not symmetric in the sign of g)
+fired `members_C` and also `members_A` (the mirror pairs then differ): replaced by |F'| - 0.05; `crate-sig` (route C's Sigma with the wrong coefficient) did not fire on the subset (SILENT, Sigma has no sign change
+on it): replaced by `crate-f1` (route C's event |F'| - 0.05); `real-stab` (no stabilization) fires `members_A` and also `members_C` (the states leave the crate's): both are targets now. Their first verdicts are in `record/ctl_01/controls_*.log`, the declared ones in `record/ctl_02`.
+(4) `main` computes the control subset only for controls that target a member check, and runs `near0` and `coord_s` for their controls without it.
