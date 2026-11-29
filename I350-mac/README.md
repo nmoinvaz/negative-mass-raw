@@ -439,6 +439,34 @@ moved by +0.3 (`--poleshift=0.3`, a new option of `ghost_dd_line.py`, default of
 (few new evaluations for the Illinois refinement of the jump that is no longer at a listed pole). Expected from the code: that jump is refined as an invented zero near -0.2277, the shifted
 candidate (+0.0723) has no jump in its step: "poles without a jump" and exit 1.
 
+Result of queue M (finished 2026-11-29 16:19 UTC, every job exit 0, 1616-2060 s): the wide U0 counts at the other layouts.
+
+| D | l | M 32 | M 48 | M 64 | reading |
+|---|---|---|---|---|---|
+| 10 | 1 | 2 | 3 | 2 | M 64 = M 32: the declared reading holds, M 48's extra zero is its own |
+| 10 | 2 | 3 | 4 | 3 | same |
+| 5 | 1 | | 4 | 4 | the two layouts agree |
+| 5 | 2 | | 1 | 1 | the two layouts agree |
+| 6 | 1 | | 6 | 4 | DISAGREE: layout 1's count is withdrawn, layout 2's stands alone; not a count at D = 6 |
+| 6 | 2 | | 5 | 3 | DISAGREE: same |
+
+The table keeps C4 failed at D = 6 and D = 10 (a count is not the same at every layout), and the parity rows at D = 10 for M 48 stay failed. Nothing is dropped from the table. D = 6 has two
+layouts that differ and so no majority: a third layout, queue W1 (`ghost_dd_wide5.sh W1`, declared here before its start; the state is CLD's resampling to M 32,
+`setup('states/down_D6.0000.npz', M=32)` after `ghost_dd.boot()`, as the D = 10 M 32 and M 64 states were made, `logs/state_D6_M32.log`): the wide U0 counts at D = 6 l = 1, then l = 2, one process beside Y2. Reading, declared:
+M 32 equal to (6, 5) means M 64 lost two zeros in each; equal to (4, 3) means M 48 has two extra in each (as at D = 10); anything else: the D = 6 wide U0 counts are unresolved. The line
+zeros at D = 6 (2 for l = 1, 1 for l = 2, from the M 48 scan) are unaffected by the reading except that the off-line remainder is 2 pairs (M 48) or 1 pair (M 64) for each l.
+
+Result of queue W1 (2026-11-29 16:24 and 16:27 UTC, exit 0 both, 187 and 176 s; state `modecount_state_D6.0000_M32`, `logs/state_D6_M32.log`: |F| 2.0e-31, series gates passed): the wide U0 counts at D = 6
+are **4 (l = 1) and 3 (l = 2)**, equal to M 64's and not to M 48's (6, 5). By the declared reading, M 48 has two extra zeros in each box; D = 6 and D = 10 now have the same pattern: M 32 and M 64 agree, M 48
+(CLD's production layout `down_D6` / `up_D10`) holds extra zeros whose cause is not found (not tested). C4 stays failed at D = 6 and D = 10 in the table (three layouts, two agree), as it should: a count is not
+the same at every layout. At D = 5 the two layouts agree (4, 1). The accounting at the agreeing layouts: D = 6 l = 1: 4 = 2 on the line + 1 image pair; l = 2: 3 = 1 + 1 pair; D = 10 l = 1: 2 = 2 + none (accounted);
+l = 2: 3 = 1 + 1 pair. The M 48 counts at D = 10 violate the parity rule; those at D = 6 (6, 5) satisfy it, so the parity rule did not catch M 48's extra zeros at D = 6.
+
+Result of queue Y2 (`line_D4_M64_l0_pm_poleshift`, exit 1 as expected, 2026-11-29 16:51 UTC): with the candidate list moved by +0.3 the scan reports the real jump (the pole at -0.2277105) as "a zero on the line at -0.2278270012492 + i omega
+(bracket 6.1e-04)" and "poles without a jump: [0.07228945061818404]", exit 1. The check fires; the effect is the one computed before the run. The unmutated control (`line_D4_M64_l0_pm`) finds the pole and no zero, exit 0.
+
+Final table: `results/table_final_2026-11-29.txt` (exit 1, 7 FAIL: C1 D = 4 M 48; C4 wide U0 at D = 6 (l = 1, 2) and D = 10 (l = 1, 2); wide U0 accounting D = 10 M 48 (l = 1, 2)).
+
 ### Amendments
 
 - **A1 (2026-11-28 22:22 UTC, after the first record `ctl0_D4_M64`).** That job exits 1, not 0: `--control0` also exits 1 when the (q, y) / (p, m) /

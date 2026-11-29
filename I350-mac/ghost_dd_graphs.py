@@ -143,8 +143,8 @@ def zero_map(D=4):
             callout(svg, xmap(q[0]), ymap(q[1]), f"l = {ell}: {q[0]:.4f} +- {q[1]:.4f} i", dx=dx, dy=dy)
     note = {4: "D = 4: all zeros in |Re| < 2.5 of the full period are located (counts 2, 2 and 1)",
             5: "D = 5: l = 1 has one image pair of zeros in the wide U0 box not located (count 4, two on the line)",
-            6: "D = 6: l = 1 has two image pairs not located (count 6, two on the line); l = 2 count 5",
-            10: "D = 10: wide U0 counts 3 (l = 1), 4 (l = 2); zeros off the line not located"}[D]
+            6: "D = 6: l = 1 and l = 2 each have one image pair in the wide U0 box not located (counts 4, 3 at M 32 and M 64; M 48 gave 6, 5)",
+            10: "D = 10: l = 1 accounted (count 2 = the two line zeros); l = 2 has one image pair not located (count 3; M 48 gave 3, 4)"}[D]
     svg.text(16, Y + PH + 58, note, size=10)
     h = footnote(svg, ["ghost_dd.py --zeros / --polish, ghost_dd_line.py, crate cf05377+, kt 36 (kt 60: shifts below 1e-12)", "CLD 794247c8, " + {4: "lowDn_D4.0000_M64, K = 11", 5: "down_D5.0000 (M 48)", 6: "down_D6.0000 (M 48)", 10: "up_D10.0000 (M 48)"}[D]], host_specs(),
                  ["* left = faster decay, not better or worse", "zeros known to the layout spread, not a bound"],
