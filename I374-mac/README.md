@@ -196,3 +196,8 @@ controls are run on it (`record/ctl_01`, `record/ctl_02`). (3) Development resul
 fired `members_C` and also `members_A` (the mirror pairs then differ): replaced by |F'| - 0.05; `crate-sig` (route C's Sigma with the wrong coefficient) did not fire on the subset (SILENT, Sigma has no sign change
 on it): replaced by `crate-f1` (route C's event |F'| - 0.05); `real-stab` (no stabilization) fires `members_A` and also `members_C` (the states leave the crate's): both are targets now. Their first verdicts are in `record/ctl_01/controls_*.log`, the declared ones in `record/ctl_02`.
 (4) `main` computes the control subset only for controls that target a member check, and runs `near0` and `coord_s` for their controls without it.
+
+**Controls, final checks, graphs (2026-11-28).** The 20 controls ran on the control subset (`record/ctl_01`: the planted and symbolic ones, `real-state`, `real-end`, `sym-mirror`, `scan-zero`, `scan-pole`, `near0-term`, `coord-u`; its `real-f1` (EXTRA), `crate-sig` (SILENT) and `real-stab` (EXTRA) verdicts are the superseded
+ones of A4; `record/ctl_02`: `real-f1`, `crate-f1`, `real-stab` as declared): 20 of 20 fire on their targets only. The checks of record were rerun with the final script on the run 02 records (`record/run_checks_03.log`, 13 of 14 pass, `members_C` fails on the same 2 labels;
+identical to `run_checks_02.log` apart from timings) and are the repository's `conical_degeneration_output.txt` with the controls' lines. `graphs/plot_degeneration.py` (standard library, vendored `data_graphs.py`) reads `record/sides_plus_02.jsonl` and `sides_minus_02.jsonl` and writes `graphs/eta_end.svg`
+(the end of each member against F(0), both signs of g) and `graphs/S_along.svg` (S in units of its leading term along six members).

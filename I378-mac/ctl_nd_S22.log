@@ -1,0 +1,9 @@
+order9_reduce.py num --masters=/Users/nathan/Source/negative-mass-raw/I378-mac/ctl_nd_S22.json --digits=20  mutate=None
+CHECK ND4 FAIL 4 interior nodes, every generator at the node against the direct evaluator (clcos, clsin, mp.quad of the integral representation) at 40 digits: worst 0.635 (P22) (3 s)
+CHECK ND6 PASS K2 at the last node against pi^3/24: 4.68e-39; <1> against pi/2: 3.45e-40; <lt^2> against pi^3/24: 1.01e-38
+CHECK BETA PASS 24 Beta moments (exact series) against the file: 1.19e-31; seven weight-7 and 8 planted moments against mp.quad at 60 digits: 1.19e-31
+CHECK REL FAIL 550 relations (Beta, MV, IBP, ES) against the quadrature: fewest digits of agreement -0.1 at IBP
+CHECK REL0 FAIL 358 relations (Beta, MV, IBP) against the quadrature: fewest digits of agreement -0.1 at IBP
+  digits of agreement of the derived masters with the quadrature, worst by weight: {0: 39.7, 1: 38.0, 2: 38.1, 3: 37.0, 4: 0.1, 5: 0.5, 6: 0.2, 7: 0.1, 8: 0.1}
+CHECK SOL FAIL 270 masters of weight <= 8 (closed forms, Euler-sum closure) against the quadrature: fewest digits 0.1 at P22
+SUMMARY FAIL: ND4,REL,REL0,SOL

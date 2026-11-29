@@ -1,0 +1,145 @@
+settled_mass_fourth.py analyze ['--part=dev', '--mutate=no_rscale', '--baseline=/private/tmp/claude-501/-Users-nathan-Source-negative-mass-i306/3e13999c-c739-4b96-a8e9-cf85f8867736/scratchpad/logs/dev.base.log']: numpy 2.5.4, mutation no_rscale, part dev, 2026-11-28 19:14:07
+[pass] CFG: M_0 = 0.223086; the frozen P4 of #295; the bar 6e-5; the nine routes have 4, 5, 3, 3, 3, 3, 3, 3, 3 members (30), the fifteen are those of #295; six candidate columns; five readings  (M_0 0.223086, P4 (0.2296318924, 0.2834170383, 0.7657657062))
+
+== planted cases (a made-up design with the real route structure: 30 members; no member is read)
+[pass] PLAN_PLANTED_S15: 10 fits of S15: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (10 fits)
+[pass] PLAN_PLANTED_S24: 16 fits of S24: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (16 fits)
+[pass] PLAN_PLANTED_S30: 20 fits of S30: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (20 fits)
+[pass] PLAN_PLANTED_HO: 12 fits of S15: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (12 fits)
+[pass] PLAN_SEL_PLANTED: the selection's 28 fits (seven models, B, delta, W, C left out): fit and predicted sets disjoint, e12 in neither, together the fifteen without e12, sizes as declared  (28 fits; bad [])
+[FAIL] PL_EXACT: planted columns (P4 leaves 1e-4 in-sample), all 20 fits of S30 per column: coefficients return to 1e-09, every residual is at most 1e-12; P4 alone leaves an in-sample maximum above 1e-05  (max |coefficient - planted| x 2-norm 3.7e-16; max |residual| 2.7e-03; P4 in-sample on the planted column: g3 2.7e-03, v2 2.7e-03, gv 2.7e-03, rm1 2.7e-03, m0f 2.7e-03, td 2.7e-03)
+    planted coefficients d_k: g3 +3.7615e-02, v2 +3.7558e-02, gv +3.7373e-02, rm1 +1.1026e-02, m0f +1.1515e-04, td +1.5306e-05
+[FAIL] PL_OFF: 30 planted members with offsets (X +9.0e-5, +2.13e-4, +1.98e-4; e12 +1.5e-4) and each column planted: all 20 fits of S30 per column equal an independent implementation in coefficients and in-sample, leave-one-out and predicted residuals (1e-09), their summary maxima agree, and the fit that leaves out X and e12 returns the planted offsets (1e-12)  (max difference 2.7e-03; summary maxima 2.7e-03; exact 2.7e-03)
+[FAIL] PL_SEL: the selection rule recovers a planted column (P4 leaves an in-sample maximum 0.0001) on the fifteen's made-up design: noise-free all six; with noise 1e-05 at least 90% of 20 seeds each for g3, v2, gv, rm1, m0f  (g3: g3, 2/20; v2: g3, 7/20; gv: g3, 0/20; rm1: rm1, 20/20; m0f: m0f, 11/20; td noise-free rm1)
+[pass] PL_SEL_TD: POST HOC, gates nothing: td with noise 1e-05: seeds selecting td (reported, gates nothing: td is large only on the delta members, so with delta left out its coefficient is set by noise)  (0/20)
+[FAIL] PL_SEL_TERM: POST HOC, gates nothing: the selection rule recovers a planted column (largest term 0.0002 in M) on the fifteen's made-up design: noise-free all six; with noise 1e-05 at least 90% of 20 seeds each for g3, v2, gv, rm1, m0f  (g3: g3, 12/20; v2: g3, 0/20; gv: g3, 0/20; rm1: rm1, 20/20; m0f: m0f, 13/20; td noise-free rm1)
+[pass] PL_SEL_TD_TERM: POST HOC, gates nothing: td with noise 1e-05: seeds selecting td (reported, gates nothing: td is large only on the delta members, so with delta left out its coefficient is set by noise)  (0/20)
+[pass] MMX: planted minimax: 0 for the 30 members that follow the model exactly (1e-9); with offsets the linear program and the exhaustive search agree to 1e-9 and the minimax lies between 1e-6 and the least-squares in-sample maximum (P4, g3, td)  (P4: exact 0.0e+00, LP 9.699248e-05, search 9.699248e-05, LS 2.659434e-03; g3: exact 0.0e+00, LP 9.678542e-05, search 9.678542e-05, LS 2.655156e-03; td: exact 0.0e+00, LP 8.820028e-05, search 8.820028e-05, LS 2.667708e-03)
+
+== part dev: 15 members (the fifteen; N, X, Y, Z, T are not loaded) and B0, h = 0.005, eps = 0.001, bar 6e-05
+[pass] PLAN_S15: 10 fits of S15: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (10 fits)
+[pass] FRZ: the fifteen's refit at eps = 1e-3 (REF) through this code returns #295's frozen (a, b, c) and #295's own fit routine's to 1e-9  (max 3.4e-11; against s3.fit 1.7e-15)
+[FAIL] CTRL323: at eps = 1e-3 the refit over the fifteen, REF, WJ, REF-V3 and WJ-V3, through this code has #323's printed (a, b, c), in-sample maximum and leave-one-out maximum, to half a unit of the last printed digit (20 numbers)  (20 numbers compared; differing ['REF ins 4.659e-03 vs 5.51e-05', 'REF loo 4.642e-03 vs 7.9e-05', 'WJ ins 4.696e-03 vs 5.16e-05', 'WJ loo 4.678e-03 vs 7.84e-05'])
+[----] CTRL341, CTRL341P, CTRL343, CTRL342, CTRL320, CTRL323R, LEV342: read members of the held-out routes (or e11, e12 projected): the record only
+[pass] PLAN_SEL: the selection's 28 fits (seven models, B, delta, W, C left out): fit and predicted sets disjoint, e12 in neither, together the fifteen without e12, sizes as declared  (28 fits; bad [])
+[FAIL] PL_SEL_REAL: the selection rule recovers a planted column (P4 leaves an in-sample maximum 0.0001) on the fifteen's real design: noise-free all six; with noise 1e-05 at least 90% of 20 seeds each for g3, v2, gv, rm1, m0f  (g3: g3, 2/20; v2: rm1, 7/20; gv: rm1, 1/20; rm1: rm1, 20/20; m0f: m0f, 20/20; td noise-free v2)
+[pass] PL_SEL_TD_REAL: POST HOC, gates nothing: td with noise 1e-05: seeds selecting td (reported, gates nothing: td is large only on the delta members, so with delta left out its coefficient is set by noise)  (1/20)
+
+== the members at eps = 1e-3, reference reading (gamma_1, r_th, rdot_th, t_dep, M, static fit's rms at departure)
+    B0.025  +0.002936 0.999446 -9.6904e-05  13.303 0.22356345 3.56e-07
+    B0.05   +0.011844 0.998356 -3.0256e-04  13.355 0.22523526 3.40e-06
+    B0.1    +0.048316 1.002878 +6.5048e-05  13.615 0.23554841 5.64e-06
+    B0.125  +0.075449 1.015883 +1.5945e-03  13.864 0.24710048 1.02e-04
+    e7      +0.048511 1.003370 -6.3158e-04  11.610 0.23519848 3.56e-05
+    e9      +0.048159 1.003477 +5.0940e-04  15.618 0.23599108 2.01e-05
+    e10     +0.048013 1.004787 +8.0517e-04  17.624 0.23649657 3.66e-05
+    e11     +0.047870 1.006583 +1.0109e-03  19.628 0.23705124 4.92e-05
+    e12     +0.047732 1.008642 +1.0957e-03  21.613 0.23762213 5.62e-05
+    W1      +0.012003 0.994956 -5.0483e-04  13.348 0.22436705 7.91e-06
+    W2      +0.047982 0.989179 -6.6526e-04  13.568 0.23174045 4.88e-05
+    W3      +0.075022 0.993634 +4.9885e-04  13.776 0.24079399 2.28e-05
+    C1      +0.011989 0.999623 -3.8877e-04  13.365 0.22548919 3.33e-06
+    C2      +0.048006 1.006321 -2.9163e-04  13.640 0.23599547 1.72e-05
+    C3      +0.074833 1.019366 +9.9490e-04  13.891 0.24727837 5.49e-05
+
+== selection (REF, the fifteen; e12 neither fitted nor scored; largest |M - predicted| over B, delta, W, C left out in turn), P4 for reference
+    P4   4.641e-03
+    g3   4.641e-03
+    v2   4.639e-03   <- chosen
+    gv   4.642e-03
+    rm1  4.678e-03
+    m0f  4.641e-03
+    td   4.639e-03
+[FAIL] SEL: the selection rule on the fifteen picks rm1, the column declared in the raw README  (rule gives v2)
+
+== reading REF: per model, with e12 / without e12 (largest |M - predicted|; minimax: the smallest possible at any coefficients; LORO: the largest over the routes left out in turn)
+    model var     | S15: ins     loo      sel | S24: ins     mmx      X21      LORO | S30: ins     mmx      loo      LORO     | d4          eff4
+    P4   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    P4   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    rm1  with   | 4.69e-03 4.69e-03 4.68e-03 | 
+    rm1  noe12  | 4.69e-03 4.68e-03 4.68e-03 | 
+    m0f  with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    m0f  noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+
+== reading WJ: per model, with e12 / without e12 (largest |M - predicted|; minimax: the smallest possible at any coefficients; LORO: the largest over the routes left out in turn)
+    model var     | S15: ins     loo      sel | S24: ins     mmx      X21      LORO | S30: ins     mmx      loo      LORO     | d4          eff4
+    P4   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    P4   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    g3   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    g3   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    v2   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    v2   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    gv   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    gv   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    rm1  with   | 4.73e-03 4.72e-03 4.72e-03 | 
+    rm1  noe12  | 4.73e-03 4.72e-03 4.72e-03 | 
+    m0f  with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    m0f  noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    td   with   | 4.69e-03 4.68e-03 4.68e-03 | 
+    td   noe12  | 4.69e-03 4.68e-03 4.68e-03 | 
+
+== reading REF-V3: per model, with e12 / without e12 (largest |M - predicted|; minimax: the smallest possible at any coefficients; LORO: the largest over the routes left out in turn)
+    model var     | S15: ins     loo      sel | S24: ins     mmx      X21      LORO | S30: ins     mmx      loo      LORO     | d4          eff4
+    P4   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    P4   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    rm1  with   | 4.69e-03 4.69e-03 4.68e-03 | 
+    rm1  noe12  | 4.69e-03 4.68e-03 4.68e-03 | 
+    m0f  with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    m0f  noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+
+== reading WJ-V3: per model, with e12 / without e12 (largest |M - predicted|; minimax: the smallest possible at any coefficients; LORO: the largest over the routes left out in turn)
+    model var     | S15: ins     loo      sel | S24: ins     mmx      X21      LORO | S30: ins     mmx      loo      LORO     | d4          eff4
+    P4   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    P4   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    g3   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    g3   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    v2   with   | 4.70e-03 4.68e-03 4.67e-03 | 
+    v2   noe12  | 4.69e-03 4.68e-03 4.67e-03 | 
+    gv   with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    gv   noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    rm1  with   | 4.73e-03 4.72e-03 4.72e-03 | 
+    rm1  noe12  | 4.73e-03 4.72e-03 4.72e-03 | 
+    m0f  with   | 4.70e-03 4.68e-03 4.68e-03 | 
+    m0f  noe12  | 4.70e-03 4.68e-03 4.68e-03 | 
+    td   with   | 4.69e-03 4.68e-03 4.68e-03 | 
+    td   noe12  | 4.69e-03 4.68e-03 4.68e-03 | 
+
+== reading PROJ: per model, with e12 / without e12 (largest |M - predicted|; minimax: the smallest possible at any coefficients; LORO: the largest over the routes left out in turn)
+    model var     | S15: ins     loo      sel | S24: ins     mmx      X21      LORO | S30: ins     mmx      loo      LORO     | d4          eff4
+    P4   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    P4   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    g3   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    v2   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    gv   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    rm1  with   | 4.69e-03 4.69e-03 4.68e-03 | 
+    rm1  noe12  | 4.69e-03 4.68e-03 4.68e-03 | 
+    m0f  with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    m0f  noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   with   | 4.66e-03 4.64e-03 4.64e-03 | 
+    td   noe12  | 4.66e-03 4.64e-03 4.64e-03 | 
+
+== REF, S30, ALL.with: coefficients and the in-sample M - predicted by member (x 1e-6), P4 and each column
+    member        P4       g3       v2       gv      rm1      m0f       td
+
+
+20 checks (4 post hoc, gating nothing), 6 gating checks failed, 1 post hoc checks failed; 50 s
+mutation no_rscale: fired ['CTRL323', 'PL_EXACT', 'PL_OFF', 'PL_SEL', 'PL_SEL_REAL', 'PL_SEL_TERM', 'SEL']; failing without a mutation (--baseline) ['PL_SEL_TERM']; controls and planted checks newly fired ['CTRL323', 'PL_EXACT', 'PL_OFF', 'PL_SEL', 'PL_SEL_REAL', 'SEL'], declared ['CTRL323', 'PL_EXACT', 'PL_OFF', 'PL_SEL', 'PL_SEL_REAL', 'SEL']; outcome checks newly fired (not declared) 0: MATCH

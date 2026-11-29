@@ -1,0 +1,32 @@
+settled_mass_fourth.py analyze ['--part=dev', '--mutate=keep_e12', '--baseline=/private/tmp/claude-501/-Users-nathan-Source-negative-mass-i306/3e13999c-c739-4b96-a8e9-cf85f8867736/scratchpad/logs/dev.base.log']: numpy 2.5.4, mutation keep_e12, part dev, 2026-11-28 18:56:02
+[pass] CFG: M_0 = 0.223086; the frozen P4 of #295; the bar 6e-5; the nine routes have 4, 5, 3, 3, 3, 3, 3, 3, 3 members (30), the fifteen are those of #295; six candidate columns; five readings  (M_0 0.223086, P4 (0.2296318924, 0.2834170383, 0.7657657062))
+
+== planted cases (a made-up design with the real route structure: 30 members; no member is read)
+[FAIL] PLAN_PLANTED_S15: 10 fits of S15: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (['ALL.noe12: e12 in the fit set', 'ALL.noe12: fit size 15 against declared (15, 14)', 'LO_B.noe12: e12 in the fit set'])
+[FAIL] PLAN_PLANTED_S24: 16 fits of S24: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (['ALL.noe12: e12 in the fit set', 'ALL.noe12: fit size 24 against declared (24, 23)', 'LO_B.noe12: e12 in the fit set'])
+[FAIL] PLAN_PLANTED_S30: 20 fits of S30: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (['ALL.noe12: e12 in the fit set', 'ALL.noe12: fit size 30 against declared (30, 29)', 'LO_B.noe12: e12 in the fit set'])
+[FAIL] PLAN_PLANTED_HO: 12 fits of S15: fit and predicted sets disjoint and covering, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, fit sizes as declared, LO_delta the same fit with and without e12  (['ALL.noe12: e12 in the fit set', 'ALL.noe12: fit size 15 against declared (15, 14)', 'LO_B.noe12: e12 in the fit set'])
+[pass] PL_EXACT: planted columns (P4 leaves 1e-4 in-sample), all 20 fits of S30 per column: coefficients return to 1e-09, every residual is at most 1e-12; P4 alone leaves an in-sample maximum above 1e-05  (max |coefficient - planted| x 2-norm 3.3e-16; max |residual| 8.3e-17; P4 in-sample on the planted column: g3 1.0e-04, v2 1.0e-04, gv 1.0e-04, rm1 1.0e-04, m0f 1.0e-04, td 1.0e-04)
+    planted coefficients d_k: g3 +1.6095e+00, v2 +2.7129e+01, gv +2.3396e+00, rm1 +1.5107e-02, m0f +1.1497e-04, td +1.5299e-05
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i306/notes/wormhole_evolution/settled_mass_fourth.py", line 1041, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i306/notes/wormhole_evolution/settled_mass_fourth.py", line 1035, in main
+    return analyze_cmd(json_out=jpath)
+  File "/Users/nathan/Source/negative-mass-i306/notes/wormhole_evolution/settled_mass_fourth.py", line 738, in analyze_cmd
+    controls_planted()
+    ~~~~~~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i306/notes/wormhole_evolution/settled_mass_fourth.py", line 721, in controls_planted
+    check_pl_off()
+    ~~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i306/notes/wormhole_evolution/settled_mass_fourth.py", line 524, in check_pl_off
+    dex = max(dex, float(np.max(np.abs(sc["res"] - want))), amax(sc["ins"]), float(np.max(np.abs(sc["ext"] - PLANT_OFF[E12]))))
+                                                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 3161, in max
+    return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+                          keepdims=keepdims, initial=initial, where=where)
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 83, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zero-size array to reduction operation maximum which has no identity
