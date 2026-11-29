@@ -24,7 +24,7 @@ S = B.S
 B.install_guard()
 P, B0 = S.load("record")
 Mv = {p["name"]: p["M"] for p in P}
-epss = sorted(set(B.FINE) | set(B.NEW) | set(B.CTRL) | set(S.GRID_FINE) | set(S.GRID_EXT))
+epss = sorted(e_ for e_ in set(B.FINE) | set(B.NEW) | set(B.CTRL) | set(S.GRID_FINE) | set(S.GRID_EXT) if e_ <= 2e-2 * (1 + 1e-9))      # 1e-4 to 2e-2 (5e-2 is off the axis)
 res, e12 = {}, {}
 for eps in epss:
     R, _, _ = S.reading_sets(P, B0, eps)
@@ -39,8 +39,7 @@ for fk in B.FITS:
         for eps in epss:
             print(f"{fk} {k:7s} {eps:9.4g}  " + "  ".join(f"{x:+.2e}" for x in res[(eps, fk, k)]) + (f"  {e12[(eps, k)]:+.2e}" if fk == "14" else ""))
 
-LIM = 1.05 * max(float(np.max(np.abs(v))) for (e_, fk, k), v in res.items() if e_ <= 1e-2)
-LIM = float(np.ceil(LIM / 1e-4) * 1e-4)
+LIM = 5e-4                       # X's largest miss is 4.7e-4; Y at 1e-4 (2e-3) and the post hoc 2e-2, 5e-2 values lie beyond and are drawn at the frame (stated in the footnote)
 clipped = sorted({e_ for (e_, fk, k), v in res.items() if float(np.max(np.abs(v))) > LIM})
 print(f"y limit +-{LIM:.1e}; eps with values beyond it (drawn clipped at the frame): {[f'{x:g}' for x in clipped]}")
 svg = dg.Svg(780)
