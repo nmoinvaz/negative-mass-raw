@@ -11,8 +11,8 @@ groups = {
     "zvc": ("zv", ["nominal", "zeta53_wrong", "zeta9_wrong", "zv5_wrong"], 21),
     "t1": (None, ["cnom", "wrong_h", "wrong_c6", "wrong_c7", "wrong_c8", "wrong_c9", "wrong_c10", "wrong_Om0", "wrong_Om1", "wrong_Om2", "wrong_Om3", "wrong_Om4", "wrong_Om5",
                   "wrong_Om6", "wrong_Om7", "coarse_B", "short_tail", "stale_cache"], 22),
-    "t2": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target", "wrong_Om8_series", "wrong_closed5", "wrong_closed6", "wrong_closed7"], 23),
-    "t2b": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target"], 24),
+    "t2": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target", "wrong_Om8_series", "wrong_closed5", "wrong_closed6", "wrong_closed7"], 26),
+    "t2b": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target"], 27),
     "st": (None, ["nominal", "ln2_leak", "f9_rel", "ln2_zl", "zeta53_wrong"], 25),
 }
 
@@ -26,10 +26,10 @@ def cmd(group, ctl, dev):
         return f"$PY -I order10.py evals values remainder pslq --cgrids --bases=F1,F3 --no-real {REF}{save}{mut}"
     load = "$RAW/dev_cgrids.json" if dev else "$RAW/G1.json,$RAW/G2.json"
     if group == "t2":
-        return f"$PY -I order10.py values pslq remainder --no-real --bases=F1,F3,F5 --pslq-cap=200 --load={load} {REF}{mut}"
+        return f"$PY -I order10.py values pslq remainder --no-real --bases=F1,F3 --pslq-cap=200 --load={load} {REF}{mut}"
     plant = "$RAW/dev_planted_f9.json"
     if group == "t2b":
-        bases = "F2,F4,F6,F8,F8m,X1" if dev else "F2,F4,F6,F8,F8m,X1,X2,X3"        # dev: the cheap bases read the effect; the record adds X2, X3
+        bases = "F2,F4,F5,F6,F8,F8m,X1" if dev else "F2,F4,F5,F6,F8,F8m,X1,X2,X3"        # dev: the cheap bases read the effect; the record adds X2, X3
         return f"$PY -I order10.py pslq --no-real --bases={bases} --pslq-cap=300 --load={plant if dev else load}{mut}"
     if group == "st":
         nm = f"{'dev' if dev else 'ctl'}_st_{ctl}"
