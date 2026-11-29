@@ -37,3 +37,10 @@ unchanged; Python 3.14.10, numba 0.68.1, numpy 2.5.4. No pilot (the same code an
   pair's ev40_a collapse / ev40_b expand. Result: 16 groups, 48 of 48 stages rc 0, failed checks 0, exit 0; every hi − lo = 5.82e-15, no
   stop, every chain `limit`. It can fail: on this folder `--mutate=rc` (a chain rc of 1), `--mutate=stop` ('static through X') and
   `--mutate=status` ('columns exhausted') each added one FAIL line (on the first group of `jobs.txt`, W2 at h = 0.0025) and exit 1.
+
+## Amendment A1 (coordinator, 2026-11-29, before the orders were read)
+
+The analysis is `settled_mass_route_order.py --set=380` (wip/i297-route-order d2f09b1): #297's RUNS, CTRL (bars unchanged) and PLANT,
+and PLAT, the declared plateau test (order from h = 0.01, 0.005, 0.0025 in [1.5, 2.5] at each point). With `--set=297` its output is
+#297's record, unchanged. Mutations (certain by construction): ctrl_pt (each point against #283's next point) fails CTRL; runs_tol fails
+RUNS; h_swap (the two finest h swapped) makes the orders undefined where the convergence is monotone.
