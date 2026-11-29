@@ -23,3 +23,10 @@ https://github.com/nmoinvaz/negative-mass/issues/273. This folder holds the runs
   - otherwise "neither", reported.
   The fit code is written and planted before these runs are read; that is a separate task.
 - B = 0.04 at h = 0.00707 against #255's h = 0.00354 and 0.00177: the observed order of ṙ∞ from the three h, reported.
+
+## Amendment A1 (coordinator, before lanes 0 and 1 rerun)
+
+`run_lane.ps1` had a bug, the coordinator's: in PowerShell `@(@("0.01", "1"))` flattens to the pair itself, so the one-job lanes 0
+and 1 ran `--B=0 --hk=.` and failed at once (rc 1, nothing written to `runs/`; logs `D5_B0_hk..log` kept as the failed record). The
+runner found it and proposed the fix, now applied: `,@(...)`. Lane 2 was unaffected and was not stopped. Lanes 0 and 1 relaunch with the
+fixed script after their `lane<L>_done` files are moved aside. Nothing in the method or criteria changes.
