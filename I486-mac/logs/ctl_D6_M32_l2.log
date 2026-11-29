@@ -1,0 +1,31 @@
+== ctl_D6_M32_l2 2026-11-29 19:40 UTC: /Users/nathan/Source/choptuik-large-d/.venv/bin/python /Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py /Users/nathan/Source/negative-mass-i350-cld/hp/data/modecount_state_D6.0000_M32.npz --threads=2 --ell=2 --locate --data=/Users/nathan/Source/negative-mass-raw/I486-mac/counts --tag=loc_D6_M32_l2 --re=-2.5,0.30 --imw=0.5,1.5 --plantpair=-1.45+1.50j --expectN=5 --lines=-2.0091659889236 --npairs=2 --symtol=1e-8
+-- env: {"cld_pin": "794247c8ade28b93352890476585f421bf0e5584", "crate_commit": "a33eedf", "crate_dirty": "", "so": {"ghostdd.cpython-313-darwin.so": "58cafecb9cf0", "modecount_cx.cpython-313-darwin.so": "ed76c38cf645", "hpkernel": "17887e8835b6"}, "state": "modecount_state_D6.0000_M32.npz", "state_sha1": "537abf28c7d0", "wind": "59ad0fc7ae31", "common": "a04ac0d73a0a", "python": "3.13.15", "time": "2026-11-29 11:40:36"}
+  series truncation (solution): centre 4.6e-68 (ratio 0.076 at 0.02), horizon 6.5e-42 (ratio 0.395 at 0.3)
+D 6.0 M 32 K 10 |F| 2.0e-31 Delta 3.009483220324 omega 2.087795428 ell 2 kt 36 threads 2 (setup 0 s)
+box Re -2.5 .. 0.3, Im 1.043897713857813 .. 3.1316931415734386 (omega 2.087795428); panels <= 0.5, 8 nodes, tol 0.785; layout 537abf28c7d0_M32_l2_kt36; mutate None; planted ['-1.450000+1.500000j', '-1.450000+2.675591j']; 404 candidate poles multiplied out
+    20 evaluations, 2.2 s each
+    40 evaluations, 2.3 s each
+    60 evaluations, 2.3 s each
+    80 evaluations, 2.3 s each
+    100 evaluations, 2.4 s each
+    120 evaluations, 2.4 s each
+    140 evaluations, 2.3 s each
+    160 evaluations, 2.3 s each
+  boundary: 22 panels of 8 nodes, max step of arg g 0.541 rad, N = 5; trend taken out: p = 755.036 + (125.635-3.133j) mu + (-0.009+0.094j) mu^2
+    180 evaluations, 2.3 s each
+  zero -2.009165988923 +2.087795427716i: estimate moved by 1.3e-11, converged in 2 (last step 2.2e-16), inside True, nearest candidate pole 0.248
+  zero -1.450000000000 +2.675590855431i: estimate moved by 1.9e-11, converged in 2 (last step 0.0e+00), inside True, nearest candidate pole 0.665
+  zero -1.518587422476 +2.494374944153i: estimate moved by 3.5e-11, converged in 2 (last step 1.3e-16), inside True, nearest candidate pole 0.473
+    200 evaluations, 2.3 s each
+  zero -1.450000000000 +1.500000000000i: estimate moved by 2.3e-11, converged in 2 (last step 0.0e+00), inside True, nearest candidate pole 0.665
+  zero -1.518587422473 +1.681215911272i: estimate moved by 3.9e-11, converged in 2 (last step 7.9e-17), inside True, nearest candidate pole 0.473
+CHECK P1 find PASS: 5 zeros, N = 5, max step 0.541 rad
+CHECK P2 count PASS: N = 5, expected 5
+CHECK P3 planted PASS: -1.450000+1.500000j: 0.0e+00; -1.450000+2.675591j: 0.0e+00 (limit 1e-09)
+CHECK P4 lines PASS: 1 on the line (expected 1), Im - omega +2.5e-14; distance to the expected 9.5e-13 (limit 1e-08)
+CHECK P5 pairs PASS: 2 below and 2 above the line (expected 2 pairs); image offsets 5.9e-12, 0.0e+00 (limit 1e-08)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+CHECK P7 account PASS: N = 5 = 1 on the line + 2 x 2 pairs = 5
+207 new evaluations, 478 s; PASS
+exit 0  (479 s)
+== ctl_D6_M32_l2 exit 0 2026-11-29 19:48 UTC
