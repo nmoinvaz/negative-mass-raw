@@ -17,7 +17,7 @@ function Step($name, $argv) {
   "$(Get-Date -Format s) $name rc=$($p.ExitCode)" | Add-Content "$raw\queue.log"
   return $p.ExitCode
 }
-$jobs = @{ 0 = @(@("0.01", "1")); 1 = @(@("0.014", "1")); 2 = @(@("0.03", "1"), @("0.04", "0")) }
+$jobs = @{ 0 = ,@("0.01", "1"); 1 = ,@("0.014", "1"); 2 = @(@("0.03", "1"), @("0.04", "0")) }      # unary comma: a one-pair lane stays a list of pairs
 foreach ($j in $jobs[$Lane]) {
   $B = $j[0]; $hk = $j[1]
   $rc = Step "D5_B${B}_hk$hk" @("$wt\throat_drift.py", "bisect_stall", "--D=5", "--B=$B", "--hk=$hk", "--delta=1e-12", "--out=$raw\runs\D5_B${B}_hk$hk")
