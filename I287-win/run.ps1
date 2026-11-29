@@ -9,6 +9,7 @@ function Step($name, $argv) {
   $log = "$raw\logs\$name.log"; $n = 1
   while (Test-Path $log) { $n++; $log = "$raw\logs\$name.$n.log" }
   $p = Start-Process -FilePath $py -ArgumentList $argv -WorkingDirectory $wt -RedirectStandardOutput $log -RedirectStandardError "$log.err" -WindowStyle Hidden -PassThru
+  $null = $p.Handle                                            # caches the handle, so ExitCode is set after the wait
   $p.PriorityClass = "BelowNormal"
   "$(Get-Date -Format s) $name pid $($p.Id) -> $log" | Add-Content "$raw\queue.log"
   $p.WaitForExit()
