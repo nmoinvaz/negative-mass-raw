@@ -65,3 +65,11 @@ each `throat_drift.py` process's pid, parent pid, working set and peak into `mem
   miss growth in the last 10 s); the sum of the run's working sets reached 0.5 GiB and free memory stayed at or above 22.49 GiB
   (66 samples, 21:27:03 to 21:38:04). The README's expectation of 20 to 30 min per job at hk = 1 was about 9 min here. The largest
   `stall/*.npz` is 13.8 MB (90 MB bar not reached); `runs/` is 86 MB in all.
+
+## Amendment A2 (coordinator, after the A1 runs and before any is read)
+
+The same three B at hk = 2 (h = 0.00177), so the fit has two h for each new B, as #255 had for B = 0.04: `run_lane.ps1 -Lane L -Set A2`
+(L = 0, 1, 2: B = 0.01, 0.014, 0.03). The A1 jobs took 9 min each, so expect about 35 min per job. Each lane now appends to its own
+`queue_lane<L>_<set>.log` and writes `lane<L>_<set>_done`. Under A1, `queue.log` was locked against writes from 21:28:30 with six
+concurrent appenders, and its rc lines were lost (the Run history says so). The criteria are unchanged; RUNS covers these jobs too.
+The prediction band is read at hk = 1 and hk = 2 separately, both reported.
