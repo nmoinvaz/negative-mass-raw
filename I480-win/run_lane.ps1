@@ -43,7 +43,8 @@ if ($Phase -eq "restart") {
   foreach ($k in $targets) { $steps += ,@("depart_t$k", @("settled_mass_restart_chain2.py", "depart", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--i284=$root\I284-mac")) }   # depart joins "runs" itself (#480 fix)
 } elseif ($Phase -eq "chain") {
   if (-not $PredCommit) { "no -PredCommit" | Set-Content "$raw\${Phase}_lane${Lane}_done"; exit 2 }
-  foreach ($k in $targets) { $steps += ,@("chain_t$k", @("settled_mass_restart_chain2.py", "chain", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--pred=$raw\blind\prediction.json", "--pred_commit=$PredCommit")) }
+  $chainTargets = @(32, 36, 40, 44, 48)                    # the gating targets of blind\prediction.json (read within 0.05 at both h)
+  foreach ($k in $chainTargets) { $steps += ,@("chain_t$k", @("settled_mass_restart_chain2.py", "chain", "--h=$h", "--t=$k", "--out=$R\t$k", "--i388=$raw", "--pred=$raw\blind\prediction.json", "--pred_commit=$PredCommit")) }
 } else { "unknown phase $Phase" | Set-Content "$raw\${Phase}_lane${Lane}_done"; exit 2 }
 foreach ($s in $steps) {
   $rc = Step $s[0] $s[1]
