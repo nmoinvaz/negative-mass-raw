@@ -67,3 +67,79 @@ Stage B and C (declared with targets in amendment A1 after the development runs)
 ## Status words
 
 *checked symbolically* (sympy or ring residual 0), *numerical evidence* (agreement of integrals at the stated digits), *identified* (PSLQ), *derived* only when no step rests on PSLQ, *certified* not used. Every number in the closing comment is in a log in this folder.
+
+## Amendments
+
+### A1 (after the development runs, before the controls of record)
+
+Development runs: `dev_01` .. `dev_07` (stages, one at a time), `devm_*` (40 jobs, the 38 mutations then declared, the two bases), `devn_*` (cf_Y3, cf_L3, rel_row after the repairs below), `devp_*` (the six mutations added below). All logs are kept, none overwritten.
+Code of the controls of record: branch `wip/i379-g9` at b452727. The controls of record are `ctl_*` (`ctl_queue.sh`, `ctl_jobs_record.txt`, no chain cache), grid `--cgrid`.
+
+**What differs from the plan above.**
+- File names: `omega7_g9_masters.py` and `omega7_g9_mv.py` were not written. Stage B is `omega7_g9_red.py`, the exact relations are `omega7_g9_rel.py`, stage C (translation, table, C0, MA, RD3, RD7, LN2, REL, MQ) is `omega7_g9_mast.py`.
+- NL and MX have no primitive in the ring: the relations <F'> = B[F] for the odd lt-free F eliminate them (and N3 and most of N2, 102 relations, 60 independent monomials). TR therefore covers K3, D4, N2, N3 only, and `tr_NL`, `tr_MX` are replaced by `tr_N2`, `tr_K3`.
+- **SB fails as declared** (12 terms, six carry Jmx) and **C0 fails as declared** (the coefficients of Jn2 and Jmx are nonzero numbers: Jn2 = pi^4/240 - c0 and Jmx = 2<C^2> - <lt^4> = -49 pi^5/1440 are known values, not free symbols). Both fail on the base run, so the base exit code is 1 with the failing set {SB, C0}. A control fires when it adds a failing check; the declared sets below are the full sets. SB and C0 cannot have a control of their own (they fail anyway) and are reported as failed. The check that replaces them is C0c plus RD3 (exact slope -4 pi with Jn2, Jn3, Jmx at their values) and REL, RD7.
+- Added after the first development runs: C0c (the translations N2_tr, N3_tr are primitives up to a constant, because the Nielsen generators do not vanish at 0; the true primitives are N2 = N2_tr - c0, N3 = N3_tr - c3 with c0 = N2_tr(0), c3 = N3_tr(0), and the coefficients of c0 and c3 in the total must vanish exactly); NS (the Nielsen routine against zeta(3,1), zeta(2,1,1), zeta(3,1,1) at x = 1); RD3n (the slope of the quadrature); REL (the relations numerically). The first MQ runs (`dev_05`, `dev_06`) used N2_tr, N3_tr as if they were the primitives and failed at 0.9 and 1.6 digits for Jn3 and Jn2; the cause is c0, c3. These logs stay.
+- REL0 (the count of relations) could not fail and is no longer a check: it prints an INFO line.
+- PQ_i is vacuous: every master of I_final is in `table_270.json`, none is free, no PSLQ is used.
+- Mutations added after the first dev runs: `rel_row` (a relation's right-hand side), `c0_wrong` (c0 from a wrong integral), `cmg_sign`, `e0_hk` (E0_9 and CMG had no control), `ns_sign`, `rd_w7` (RD3n), `ma_drop`, `c0c_shift`. `cf_Y3` and `cf_L3` crashed in `devm_*` (stage C on a ring-violating or Jnl-carrying integrand); the driver now skips stage C when I_final keeps u or 1/u (RD2 fails) and reports RD7 failed when free symbols are left. `rel_row` fired nothing in `devm_*` because its row did not feed I_final's constant; it now perturbs the row of F = C^3 (54 of 102 rows feed it). The three old logs stay.
+- Masters of record: grid N 80, w 1/4, V 34, 145 digits (`run_02_masters`, parts `reduce nonum mq`), second grid N 76 (`--mgrid2`, `run_03_masters2`), MQ bar 100 on each; the two grids agree through the same closed forms. The nominal run `run_01_nominal` is `sym rules stageA cf rd4 reduce` on EGRID (bar 30, RD7 bar 40 as declared). If the hierarchy does not reach 40 digits at Omega_7, RD7 fails as declared and is reported.
+- Step F is made after the controls and the nominal runs, from #315's `omega7.md` and `order9.py` (not opened before).
+
+**Declared firing sets** (full sets of failing checks, from the development runs; base `baseA` exit 0, everything else exit 1). In `declared_fired.json`.
+
+Stage A, parts `sym rules stageA` (e1_sign, l8_alpha, cS_drop, c9_sign) or `rules stageA`:
+
+```
+P4_const   BND R_L4 S_L4 S_Y4
+P4_drop    R_L4 R_Y4 S_L4 S_Y4 XS
+P5_const   BND R_L5 S_L4 S_L5 S_Y4 S_Y5
+P5_drop    BND R_L5 R_Y4 S_L4 S_L5 S_Y4 S_Y5 XS
+P6_const   BND R_L6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6
+P6_drop    R_L6 R_Y4 R_Y5 R_Y6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 XS
+P7_const   BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7
+P7_drop    BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 XS
+P8_const   BND R_L8 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8
+P8_drop    BND R_L4 R_L8 R_Y4 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 XS
+W4_const   BND R_Y4 S_Y4
+W4_drop    R_Y4 S_Y4 XS
+W5_const   BND R_L4 R_Y4 R_Y5 S_L4 S_Y4 S_Y5
+W5_drop    BND R_L4 R_Y4 R_Y5 S_L4 S_Y4 S_Y5 XS
+W6_const   BND R_L4 R_L5 R_Y4 R_Y5 R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6
+W6_drop    R_Y4 R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6 XS
+W7_const   BND R_L4 R_L5 R_L6 R_Y4 R_Y5 R_Y6 R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7
+W7_drop    R_Y4 R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7 XS
+W8_const   BND R_L4 R_L5 R_L6 R_L7 R_Y4 R_Y5 R_Y6 R_Y7 R_Y8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8
+W8_drop    R_Y4 R_Y8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 XS
+c9_sign    E1_9 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 TB
+cS_drop    E1_9 R_L4 R_L5 R_L6 R_L7 R_L8 R_Y4 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 TB XS
+e1_sign    E1_9 R_Y4 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 XS
+l8_alpha   E1_9 R_L4 R_Y4 S_L4 S_L5 S_L6 S_L7 S_L8 S_Y4 S_Y5 S_Y6 S_Y7 S_Y8 XS
+```
+
+Stage B and C, parts `cf rd4 reduce mq` (`sym` for cmg_sign, e0_hk); the base `baseC` fires SB and C0:
+
+```
+baseA      (none)
+baseC      C0 SB
+c0_N2      C0 MQ RD7 SB
+c0_wrong   C0 MQ SB
+c0c_shift  C0 C0c MQ SB
+cf_L3      C0 C0c CF LN2 RD3 RD6 RD7 SB
+cf_Y3      CF RD2 SB
+cmg_sign   CMG
+e0_hk      E0_9
+ln2_leak   C0 LN2 RD7 SB
+ma_drop    C0 MA RD7 SB
+ns_sign    C0 MQ NS SB
+rd_B       C0 LN2 RD6 RD7 SB
+rd_Om6     C0 LN2 RD1 RD7 SB
+rd_kit     C0 RD4 SB
+rd_master  C0 MQ SB
+rd_step    C0 LN2 RD2 RD6 RD7 SB
+rd_w7      C0 RD1 RD3 RD3n SB
+rel_row    C0 LN2 RD7 REL SB
+tab_entry  C0 MQ RD7 SB
+tr_K3      C0 LN2 MQ RD7 SB TR
+tr_N2      C0 MQ RD7 SB TR
+```

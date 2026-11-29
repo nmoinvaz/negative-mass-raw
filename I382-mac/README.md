@@ -132,3 +132,62 @@ mutation of their own (they are reads, not checks).
 - `runs/B<B>_h<h>/<tag>/`: `crossings.npz`, `throat.npz`, `dead_first_j.npy`, `run.json` for every reference, step-1 and scan point and for both ends of each
   final bisection bracket (`bisend_*`). Bisection midpoints keep their line in `points/` only.
 - `bisect/B<B>_h<h>_<dir>.json`, `planted/`, `logs/`, `dev/`, the graphs and their script.
+
+## Post hoc: the ET edge and the gap reading (declared after the 16 jobs and the declared bisections were read; bars fixed before any edge run)
+
+**What was read.** The declared bisection (rule: not BH-like | BH-like, RC not BH-like) ends at an RC | LTd boundary at all four (B, h). The tables at its two ends
+(`runs/.../bisend_dn_in`, `bisend_dn_out`) have two trapped runs and a gap between them of 0.51 (RC end) and 0.50 (LTd end) in x+ at h = 0.01, 0.505 and 0.50
+at h = 0.005 (B = 0.175: 3.64-7.19 | 7.70-13.80 and 3.64-7.20 | 7.70-13.80). The reader merges gaps up to `gap` = 0.5. So the declared boundary is where the gap passes
+the merge tolerance, not a change in the data's fate. The issue's "LT/ET boundary" is the ET edge: ET on one side, anything else on the other. The declared data bracket it
+only between ET at A/p*_h = 0.995 and RC at 0.994844 (B = 0.175, h = 0.01), and between the corresponding stored points elsewhere. Also read: B = 0.2, f = 1.03 is U at both h
+because r_- after the stretch reaches -1.078e-3 (h = 0.01) and -1.003e-3 (h = 0.005) against the cut -1e-3, with no stretch (a cut near-miss); it is not bisected.
+
+**Added (code `settled_mass_prompt_fate.py` at eac37a7).** Not changes to any declared check or bar above; the declared verdict lines stay as printed.
+- `bisect --edge=et` (dn only; B = 0.175, 0.2; h = 0.01, 0.005): inner = the delta = 1e-8 point on side m (ET), outer = the first scan point that is not ET (dn_0.99, LTd), predicate
+  "label is not ET", tolerance 1e-10 in A, stored midpoints at equal A are reused. New points are kind `bise`, tag `bise_dn_NNN`; result `bisect/B<B>_h<h>_dn_et.json`; the tables of
+  its two ends `runs/B<B>_h<h>/bisend_dn_et_in|out`. Bracketed, not located, if the ends are not (ET | not ET).
+- `gaps`: for every stored table the trapped runs without merging (the reader's own `stretches` with gap = 1.5 h) and the gaps between them. No bar.
+
+| id | what | bar |
+|---|---|---|
+| PFE1, PFE2, PFE3 | planted families `up`, `dn`, `dn_d` (h = 0.02) bisected at their ET edge | first non-ET at 1.3 (LT) after 1.2, at 0.6 (LT) after 0.7, at 0.7 (LTd) after 0.8; the final bracket <= 1e-10 holds the switch, ends ET and LT, LT, LTd |
+| EB1 | each real ET-edge bracket | width <= 1e-10, inner end ET, outer end not ET (read from the stored points) |
+| G1 | synthetic crossings, one hole of width 0.40 and of 0.60 in one trapped run (h = 0.01) | default reader: 1 and 2 stretches; unmerged reader: two runs with the hole as gap, to 1e-9 |
+| GAP1 (supplementary) | the declared bracket's ends | gap > 0.5 at the RC end, <= 0.5 at the LTd end (merge tolerance 1e-9 as the reader's) |
+
+**Mutations (effects computed in development, `dev/edge_base`, `dev/edge_flip`, before this text).** `--mutate=edge_flip` (the edge predicate becomes "label is ET") fires PFE1, PFE2 and PFE3
+(the bracket collapses onto the outer scan point). `--mutate=cls_gap0` (#381's: merge gap 0) fires both G1 lines (the reader then drops every run as shorter than 0.1, merged 0 and unmerged 0).
+EB1 and GAP1 have no development mutation; they read the stored records and are reported with their values.
+
+**Reading rules for the note.** The ET edge is a boundary of the reader's classes on X = 30; with end `top` or `dead` beyond it a weaker claim than `reaches`. Neither bisection is a
+bound on the fate: a trapped stretch that starts beyond the top of the grid (x+ ~ 14, where r_+ = 0 leaves X = 30) would read ET.
+
+## Post hoc 2: the start of the second trapped run against the distance to the ET edge (declared before the h = 0.005 edge records were read)
+
+**What was read first.** The two h = 0.01 ET-edge bisections (B = 0.175, 0.2) were read before this text: the RC reads next to the edge have a second trapped run whose start x+ moves out as A
+approaches the edge (B = 0.175: 9.77, 10.59, 11.60, 14.19, 17.97; the log lines `point bise ...`). The reading below was written after seeing that, and is declared before the h = 0.005 edge
+records are read; they are an out-of-sample read of it.
+
+**Added (code at the commit after eac37a7: `edgescale`).** For each (B, h) with an ET-edge bisection: edge A_e = the midpoint of its final bracket; rows = the `bise` records labeled RC with at least two
+merged stretches and 2 bracket widths <= dist = A_e - A <= 1e-4 A_e; a least-squares line start = c + s ln(dist), start = x+ of the second stretch's start. The residual rms is a spread about the line, not an
+error of s; A_e is known to the bracket width, which moves ln(dist) of the nearest row by at most ln(1.5) ~ 0.4.
+
+| id | what | bar |
+|---|---|---|
+| ES1, ES2 | the fit on planted laws start = 3 - ln(dist) and 7 - 0.5 ln(dist), 17 points, dist from 1e-9 to 1e-5 | slope to 1e-9, intercept to 1e-7, rms < 1e-9 |
+
+The real values (s, c, rms, the table of start against dist) carry no bar. **Mutation** `--mutate=es_lin` (the fit regresses against dist, not ln dist) fails ES1 and ES2 (computed in development: slopes -7.6e5 and -3.8e5,
+rms 2.0 and 1.0).
+
+## Results (appended after all runs; nothing above was edited)
+
+Code: branch `wip/i382-prompt-fate` of nmoinvaz/negative-mass, driver `settled_mass_prompt_fate.py` at 1285f45, note
+`notes/wormhole_evolution/settled_mass_prompt_fate.md` and output `settled_mass_prompt_fate_output.txt` at 622be8c.
+
+`analyze` exits 1 with 92 checks and failed ['S3'] (B = 0.15, 0.155, both h: RC and ET, not LT and ET). `verdict`, `gaps` and
+`edgescale` exit 0. The 16 declared jobs, the 4 ET-edge bisections, the pilot and the planted runs all exited 0 (`logs/lanes_exit.txt`,
+`logs/edge_exit.txt`). The graphs were regenerated at 1285f45 (`graph_prompt_fate.py`, table in `logs/graph_table_1285f45.txt`; the
+earlier `logs/graph_table.txt` is kept).
+
+Answer in one line: at B = 0.175 and 0.2 the reads at p*_h -/+ 1e-4 are ET, and the ET edge lies 0.51 % to 0.54 % and 0.94 % to
+0.95 % below p*_h; below it RC, then LTd to A = 0; no LT; numerical evidence on X = 30, two h.

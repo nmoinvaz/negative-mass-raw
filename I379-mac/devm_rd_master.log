@@ -1,0 +1,31 @@
+PASS    CF: the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at the 164 of 288 nodes with l <= l_max - 8 bar (the neglected tail beyond V): 60.0, 60.7, 21.6, 20.3, 60.0, 20.4, 19.7, 15.5 digits (bar 12; 5 s)
+PASS    RD4: the series (order 12) of lt, u, ui, th, C, D3, K2, K3, N2, D4, N3, NL, MX at pi/2 (x, ln x) and at 0 against the functions at x = theta = 1/200: worst 32.4 digits (bar 25; NL 36.6, MX 35.3)
+  chain weights loaded from /Users/nathan/Source/negative-mass-raw/I379-mac/chain_weights_cache.pkl
+  chain 1 s; Laurent integrand 321 monomials; 190 integrations by parts; I_final 76 monomials (12 s)
+PASS    RD2: 190 integrations by parts I <- I - dF (u^e, e >= 2; u; 1/u^n, n >= 2): I_final + sum dF - I has 0 terms; no u or 1/u in I_final: True; I_final has 76 monomials (12 s)
+PASS    RD1: the Laurent integrand (S = u^2/(1+u^2), exact division by 1 + u^2, Omega_0 .. Omega_6 at their closed forms, Omega_7 = 3/10) against the sum of alpha_m L_m + beta_m Y_m with the closed forms at theta = 0.2, 0.7, 1.1, 1.4: worst 49.5 digits (bar 30)
+FAIL    SB: sum of the 190 boundary terms B[F] in the parameter ring: 12 terms, terms carrying Jn2, Jn3, Jnl, Jmx: {'Jn2': 0, 'Jn3': 0, 'Jnl': 0, 'Jmx': 6} (declared 0)
+PASS    RD6: G_9 at Omega_7 = 0, 1/2: quadrature of the Laurent integrand 321012267.7829574451137794, 321012261.4997721379341929 against sum B[F] + quadrature of I_final 321012267.7829574516915983, 321012261.4997721445120118: 16.7, 16.7 digits (bar 12; 3 s)
+PASS    RD3n: slope in Omega_7 of the integrand's quadrature -12.56637061435917295385044 and of sum B + I_final -12.56637061435917295385057 against -4 pi: 23.0 digits (bar 12)
+PASS    TR: translations into #378's generators, the theta-derivative against the definition (N2' = K2, K3' = lt^3, D4' = 2 D3, N3' = K3), residual terms {'N2': 0, 'K3': 0, 'D4': 0, 'N3': 0}, terms in the translations {'N2': 3, 'K3': 4, 'D4': 1, 'N3': 5}; NL and MX have no ring primitive (eliminated by the relations instead)
+PASS    REL0: 102 relations <F'> = B[F] (odd lt-free F of weight <= 9) over 162 even monomials of weight <= 8: 102 pivots, 60 independent; I_final has 76 monomials, 38 remain after the relations (4 s)
+PASS    MA: 46 even masters in the table (all weights <= 8, none free: missing none), 4 elementary odd means ['C', 'K2', 'lt*C', 'th']; the primitives left after the relations: ['lt^4*N2', 'lt*th*C*N2']
+FAIL    C0: coefficients of the constants Jn2, Jn3, Jnl, Jmx (the values at pi/2 of the primitives N2, N3, NL, MX; Jn2 = pi^4/240 by the translation, Jmx = 2<C^2> - <lt^4> by the table) in sum B + const + sum red <.> (declared 0): Jn2: -100352*pi_**5/45; Jmx: -1024*(3*pi_**4 - 40*pi_**2*q**2 - 48*pi_**2*q - 752*q**4 - 1984*q**3 - 4224*q**2 + 438*q*z3 - 8832*q - 168*z3 - 20160)/3
+PASS    C0c: the constants of integration of the translations (N2 = N2_tr - c0 with c0 = N2_tr(0), N3 = N3_tr - c3): coefficient of c0 in the total 0, of c3 0 (declared in the amendment A1 after the first development run: the translations are primitives up to a constant)
+PASS    RD3: slope in w7 of sum B + const + sum red <.> (Jn2 = -c0 + pi_**4/240 with c0 -> 0, Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128, Jmx = -49*pi_**5/1440): -4*pi_ (-4 pi expected); free symbols left besides the constants: none
+  Omega_7 = 13791394*pi_**8/2835 - 310496*pi_**6*q**2/315 - 30626816*pi_**6*q/2835 - 33657856*pi_**6/945 + 704*pi_**4*q**4/135 + 77824*pi_**4*q**3/135 + 315392*pi_**4*q**2/45 - 1314688*pi_**4*q*z3/45 + 299008*pi_**4*q/5 - 565504*pi_**4*z3/9 + 2600960*pi_**4/9 + 512*pi_**2*q**6/135 + 5120*pi_**2*q**3*z3/3 - 2048*pi_**2*q**2*z3/3 - 122880*pi_**2*q*z3 + 8704*pi_**2*q*z5 + 226048*pi_**2*z3**2 - 2695168*pi_**2*z3/3 + 3398656*pi_**2*z5/3 + 512*q**8/315 - 2048*q**5*z3/3 - 4096*q**4*z3 - 32768*q**3*z3 + 333824*q**3*z5/3 + 25600*q**2*z3**2 - 294912*q**2*z3 + 593920*q**2*z5 - 147456*q*z3**2 - 2260992*q*z3 + 1228800*q*z5 - 3897344*q*z7 + 172032*z3**2 + 6190080*z3*z5 - 10321920*z3 - 3973120*z5 - 413696*z53 + 7483392*z7
+  f8 = 13791394*pi_**8/2835 - 33657856*pi_**6/945 - 565504*pi_**4*z3/9 + 2600960*pi_**4/9 + 226048*pi_**2*z3**2 - 2695168*pi_**2*z3/3 + 3398656*pi_**2*z5/3 + 172032*z3**2 + 6190080*z3*z5 - 10321920*z3 - 3973120*z5 - 413696*z53 + 7483392*z7
+PASS    LN2: f8 = Omega_7 + sum Omega_j (4 ln 2)^(7-j)/(7-j)! + (4 ln 2)^8/8! from the reduction: d f8/d(ln 2) = 0; terms of Omega_7: 37, of f8: 13
+PASS    REL: quadrature of I_final against const + sum red x quadrature of the remaining monomials (Omega_7 = 0, 1/2): 321012267.78295745169 / 321012267.78295745169: 22.4, 321012261.49977214451 / 321012261.49977214451: 22.4 digits (bar 12; 2 s)
+PASS    RD7: Omega_7 of the reduction = 25545344.60539842986474372299543836025231 against the hierarchy's own Omega_7 = 25545344.6053984298630012038318607921983 (grid N = 24, w = 1/1, V = 12): 19.2 digits (bar 12; 4 s)
+PASS    NS: Nielsen routine at x = 1 against zeta(3,1), zeta(2,1,1), zeta(3,1,1): S22 70.8, S13 70.1, S23 69.7 digits (bar 55)
+  c0 = -0.010070234730854582533421531982, c3 = -0.0144023526646947488086978722273 (0 s)
+  master grid built (1 s)
+  lowest: C: 0.3 digits, closed form 2.103599580529289999449542, quadrature 1.051799790264644999724786
+  lowest: lt*th*C^3: 19.2 digits, closed form -0.08305420497954934998597716, quadrature -0.08305420497954934999125665
+  lowest: lt^2*C*K3: 19.4 digits, closed form -0.06573595810256709932719065, quadrature -0.06573595810256709932435069
+  lowest: lt^4*C^2: 19.5 digits, closed form 0.4019228434295215051030604, quadrature 0.4019228434295215051159725
+  lowest: lt^2*th^2*C^2: 19.7 digits, closed form 0.3556537097402149452648059, quadrature 0.3556537097402149452571711
+  lowest: lt^3*C^2: 19.7 digits, closed form -0.1827925092750785314649018, quadrature -0.1827925092750785314613392
+FAIL    MQ: 38 monomials of I_final after the relations (closed forms from the table, translated, true primitives with c0 = N2_tr(0) from the Nielsen integrals) against the quadrature of the master grid (N = 24, w = 1/1, V = 12, 60 digits): worst 0.3 digits at C (bar 12); constants Jn2 23.9, Jn3 21.3, Jmx 22.8 digits (4 s)
+18 checks, 3 failed: SB, C0, MQ (208 s)

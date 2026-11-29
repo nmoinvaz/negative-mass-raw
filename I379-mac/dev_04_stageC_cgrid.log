@@ -1,0 +1,16 @@
+  chain weights loaded from /private/tmp/claude-501/-Users-nathan-Source-negative-mass-i378/4c7dd98c-7fe8-4ba2-8808-d31f2ba3ffc8/scratchpad/chain_cache.pkl
+  chain 1 s; Laurent integrand 321 monomials; 190 integrations by parts; I_final 76 monomials (8 s)
+PASS    RD2: 190 integrations by parts I <- I - dF (u^e, e >= 2; u; 1/u^n, n >= 2): I_final + sum dF - I has 0 terms; no u or 1/u in I_final: True; I_final has 76 monomials (8 s)
+FAIL    RD1: the Laurent integrand (S = u^2/(1+u^2), exact division by 1 + u^2, Omega_0 .. Omega_6 at their closed forms, Omega_7 = 3/10) against the sum of alpha_m L_m + beta_m Y_m with the closed forms at theta = 0.2, 0.7, 1.1, 1.4: worst 15.9 digits (bar 30)
+FAIL    SB: sum of the 190 boundary terms B[F] in the parameter ring: 12 terms, terms carrying Jn2, Jn3, Jnl, Jmx: {'Jn2': 0, 'Jn3': 0, 'Jnl': 0, 'Jmx': 6} (declared 0)
+PASS    RD6: G_9 at Omega_7 = 0, 1/2: quadrature of the Laurent integrand 321012267.7829574451137794, 321012261.4997721379341929 against sum B[F] + quadrature of I_final 321012267.7829574516915983, 321012261.4997721445120118: 16.7, 16.7 digits (bar 12; 2 s)
+PASS    RD3n: slope in Omega_7 of the integrand's quadrature -12.56637061435917295385044 and of sum B + I_final -12.56637061435917295385057 against -4 pi: 23.0 digits (bar 12)
+PASS    TR: translations into #378's generators, the theta-derivative against the definition (N2' = K2, K3' = lt^3, D4' = 2 D3, N3' = K3), residual terms {'N2': 0, 'K3': 0, 'D4': 0, 'N3': 0}, terms in the translations {'N2': 3, 'K3': 4, 'D4': 1, 'N3': 5}; NL and MX have no ring primitive (eliminated by the relations instead)
+PASS    REL0: 102 relations <F'> = B[F] (odd lt-free F of weight <= 9) over 162 even monomials of weight <= 8: 102 pivots, 60 independent; I_final has 76 monomials, 38 remain after the relations (3 s)
+PASS    MA: 45 even masters in the table (all weights <= 8, none free: missing none), 4 elementary odd means ['C', 'K2', 'lt*C', 'th']; the primitives left after the relations: ['lt^4*N2', 'lt*th*C*N2']
+FAIL    C0: coefficients of the constants Jn2, Jn3, Jnl, Jmx (the values at pi/2 of the primitives N2, N3, NL, MX; Jn2 = pi^4/240 by the translation, Jmx = 2<C^2> - <lt^4> by the table) in sum B + const + sum red <.> (declared 0): Jn2: -100352*pi_**5/45; Jmx: -1024*(3*pi_**4 - 40*pi_**2*q**2 - 48*pi_**2*q - 752*q**4 - 1984*q**3 - 4224*q**2 + 480*q*z3 - 8832*q - 20160)/3
+PASS    RD3: slope in w7 of sum B + const + sum red <.> (Jn2 = pi_**4/240, Jn3 = -pi_**2*z3/16 + 105*z5/128, Jmx = -49*pi_**5/1440): -4*pi_ (-4 pi expected); free symbols left besides the constants: none
+PASS    LN2: f8 = Omega_7 + sum Omega_j (4 ln 2)^(7-j)/(7-j)! + (4 ln 2)^8/8! from the reduction: d f8/d(ln 2) = 0; terms of Omega_7: 37, of f8: 13
+PASS    REL: quadrature of I_final against const + sum red x quadrature of the remaining monomials (Omega_7 = 0, 1/2): 321012267.78295745169 / 321012267.78295745169: 22.4, 321012261.49977214451 / 321012261.49977214451: 22.4 digits (bar 12; 1 s)
+PASS    RD7: Omega_7 of the reduction = 25545344.60539842986474372299543836025231 against the hierarchy's own Omega_7 = 25545344.6053984298630012038318607921983 (grid N = 24, w = 1/1, V = 12): 19.2 digits (bar 12; 3 s)
+13 checks, 3 failed: RD1, SB, C0 (111 s)

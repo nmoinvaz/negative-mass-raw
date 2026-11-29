@@ -120,3 +120,18 @@ the record: K1 to K3 cannot see V3's subtraction at the new ε (nor can the scan
 1. Commit this file and push the raw clone. 2. `settled_mass_eps_below.py analyze --part=record` (log `record/analyze_record.1.log`), exit 1 expected (outcome checks fail by data; every control and planted check must pass:
 a control that fires stops the work until the cause is known). 3. `ind344.py record/analyze_record.1.log --eps=0.001,0.0003,0.0001`. 4. The 14 mutations on the record (`run_muts.sh record/mut record record/analyze_record.1.log`) and the
 `one-eps` mutation of `ind344.py`. 5. The figure (`eps_below_graph.py`, graph-data skill). 6. The note. A mutation whose record effect differs from the declared set is reported, not edited.
+
+## Stage 2: the record (written after the runs)
+
+Code: `settled_mass_eps_below.py` at 200864a (record 1: the output of record); bce6735 only skips the post hoc block in mutated runs. The note, the output and the figure's numbers are of the same functions.
+
+| log | what |
+|---|---|
+| `record/analyze_record.1.log` | the record: `analyze --part=record`, 807 s, exit 1: 82 checks, 50 fail, all outcome checks (PX 16 of 16, PY 16 of 16, E12 6 of 8, XCLOSE 8 of 8, B0R and B0V 4 of 4); the 14 controls and planted checks pass |
+| `record/ind344_base.log`, `ind344_no-sub.log`, `ind344_one-eps.log` | the independent reader at ε = 1e-3, 3e-4, 1e-4: K1, K2, K3 pass (worst 3.6e-6, 2.9e-6, 4.9e-8; bar 5e-6); `no-sub` passes (blind, declared); `one-eps` fires K1, K2, K3 (1.95e-3, 1.95e-3, 1.9e-5) |
+| `record/mut/` | the 14 mutations on the record (`exits.txt`): all 14 exit 0, each newly fires exactly its declared set |
+| `record/route_state.1.log`, `route_state.2.log` | post hoc (not in stage 1): 1 stopped on a `KeyError` (stored rows are not on round t), 2 is the result |
+| `record/b0_floor.1.log` | post hoc (not in stage 1): B0's reading at h = 0.02, 0.01, 0.005: the excess over −1.41 ε² and −3.24 ε² at 3e-4 and 1e-4 scales as h² (ratios 3.9 to 4.0) |
+| `record/graph.1.log`, `graph.2.log`, `graph.3.log`, `eps_below.svg` | the figure: 1 and 2 were redrawn (y range, the 5e-2 points off the axis); 3 is the figure |
+
+Result: no criterion of stage 1 was moved. A correction to stage 1: its baseline sentence says "PX 24 of 24"; the baseline's 32 failures are PX 16 of 16, E12 8 of 8 and XCLOSE 8 of 8.
