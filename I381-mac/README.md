@@ -100,7 +100,7 @@ Whether the curve leaves the top of the X = 30 grid before x⁺ = 30 is not know
    clock (stop only my own PID and report). Nothing stops on memory. Only the time, the memory and the dead-cell geometry are read before
    the other records start, and the memory is posted on the issue before them. The pilot is the record of that case if it completes.
 3. The other seven records at most two at a time, detached, one background loop waits for them.
-4. `analyze --raw=...` for the table of outcomes and the checks, `graph` for the SVG (r₋ on r₊ = 0 and the throat radius against x⁺,
+4. `analyze --raw=...` for the table of outcomes and the checks, `graph_prompt_late.py` for the SVG (r₋ on r₊ = 0 and the throat radius against x⁺,
    both sides, both B, h = 0.005), made with `/arriba:graph-data`.
 
 Numbers quoted in the notes come from `settled_mass_prompt_late_output.txt` (the `analyze` output of record).
@@ -111,3 +111,15 @@ Started 2026-11-29T04:31:09Z (UTC), ended 04:31:37Z, exit 0: 28 s wall, 6.73 GB 
 `resource`), N = 6000, nf = 4, no dead cell (r never falls below 0.05). The 120 minute stop condition was not reached. The last line of
 the run's log also prints the class of the run (ET, crossings end at x⁺ = 10.055 through the top edge); that is the unreviewed first
 reading, and it does not change the plan below. README commit before the pilot: e5a7d22a.
+
+## Post hoc: depth of the trapped region against dn's event tolerance (declared after reading the eight records)
+
+Not in the table above. Reason: the eight records give the same outcome and nearly the same tables on both sides (the m and p tables
+differ by at most 2e-3 in x⁻, 2e-5 in r₋ and 5e-5 in the throat radius), while dn's first event is a collapse on side m and an
+expansion on side p. dn's collapse event needs a cell with r₊ < −tol and r₋ < −tol, tol = 1e-2 (`dn.cell_fields`,
+`dn.events_from_grid`), and p*ₕ is the bisected flip of that event. Reading, `settled_mass_prompt_late.py depth` (code commit 2b888ad):
+q = min over alive cells of max(r₊, r₋) (cell-centred), evolved with `dn.evolve` at X = 10 (the square [0, 10]² is causally the
+same data as the first 10 units of the X = 30 grid). Bar **DP**, exact: dn's collapse event is present iff q < −tol on every side, and
+side m has it and side p does not. Mutations: `tol_off` (tol × 1.05 in the prediction only) and `side_swap`; both fail DP in
+development (B = 0.2, h = 0.02: q = −0.010000059 on m, −0.009999941 on p; `dev/logs/depth_*.txt`). The readings at h = 0.01 and
+0.005 are read after this paragraph is pushed. DP is a consistency check of the event's reading, not a result about late fate.
