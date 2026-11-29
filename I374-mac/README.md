@@ -165,3 +165,20 @@ members; the criteria above were written before them and are not changed by them
    1e-8 + 3 bar. On (3, +-0.1) the two routes differ by 6.0e-9. All other tolerances are as above.
 3. The crate grid starts at 1e-6 (ratio 1.02 as declared): folds exist at eta* = 8.5e-4 and below on the plus side (#167 section 4), under the first point of 1e-3.
 4. JSON records of the member-sides: `record/sides_plus.jsonl`, `record/sides_minus.jsonl` (one line per member-side, resumable).
+
+**Run 01 of record and A3.** Run 01 (`record/sides_plus.jsonl`, `sides_minus.jsonl`, `record/run_checks_01.log`; 376 member-sides, 37 min, rc 0 for the
+runs, 1 for the checks) FAILED two checks, as written, with the code of A2: `members_A` (34 member-sides with N drift above 1e-9, up to 3.8e-4, all at |g| >= 10; 12 of the
+34 are listed in the log) and `members_C` (60 failures: states of A and C differing by up to 4.4e-3 at the same members, the same cause; 6 ends that A labeled `other` where the crate
+labels `F->0`, with locations 2.5e-9 to 6.7e-8 apart; (2,-100) and (3,-100) 1.2e-8 and 1.5e-8 apart). `S_scan`, `near0`, `coord_s` and the planted checks passed in run 01.
+The cause of the first: the flow is neutrally stable transversally to N = 0, so a 1e-13 local error grows along the members (relative state error 4.6e-14 at eta = 1, 7.7e-10 at 10,
+4.5e-5 at 30 on (2, 100)). The cause of the second: A's classifier took F -> 0 for any end with F' -> infinity and F finite (F/F' vanishes at eta* for those too), and
+called F -> 0 ends with a small exponent `other` (F ~ delta^0.08 is not small at delta = 1e-11), so that it extrapolated the wrong field.
+
+A3 changes route A before run 02, not a criterion. (1) The flow gets an attracting term for N = 0, dy/ds = V/nu - 20 N grad N/|grad N|^2 (zero on the member, so the member
+and its events are the same curve; on (2, 100) the states then agree with the crate to 2e-14 at eta = 190 and N drifts 1e-15). (2) The end classifier takes F -> 0 when
+delta |F'|/F at the zero of F/F' equals the exponent 2/(eta*^2 + 4) of the small-F balance (#167 section 3) to 10% (the crate's own label test is a 10% test too);
+otherwise it extrapolates F''/F''' (the power-law X/X' rule on the most singular field) and calls the end a3 -> 0 if F^2 - eta^2 - 1 is relatively below 1e-3, `other` if not.
+On (2, -100) A and the crate then agree to 8.6e-14. (3) Run 01 had no F'=0 event and no S11=0 event on any of the 376 sides, hence no pole of S: the controls `real-f1` and
+`scan-pole` are defined on shifted or planted features (`real-f1`: F' - 0.05, a crossing that exists on members reaching eta ~ 10; `scan-pole`: S changes sign at |eta| = 1), and
+`real-rtol` is replaced by `real-stab` (stab = 0). Run 02 writes `record/sides_<side>_02.jsonl`, logs `record/run_<side>_02.log`, checks `record/run_checks_02.log`. After run 01 the
+sides (0.1, -0.01), (2, -100), (0.5, -0.1), (3, 10), (1.5, 100), (3, 0.1) were rerun to test A3 (A and C at 1e-13 at the ends and in the states). Run 01's files are kept as they are.
