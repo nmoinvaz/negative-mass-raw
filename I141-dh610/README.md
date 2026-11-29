@@ -183,3 +183,27 @@ errors about 1×10⁻¹⁴ to 1×10⁻¹¹, 3 to 6 h, 12 to 13 GiB (σR = 8's 30
 add to the assembly). The pilot to the first line: 1 to 2 h. These are scalings of one measurement, not measurements.
 
 Not run: σR = 16 `shift_p340` at full m if the pilot is over 9000 s; anything beyond m = 5/2.
+
+### Amendment 1 results, so far (`shift_p340` still running; written 2026-11-29T09:40Z, before its result)
+
+Code 44c3c25 (`run.log`, line `run2 start`). Every start had at least 29 GB available (40, 44, 43, 29, 44 GB), so `waitmem` never waited. `mem.log`
+(report only) shows available memory at 18 to 19 GB at three samples (08:55, 08:57, 09:11Z) while `shift_p340_lscale1` held 12.9 GiB: other jobs on the
+machine took memory during the run. Nothing was started or stopped because of it, and the rule applies before a start.
+
+| run | exit | what the log shows | wall | peak RSS |
+|---|---|---|---|---|
+| `shift_p200_lscale` | 1 (as designed) | `[FAIL] shift`: worst error 1.3×10⁻² (m = ½), 1.0×10⁻² (3/2), 8.2×10⁻³ (5/2); ρ = 1.0134803759; max \|Re μ\|/\|μ\| 6.3×10⁻¹⁶ | 29 min 41 s | 4.57 GiB (4,790,744 kB) |
+| `planted_p340` | 0 | `[PASS] planted`: ρ = 1.000000000000, worst error 7.7×10⁻¹⁵ (m = ½), 3.7×10⁻¹⁵ (3/2), 2.5×10⁻¹⁵ (5/2); `real_identity` max \|Re μ\|/\|μ\| 4.7×10⁻¹⁶, 0 real candidates | 9 min 21 s | 1.98 GiB (2,077,596 kB) |
+| `planted_p340_half` | 1 (as designed) | `[FAIL] planted`: ρ = 2.000000000000, worst error 2.3 (m = ½), 0.93 (3/2), 0.58 (5/2); `real_identity` still passes | 8 min 18 s | 1.98 GiB (2,080,028 kB) |
+| `shift_p340_lscale1` | 143 (SIGTERM from `run2.sh`, as designed) | first line only: m = ½, top \|μ\| = 1.0134803759, worst error 1.3×10⁻², max \|Re μ\|/\|μ\| 1.1×10⁻¹⁵ | 1 h 4 min 31 s (first line at 3872 s) | 12.94 GiB (13,564,996 kB) |
+
+- R4 at P = 200 for `lscale` at full sizes: fires. The baseline `shift_p200` passes (2.7×10⁻¹⁴, exit 0), the mutated run fails with 1.3×10⁻², and its
+  m = ½ line equals the quick-size run's (1.3×10⁻², ρ = 1.0134803759). That is 4.8×10¹¹ times the baseline.
+- R4 at P = 340 for `half` on planted: fires (baseline `planted_p340` exit 0 at 7.7×10⁻¹⁵, mutated exit 1 at 2.3).
+- R2 at P = 340: pass, 1.3×10⁵ times under the bar of 1e-10.
+- `lscale` at P = 340: the weaker form declared above. The first sector's worst error is 1.3×10⁻², over 1e-9 by 1.3×10⁷; no `[FAIL]` line exists because the
+  run was stopped after that sector. The verdict needs `shift_p340`'s baseline to pass.
+- Against the predictions: `planted_p340` 1.98 GiB (predicted 1 to 2) and 9 min (5 to 10), errors 7.7×10⁻¹⁵ (about 1×10⁻¹⁴). The pilot's first line came at 1 h 4 min (predicted 1 to 2 h)
+  with 12.94 GiB (12 to 13). `shift_p200_lscale` took 29 min 41 s, not about 50: its CPU time was 1642 s user against `shift_p200`'s 2658 s, with the same peak RSS. The
+  difference is not explained by these files. Both ran on a machine shared with choptuik-large-d (load average 14 to 19 at `shift_p200`, 12 at the later runs), which may
+  be the cause; that was not tested.

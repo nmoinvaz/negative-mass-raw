@@ -143,3 +143,20 @@ tab_entry  C0 MQ RD7 SB
 tr_K3      C0 LN2 MQ RD7 SB TR
 tr_N2      C0 MQ RD7 SB TR
 ```
+
+### A2 (after the runs of record, before step F)
+
+Written before #315's `omega7.md` and `order9.py` were opened.
+
+**Runs of record** (code b452727 for the runs; the diagnostics below are `omega7_g9_diag.py`, `omega7_g9_diag_sb.py`, added after, at the commit named in the closing comment).
+- `ctl_*`: 46 runs on `--cgrid` (24 stage A, 22 stage B/C, the 2 bases, `sym` only for cmg_sign and e0_hk). All 46 fired exactly the declared sets of A1, with the declared exit codes and empty stderr (baseA exit 0; the others exit 1).
+- `run_01_nominal` (EGRID, `sym rules stageA cf rd4 reduce`): 41 checks, 3 failed: SB, C0 (as declared in A1) and **RD6** (28.5 digits, bar 30). Everything else passed, among them RD1 49.5, RD3n 48.3, REL 48.7, RD7 48.7 (bar 40).
+- `run_02_masters` (N 80, 145 digits, `reduce nonum mq`) and `run_03_masters2` (N 76): the same three checks failed (SB, C0, RD6; RD6 runs on EGRID in both); MQ passed on both grids: 116.3 and 110.7 digits at lt*th*C^3 (bar 100), the constants Jn2, Jn3, Jmx at 118.9 to 119.9 and 113.3 to 114.3.
+
+**RD6 failed as declared.** It is not repaired and its bar is not changed. Post hoc diagnostics, kept as logs `diag_01` .. `diag_04`, not declared checks:
+- The constants Jn2, Jn3, Jmx that RD6 takes from the grid's own quadrature agree with their closed forms to 49.5, 47.6, 49.1 digits on EGRID; RD6 with the closed forms gives the same 28.5. They are not the cause.
+- RD6 at N 40, w 1/2, dps 140, by V: 5.8 (V 8), 12.0 (10), 20.3 (12), 30.5 (14), 41.5 (16), 28.4 (18), 11.7 (20), 0.0 (24). Raising the working precision to 200 and 300 digits changes nothing at V 18, 20, 24; N 60 gives 29.4 at V 18; N 80, w 1/4, V 34 gives 0.0. From V 16 the discrepancy grows in proportion to u = tan(theta) at the cutoff, with a coefficient near 1e-90 that does not depend on dps. The cause is not established. The checks that compare the reduction with the hierarchy on the same grid (RD7 48.7, REL 48.7, RD3n 48.3) do not show it.
+
+**SB, post hoc.** The 12 terms of the sum of the boundary terms (diag_05) are in q, pi, zeta(3) and Jmx. With Jmx replaced by its value -49 pi^5/1440 (the table's 2<C^2> - <lt^4>, MQ 119.9 digits) the sum is 0 exactly (sympy). SB as declared (Jmx a free symbol) still fails and is reported as failed.
+
+**Step F** is made from `omega7.md` and `order9.py` of `wip/i315-omega7` (a04a7a3): Omega_7 and f_8 coefficient by coefficient (rational coefficients in ln 2, pi, zeta(3), zeta(5), zeta(7), zeta(5,3)) and numerically at the digits the reduction reaches; the coefficient of zeta(5,3) in f_8 against -2^12 * 101. A difference is reported, not reconciled.
