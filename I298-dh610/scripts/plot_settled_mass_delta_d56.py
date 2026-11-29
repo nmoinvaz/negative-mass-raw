@@ -46,7 +46,7 @@ svg = dg.Svg(760)
 X0, PW, PH = 86, 600, 170
 y = 28
 y = dg.caption(svg, 16, y, "Settled mass of family G against the member's throat radius at departure",
-               "M_AH plateau at e^-f = 4.0e8 against r_th where the pair's unstable mode reaches 1e-3 of r_th; delta = 1e-6 (left) to 1e-11 (right); a = 1. Circles: h = 0.00177 (D = 5), 0.00125 (D = 6); diamonds: the next h.")
+               "M_AH at e^-f = 4.0e8; delta = 1e-6 (lower left) to 1e-11; circles: finest h, diamonds: next h; a = 1")
 spec = {3: ((1.06, 1.30), (0.225, 0.325)), 4: ((1.25, 2.06), (0.50, 1.55))}
 ytop = {}
 for n in dd.NS:
@@ -71,14 +71,15 @@ for n in dd.NS:
     y = y + 0
 
 # M / r_th^(n-1) against delta
-y = dg.caption(svg, 16, y, "The mass per unit of the member's scale falls with delta", "M / r_th^(n-1) at departure, finest h; dashed: S's settled mass at delta = 1e-8 (the same quantity for the symmetric member, r_th = 1)")
+y = dg.caption(svg, 16, y, "The mass per unit of the member's scale falls with delta", "finest and next h; lines: S's settled mass at delta = 1e-8 (the symmetric member, r_th = 1)")
 Ms_ = {}
 for n in dd.NS:
     s, _ = dd.series_s246(n, 2, 1e-8, fam="S") if hasattr(dd, "series_s246") else (None, None)
     Ms_[n] = dd.d56.summary_n(s, D[(n, 2, 8)]["h"], n)["plat1"] if s is not None else float("nan")
 xm, ym = dg.axes(svg, X0, y, PW, PH, (5.5, 11.5), (0.0, 0.30), "distance from threshold delta = p*_h - A", "M / r_th^(n-1)", xfmt=lambda v: f"1e-{v:g}", yfmt=lambda v: f"{v:.2f}")
 for n, col in zip(dd.NS, (dg.SERIES[0], dg.SERIES[1])):
-    svg.line(X0, ym(Ms_[n]), X0 + PW, ym(Ms_[n]), col, 1, ) if hasattr(svg, "line") else None
+    svg.line(X0, ym(Ms_[n]), X0 + PW, ym(Ms_[n]), col, 1)
+    svg.text(X0 + 6, ym(Ms_[n]) - 5, f"S, D = {n + 2}: {Ms_[n]:.3f}")
     for k, sh in ((1, "diamond"), (2, "circle")):
         for e in ES:
             r = rows[(n, k, e)]
@@ -89,7 +90,7 @@ dg.callout(svg, xm(6), ym(rows[(4, 2, 6)]["y"]), f"D = 6, 1e-6: {rows[(4, 2, 6)]
 y2 = y + PH + 84
 
 # the member along the stall
-y = dg.caption(svg, 16, y2, "The member along the stall is one curve in time", "throat radius of the pair's mean at delta = 1e-11 (finest h); dots: the departure (t_dep, r_th) of each delta; the pair's mean is the same curve for every delta (to 1e-7)")
+y = dg.caption(svg, 16, y2, "The member along the stall is one curve in time", "pair's mean at delta = 1e-11, finest h; dots: (t_dep, r_th) of each delta; the same curve for every delta (to 1e-7)")
 xm3, ym3 = dg.axes(svg, X0, y, PW, PH, (6, 19), (1.0, 2.1), "time t = (x+ + x-)/sqrt(2) (a)", "throat radius r_th (a)", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:.1f}")
 for n, col in zip(dd.NS, (dg.SERIES[0], dg.SERIES[1])):
     t, tau, rr, odd = dd.mem.pair_arrays(D[(n, 2, 11)]["loc"])
@@ -103,9 +104,8 @@ try:
     commit = subprocess.check_output(["git", "-C", WT, "rev-parse", "--short", "HEAD"], text=True).strip()
 except (subprocess.SubprocessError, OSError):
     commit = "?"
-height = dg.footnote(svg, [f"settled_mass_delta_d56.py at negative-mass {commit}", "chain: #41 via #246", "member: #225 via #266, #267"], dg.host_specs(),
-                     ["the static member's fit residual is 3e-3 (D = 5) and 3e-2 (D = 6): the stall member drifts; r_th is read from the minimum of r, not from the fit",
-                      "the two h agree on r_th to 1.5e-4 (D = 5) and 1.2e-3 (D = 6) relative"],
+height = dg.footnote(svg, [f"settled_mass_delta_d56.py at negative-mass {commit}", "chain #41 via #246", "member #225, #266, #267", "raw I298-dh610"], dg.host_specs(),
+                     ["static member's fit rms 3e-3 (D = 5), 3e-2 (D = 6): r_th is read from the minimum of r", "two-h agreement of r_th: 1.5e-4, 1.2e-3 (bar 1e-4)"],
                      y + PH + 100, repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)

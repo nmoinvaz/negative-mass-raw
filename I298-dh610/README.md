@@ -93,3 +93,19 @@ Pass: RUNS, SETT-5, SETT-6, REP, SIX-5, SIX-6, FUNC-a-5, FUNC-a-6, FUNC-b-6 (res
 ## Files
 
 `README.md` (this), `posts/` (issue posts), `runs/` (`pstar/`: #246's p*_h; the runs of record), `dev/`, `mut/` (mutations on the record), `scripts/` (`run1.sh`, `lane.sh`, `queue_*.txt`, `mutlane.sh`, `mut_table.py`, `planted1.sh`, `ctl_*`, `plot_settled_mass_delta_d56.py` with the vendored `data_graphs.py`, `dev_scratch/`), `figures/`.
+
+## Corrections after the declaration (nothing declared was moved)
+
+- **`rth_side`.** The effect declared above for it ("no new failure; ORD-ph-5, ORD-ph-6 stop failing") was read from a mutated analysis that stopped at the post hoc relation (the collapse-side reading had no speed: `LinAlgError`), in
+  development and on the record (`dev/mut/rth_side.an.{log,err}.run1`, `mut/rth_side.an.{log,err}.run1`); the ORD-ph lines printed after the stop never ran. The reading got its speed and fit rms in code 5d0e911 and the mutation was rerun on both
+  sets: no gating verdict changes and ORD-ph still fails; its declared set in the driver is the baseline's. Every other mutation has the effect declared above.
+- **Report-only code** (5d0e911): the printed Richardson block of `analyze`. No check, bar, window or mutation other than `rth_side` changed; `runs/analysis_record_1.log` (0e2a8ae) and `runs/analysis_record_2.log` (5d0e911) have the same verdict lines.
+- The runs of record equal the development set bit for bit (`runs/cmp_rec_dev.log`: chains 36 of 36, pairs 36 of 36; the D = 6, delta = 1e-11 chains differ in dxp, 18 against 14, by ruling).
+
+## Results of record (2026-11-28; code 0e2a8ae for every run and check, 5d0e911 for the analysis and `rth_side`)
+
+- 72 of 72 jobs rc 0. `analyze`: 22 checks (6 post hoc), 7 gating failures, as in the development set: HST-r-5, HST-g-5, HST-r-6, HST-g-6, FUNC-b-5 (4.45e-4 against 3.24e-4), PROP-5, PROP-6; ORD-ph-5, ORD-ph-6 fail (post hoc). Passing: RUNS, SETT-5, SETT-6, REP, SIX-5, SIX-6,
+  FUNC-a-5, FUNC-a-6, FUNC-b-6 (4.64e-3 against 4.73e-3), TRAJ-ph. `planted`: 11 of 11 pass. Mutations: 40 of 40 mutated runs match their declared sets (`mut/`, `mut/mut_table_record.md`).
+- Time and memory: chain 7 to 500 s, 0.4 to 15.1 GB; pair 18 to 864 s, 0.2 to 0.4 GB (the D = 6, h = 0.00125 chains 200 to 500 s). The runs took the four lanes about 55 minutes; `runs/planted` 318 s.
+- Two OOM kills on dh610, not mine (14:13: rustc, 33 GB; 16:36: python `form_s.py`, 26.8 GB): `posts/02_oom.md`, `posts/05_oom2.md`.
+- The note, the output of record and the figure are in negative-mass `notes/wormhole_evolution/settled_mass_delta_d56*`; the figure's script and table are `scripts/plot_settled_mass_delta_d56.py` and `figures/settled_mass_delta_d56_table.txt`.
