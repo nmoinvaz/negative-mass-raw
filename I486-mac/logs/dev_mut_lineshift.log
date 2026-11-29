@@ -1,0 +1,19 @@
+== dev_mut_lineshift 2026-11-29 19:20 UTC: /Users/nathan/Source/choptuik-large-d/.venv/bin/python /Users/nathan/Source/negative-mass-i486/notes/wormhole_next/ghost_dd_pairs.py /Users/nathan/Source/negative-mass-i350-cld/hp/data/modecount_state_D5.0000_M32.npz --threads=2 --ell=1 --locate --data=/Users/nathan/Source/negative-mass-raw/I486-mac/counts --tag=dev_D5_M32_l1 --re=-0.523,0.08 --imw=0.5,1.5 --plantpair=-0.2+1.4j --plantline=-0.1 --expectN=3 --lines=-0.1 --npairs=1 --mutate=lineshift
+-- env: {"cld_pin": "794247c8ade28b93352890476585f421bf0e5584", "crate_commit": "bef10bb", "crate_dirty": "", "so": {"ghostdd.cpython-313-darwin.so": "58cafecb9cf0", "modecount_cx.cpython-313-darwin.so": "ed76c38cf645", "hpkernel": "17887e8835b6"}, "state": "modecount_state_D5.0000_M32.npz", "state_sha1": "85b7280475a8", "wind": "59ad0fc7ae31", "common": "a04ac0d73a0a", "python": "3.13.15", "time": "2026-11-29 11:20:53"}
+  series truncation (solution): centre 1.9e-56 (ratio 0.120 at 0.02), horizon 9.4e-40 (ratio 0.415 at 0.3)
+D 5.0 M 32 K 10 |F| 1.5e-30 Delta 3.221702111512 omega 1.950268861 ell 1 kt 36 threads 2 (setup 0 s)
+box Re -0.523 .. 0.08, Im 0.97513443045035 .. 2.92540329135105 (omega 1.950268861); panels <= 0.5, 8 nodes, tol 0.785; layout 85b7280475a8_M32_l1_kt36; mutate lineshift; planted ['-0.200000+1.400000j', '-0.200000+2.500538j', '-0.100000+1.950269j']; 404 candidate poles multiplied out
+  boundary: 12 panels of 8 nodes, max step of arg g 0.651 rad, N = 3; trend taken out: p = 952.110 + (146.030-3.245j) mu + (-3.956-0.224j) mu^2
+  zero -0.200000000000 +1.400000000000i: estimate moved by 1.5e-07, converged in 2 (last step 2.6e-14), inside True, nearest candidate pole 0.570
+  zero -0.200000000000 +2.500537721801i: estimate moved by 1.5e-07, converged in 2 (last step 2.2e-14), inside True, nearest candidate pole 0.570
+  zero -0.100000000000 +1.950268860901i: estimate moved by 2.9e-07, converged in 2 (last step 2.4e-13), inside True, nearest candidate pole 0.248
+CHECK P1 find PASS: 3 zeros, N = 3, max step 0.651 rad
+CHECK P2 count PASS: N = 3, expected 3
+CHECK P3 planted PASS: -0.200000+1.400000j: 0.0e+00; -0.200000+2.500538j: 0.0e+00; -0.100000+1.950269j: 0.0e+00 (limit 1e-09)
+CHECK P4 lines FAIL: 1 on the line (expected 1), Im - omega +0.0e+00; distance to the expected 1.0e-03 (limit 1e-08)
+CHECK P5 pairs PASS: 1 below and 1 above the line (expected 1 pairs); image offsets 0.0e+00 (limit 1e-09)
+CHECK P6 poles PASS: none within 1e-3 of a candidate pole
+CHECK P7 account PASS: N = 3 = 1 on the line + 2 x 1 pairs = 3
+0 new evaluations, 0 s; FAIL (1 checks)
+exit 1  (0 s)
+== dev_mut_lineshift exit 1 (expected) 2026-11-29 19:20 UTC
