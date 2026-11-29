@@ -13,3 +13,12 @@ Machine: the coordinator's Mac. Issue: https://github.com/nmoinvaz/negative-mass
     0.997 (LTd).
 - Criteria IND1 (label equal) and IND2 (stretch ends and last x⁺ within 0.03) as in I382-mac-review, at all eight.
 - Mutation `rm_sign`: fires at every point (IND1 or IND2), as measured in I382-mac-review.
+
+## Result (2026-11-29)
+
+- `rerun_table.txt`, `rerun_report.txt`, `rerun_analyze.txt`: identical to the sections of the output of record; analyze exit 0,
+  112 checks.
+- `ind395.log`: 16 of 16. The labels ET, RC, RC, LTd (B = 0.155) and ET, ET, RC, LTd (B = 0.1625) agree, and every stretch's ends
+  and the last crossing agree to the printed 0.01. At B = 0.1625, p*ₕ − 1e-8 expands on the numpy kernel too: one stretch
+  (3.63, 5.54) and the curve reaching x⁻ = 29.98.
+- `ind395_rm_sign.log`: the mutation fires (3 of 16 pass; IND1 or IND2 fails at every point).
