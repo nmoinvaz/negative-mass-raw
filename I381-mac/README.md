@@ -130,3 +130,10 @@ differences, the largest difference of r₋ on r₊ = 0 between h = 0.01 and 0.0
 output and the `depth` output are appended to `settled_mass_prompt_late_output.txt` of the code branch, after the `analyze` output.
 The graph (`graph_prompt_late.py`, `prompt_late_h0.005.svg`, `data_graphs.py` vendored unchanged from the arriba graph-data skill) reads
 the stored records through the driver's own loaders and classifier and prints its table on stdout (`checks/graph_table.txt`).
+
+## Final state
+
+All eight records ran (exit 0, `runs/*/exit.txt`). `analyze`: 46 checks, none failed (`checks/analyze_record_output.txt`, stderr
+`checks/analyze_record_stderr.txt`). Outcome at x⁺ = x⁻ = 30: ET on both sides, both B, both h; HA1 to HA5 pass. The code branch
+`wip/i381-prompt-late` (nmoinvaz/negative-mass) holds the driver (last change 48ef4c1), the output of record and the note
+`notes/wormhole_evolution/settled_mass_prompt_late.md` (head 231b8b1). Peak memory above is decimal GB; the note quotes GiB.
