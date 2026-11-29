@@ -1,0 +1,87 @@
+[PASS] geom: N from the hats equals det_classify.conical_N: True; Sigma = 4 h S11 is a polynomial of degree 8: True
+  (0 s)
+    P1b: F' = 0 at [0.333333333333, 1.0], exact ['0.33333333333333', '1.0'], worst error 7.40e-17; ends eta_max
+    P1c: F' = 0 at [1.0], exact ['1.0'], worst error 4.44e-16; ends eta_max
+    P4: F' = 0 at [1.0], exact ['1.0'], worst error 8.88e-16; ends eta_max
+[PASS] planted_f1: every zero of F' recovered to 1e-10 on three planted shifts, the member continuing through them: True
+  (1 s)
+    P1a: S11 = 0 at [0.09852743687, 0.119556030701], exact ['0.098527436870268', '0.11955603070084'], worst error 5.62e-17; F' = 0 at [0.21525044]
+[PASS] planted_sig: both Sigma zeros of the window recovered to 1e-10: True
+  (0 s)
+    P2: end fold at 1.4, exact 1.4, error 1.33e-15
+[PASS] planted_fold: fold located to 1e-10: True
+  (0 s)
+    P3: end blowup, kind F->0, eta* = 1.30000000000001 (exact 1.3), error 7.55e-15, window spread 4.4e-16
+[PASS] planted_f0: F -> 0 end classified and located to 1e-9: True
+  (1 s)
+    P4: kappa = 0 at [0.19091007602643542, 1.4193360961116746, 2.8251834698396814], exact ['0.1909100760264353', '1.419336096111674', '2.825183469839679'], worst error 2.06e-15; ends eta_max
+[PASS] planted_kappa: a3 = 0 crossed and recorded to 1e-10, not an end: True
+  (0 s)
+    P1a: |S - exact|/scale at 8 points <= 3.21e-15; zeros exact [0.055129176, 0.110624952], scan_S [0.055129176, 0.110624952]; poles found [0.098527437, 0.119556031, 0.215250437] of the exact denominator's [0.098527437, 0.119556031, 0.215250437]
+    P1b: |S - exact|/scale at 8 points <= 1.02e-14; zeros exact [0.157714435, 0.259689416, 0.714179365, 0.872707494, 1.69450411], scan_S [0.157714435, 0.259689416, 0.714179365, 0.872707494, 1.69450411]; poles found [0.333333333, 0.682033591, 0.759890202, 1.0] of the exact denominator's [0.333333333, 0.682033591, 0.759890202, 1.0]
+    P1c: |S - exact|/scale at 8 points <= 1.30e-14; zeros exact [0.081274877], scan_S [0.081274877]; poles found [1.0] of the exact denominator's [1.0]
+[PASS] planted_S: S against exact derivatives to 1e-9 of its scale (worst 1.3e-14), its zeros at the exact numerator roots to 1e-9 and its poles at denominator roots, through the poles and the window of w^2 < 0: True
+  (19 s)
+    sin(7 eta): 2 sign changes, flat False, min |sn| away from them 4.19e-02; interval of zeros: flat True (run 40); noise on [0.5, 1]: flat True (run 101)
+[PASS] planted_analyzer: two simple zeros counted and not flat; the interval and the noise flagged flat: True
+  (0 s)
+    bad: ('1.5|10.0|1', 'N drift 2.1e-09')
+    bad: ('1.5|100.0|1', 'N drift 1.9e-04')
+    bad: ('2.0|10.0|1', 'N drift 7.6e-09')
+    bad: ('2.0|100.0|1', 'N drift 3.8e-04')
+    bad: ('3.0|10.0|1', 'N drift 2.6e-08')
+    bad: ('3.0|100.0|1', 'N drift 2.3e-04')
+    bad: ('5.0|10.0|1', 'N drift 1.5e-08')
+    bad: ('5.0|100.0|1', 'N drift 2.0e-04')
+    bad: ('-2.0|-10.0|1', 'N drift 7.6e-09')
+    bad: ('-2.0|-100.0|1', 'N drift 3.8e-04')
+    bad: ('1.1|30.0|1', 'N drift 2.1e-07')
+    bad: ('1.25|30.0|1', 'N drift 1.0e-07')
+[FAIL] members_A: route A on 376 member-sides: every flow ends at a terminal event, N drift <= 1e-9 (worst 3.8e-04), 208 symmetry pairs equal to 1e-9; ends {'fold': 102, 'blowup:other': 34, 'blowup:F->0': 64, 'kappa_end:a3->0': 30, 'eta_max': 66, 'blowup:a3->0': 80}; 34 failures: False
+  (0 s)
+    bad: ('0.1|-0.01|1', 'C F->0 at 4.8562468767114115, A blowup other 4.85624685138664')
+    bad: ('0.25|-0.01|1', 'C F->0 at 8.99838405712865, A blowup other 8.998384017806996')
+    bad: ('0.5|-0.01|1', 'C F->0 at 13.997981542917787, A blowup other 13.99798150037189')
+    bad: ('0.5|-0.1|1', 'C F->0 at 2.786352899992445, A blowup other 2.786352866539756')
+    bad: ('0.75|-0.01|1', 'C F->0 at 19.40807065742042, A blowup other 19.40807061737123')
+    bad: ('0.75|-0.1|1', 'C F->0 at 4.211541617317061, A blowup other 4.211541550907648')
+    bad: ('1.5|100.0|1', 'states [8.739438312226406e-06, 0.001967750442550976, 0.00013761614451801972]')
+    bad: ('2.0|100.0|1', 'states [1.6053122363225818e-05, 0.004448381847211082, 0.000383731142284048]')
+    bad: ('2.0|-100.0|1', 'end other: A 0.006234423596675486 C 0.006234435682377729 bar 8.9e-15')
+    bad: ('3.0|10.0|1', 'states [2.0136507243348295e-09, 1.9180695965160085e-07, 1.5095546236783996e-08]')
+    bad: ('3.0|100.0|1', 'states [8.293907010599096e-06, 0.003202274324271806, 0.00041836470243518945]')
+    bad: ('3.0|-100.0|1', 'end other: A 0.011791289099807981 C 0.011791304099198494 bar 8.8e-15')
+    bad: ('5.0|10.0|1', 'states [9.362979375440897e-10, 1.1842383254774263e-07, 7.96987938731124e-09]')
+    bad: ('5.0|100.0|1', 'states [5.953803918685441e-06, 0.0037596950630248175, 0.0011262879588480928]')
+    bad: ('-0.5|0.01|1', 'C F->0 at 13.997981542917787, A blowup other 13.99798150037189')
+[FAIL] members_C: route C against route A on 376 member-sides: events within 1e-8 (worst 0.0e+00); 172 fold/F->0/other ends within 1e-8 + 3 bar (worst 1.5e-08, 166 with bar <= 3e-9 and 1e-8); 112 a3->0 ends (continuation beyond not compared); states at 20 points up to 0.9 eta_F within (1.6e-05, 4.4e-03, 1.1e-03); 60 failures: False
+  (0 s)
+[PASS] S_scan: S on the crate's states of 376 member-sides on (0, eta_F): no flat run (|S|/scale <= 1e-9 at 3 consecutive points) on any; zeros 320 (before eta_a: 320), poles 0 (before eta_a: 0), every pole at an F'=0 or S11=0 event or at eta_F; smallest |S|/scale away from a sign change 1.22e-02; 0 failures: True
+  (0 s)
+
+== Summary of the member-sides ==
+side  end of the member (C)  first degeneration  count  eta_a range  eta_F range
+-1   End      end         33  [200, 200]  [200, 200]
+-1   F->0     end         45  [0.0005, 19.4]  [0.0005, 19.4]
+-1   a3->0    end         56  [0.00237, 8.25]  [0.00237, 8.25]
+-1   fold     end         51  [0.000849, 4.38]  [0.000849, 4.38]
+-1   other    end          3  [0.00623, 0.0118]  [0.00623, 0.0118]
++1   End      end         33  [200, 200]  [200, 200]
++1   F->0     end         45  [0.0005, 19.4]  [0.0005, 19.4]
++1   a3->0    end         56  [0.00237, 8.25]  [0.00237, 8.25]
++1   fold     end         51  [0.000849, 4.38]  [0.000849, 4.38]
++1   other    end          3  [0.00623, 0.0118]  [0.00623, 0.0118]
+member-sides on which eta_a < eta_F (F' = 0 or S11 = 0 before the member ends): 0 of 376
+zeros of S before eta_a: 320, on (0, eta_F): 320; poles before eta_a: 0, on (0, eta_F): 0
+[PASS] near0: S at eta = 1e-5/(1 + |g|) on the plus side of 188 members against #349's two-term series -8 g (f^2 - 1)/eta - 4 g^2 (3 f^2 + 5)/f: worst relative difference 5.70e-08 (<= 1e-6): True
+  (3 s)
+    (2.0, 1.0) eta = 5: S = -0.8840705247, coord -0.8840705247, difference/scale 2.1e-40
+    (2.0, 1.0) eta = 20: S = -0.05589425345, coord -0.05589425345, difference/scale 2.7e-40
+    (2.0, 1.0) eta = 40: S = -0.03975983114, coord -0.03975983114, difference/scale 1.7e-41
+    (0.5, -0.1) eta = 0.2786: S = -2.607851073, coord -2.607851073, difference/scale 3.7e-40
+    (0.5, -0.1) eta = 1.115: S = -0.6957490399, coord -0.6957490399, difference/scale 1.8e-39
+    (0.5, -0.1) eta = 2.229: S = 0.02376366903, coord 0.02376366903, difference/scale 9.2e-40
+[PASS] coord_s: S from numerical derivatives of u(x, rho) (40 digits, no E, no B) against S from E at 36 points of 12 members: worst difference 1.63e-38 of the scale (<= 1e-8): True
+  (125 s)
+
+checks: 11 passed, 2 failed ['members_A', 'members_C']. 150 s

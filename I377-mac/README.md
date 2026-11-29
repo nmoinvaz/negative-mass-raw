@@ -94,3 +94,44 @@ The values the issue names for the four are read in the brief (the closed forms 
 ## Status words
 
 *checked symbolically* (sympy residual 0, exact rationals), *numerical evidence* (the stated digits), *identified* (PSLQ, #316), *derived* (every step checked; relations taken from the literature are named).
+
+## Amendment A1 (after run_01, before the runs of record)
+
+Written after `run_01_nominal` (commit 3d6dc14, the first complete run) and before `run_02_nominal` and the controls.
+
+- **What run_01 showed.** Every check but F passed, and F's exact part (a) held for all four masters: the derived closed forms equal #316's identified ones coefficient by coefficient. F's numeric part (b) read 61.4 … 62.6 digits and was marked FAIL.
+  That was my bug in the check, not a discrepancy: the 119-digit quadrature strings were parsed at the 60-digit working precision of the run. Fixed (the comparison runs at 140 digits, `part_final`), the derivation code is unchanged by it. **I have seen F's exact part; the derivation was not changed in response.**
+- **What changed in the script since the declaration** (checks, not the derivation): (1) MZ3 covers 63 admissible values (weight 2 … 7: 1 + 2 + 4 + 8 + 16 + 32), not 60. (2) MZ1 and MZ2 run before the reduction and do not depend on it. (3) BT2 uses n ≤ 100 and 100 terms of the generating function at |x| = 0.4 (bar 30 digits). (4) BT1 for b = 2, 4, 6 compares absolute errors (bar 1e-30): several values are exactly 0 (a_n = 0 for n ≤ b/2), so a relative error is meaningless; for odd b (`BT1odd`) the bar is 1e-7 absolute. (5) ES is per (g, i) with weight ≤ 7: 18 sums.
+- **New checks.** `ID`: the generators' definitions against the polylogarithm forms (K₂ = ∫lt², Re S₁,₂ = ζ(3)/8 − 2∫φ lt, C = −Im Li₂, D₃ = Re Li₃ + ¾ζ(3)), 35 digits. `MVq`: the relation for ⟨lt²CK₂⟩ against **my own** quadrature of the five masters through mpmath's polylogarithms (30 digits; MV as declared only re-solved the system and could not see a wrong coefficient). `QD`: the derived masters against that quadrature (30 digits); it uses none of #316's files.
+- **F** runs last, and in a nominal run only if every other check of that run passed (under `--mutate` it always runs).
+- **New mutation `conv_stuffle`** (the stuffle product without its merge term in the conversion of sums to MZVs only; the reduction keeps the correct product): fires BT3, ES, LOW, QD, XR, F in its development run.
+- **Broken relation sets.** `shuffle_drop`, `hoffman_sign`, `no_hoffman` and `stuffle_diag` break the solver, which then has no closed forms: every check that needs them is marked FAIL ("no closed forms") instead of the run crashing.
+- **`mid_split`** changes only the numeric evaluator, so F cannot fire (the closed forms do not use it); the declared set above was wrong on that point. `beta_sign` is implemented as (b/2)_n/(1 + b/2)_n = (b/2)/(n + b/2) in every place the formula is used.
+- **`run_01_nominal`** (commit 3d6dc14, log, err, rc) is kept; `run_02_nominal` is the nominal run of record.
+
+## Amendment A2: the declared sets of the controls of record
+
+Written after the development runs `dev_*` (13 mutations, commit 2138fbd) and `dev2_*` (the four that broke the solver and crashed at the table output of `dev_*`; fixed in 2bacd42) and before the controls of record `ctl_*` and the final nominal run `run_03_nominal`, both at commit 2bacd42.
+The sets below (also `declared_sets.json`, read by `ctl_summary.py`) replace the table of the first declaration. They are the sets the development runs gave, and I checked that each mutation fires the check of its own step (`beta_sign` BT3 and BT1; the three `an_*` BT2; `rho_h3` BT3; `G_coef` BT4; `beta_moment` BETA; `stuffle_diag` MZ1; `conv_stuffle` BT3 and ES;
+`shuffle_drop`, `hoffman_sign` and `no_hoffman` MZ4; `mid_split` MZ2; `zeta_closed` MZ3z and MZ5; `mv_coef` MVq; `xr_term` XR and BT2; `assemble_third` F and QD).
+
+| mutation | fires |
+|---|---|
+| `beta_sign` | BT1, BT1odd, BT3, F, LOW, QD, XR |
+| `an_fL2`, `an_S12`, `an_fS12` (each) | BT1, BT1odd, BT2, F, LOW, QD |
+| `rho_h3` | BT3, ES, F, QD, XR |
+| `G_coef` | BT4, F, QD, XR |
+| `beta_moment` | BETA, F, QD |
+| `stuffle_diag` | BT3, ES, F, LOW, MZ1, MZ3, MZ4, QD, XR |
+| `conv_stuffle` | BT3, ES, F, LOW, QD, XR |
+| `shuffle_drop`, `hoffman_sign`, `no_hoffman` (each) | ES, F, LOW, MZ3, MZ4, QD, XR |
+| `mid_split` | ES, MZ2, MZ3 |
+| `zeta_closed` | ES, F, MZ3z, MZ5, QD, XR |
+| `mv_coef` | F, MVq, QD |
+| `xr_term` | BT1, BT1odd, BT2, LOW, XR |
+| `assemble_third` | F, QD |
+
+Where the first declaration was wrong: `beta_sign` was declared with LOW and F but without BT1odd, BT3, QD, XR; `an_*` without BT1odd and QD; `xr_term` was declared XR only and also breaks BT1, BT1odd, BT2 and LOW (f Li₃ is one of the five g of those checks);
+`mid_split` was declared with F (it cannot: the evaluator is not on the path of the closed forms); `mv_coef` with MV (MVq sees it); `G_coef` with LOW (silent: the b³ coefficient enters first at weight 7); `rho_h3` with LOW (silent: H^{(3)} enters first at β⁴).
+`zeta_closed` changes ζ(4, 3) and ζ(6, 1) by ζ(7)/7. In the solver-breaking runs every check that needs the closed forms is marked FAIL ("no closed forms") and the others run.
+A silence is a result and is reported as such. The nominal run has no FAIL.
