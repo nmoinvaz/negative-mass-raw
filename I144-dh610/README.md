@@ -36,3 +36,56 @@ may differ from rpi5's six and the Mac's seven (the stored sign column is in `re
 `run.sh` runs the four commands one after the other and logs each rc and wall seconds to `run.log`. Each stdout+stderr goes to
 `<name>.log`. A log is never overwritten; a rerun gets a new number.
 
+| name | command (from the worktree root) | rc | wall |
+|---|---|---|---|
+| `retab_dh610` | `python -X utf8 ../negative-mass-raw/I140-rpi5/retab.py --tag=dh610 --ts=notes/warp --csv=retab_dh610.csv` | 0 | 3 s |
+| `retab_dh610_abscut` | the same with `--mutate=abscut --csv=retab_dh610_abscut.csv` | 1 (A3, σR = 8 and 16) | 2 s |
+| `window` | `python -X utf8 notes/warp/tanh_spectrum.py --part=window` | 0 | 2 s |
+| `window_abscut` | the same with `--mutate=abscut` | 1 (`window_scalar`) | 1 s |
+
+(`run.log` has the rc and seconds as run; paths in the table are shortened. `--ts` and `--csv` were absolute paths.) The window part
+prints a peak resident memory of 0.11 GiB. Free memory was 36 GB before the start; nothing came near a limit.
+
+## Results
+
+| criterion | verdict | numbers |
+|---|---|---|
+| R1 csv equals rpi5's | pass | `cmp retab_dh610.csv ../I140-rpi5/retab_rpi5.csv` rc 0 (no output) |
+| R1 csv equals the Mac's | pass | `cmp retab_dh610.csv ../I140-mac/rerun/retab_mac.csv` rc 0 (no output) |
+| R2 A3 | pass | window = position = exact modulus in 11 of 11 at σR = 8 and 11 of 11 at σR = 16, tie group 2 in 22 of 22 |
+| R2 A4 | pass | smallest margin 2.2e-11 (σR = 8) and 1.9e-12 (σR = 16, m = 5/2), limit 1e-13 |
+| R2 A5, planted P1, P2 | pass | A5: leading \|μ\|v_c differ by 9.1e-11 (A) and 1.4e-9 (B), as on rpi5; P1 and P2 pass |
+| R2 totals | as §7 | σR = 8 A 262, B 284; σR = 16 A 194, B 216; A6: no row of §7's tables differs; the supplement gives 654 / 676 and 406 / 424 |
+| R3 `abscut` fails A3 | pass, 7 sectors | σR = 8: m = 3/2, 15/2, 17/2; σR = 16: m = 1/2, 7/2, 11/2, 15/2; window 2 below position in each |
+| R4 `--part=window` | pass | exit 0; `window_planted` and `window_scalar` pass |
+| R4 `--part=window --mutate=abscut` | pass | exit 1; `window_scalar` fails (window of A 10, planted 12); `window_planted` passes |
+
+Nothing failed and nothing disagrees with #140's text.
+
+### The `abscut` sectors on the three machines
+
+The sectors where `--mutate=abscut` fires are the ones where `np.abs(array) − abs(scalar)` at the cut is negative on that machine
+(the `−` column of retab's table; `signs.sh` lists the three machines side by side in `signs_table.txt`).
+
+| machine | σR = 8 (m) | σR = 16 (m) | count |
+|---|---|---|---|
+| rpi5 (aarch64 Linux) | 13/2, 17/2 | 1/2, 7/2, 11/2, 15/2 | 6 |
+| Mac (arm64 macOS) | 7/2, 13/2, 15/2, 17/2 | 1/2, 7/2, 11/2 | 7 |
+| dh610 (x86-64 Linux) | 3/2, 15/2, 17/2 | 1/2, 7/2, 11/2, 15/2 | 7 |
+
+The three machines have three different sets, and one csv. The abscut csvs differ accordingly (`diff_abscut_vs_rpi5.txt`,
+`diff_abscut_vs_mac.txt`; the window of A in the failing sectors, and the symmetry value where the pair's inclusion changes it).
+
+Two observations.
+
+- σR = 16's arrays and sector log came from this machine. The four σR = 16 sectors where `abscut` fires here (m = 1/2, 7/2, 11/2,
+  15/2) are the four where §7's old table (the log) left the cut's pair out (A window 20, 16, 16, 12). #140 had inferred that from
+  rpi5's identical set; here it is observed on the machine that wrote the log. σR = 8's log came from the laptop, which is not
+  this machine, and its set here (3/2, 15/2, 17/2) is not the log's (7/2, 13/2, 15/2, 17/2): that part of the inference is
+  still untested.
+- P2's seeded search found the pair 0.448439+0.343368i here, the same as on the Mac, and 0.455509+0.374953i on rpi5. On every machine
+  the `np.abs(array)` of the pair is one ulp below `abs(scalar)`, so P2 is not vacuous on any of the three.
+
+Files: `retab_dh610.csv` (= rpi5's and the Mac's), `retab_dh610.log`, `retab_dh610_abscut.csv` and `.log`, `window.log`,
+`window_abscut.log`, `run.sh`, `run.log`, `signs.sh`, `signs_table.txt`, `diff_abscut_vs_rpi5.txt`, `diff_abscut_vs_mac.txt`. There
+is no `diff_*.txt` for the unmutated csv: it has no difference.
