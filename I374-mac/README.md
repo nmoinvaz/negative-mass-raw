@@ -146,4 +146,22 @@ fails its target check and no other.
 
 ## Amendments
 
-(none yet)
+**A1, mechanics runs before the member runs (disclosed; written 2026-11-28 before the runs of record).** To time the crate chain and
+route A I ran, on single member-sides: the minus side of (2, 1) (crate chain, 319 states, 2.3 s: it ended at a3->0 at eta = -0.52763467);
+the plus side of (2, 1) (`process_side`, 5.8 s: A and C reach 200 with no F'=0 or S11=0 event, states agree to 7e-12, S has no zero and no
+pole on (0, 200)); the plus side of (3, 0.1): route A did not finish in 10 min (F'' creeping up to 1.5e3 while eta advanced by 1e-7: the a3 -> 0
+end, F'' ~ ln), the crate chain ended NonFinite at x = 3.237641721 (kappa end); then six control sides (`dev/ctl_records_03.jsonl`) and the member checks on them
+(`dev/members_dev_01.log`: 5 of 5 pass, near0 on all 188 members worst 5.7e-8, coord_s worst 1.4e-38 of the scale). These are results on
+members; the criteria above were written before them and are not changed by them except as stated in A2.
+
+**A2, code and one tolerance fixed after A1, before the runs of record.**
+1. Route A gets a terminal event `kappa_end`: |F^2 - eta^2 - 1|/(F^2 + eta^2 + 1) <= 1e-7 with |F''| > 100. It is the end A reaches at the a3 -> 0
+   walks (A cannot cross that region in finite time: the normalized flow slows as F'' grows like ln); eta_kappa is located by a linear
+   extrapolation of kappa(eta) over the last 14 points (spread of two windows reported). A also gets a wall-time budget of 300 s per flow (terminal
+   `budget`, counted as a failure of `members_A` (i)) and a guard against a non-finite right-hand side (status -2, also a failure). Neither route continues past an a3 -> 0
+   end, so for those members eta_F is "not below eta_kappa", not shown to be an end of the member (#185: it is an analytic crossing at three points).
+2. The mapping of (ii) holds with `kappa_end` of kind a3->0 counted as a `blowup` of kind a3->0. The location tolerance (iii) at an a3 -> 0 end is
+   1e-6 + 3 bar (the crate's eta* for these ends is known to 1e-6 only, #167 section 4; for NonFinite it is the last step before the overflow), not
+   1e-8 + 3 bar. On (3, +-0.1) the two routes differ by 6.0e-9. All other tolerances are as above.
+3. The crate grid starts at 1e-6 (ratio 1.02 as declared): folds exist at eta* = 8.5e-4 and below on the plus side (#167 section 4), under the first point of 1e-3.
+4. JSON records of the member-sides: `record/sides_plus.jsonl`, `record/sides_minus.jsonl` (one line per member-side, resumable).
