@@ -1,0 +1,29 @@
+[PASS] members_A: route A on 6 member-sides: every flow ends at a terminal event, N drift <= 1e-9 (worst 7.6e-13), 3 symmetry pairs equal to 1e-9; ends {'eta_max': 2, 'kappa_end:a3->0': 2, 'fold': 2}; 0 failures: True
+  (0 s)
+[PASS] members_C: route C against route A on 6 member-sides: events within 1e-8 (worst 0.0e+00); 2 fold/F->0/other ends within 1e-8 + 3 bar (worst 2.5e-12, 2 with bar <= 3e-9 and 1e-8); 2 a3->0 ends (continuation beyond not compared); states at 20 points up to 0.9 eta_F within (2.0e-13, 6.6e-12, 4.3e-13); 0 failures: True
+  (0 s)
+[PASS] S_scan: S on the crate's states of 6 member-sides on (0, eta_F): no flat run (|S|/scale <= 1e-9 at 3 consecutive points) on any; zeros 2 (before eta_a: 2), poles 0 (before eta_a: 0), every pole at an F'=0 or S11=0 event or at eta_F; smallest |S|/scale away from a sign change 4.65e-01; 0 failures: True
+  (0 s)
+
+== Summary of the member-sides ==
+side  end of the member (C)  first degeneration  count  eta_a range  eta_F range
+-1   End      end          1  [200, 200]  [200, 200]
+-1   a3->0    end          1  [3.24, 3.24]  [3.24, 3.24]
+-1   fold     end          1  [0.042, 0.042]  [0.042, 0.042]
++1   End      end          1  [200, 200]  [200, 200]
++1   a3->0    end          1  [3.24, 3.24]  [3.24, 3.24]
++1   fold     end          1  [0.042, 0.042]  [0.042, 0.042]
+member-sides on which eta_a < eta_F (F' = 0 or S11 = 0 before the member ends): 0 of 6
+zeros of S before eta_a: 2, on (0, eta_F): 2; poles before eta_a: 0, on (0, eta_F): 0
+[PASS] near0: S at eta = 1e-5/(1 + |g|) on the plus side of 188 members against #349's two-term series -8 g (f^2 - 1)/eta - 4 g^2 (3 f^2 + 5)/f: worst relative difference 5.70e-08 (<= 1e-6): True
+  (2 s)
+    (2.0, 1.0) eta = 5: S = -0.8840705247, coord -0.8840705247, difference/scale 2.7e-40
+    (2.0, 1.0) eta = 20: S = -0.05589425345, coord -0.05589425345, difference/scale 3.1e-41
+    (2.0, 1.0) eta = 40: S = -0.03975983114, coord -0.03975983114, difference/scale 7.6e-40
+    (0.5, -0.1) eta = 0.2786: S = -2.607851073, coord -2.607851073, difference/scale 3.2e-40
+    (0.5, -0.1) eta = 1.115: S = -0.6957490399, coord -0.6957490399, difference/scale 5.1e-39
+    (0.5, -0.1) eta = 2.229: S = 0.02376366903, coord 0.02376366903, difference/scale 2.2e-39
+[PASS] coord_s: S from numerical derivatives of u(x, rho) (40 digits, no E, no B) against S from E at 36 points of 12 members: worst difference 1.40e-38 of the scale (<= 1e-8): True
+  (36 s)
+
+checks: 5 passed, 0 failed []. 37 s
