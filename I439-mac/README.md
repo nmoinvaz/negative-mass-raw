@@ -112,3 +112,10 @@ Other blind spots: `red_coef` is seen by T3 only because it changes the layers a
 The numbers of the base run (`dev_08_base`), before the runs of record: layer A (10 nonzero monomials of the 38), layer B (17 masters with a nonzero contribution of the 18 carriers used by the translation, all of weight 8) and the assembled total each give −413696 exactly; the q-parts are 0; the coefficients of ζ(5,3) in the table are α·π with α from −81/10 to 81/5.
 
 The runs of record: `run_01_nominal` (fresh chain, `--out=` this folder: `contrib.json`, `contrib_A.csv`, `contrib_B.csv`) and `ctl_<name>` with `--chain-cache=I379-mac/chain_weights_cache.pkl`. A control of record that fires a different set is a failure of this task.
+
+## A2. Runs of record (script commit 01296ba, unchanged since A1)
+
+- `run_01_nominal` (fresh chain, 144 s, finished 03:40 on 2026-11-29): exit 1, **10 checks, 1 failed: T0**. T0 fails by its declared counts clause, as in every run since A0: the table has ζ(5,3) in 98 of its 124 weight-8 entries, none below weight 8, but the coefficients are α·π with α rational (−81/10 … 81/5), not rational. T0b states the corrected form and passes 98 of 98. The bar was not changed.
+- The three routes agree exactly: layer A (38 monomials of I_final, 10 nonzero) −413696, layer B (18 even masters carrying ζ(5,3), 17 with a nonzero net) −413696, assembled total −413696 = −2¹²·101, q-parts 0 in all three (T1, T2, T3, T4). The listings in `contrib_A.csv` (10 rows) and `contrib_B.csv` (17 rows) sum to the same (T6).
+- Controls of record, eleven, one fresh process each with the chain cache: every one exits 1 and fires exactly the set of A1, including where the run stops early (`ctl_summary_01.txt` lists record against `dev_08`; all eleven equal).
+- Blind spots of A1 stand: T0 separates no control; `red_coef` is seen only by T3; `item_dup` is not seen by T2; `drop_master` is not seen by T1. No single row of either table carries the factor 101; it appears only in the sum.
