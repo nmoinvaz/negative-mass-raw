@@ -19,3 +19,34 @@ on `wip/i297-route-order` (62867aa; scripts by the coordinator). Issue: https://
 - The issue's test: from the four h (on this laptop), the observed order of γ₁ at W1 from (0.01, 0.005, 0.0025) lies in [1.5, 2.5], or
   the order found is reported; the same for r_th and ṙ_th, and for C1. The Richardson values of γ₁, r_th, ṙ_th (from the finest two
   h, observed order) are stated, and #283's P3 is recomputed with them.
+
+## Run history
+
+Code: `wip/i297-route-order` at 62867aa (worktree `C:\Users\nathan\Source\negative-mass-i297`), Python 3.14.10, numba 0.68.1, numpy 2.5.4.
+
+- **Pilot** (foreground, scratch folder outside this one): W1 at h = 0.02, bracket (0.0032, 0.0064): pstar, job, member rc 0, 52 s,
+  p*ₕ = 0.005342294367405702. The same p*ₕ (all digits) came out of the main run's W1 h = 0.02 group.
+- **Launch** 2026-11-28 15:33:45 through WMI (`run_lanes.ps1 -NLanes 3`, queue pid 20556; lanes 0, 1, 2 at pids 23868, 21740, 17516,
+  below normal; `keepawake.ps1`, pid 17660); 18.2 GiB free at launch. Lane L takes the groups of `jobs.txt` with index % 3 == L.
+- **Ends**: lane 2 finished 15:41:44 (6 stages, all rc 0); lane 1 at 15:56:14 (7 stages, the last rc 1, below); lane 0 at 16:00:24
+  (9 stages, all rc 0); `all 3 lanes ended` and `lanes_done` at 16:00:24 (26 min 39 s wall); keep-awake ended with the queue. The lanes'
+  `.err` files are empty. 18.5 GiB free afterwards; no memory report was needed.
+- **Stage rc**: 21 of 24 stages rc 0. One group failed at its first stage; the lane stopped that group, as the runner does, and
+  started nothing else:
+
+  | group | h | stage | rc | what |
+  |---|---|---|---|---|
+  | C1 (0.0393, 4, 0.5) | 0.02 | pstar | 1 | `RuntimeError: bracket [0.0004, 0.0008] does not straddle the threshold: fate -1 at 0.0008, wanted 1` (2 s) |
+
+  `runs/R_B0.0393_xc4_w0.5/h0.02/` holds only `logs/pstar.{log,err,rc}` and `pstar/points.jsonl` (two points, A = 0.0004 and 0.0008,
+  both fate −1, T = 6.63 and 11.03). The bracket is `jobs.txt`'s, copied from #283's; nothing was rerun and no script or bracket was
+  changed. The other seven groups' p*ₕ lie inside their brackets; the bisections took 38 runs (C1) and 41 runs (W1).
+- **Stage times** (lane logs, wall): pstar of W1 and C1 at h = 0.0025 took 928 s and 931 s, the job 120 s and 119 s, the member 189 s
+  and 190 s; at h = 0.005, 250 s / 35 s / 76 s (W1) and 217 s / 31 s / 65 s (C1); at h = 0.01, 61 s / 10 s / 36 s (W1) and
+  68 s / 11 s / 39 s (C1); W1 at h = 0.02, 20 s / 3 s / 25 s.
+- **Closing check** `route_table.py` (kept here; `python -I -X utf8 route_table.py <this folder>`; output in `route_table.txt`): per
+  group, the three stages' last rc, the bisection's hi − lo ≤ 1e-14 with no stop, the chain's status `limit`, and the pair's
+  ev40_a collapse / ev40_b expand. It exits 1 on the real folder, with four FAIL lines, all of C1 at h = 0.02 (pstar rc 1, job and
+  member rc missing, five output files missing); the seven other groups pass all checks (hi − lo 5.82e-15, no stop, `limit`, pair
+  collapse/expand). The check can fail: `--mutate=rc` (a chain rc of 1), `--mutate=stop` ('static through X') and
+  `--mutate=status` ('columns exhausted') each added one FAIL line on the first group (checked on the pilot's folder and on this one).

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route_jobs.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route_jobs.py", line 36, in main
+    stage(sys.argv[2:])
+    ~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route_jobs.py", line 27, in stage
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route.py", line 752, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route.py", line 736, in main
+    pstar_cmd(parse_route(opts["route"]), float(opts["h"]), opts["out"], tuple(float(x) for x in opts["bracket"].split(",")))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_route.py", line 107, in pstar_cmd
+    b.pstar_cmd(FAM, spec, h, out)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\settled_mass_b.py", line 83, in pstar_cmd
+    lo, hi, stopped = th.bisect(run, lo, hi, tol, sink)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i297\notes\wormhole_evolution\threshold.py", line 126, in bisect
+    raise RuntimeError(f"bracket [{lo}, {hi}] does not straddle the threshold: fate {r['fate']} at {p}, wanted {want}")
+RuntimeError: bracket [0.0004, 0.0008] does not straddle the threshold: fate -1 at 0.0008, wanted 1
