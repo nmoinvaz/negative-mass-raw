@@ -70,3 +70,46 @@ What went wrong: `member_e11` (lane 1) died after 1 s with `FileNotFoundError` i
 at `i267\runs\G_B0.1\h0.0025\pstar\summary.json`. Not fixed here (kit and code unchanged). The `h = 0.0025` base, tune, read and both chain steps have not run;
 `corner_of` reads `i267\runs\G_B0.1\h0.0025\e11\member\locus.npz`, which the `member` step writes. The failed step's log is `logs/h0.0025/member_e11.log` and `.log.err`.
 A relaunch writes `member_e11.2.log` and leaves these two.
+
+### Launch 2, 2026-11-29 10:21:24 (lane 1 only, corrected kit 34310057: `--pstar=<raw>\i267\runs`, `pstar` skipped, `summary.json` kept)
+
+`lane1_done` of launch 1 moved to `lane1_done.attempt1`. Same WMI launch. Pids: conhost 24060, powershell (queue) 23680, keepawake 2556, memsample 20484.
+Lane 1 finished 10:52:26 (`lane1_done` = done), 31 min 2 s after the relaunch. Nothing of mine runs now.
+
+### All steps, both launches (all rc 0 except launch 1's `member_e11`, the first one)
+
+Start, end and wall from `queue_lane<L>.log`; peak GiB is the largest peak working set of the step's python processes in `memlog.csv` (10 s samples).
+
+| lane | step | start | end | rc | wall | peak GiB | memlog entries |
+|---|---|---|---|---|---|---|---|
+| 0 | c0_base | 10:05:34 | 10:05:41 | 0 | 0:00:07 | 0.15 | 2 |
+| 0 | c0_tune_grid | 10:05:41 | 10:06:02 | 0 | 0:00:21 | 0.13 | 4 |
+| 0 | c0_read_grid | 10:06:02 | 10:06:28 | 0 | 0:00:26 | 0.15 | 4 |
+| 0 | chain_t26 | 10:06:28 | 10:06:39 | 0 | 0:00:11 | 0.14 | 2 |
+| 0 | chain_t38 | 10:06:39 | 10:07:00 | 0 | 0:00:21 | 0.14 | 4 |
+| 1 | pstar | 10:05:34 | 10:18:08 | 0 | 0:12:34 | 0.16 | 148 |
+| 1 | member_e11 | 10:18:08 | 10:18:09 | 1 | 0:00:01 | n/a | 0 |
+| 1 | member_e11 | 10:21:25 | 10:24:29 | 0 | 0:03:04 | 0.24 | 36 |
+| 1 | c0_base | 10:24:29 | 10:26:19 | 0 | 0:01:50 | 0.14 | 22 |
+| 1 | c0_tune_grid | 10:26:19 | 10:37:57 | 0 | 0:11:38 | 0.15 | 138 |
+| 1 | c0_read_grid | 10:37:57 | 10:40:39 | 0 | 0:02:42 | 0.25 | 32 |
+| 1 | chain_t26 | 10:40:40 | 10:42:40 | 0 | 0:02:00 | 1.68 | 24 |
+| 1 | chain_t38 | 10:42:40 | 10:52:26 | 0 | 0:09:46 | 3.29 | 114 |
+
+Free physical memory 15.41 to 21.77 GiB over 257 samples; the sum of peak working sets never exceeded 3.29 GiB (`chain_t38`). The only non-empty `.err` is the first `member_e11`'s.
+
+### Numbers at h = 0.0025 (last line of each log, copied)
+
+```
+pstar (summary.json): lo 0.01485597835747853, hi 0.014855978357484215, ps 0.014855978357481373, runs 44, secs 752.5, stopped null; hi - lo = 5.684688830775997e-15
+member_e11.2: {"fam": "G", "B": 0.1, "h": 0.0025, "t_dep": {"0.001": 19.61913062103102, "0.01": 21.628643597391417, "0.1": 23.610508242293815}, "secs": 183.5}
+c0_base: {"h": 0.0025, "e": 11.0, "delta": 1e-11, "ps": 0.014855978357481373, "c": 0.0, "t1": 18.0, "i1": 5385, "j1": 4797, "s1": 10182, "l1": 1.0405383178792773, "nr": 19237, "nw": 200, "Nd": 24624, "t_cap": 52.0, "dead": {"a": [0, 0], "b": [0, 0]}, "eps": [-1.0, 1.0], "secs": 109.6}
+c0_tune_grid: {"bracket_mult": 1.0, "rays": "grid", "h": 0.0025, "e": 11.0, "delta": 1e-11, "c": 0.0, "t1": 18.0, "lo": 2.0407419759976618e-13, "hi": 2.0407419760886113e-13, "A_star": 2.0407419760431365e-13, "width": 9.094947770248573e-24, "stopped": null, "runs": 43, "Nf": 11880, "nf_t_end": 60.0, "secs": 696.1}
+c0_read_grid: pair side -1: A = 2.0407419759976618e-13, 73 s, slices 15885, cross {'c:0.75': 15707, 'c:0.5': 15884}, ev40 {'collapse': (6536, 7785)}
+c0_read_grid: pair side 1: A = 2.0407419760886113e-13, 77 s, slices 19232, cross {'e:2.0': 18842}, ev40 {}
+c0_read_grid: {"dp": 4.5474738851242864e-24, "t_c": 17.99940311510357, "secs": 161.5}
+chain_t26: {"h": 0.0025, "arm": "grid", "target": 26.0, "delta": 6.813099036845304e-15, "t_dep": 25.99992533497614, "r_th": 1.014113674927329, "g1": 0.04741944087410227, "status": "limit", "plat1": 0.23900235946687373, "secs": 120.1}
+chain_t38: {"h": 0.0025, "arm": "grid", "target": 38.0, "delta": 8.71822803578443e-21, "t_dep": 38.02711889156794, "r_th": 1.031336234461412, "g1": 0.04656814144383196, "status": "limit", "plat1": 0.24301488372760838, "secs": 584.6}
+```
+
+Fates of the tuned pair: h = 0.0025 (-1, +1) as above; h = 0.02 (-1, +1) in launch 1's record. Not analyzed here: the order in h (the coordinator's, with `I387-mac` at h = 0.01 and 0.005).
