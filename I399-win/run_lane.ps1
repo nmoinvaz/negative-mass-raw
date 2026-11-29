@@ -33,8 +33,8 @@ if ($Lane -eq 1) {
   $env:SETTLED_I267 = "$raw\i267"
   $M = "$raw\i267\runs\G_B0.1\h$h"
   New-Item -ItemType Directory -Force "$M\pstar", "$M\e11\member" | Out-Null
-  $steps += ,@("pstar", @("settled_mass_member.py", "pstar", "--h=$h", "--out=$M\pstar"))
-  $steps += ,@("member_e11", @("settled_mass_member.py", "member", "--h=$h", "--e=11", "--out=$M\e11\member", "--pstar=$M\pstar"))
+  if (-not (Test-Path "$M\pstar\summary.json")) { $steps += ,@("pstar", @("settled_mass_member.py", "pstar", "--h=$h", "--out=$M\pstar")) }   # kept from a finished run
+  $steps += ,@("member_e11", @("settled_mass_member.py", "member", "--h=$h", "--e=11", "--out=$M\e11\member", "--pstar=$raw\i267\runs"))   # load_pstar joins G_B0.1\h<h>\pstar itself
 }
 $steps += ,@("c0_base", @("settled_mass_restart.py", "base", "--h=$h", "--e=11", "--t1=18", "--c=0", "--out=$C0"))
 $steps += ,@("c0_tune_grid", @("settled_mass_restart.py", "tune", "--base=$C0", "--out=$C0\tune_grid", "--rays=grid"))
