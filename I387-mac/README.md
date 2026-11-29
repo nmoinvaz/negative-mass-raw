@@ -95,3 +95,27 @@ the resolve minus grid difference of M; the issue-literal residual (r_ref = 1.00
 1. The chain is not new method code beyond the call: `settled_mass.chain` carries xp0, xm0 through its levels. What is new is the sizing from the restart rectangle, delta' for a target departure, and the checks.
 2. M(1e-12) and r_th(1e-12) of the prediction are #267's e12 at the same h (the issue's 1.0086 is the h = 0.005 value rounded; the literal variant is printed).
 3. Two arms (#284's): grid is primary at t_dep = 38 (the resolve arm's A* has the larger floor; its pair is read to 38.0 only).
+
+## Results (runs of record h = 0.01 and 0.005; written after reading them; the criteria above were not changed)
+
+All 42 commands of `run_h.sh` exited 0 (21 per h; 3 min at h = 0.01, 10.5 min at 0.005 wall, loaded Mac, nice 10, two lanes). `analyze` (output `settled_mass_restart_chain_output.txt` in the code repository,
+code 3def72c; the members ran on 0baa611, the later commit only adds a post hoc column): 307 checks, 165 post hoc, **14 of 142 gating checks fail (7 after dropping h): PRED at t_dep = 26, 30, 34, 38 (grid arm) and 26, 30, 34 (resolve arm)**,
+the set declared above before the runs. Every other gating check passes: PLC1, PLC2, PLD, PLP, PLN, REPC (3.6e-15, M exactly), REPD (6.6e-9 at 0.005, 6.8e-8 at 0.01), FATE, DEPT (<= 0.016), TRAJ (<= 6.7e-6), CHL (F_end 1.55e6 .. 1.57e6),
+CHF (<= 1.3e-4), CHS (plateau change <= 6.7e-6, flux <= 2.1e-7), LINK (-1.2e-6, -2.5e-6 at 0.005; -3.8e-6, -7.7e-6 at 0.01; grid, resolve), HDM (<= 1.3e-5).
+
+| t_dep | M - line, h = 0.01 (grid) | M - line, h = 0.005 (grid) | M - line, h = 0.005 (resolve) |
+|---|---|---|---|
+| 26 | -1.37e-4 | -1.33e-4 | -1.32e-4 |
+| 30 | -3.48e-4 | -3.43e-4 | -3.44e-4 |
+| 34 | -6.02e-4 | -6.03e-4 | -6.02e-4 |
+| 38 | -8.93e-4 | -8.89e-4 | -8.86e-4 (post hoc: its pair departs at 38.5) |
+
+Post hoc (gates nothing): dM/dr_th between consecutive t_dep falls 0.257 (24) .. 0.2275 (38); least-squares slope over t_dep = 26 .. 38: 0.2329; M / r_th = 0.23560 (22), 0.23570 (30), 0.23564 (38); the excess dM - (M/r_th) dr_th per two units of t_dep changes sign between
+30 and 32; #267's three-parameter relation at its published coefficients: M3 - M = -1.3e-5 (22) .. -5.6e-5 (38) at h = 0.005, -6.2e-5 at t_dep = 38 for h = 0.01 (`settled_mass_restart_chain_tables_output.txt`, `settled_mass_restart_chain_output.txt`).
+The resolve arm at t_dep = 38 (post hoc) fails DEPT, TRAJ, HDM and PRED: its pair is readable to about 38 only.
+
+Mutations on the runs of record: the 8 analysis-level ones fire exactly their declared sets (`mut_records/`, 8 of 8 MATCH); the run-level ones are at h = 0.02 only (`dev/mut/`, 14 of 14 MATCH, `dev/mut/verify.log`).
+
+Corrections to this README's development text: "M / r_th is flat to 5e-5 along t_dep = 22 .. 38 (0.23566 .. 0.23577)" is wrong by arithmetic: the range is 1.1e-4 at h = 0.02 and 1.0e-4 (0.235599 .. 0.235695) at h = 0.005. The committed text above is not edited.
+
+Figure `settled_mass_restart_chain.svg` (`plot_settled_mass_restart_chain.py`, vendored `data_graphs.py`; table printed in `settled_mass_restart_chain_graph_output.txt`).
