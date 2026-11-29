@@ -118,3 +118,25 @@ From `notes/wormhole_evolution`, `~/Source/negative-mass/.venv/bin/python`, `NUM
     plot_settled_mass_first_law_split.py runs/records/split_scan.json settled_mass_first_law_split.svg                                      (this folder, with the vendored data_graphs.py)
 
 The records are read after this README's first commit; nothing in `K` (the criteria) or the checks changes after it.
+
+## Results (runs of record, 2026-11-29)
+
+| step | command (from `notes/wormhole_evolution`) | exit | output |
+|---|---|---|---|
+| analyze | `settled_mass_first_law_split.py analyze --states=inputs/states_records.json --hs=0.01,0.005 --out=runs/records --rich=inputs/states_h0.02.json,inputs/states_records.json` | **1** (CLSH[0.01,3], ONSET) | `logs/analyze_records.log` = `settled_mass_first_law_split_output.txt` in the code repo; 79 checks, 77 pass, 2 fail, 173 s |
+| post hoc | `settled_mass_first_law_split_onset.py --states=inputs/states_records.json --dev-states=inputs/states_h0.02.json --split-members=runs/records/split_members.json` | 0 | `logs/onset_posthoc.log` (first form), `logs/onset_posthoc_v2.log` (with the aggregates) = `settled_mass_first_law_split_onset_output.txt` |
+| figure | `plot_settled_mass_first_law_split.py runs/records/split_scan.json settled_mass_first_law_split.svg` | 0 | `settled_mass_first_law_split.svg`, `logs/plot_records.log` (the table) |
+
+Code: negative-mass `wip/i478-split-scan` 8d5c61a (driver, unchanged since the criteria were committed), 53701d8 (post hoc), fb90a69 (note, output, figure). The records were read after this README's first commit (e992f640); nothing in `K` or the checks changed after it.
+
+- **Part 1:** M_ref and I_late agree between h = 0.01 and 0.005 to 7.4e-5 and 5.2e-5 at F_ref = 1.01 (the smallest label), 5.5e-5, 3.7e-5 at 2, 4.8e-5, 8.2e-6 at 10 (bar 3e-4); the first trapped cell 4.4e-4, 4.3e-4. HXF passes at all nine labels. Shares of the fall of
+  ln (M_end / r_th) (h = 0.005; formation / flux): -0.40 / +1.41 (1.01), +0.04 / +0.96 (2), +0.25 / +0.76 (3), +0.46 / +0.54 (5), +0.69 / +0.32 (10); verdicts flux up to 3, both at 5, formation at 10, the same at both h. The fall of dM/dr_th is formation at every
+  label (share +2.69 at 1.01, +2.29 at 2, +1.36 at 10; the later flux opposes).
+- **Part 2:** r_+ near the onset is not stored. The level model on r_- fails: ONSET 1 of 5 pairs with |S| >= 0.05 within 20 % (worst 0.84); #400 t_dep = 46 S = +0.0025, S_LV = -0.0022; t_dep = 50 S = +0.0575, S_LV = +0.0093; #387 t_dep = 32 S = +0.0325, S_LV = -0.0151.
+  Post hoc: r_- converges at second order (Delta median 2.2e-5; ratio 3.95 .. 4.25 on 15 readings); eight pairs have the horizon translated in x+ (S_LV = the shift of x_ref(F) to 5e-4 at F = 1.01 and 10); the rest of S is the first column at a different point of the same curve (start level of r_-
+  -0.0228 +- 0.0006 / -0.0222 +- 0.0003).
+- **Fails (reported, nothing changed):** ONSET; CLSH[0.01,3]: the closure's share of the fall of dM/dr_th is 0.325 against 0.2 (0.001 at h = 0.005; the closure itself is below 1.5e-4 everywhere, CLOSF passes).
+- **Corrections to this README:** the development values of PX6 quoted above (9.7e-4, 2.5e-4, 6.2e-5) were from the first form of the planted family D; with the final D they are 1.6e-3, 4.3e-4, 1.0e-4 (`dev/ref2/baseline.out`), inside the bars; at the records 1.6e-3, 4.3e-4, 1.0e-4.
+  The development table quoted "the same members as their own twin" for REPR: the reference is the unmutated run's `split_members.json` (`dev/ref2`). The post hoc script's distance of the first column from the marginal point is not used (the cubic extrapolation is not trustworthy).
+- **Mistakes:** the post hoc commit title (53701d8) is 74 characters (limit 72) and is pushed, not amended. A first mutation run (`dev/mut1`, moved to the Trash once, rerun) used the code before PP6 and the cell shares; its sets are a subset of `dev/mut2`'s except PP6.
+  PP5's bar was first 2e-3 and became 8e-3 in development after reading its error (6.2e-3); the bar was set from the development set before any record was read.
