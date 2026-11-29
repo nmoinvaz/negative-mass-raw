@@ -68,7 +68,7 @@ complex above (Sec. V). Statement table: closing comment on the issue; every quo
 
 | id | result |
 |---|---|
-| P1 | Held in part. Subcritical: one negative eigenvalue of a Sturm-Liouville operator, the first excited bound state (IV.A). Critical: a unique bound state from [hApQ95] (IV.B). Supercritical: numerical, as the note says. No static zero mode is used for the count. |
+| P1 | Held. Subcritical (IV.A): the regular master equation has a zero mode (TeX line 606), which is the first excited bound state, so the operator has precisely one negative eigenvalue. Critical (IV.B): a unique bound state from [hApQ95]. Supercritical: numerical, as the note says; "zero mode" does not occur in IV.C, IV.D or V (N2). |
 | P2 | Held in substance. No "two modes" for any member. "One" appears for sub-critical and critical only; for supercritical members there is no count (N1, N2 in `quotes.json`, absence checks C7). |
 | P3 | Partly wrong. The search is for a complex Gamma = beta + i omega, not for a real growth rate (IV.D, Eq. 70). It allows a complex pair or a real value but follows one root by fine-tuning Gamma. It cannot, as written, report a second root. |
 | P4 | Not as written. The abstract has two sentences, "We prove ..." for subcritical and critical members and "numerical evidence" for supercritical ones (A1, A2). The body adds the qualifications (IV.C "Short of an analytic proof", the three possibilities for beta as nu -> 1 "beyond the scope of this paper"). |
