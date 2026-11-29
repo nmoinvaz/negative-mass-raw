@@ -107,6 +107,31 @@ at h = 0.02); the end of the readable stall (|odd| = 3e-4) per arm and h.
 - An earlier development set (delta = 1e-10, t_1 = 17) gave the same picture with A* = 1.2e-13 (grid) and 1.1e-12 (resolve) and a floor lifetime about 2 shorter; the numbers above are
   the rerun with the final code (set a), which is the one the mutations were computed on.
 
-## Results
+## Results (runs of record h = 0.01 and 0.005; written after reading them; the criteria above were not changed)
 
-(to be filled after the runs of record)
+All 28 commands of `run_h.sh` exited 0 (14 per h; 4 min at h = 0.01, 10 min at 0.005 wall). `analyze` (output `settled_mass_restart_output.txt` in the code repository): 45 checks, 37 pass, 8 fail, exit 1.
+
+| check | h = 0.01 resolve | h = 0.01 grid | h = 0.005 resolve | h = 0.005 grid |
+|---|---|---|---|---|
+| REP (bit for bit) | pass (0) | | pass (0) | |
+| REPb (grid arm, window) | | pass 9.7e-14 | | pass 6.5e-14 |
+| PLANT-EXACT | pass 3.8e-8 | | pass 2.3e-9 | |
+| PLANT-MOVE | pass | pass | pass | pass |
+| PLANT-SHIFT (bar 1 %) | pass 0.6 %, 0.5 % | pass 0.6 %, 0.5 % | **fail** 0.2 %, 4.1 % | **fail** 0.2 %, 4.1 % |
+| TUNE1, TUNE2, TUNE3 | pass | pass | pass | pass |
+| R20 (bar 1e-6) | **fail** 1.55e-6 | pass 8.5e-7 | **fail** 7.9e-6 | **fail** 7.6e-6 |
+| R20c (bar 1e-6) | **fail** 1.40e-6 | pass 1.9e-8 | pass 3.5e-7 | pass 1.8e-8 |
+| G1 (bar 1e-5) | pass 7.0e-6 | pass 7.4e-6 | **fail** 3.8e-5 | **fail** 3.8e-5 |
+| EXT (residual, bar 5e-4) | pass +3.4e-4 | pass +3.4e-4 | pass +3.4e-4 | pass +3.5e-4 |
+| HDIFF (bar 1e-4) | pass 9.4e-6 (resolve) | pass 5.0e-6 (grid) | | |
+| PLANT-SERIES | pass | | | |
+
+The tuned member: r_th(30) = 1.01960, r_th(40) = 1.03436 (h = 0.005, grid), gamma_1(40) = 0.04643, dr_th/dtau = 1.04e-3 (t = 20), 1.45e-3 (30), 1.52e-3 (36); the pair is readable (|odd| <= 3e-4)
+to t = 38.6 and 42.6 (h = 0.01 resolve, grid) and 38.0 and 40.9 (h = 0.005). Tables: `settled_mass_restart_tables_output.txt`; figure: `settled_mass_restart.svg` (`plot_settled_mass_restart.py`, output `settled_mass_restart_graph_output.txt`).
+
+## Post hoc (after the failures; gates nothing)
+
+`scripts/run_scatter.sh`: 12 further planted shifts (their `base.npz` are not kept, rerun by the script in 20 s each) c = +/-1e-14, 3e-14, 1e-13, 3e-13, 1e-12, 6e-12 of the base pair per h (grid arm tuned), `runs/h<h>/scat/`; `settled_mass_restart_post.py` (output
+`settled_mass_restart_post_output.txt`). A*(c) = -1.0002 c - 1.9e-14 (h = 0.01) and -1.0106 c + 4.6e-14 (h = 0.005) over 15 bases; the scatter of A* + c is sd 1.3e-14 and 3.8e-14 (PLANT-SHIFT's bar is 3e-14),
+so the failure at h = 0.005 is the rounding realization of the base evolution (the c = -3e-12 base is +7.6e-14 from the mean). R20's failures are the reference's own offset (R20c fits one number: -5.4e-15 at
+h = 0.01, +4.9e-14 at 0.005, constant over t = 19.5 .. 21); G1's is the same offset (gamma_1 moves by -0.036 .. -0.038 per unit of r_th difference at the four slices).

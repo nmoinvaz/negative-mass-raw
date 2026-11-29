@@ -48,7 +48,7 @@ svg = dg.Svg(760)
 X0, PW, PH = 86, 600, 170
 y = 28
 y = dg.caption(svg, 16, y, "The tuned member's throat radius past the pair's roundoff floor, by restart",
-               "D = 4, B = 0.1, a = 1. The pair A -/+ delta' of the restart (corner at t = 18, A bisected to the rounding of the data) against #267's pair 1e-12 (ends at t = 22) and the extrapolation r_th(20) + 1.26e-3 (tau - tau_20).")
+               "D = 4, B = 0.1, a = 1; restart at t = 18, A bisected to the rounding of the data. Gray: #267's pair 1e-12 (to t = 22), dashed: r_th(20) + 1.26e-3 (tau - tau_20).")
 xm, ym = dg.axes(svg, X0, y, PW, PH, (14, 42), (1.002, 1.037), "time t = (x+ + x-)/sqrt(2) (a)", "throat radius r_th (a)", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:.3f}")
 
 
@@ -63,20 +63,34 @@ for lab, col, t, r, tau, odd, rows in S:
     line(svg, t[::9], r[::9], col, dash=("2 3" if "grid" in lab else None))
 dg.legend(svg, X0 + PW, y - 10, [(lab, col) for lab, col, *_ in S] + [("#267 pair 1e-12", dg.SERIES[-1])])
 dg.callout(svg, xm(30), float(ym(np.interp(30.0, zr["t"], zr["r"]))), f"r_th(30) = {np.interp(30.0, zr['t'], zr['r']):.5f}", dx=-110, dy=-44) if False else None
-y1 = y + PH + 80
-y = dg.caption(svg, 16, y1, "Speed of the throat radius", "dr_th/dtau of the pair's mean (#255's local slope); the dashed line is the 1.26e-3 of #267's fit at t = 14 to 20")
+y1 = y + PH + 100
+y = dg.caption(svg, 16, y1, "Speed of the throat radius", "dr_th/dtau of the pair's mean (#255's local slope), read where |odd| <= 1e-5; the line is the 1.26e-3 of the issue's extrapolation")
 xm2, ym2 = dg.axes(svg, X0, y, PW, PH, (14, 42), (0.0004, 0.0017), "time t (a)", "dr_th/dtau", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v * 1e3:.1f}e-3")
+YLO, YHI = 0.0004, 0.0017
 rdr = td.rdot_local(ref["tau"], ref["r"])
-mm_ = np.isfinite(rdr) & okr
-for a, b_ in zip(ref["t"][mm_], rdr[mm_]):
-    pass
+mm_ = np.isfinite(rdr) & okr & (rdr >= YLO) & (rdr <= YHI)
 svg.add('<polyline fill="none" stroke="' + dg.SERIES[-1] + '" stroke-width="3" points="' + " ".join(f"{xm2(a):.1f},{ym2(b_):.1f}" for a, b_ in zip(ref["t"][mm_], rdr[mm_])) + '"/>')
 svg.line(X0, ym2(rs.CRIT["ext"]["speed"]), X0 + PW, ym2(rs.CRIT["ext"]["speed"]), dg.SERIES[-1], 1)
 for lab, col, t, r, tau, odd, rows in S:
     rd = td.rdot_local(tau, r)
-    m2 = np.isfinite(rd)
+    m2 = np.isfinite(rd) & (np.abs(np.interp(t, t, odd)) <= 1e-5) & (rd >= YLO) & (rd <= YHI)
     svg.add('<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (' stroke-dasharray="2 3"' if "grid" in lab else "") + ' points="' + " ".join(f"{xm2(a):.1f},{ym2(b_):.1f}" for a, b_ in zip(t[m2], rd[m2])) + '"/>')
-y2 = y1 + PH + 80
+y1b = y1 + PH + 100
+y = dg.caption(svg, 16, y1b, "Difference of r_th from the finest h, grid arm", "the h-difference (0.01 against 0.005) and the data construction's systematic (resolve against grid); #267's pair 1e-12 carries its own offset eps Q_r(t)")
+xmd, ymd = dg.axes(svg, X0, y, PW, PH, (18.5, 38), (-3e-5, 3e-5), "time t (a)", "r_th - r_th(h = 0.005, grid)", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:+.0e}")
+fg = [(lab, col, t, r, odd) for lab, col, t, r, tau, odd, rows in S if lab == f"h = {hf:g}, grid"][0]
+for lab, col, t, r, tau, odd, rows in S:
+    if lab == fg[0]:
+        continue
+    m3 = (np.abs(odd) <= 1e-5) & (t <= fg[2][-1])
+    d_ = r[m3] - np.interp(t[m3], fg[2], fg[3])
+    mk = np.abs(d_) <= 3e-5
+    svg.add('<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (' stroke-dasharray="2 3"' if "grid" in lab else "") + ' points="' + " ".join(f"{xmd(a):.1f},{ymd(b_):.1f}" for a, b_ in zip(t[m3][mk], d_[mk])) + '"/>')
+mr = (np.abs(ref["odd"]) <= OM) & (ref["t"] >= 19.0)
+dr_ = ref["r"][mr] - np.interp(ref["t"][mr], fg[2], fg[3])
+mk = np.abs(dr_) <= 3e-5
+svg.add('<polyline fill="none" stroke="' + dg.SERIES[-1] + '" stroke-width="3" points="' + " ".join(f"{xmd(a):.1f},{ymd(b_):.1f}" for a, b_ in zip(ref["t"][mr][mk], dr_[mk])) + '"/>')
+y2 = y1b + PH + 100
 y = dg.caption(svg, 16, y2, "The member's asymmetry gamma_1", "fitted on the pair's mean profile every 0.5 in t from 4 after the corner (#266's reading); gray: #267's pair 1e-12")
 xm3, ym3 = dg.axes(svg, X0, y, PW, PH, (14, 42), (0.0462, 0.0480), "time t (a)", "gamma_1", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:.4f}")
 rr_ = [(r["t"], r["g1_m"]) for r in ref["rows"].values() if np.isfinite(r["g1_m"]) and r["t"] >= 14.0 and r["t"] <= 23.5]
@@ -86,11 +100,11 @@ for lab, col, t, r, tau, odd, rows in S:
     rw = sorted((x["t"], x["g1_m"]) for x in rows if np.isfinite(x["g1_m"]) and abs(np.interp(x["t"], t, odd)) <= OM and x["t"] <= t[-1])
     svg.add('<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (' stroke-dasharray="2 3"' if "grid" in lab else "") + ' points="' + " ".join(f"{xm3(a):.1f},{ym3(b_):.1f}" for a, b_ in rw) + '"/>')
 try:
-    commit = subprocess.check_output(["git", "-C", os.path.expanduser("~/Source/negative-mass-i284"), "rev-parse", "--short", "HEAD"], text=True).strip()
+    commit = subprocess.check_output(["git", "-C", os.path.expanduser("~/Source/negative-mass-i284"), "log", "-1", "--format=%h", "--", "notes/wormhole_evolution/settled_mass_restart.py"], text=True).strip()
 except (subprocess.SubprocessError, OSError):
     commit = "?"
-height = dg.footnote(svg, [f"settled_mass_restart.py at negative-mass {commit}", "base pair: #267's 1e-11 (stored p*_h)", "readers: #266, #255"], dg.host_specs(),
-                     ["the pair's odd part limits the readable stall (|odd| <= 3e-4)", "solid lines: r re-solved from the ray constraint (the ruling); dotted: the unchanged mean + A Q"],
+height = dg.footnote(svg, [f"settled_mass_restart.py at negative-mass {commit}"], dg.host_specs(),
+                     ["r_th, gamma_1 read at |odd| <= 3e-4; speed at <= 1e-5", "solid: r re-solved (ruling); dotted: unchanged mean + A Q"],
                      y2 + PH + 100, repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)
