@@ -21,18 +21,15 @@ sys.argv = ["x"]
 import settled_mass_prompt_late as L      # noqa: E402
 
 SIDES = (("m", "collapse side, p* - 1e-8", None), ("p", "expansion side, p* + 1e-8", "6 4"))
-runs = []                                  # (B, side, color, dash, cr, thr, cl)
-k = 0
-for B in BS:
+runs = []                                  # (B, side, color, dash, cr, thr, cl, info); color by B, dash by side
+for k, B in enumerate(BS):
     for sd, desc, dash in SIDES:
         d = L.run_dir(raw, B, H, sd)
         if not os.path.exists(os.path.join(d, "run.json")):
-            k += 1
             continue
         cr, thr, info = L.load_run(d)
         cl = L.classify(cr, thr, L.make_ctx(info, np.load(os.path.join(d, "dead_first_j.npy"))))
         runs.append((B, sd, dg.SERIES[k % 4], dash, cr, thr, cl, info))
-        k += 1
 if not runs:
     raise SystemExit("no runs found")
 
@@ -58,7 +55,7 @@ rt = (float(r_all.min()) * 0.9, float(r_all.max()) * 1.1) if logy else (0.0, flo
 svg = dg.Svg(760)
 X0, PW, PH = 86, 600, 190
 y = 28
-y = dg.caption(svg, 16, y, "r_- on the r_+ = 0 curve of family G against x+", f"D = 4, a = 1, h = {H:g}; each crossing is a + to - zero of r_+ along x-. Below 0 is a trapped cell. Solid: collapse side, dashed: expansion side.")
+y = dg.caption(svg, 16, y, "r_- on the r_+ = 0 curve of family G against x+", f"h = {H:g}; r_- < 0 is trapped. Solid: collapse side, dashed: expansion side, which coincides with it.")
 dg.legend(svg, X0 + PW, y - 12, [(f"B = {B:g}", col) for B, sd, col, dash, *_ in runs if sd == "m"])
 xm, ym = dg.axes(svg, X0, y, PW, PH, (0, XMAX), yr, "x+ (a)", "r_- on r_+ = 0", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:+.2f}")
 svg.line(X0, ym(0.0), X0 + PW, ym(0.0), dg.INK_SOFT, 1)
@@ -70,9 +67,14 @@ for B, sd, col, dash, cr, thr, cl, info in runs:
     svg.add('<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (f' stroke-dasharray="{dash}"' if dash else "") + ' points="' + pts + '"><title>' +
             f"B = {B:g}, side {sd}: {cl['cls']}</title></polyline>")
 mk = [r for r in runs if r[1] == "m" and r[6]["stretches"]]
-for j, (B, sd, col, dash, cr, thr, cl, info) in enumerate(mk[:2]):
-    a, b_ = cl["stretches"][0]
-    dg.callout(svg, xm(b_), ym(0.0), f"B = {B:g}: trapped to x+ = {b_:.2f}", dx=36 + 60 * j, dy=-34 - 22 * j)
+if mk:
+    ends_tr = sorted((r[6]["stretches"][0][1], r[0]) for r in mk)
+    dg.callout(svg, xm(sum(e for e, _ in ends_tr) / len(ends_tr)), ym(0.0), "trapped until x+ = " + ", ".join(f"{e:.2f} (B = {B:g})" for e, B in ends_tr), dx=70, dy=-70)
+xe_last = max((r for r in runs if r[6]["X_end"] is not None and r[6]["end"] != "reaches"), key=lambda r: r[6]["X_end"], default=None)
+if xe_last:
+    cr = xe_last[4]
+    o = np.argsort(cr["xp"], kind="stable")
+    dg.callout(svg, xm(cr["xp"][o][-1]), ym(cr["rm"][o][-1]), f"r_- = {cr['rm'][o][-1]:+.3f} where the curve leaves the grid", dx=60, dy=30)
 y1 = y + PH + 84
 y = dg.caption(svg, 16, y1, "Throat radius against x+", "the minimum of r on each slice t = const, at its x+ (the throat locus); no slice with a dead node")
 xm2, ym2 = dg.axes(svg, X0, y, PW, PH, (0, XMAX), rt + (("log",) if logy else ()), "x+ of the throat (a)", "throat radius r_min (a)", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}")
@@ -81,6 +83,9 @@ for B, sd, col, dash, cr, thr, cl, info in runs:
     pts = " ".join(f"{xm2(a):.1f},{ym2(b_):.1f}" for a, b_ in zip(thr["xp"][::step], thr["r"][::step]) if a >= 0 and b_ > 0)
     svg.add('<polyline fill="none" stroke="' + col + '" stroke-width="1.5"' + (f' stroke-dasharray="{dash}"' if dash else "") + ' points="' + pts + '"><title>' +
             f"B = {B:g}, side {sd}</title></polyline>")
+ends_th = sorted((r[5]["r"][-1], r[0]) for r in runs if r[1] == "m")
+if ends_th:
+    dg.callout(svg, xm2(XMAX), ym2(ends_th[-1][0]), "r_min at x+ = 30: " + ", ".join(f"{v:.1f} (B = {B:g})" for v, B in reversed(ends_th)), dx=-30, dy=90)
 body_bottom = y + PH + 44
 ends = "; ".join(f"B {B:g} {sd}: x+ {cl['X_end']:.2f} ({cl['end']})" for B, sd, col, dash, cr, thr, cl, info in runs if cl["X_end"] is not None and cl["end"] != "reaches")
 warn = [f"the r_+ = 0 curve ends before x+ = {XMAX:g}: {ends}"] if ends else []
@@ -88,12 +93,13 @@ warn = [f"the r_+ = 0 curve ends before x+ = {XMAX:g}: {ends}"] if ends else []
 
 def rev(path):
     try:
-        return subprocess.check_output(["git", "-C", CODE, "rev-parse", "--short", "HEAD"], text=True).strip()
+        return subprocess.check_output(["git", "-C", CODE, "log", "-1", "--format=%h", "--", "settled_mass_prompt_late.py"], text=True).strip()
     except (subprocess.SubprocessError, OSError):
         return "unknown"
 
 
-h_ = dg.footnote(svg, [f"settled_mass_prompt_late.py {rev(CODE)} (dn.evolve, nf = 4, rcut = 0.05)", f"p*_h from #266, p* -/+ 1e-8, X = {XMAX:g}"], dg.host_specs(), warn, body_bottom,
+h_ = dg.footnote(svg, [f"settled_mass_prompt_late.py {rev(CODE)} (dn.evolve, nf = 4, rcut = 0.05)",
+                       f"RAW I381-mac, p*_h from #266, A = p*_h -/+ 1e-8, X = {XMAX:g}"], dg.host_specs(), warn, body_bottom,
                  repo_url="https://github.com/nmoinvaz/negative-mass")
 open(out, "w").write(svg.finish(h_))
 print("wrote", out)

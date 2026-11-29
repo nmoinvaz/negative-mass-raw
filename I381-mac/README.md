@@ -123,3 +123,10 @@ same data as the first 10 units of the X = 30 grid). Bar **DP**, exact: dn's col
 side m has it and side p does not. Mutations: `tol_off` (tol × 1.05 in the prediction only) and `side_swap`; both fail DP in
 development (B = 0.2, h = 0.02: q = −0.010000059 on m, −0.009999941 on p; `dev/logs/depth_*.txt`). The readings at h = 0.01 and
 0.005 are read after this paragraph is pushed. DP is a consistency check of the event's reading, not a result about late fate.
+
+Also post hoc, code commit 48ef4c1: `settled_mass_prompt_late.py sides` prints the largest difference between the stored tables of side m and
+side p (same columns, same h: x⁻, r, r₋, e^{−f} on the crossings, and the throat radius), and, as a control that the reader resolves
+differences, the largest difference of r₋ on r₊ = 0 between h = 0.01 and 0.005 of side m on x⁺ ∈ [2, 9]. Descriptive, no bar. Its
+output and the `depth` output are appended to `settled_mass_prompt_late_output.txt` of the code branch, after the `analyze` output.
+The graph (`graph_prompt_late.py`, `prompt_late_h0.005.svg`, `data_graphs.py` vendored unchanged from the arriba graph-data skill) reads
+the stored records through the driver's own loaders and classifier and prints its table on stdout (`checks/graph_table.txt`).
