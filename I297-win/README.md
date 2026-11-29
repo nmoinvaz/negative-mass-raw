@@ -71,3 +71,15 @@ stage as `pstar.2.log` (the first failure is kept) and then the chain and the me
 - `route_table.txt` rewritten after the rerun: 8 groups, 24 of 24 stages rc 0, failed checks 0, exit 0. Its lane-log lines are the first
   launch's; the rerun's is in the terminal output above and in the stage logs.
 
+
+## Amendment A2 (coordinator, 2026-11-29): the analysis, written and dry-run before the results were read
+
+`settled_mass_route_order.py` (wip/i297-route-order 5a5a163) reads every group as #283 does and makes the checks declared above:
+RUNS, CTRL (bars unchanged), PLANT (q = q0 + 3h² + 4h³: order 2.011 from the finest triple; with the h³ term removed, order 2 and
+q0 exact), and ORDER (W1's γ₁ order from h = 0.01, 0.005, 0.0025 in [1.5, 2.5]). It reports the orders of γ₁, r_th, ṙ_th and the
+plateau from both triples, the Richardson values (finest two h, the finest triple's order when it lies in [1, 4], else 2), and #283's P3
+with the h = 0.005 values and with the Richardson values. Dry folder of #283's runs (h = 0.02 and 0.0025 standing in by its 0.01 and
+0.005; `coordinator_dry/`): RUNS, CTRL and PLANT pass, and ORDER is undefined there by construction. Mutations: ctrl_pt (each point
+against #283's other point) fails CTRL; runs_tol fails RUNS; h_swap (the two finest h swapped) makes ORDER undefined when the
+convergence is monotone. A first mutation, ctrl_h (the control against #283's other h), did not fire: at these points the h = 0.01 and
+0.005 members differ by 1.3e-6 in γ₁, below CTRL's bar of 2e-6, so it was replaced by ctrl_pt before any result was read.
