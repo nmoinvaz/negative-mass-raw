@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i379/notes/wormhole_largeD/omega7_g9.py", line 266, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i379/notes/wormhole_largeD/omega7_g9.py", line 257, in main
+    mast.stage_c_numeric(bc, sc)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i379/notes/wormhole_largeD/omega7_g9_mast.py", line 353, in stage_c_numeric
+    v7 = mp.mpf(str(num_consts(sc["om7"], 60)))
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 79, in __new__
+    v._mpf_ = mpf_pos(cls.mpf_convert_arg(val, prec, rounding), prec, rounding)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 86, in mpf_convert_arg
+    if isinstance(x, basestring): return from_str(x, prec, rounding)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1331, in from_str
+    man, exp = str_to_man_exp(x, base=10)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 1294, in str_to_man_exp
+    float(x)
+    ~~~~~^^^
+ValueError: could not convert string to float: '15754.7811745488897803482341923529914291345436094723414176180311579274819298*jnl + 25728337.6686736342177149671179677285684923630081419762193684007550847991981'
