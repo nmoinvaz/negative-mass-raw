@@ -132,3 +132,9 @@ r_AH is largest at the start of the stretch in these. It sets the sizes (about 0
 - **Pilot**: the hardest case, X = 60 B = 0.175 h = 0.01, d = 3.2e-16 (`--order=asc --limit=1`), 30 minutes of wall as the stop condition.
 - **Contents**: `series/X<X>_B<B>_h<h>.jsonl` (one row per point: label, stretches, M_start/M_max/M_end, r_*, x_*, ncol, nmulti, `same_label`, `bit_equal`, secs, RSS), `prof/<series>/<src>_<tag>.npz`
   (the profile i, x+, r, r_-, multiplicity of the last stretch), `planted/` (development logs, mutation effects), `logs/` (lane logs, never overwritten), `analysis_*.json`.
+
+## Real G1 mutation (rm_sign on the read, run after the reads)
+
+`read --raw=I396-mac/mut_rm_sign --B=0.2 --h=0.01 --X=30 --mutate=rm_sign --limit=60` re-reads the 43 stored points of the series with #381's reader mutation `rm_sign` (the sign of
+r_- flipped). Rows are in `mut_rm_sign/series/`, the log is `logs/mut_rm_sign_real_read.log`; the real series and profiles are untouched. Result over 44 rows (43 points; the first was read in an
+earlier call as well): 18 labels equal the stored (RC to RC), 17 LTd become U and 9 RC become U; 0 of 44 stretch lists equal the stored. G1 as gated (labels) fails on the mutated rows: it can fail on real data.
