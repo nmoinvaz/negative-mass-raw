@@ -1,0 +1,101 @@
+    skipped (no departure state): S400 t36 h 0.02
+21 members: {'S267': 9, 'S387': 9, 'S400': 3}; h = (0.02,); M_0 {0.02: 0.22314295469777995}
+
+== Planted relation on the stored states
+    PLR0: coefficients off by 1.2e-13, rms 1.3e-16, held-out 1.2e-07; cond of the LO1 fit 8.3e+04
+[pass] PLR0: planted relation (0.2300, 0.272, 0.78) at the stored states, no noise: both fits recover the coefficients, the rms and every held-out member at rounding level  (coefficients 1.2e-13 (bar 1e-6), rms 1.3e-16 (1e-10), held-out 1.2e-07 (1e-6))
+    PLR1: noise 3e-06: rms 2.8e-06, coefficients off by up to 1.3 standard errors, trend 1.9 sigma at most
+[pass] PLR1: planted relation + noise 3e-06: rms <= 1e-05, the fixed-M_0 coefficients within 5 standard errors, no trend above 3 sigma (all members or stall)  (rms 2.8e-06, 1.3 standard errors, trend 1.9 sigma)
+    PLR2: +7e-5 on S400: LO2 misses 7.0e-05 (M_0 fixed), 7.0e-05 (free)
+[pass] PLR2: planted +7e-5 on S400 only (the size the frozen relation missed by): LO2 misses by more than 2e-05, M_0 fixed and free  (7.0e-05 / 7.0e-05)
+    PLR4: +7e-5 on S387: LO1 misses 7.0e-05 (M_0 fixed), 7.0e-05 (free)
+[pass] PLR4: planted +7e-5 on S387 only (the size the frozen relation missed by): LO1 misses by more than 2e-05, M_0 fixed and free  (7.0e-05 / 7.0e-05)
+    PLR3: drift 2e-6 per unit t_dep on S387 + S400: stall trend 0.1 / 0.1 sigma, all-member trend 0.7 / 0.7 sigma (reported)
+[FAIL] PLR3: planted drift 2e-6 per unit t_dep on S387 + S400: the stall trend test is above 3 sigma, M_0 fixed and free (the all-member test may be absorbed by the fit, reported)  (stall 0.1 / 0.1 sigma; all 0.7 / 0.7 sigma)
+
+== Frozen relation (a, b, c) = (0.2300, 0.272, 0.78) on the same members (M - M_pred)
+  S267: n = 9, mean +4.76e-06, rms 1.38e-05, min -9.17e-06, max +3.45e-05
+  S387: n = 9, mean +3.47e-05, rms 3.79e-05, min +1.50e-05, max +6.74e-05
+  S400: n = 3, mean +6.52e-05, rms 6.56e-05, min +5.67e-05, max +7.41e-05
+
+== Refits (P40 first, then the declared variants: post hoc)
+  [P40] S267 9, S387 9, S400 3 members
+    M_0 fixed: n = 21, p = 3, coefficients a = +0.23112 +- 0.00059, b = +0.25128 +- 0.01051, c = +0.80041 +- 0.00834; rms 2.02e-05, max |res| 4.20e-05, cond 1.1e+02
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -4.05e-07 +- 4.7e-07 per unit (0.9 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.61e-07 +- 8.9e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.79e-05, cond 9.9e+01), coefficients +0.2310, +0.2556, +0.7935; held out 3: max |M - M_pred| 4.31e-05, mean +3.45e-05; predictive se of the held-out members 6.7e-06 .. 6.9e-06
+          LO1: fit on 3 (rms 1.76e-17, cond 8.3e+04), coefficients +0.8138, -9.4041, -3.2436; held out 9: max |M - M_pred| 1.11e-03, mean -3.29e-04; predictive se of the held-out members 6.1e-17 .. 3.5e-15
+          LO1 on S267 (post hoc): max |M - M_pred| 1.77e-02
+    M_0 free: n = 21, p = 4, coefficients M0 = +0.22315 +- 0.00002, a = +0.23070 +- 0.00106, b = +0.25508 +- 0.01342, c = +0.80114 +- 0.00866; rms 2.00e-05, max |res| 4.36e-05, cond 2.8e+03
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -3.41e-07 +- 4.6e-07 per unit (0.7 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.62e-07 +- 8.9e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.78e-05, cond 2.6e+03), coefficients +0.2232, +0.2306, +0.2590, +0.7942; held out 3: max |M - M_pred| 4.30e-05, mean +3.44e-05; predictive se of the held-out members 6.9e-06 .. 7.1e-06
+          LO1: fit on 3 (rms 1.41e-16, cond 7.3e+05), coefficients +0.2432, -0.0568, +0.0088, -3.2007; held out 9: max |M - M_pred| 1.11e-03, mean -3.31e-04; predictive se of the held-out members 4.9e-16 .. 2.8e-14
+          LO1 on S267 (post hoc): max |M - M_pred| 1.96e-02
+  [P40-] S267 9, S387 9, S400 2 members
+    M_0 fixed: n = 20, p = 3, coefficients a = +0.23107 +- 0.00058, b = +0.25240 +- 0.01040, c = +0.79861 +- 0.00834; rms 1.98e-05, max |res| 4.03e-05, cond 1.0e+02
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -5.47e-07 +- 4.7e-07 per unit (1.2 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.34e-07 +- 8.6e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.79e-05, cond 9.9e+01), coefficients +0.2310, +0.2556, +0.7935; held out 2: max |M - M_pred| 4.31e-05, mean +3.45e-05; predictive se of the held-out members 6.8e-06 .. 6.9e-06
+          LO1: fit on 2 (rms 2.45e-18, cond 7.1e+03), coefficients +0.2581, -0.8968, +1.6036; held out 9: max |M - M_pred| 3.68e-04, mean +1.47e-04; predictive se of the held-out members 7.6e-18 .. 1.4e-16
+          LO1 on S267 (post hoc): max |M - M_pred| 3.27e-03
+    M_0 free: n = 20, p = 4, coefficients M0 = +0.22315 +- 0.00002, a = +0.23067 +- 0.00105, b = +0.25610 +- 0.01328, c = +0.79933 +- 0.00868; rms 1.97e-05, max |res| 4.19e-05, cond 2.8e+03
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -4.97e-07 +- 4.6e-07 per unit (1.1 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.39e-07 +- 8.6e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.78e-05, cond 2.6e+03), coefficients +0.2232, +0.2306, +0.2590, +0.7942; held out 2: max |M - M_pred| 4.30e-05, mean +3.44e-05; predictive se of the held-out members 7.0e-06 .. 7.1e-06
+          LO1: fit on 2 (rms 1.96e-17, cond 1.4e+04), coefficients +0.2311, +0.0969, +0.0085, -0.0038; held out 9: max |M - M_pred| 1.28e-04, mean -1.33e-05; predictive se of the held-out members 6.2e-17 .. 3.7e-16
+          LO1 on S267 (post hoc): max |M - M_pred| 7.67e-03
+  [ALL] S267 9, S387 9, S400 3 members
+    M_0 fixed: n = 21, p = 3, coefficients a = +0.23112 +- 0.00059, b = +0.25128 +- 0.01051, c = +0.80041 +- 0.00834; rms 2.02e-05, max |res| 4.20e-05, cond 1.1e+02
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -4.05e-07 +- 4.7e-07 per unit (0.9 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.61e-07 +- 8.9e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.79e-05, cond 9.9e+01), coefficients +0.2310, +0.2556, +0.7935; held out 3: max |M - M_pred| 4.31e-05, mean +3.45e-05; predictive se of the held-out members 6.7e-06 .. 6.9e-06
+          LO1: fit on 3 (rms 1.76e-17, cond 8.3e+04), coefficients +0.8138, -9.4041, -3.2436; held out 9: max |M - M_pred| 1.11e-03, mean -3.29e-04; predictive se of the held-out members 6.1e-17 .. 3.5e-15
+          LO1 on S267 (post hoc): max |M - M_pred| 1.77e-02
+    M_0 free: n = 21, p = 4, coefficients M0 = +0.22315 +- 0.00002, a = +0.23070 +- 0.00106, b = +0.25508 +- 0.01342, c = +0.80114 +- 0.00866; rms 2.00e-05, max |res| 4.36e-05, cond 2.8e+03
+          residual against t_dep (all, per-t_dep means, 17 t_dep): slope -3.41e-07 +- 4.6e-07 per unit (0.7 sigma)
+          residual against t_dep (S387 + S400, 11 t_dep): slope -2.62e-07 +- 8.9e-07 per unit (0.3 sigma)
+          LO2: fit on 18 (rms 1.78e-05, cond 2.6e+03), coefficients +0.2232, +0.2306, +0.2590, +0.7942; held out 3: max |M - M_pred| 4.30e-05, mean +3.44e-05; predictive se of the held-out members 6.9e-06 .. 7.1e-06
+          LO1: fit on 3 (rms 1.41e-16, cond 7.3e+05), coefficients +0.2432, -0.0568, +0.0088, -3.2007; held out 9: max |M - M_pred| 1.11e-03, mean -3.31e-04; predictive se of the held-out members 4.9e-16 .. 2.8e-14
+          LO1 on S267 (post hoc): max |M - M_pred| 1.96e-02
+
+== Residuals per member of P40 (M - M_pred), M_0 fixed / free
+    S267 e7     h 0.02   t_dep  11.610  +4.20e-05  +4.36e-05
+    S267 e9     h 0.02   t_dep  15.618  -1.76e-05  -1.69e-05
+    S267 e10    h 0.02   t_dep  17.622  -2.30e-05  -2.25e-05
+    S267 e11    h 0.02   t_dep  19.629  -1.59e-05  -1.55e-05
+    S267 e12    h 0.02   t_dep  21.649  -3.93e-05  -3.90e-05
+    S267 B0.025 h 0.02   t_dep  13.303  +1.50e-05  +6.38e-06
+    S267 B0.05  h 0.02   t_dep  13.355  -5.21e-06  -1.05e-05
+    S267 B0.1   h 0.02   t_dep  13.614  -1.41e-05  -1.30e-05
+    S267 B0.125 h 0.02   t_dep  13.863  +2.38e-06  +7.17e-07
+    S387 t22    h 0.02   t_dep  21.988  -1.25e-05  -1.23e-05
+    S387 t24    h 0.02   t_dep  23.987  -1.76e-05  -1.74e-05
+    S387 t26    h 0.02   t_dep  25.984  -2.36e-06  -2.27e-06
+    S387 t28    h 0.02   t_dep  27.980  -8.80e-06  -8.76e-06
+    S387 t30    h 0.02   t_dep  30.000  -1.10e-05  -1.10e-05
+    S387 t32    h 0.02   t_dep  32.000  +2.98e-05  +2.97e-05
+    S387 t34    h 0.02   t_dep  34.000  +4.23e-06  +4.17e-06
+    S387 t36    h 0.02   t_dep  36.000  +5.29e-06  +5.22e-06
+    S387 t38    h 0.02   t_dep  37.998  +1.46e-06  +1.36e-06
+    S400 t38    h 0.02   t_dep  38.000  +2.54e-05  +2.53e-05
+    S400 t40    h 0.02   t_dep  40.000  +1.68e-05  +1.67e-05
+    S400 t42    h 0.02   t_dep  42.000  +3.39e-05  +3.37e-05
+[pass] XSOL[fixed]: the least-squares solution equals scipy's gelsy solution on the same design matrix  (max coefficient difference 2.2e-16 (bar 1e-06))
+[pass] XSOL[free]: the least-squares solution equals scipy's gelsy solution on the same design matrix  (max coefficient difference 7.4e-15 (bar 1e-06))
+[FAIL] RMS[fixed]: refit rms over all 21 members <= 1e-05  (rms 2.02e-05)
+[FAIL] HELD2[fixed]: LO2 (fit S267 + S387, predict S400): every held-out member within 2e-05  (max 4.31e-05 over 3)
+[FAIL] HELD1[fixed]: LO1 (fit S400, predict S387): every held-out member within 2e-05  (max 1.11e-03 over 9)
+[FAIL] TREND[fixed]: the refit's residual against t_dep (all members, per-t_dep means) has a slope above 3 sigma  (-4.05e-07 +- 4.7e-07 (0.9 sigma, 17 t_dep))
+[FAIL] TRENDS[fixed]: the same for the stall members (S387 + S400) alone  (-2.61e-07 +- 8.9e-07 (0.3 sigma, 11 t_dep))
+[FAIL] RMS[free]: refit rms over all 21 members <= 1e-05  (rms 2.00e-05)
+[FAIL] HELD2[free]: LO2 (fit S267 + S387, predict S400): every held-out member within 2e-05  (max 4.30e-05 over 3)
+[FAIL] HELD1[free]: LO1 (fit S400, predict S387): every held-out member within 2e-05  (max 1.11e-03 over 9)
+[FAIL] TREND[free]: the refit's residual against t_dep (all members, per-t_dep means) has a slope above 3 sigma  (-3.41e-07 +- 4.6e-07 (0.7 sigma, 17 t_dep))
+[FAIL] TRENDS[free]: the same for the stall members (S387 + S400) alone  (-2.62e-07 +- 8.9e-07 (0.3 sigma, 11 t_dep))
+
+Outcome (the issue's either-or): the refit holds (rms and both folds, M_0 fixed and free) no; a residual trend above 3 sigma (all members or the stall members) for: neither fit
+
+17 checks (17 gating, 0 post hoc), 11 gating fail, 0 post hoc fail; 0 s
+
+--- exit 1 ---
