@@ -27,3 +27,10 @@ https://github.com/nmoinvaz/negative-mass/issues/410.
   B at that h (0.160 at h = 0.01, 0.156 at h = 0.005, `I286-win`). They coincide (the same interval, or the edge leaves within 0.001 of
   the stall end), or the offset is reported. The gains at p*ₕ classify each cell stall or prompt by #286's bands; a cell whose gain class
   and edge disagree (stall with the edge detached, or prompt with it at p*ₕ) is reported by name.
+
+## Amendment A1 (coordinator, 2026-11-29, after attempt 1)
+
+Attempt 1 stopped at each lane's first edge step: `ModuleNotFoundError: No module named 'resource'` (the reader's peak-memory call,
+POSIX only). The three first stall scans finished (rc 0, hi − lo 5.8e-13) and are kept. Fix on main 68a321d:
+`settled_mass_prompt_edge.py` installs #285's Windows stub (`settled_mass_b_x40.win_resource`, as `settled_mass_prompt_wide.py` does)
+before a run. `run_lane.ps1` now skips a stall scan whose `stallscan_h<h>.json` exists. Nothing else changes; the criteria stand.

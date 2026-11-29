@@ -1,7 +1,7 @@
 # run_lane.ps1 -Lane L: #410's cells of one lane, one process at a time at below-normal priority. A cell (B, h) is: the stall scan
 # for p*_h (settled_mass_b.py stallscan), then settled_mass_prompt_edge.py edge, gain at p*_h, gain at the edge, second at the edge
 # (#395's commands, unchanged). Each step's log is logs\<step>.log (numbered, never overwritten); rc lines in queue_lane<L>.log;
-# a failed step stops the lane. Writes lane<L>_done ("done" or "failed").
+# a failed step stops the lane; a stall scan whose json exists is skipped. Writes lane<L>_done ("done" or "failed").
 param([int]$Lane = 0)
 $raw = Split-Path -Parent $MyInvocation.MyCommand.Path
 $wt = "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution"
@@ -30,6 +30,9 @@ foreach ($c in $lanes[$Lane]) {
     @("second_edge_$tag", @("$wt\settled_mass_prompt_edge.py", "second", "--center=edge", "--raw=$raw", "--B=$B", "--h=$h"))
   )
   foreach ($s in $steps) {
+    if ($s[0] -like "stallscan_*" -and (Test-Path "$raw\stallscan\$tag\stallscan_h$h.json")) {    # a finished scan is kept, not rerun
+      "$(Get-Date -Format s) $($s[0]) skipped (stallscan\$tag\stallscan_h$h.json exists)" | Add-Content "$raw\queue_lane$Lane.log"; continue
+    }
     $rc = Step $s[0] $s[1]
     if ($rc -ne 0) { "failed" | Set-Content "$raw\lane${Lane}_done"; exit 1 }
   }
