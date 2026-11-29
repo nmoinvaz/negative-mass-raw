@@ -178,3 +178,16 @@ error of s; A_e is known to the bracket width, which moves ln(dist) of the neare
 
 The real values (s, c, rms, the table of start against dist) carry no bar. **Mutation** `--mutate=es_lin` (the fit regresses against dist, not ln dist) fails ES1 and ES2 (computed in development: slopes -7.6e5 and -3.8e5,
 rms 2.0 and 1.0).
+
+## Results (appended after all runs; nothing above was edited)
+
+Code: branch `wip/i382-prompt-fate` of nmoinvaz/negative-mass, driver `settled_mass_prompt_fate.py` at 1285f45, note
+`notes/wormhole_evolution/settled_mass_prompt_fate.md` and output `settled_mass_prompt_fate_output.txt` at 622be8c.
+
+`analyze` exits 1 with 92 checks and failed ['S3'] (B = 0.15, 0.155, both h: RC and ET, not LT and ET). `verdict`, `gaps` and
+`edgescale` exit 0. The 16 declared jobs, the 4 ET-edge bisections, the pilot and the planted runs all exited 0 (`logs/lanes_exit.txt`,
+`logs/edge_exit.txt`). The graphs were regenerated at 1285f45 (`graph_prompt_fate.py`, table in `logs/graph_table_1285f45.txt`; the
+earlier `logs/graph_table.txt` is kept).
+
+Answer in one line: at B = 0.175 and 0.2 the reads at p*_h -/+ 1e-4 are ET, and the ET edge lies 0.51 % to 0.54 % and 0.94 % to
+0.95 % below p*_h; below it RC, then LTd to A = 0; no LT; numerical evidence on X = 30, two h.
