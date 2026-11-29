@@ -26,4 +26,51 @@ at main 884f570 or later (`--planted_ms`), worktree `C:\Users\nathan\Source\nega
 
 ## Run history
 
-(the runner fills this in: launch time and pids, each step's start, end, rc, wall and peak memory, anything unexpected)
+Launch 2026-11-29 07:21:21 (laptop clock), one lane through WMI (`conhost.exe --headless powershell.exe ... run_lane.ps1 -Lane 0`).
+Worktree `negative-mass-i473` detached at main 884f570. Lane done 09:09:57 (`lane0_done` = `done`), 1 h 48 min 36 s.
+
+| process | pid |
+|---|---|
+| conhost (WMI launch) | 22332 |
+| lane powershell (`run_lane.ps1`) | 17920 |
+| `keepawake.ps1` powershell | 16828 (start 07:21:26, end 09:09:58 in `queue.log`) |
+| `memsample.ps1` powershell | 6628 (stopped itself on `lane0_done`) |
+
+| step | python pid (launcher / worker) | start | end | rc | wall | peak working set | lowest free memory | `memlog.csv` samples |
+|---|---|---|---|---|---|---|---|---|
+| `shift_p340_m1.5_lscale` | 884 / 22064 | 07:21:21 | 07:57:11 | 1 | 2149 s (35 min 49 s) | 12.93 GiB | 8.85 GiB | 212 |
+| `shift_p340_m2.5_lscale` | 23776 / 22176 | 07:57:11 | 08:33:45 | 1 | 2193 s (36 min 33 s) | 12.93 GiB | 8.90 GiB | 216 |
+| `shift_p340_m1.5` | 2056 / 11060 | 08:33:45 | 09:09:57 | 0 | 2171 s (36 min 11 s) | 12.93 GiB | 3.44 GiB | 214 |
+
+Wall is the `wall` line of each log (the queue log agrees to 1 s). Peak is the largest `peak_GiB` of the step's worker in `memlog.csv` (the logs print
+`peak resident memory nan GiB` on Windows). Lowest free memory is the smallest `free_GiB` of the samples inside the step. The three `.err` files are empty.
+
+The lines below are copied from the step logs (`logs/`), not interpreted.
+
+`shift_p340_m1.5_lscale` (rc 1, by design):
+
+```
+  s = 1.2, a = 0.5 m = 1.5: top |mu| = 0.6103913137, worst error over levels n <= 4 1.0e-02, max |Re mu|/|mu| 3.1e-16
+  [FAIL] shift: p = 340, 320 panels: worst error over the levels 1.0e-02, rho = 0.6103913137, max |Re mu|/|mu| 3.1e-16
+```
+
+`shift_p340_m2.5_lscale` (rc 1, by design):
+
+```
+  s = 1.2, a = 0.5 m = 2.5: top |mu| = 0.4367434568, worst error over levels n <= 4 8.2e-03, max |Re mu|/|mu| 3.2e-16
+  [FAIL] shift: p = 340, 320 panels: worst error over the levels 8.2e-03, rho = 0.4367434568, max |Re mu|/|mu| 3.2e-16
+```
+
+`shift_p340_m1.5` (rc 0):
+
+```
+  s = 1.2, a = 0.5 m = 1.5: top |mu| = 0.6000000000, worst error over levels n <= 4 4.4e-15, max |Re mu|/|mu| 1.9e-15
+  [PASS] shift: p = 340, 320 panels: worst error over the levels 4.4e-15, rho = 0.6000000000, max |Re mu|/|mu| 1.9e-15
+```
+
+Unexpected: during step 3 free memory fell to 3.44 GiB (8.85 and 8.90 GiB in steps 1 and 2) while a `rustc` that is not this run's held 4.86 GiB at 08:51. Nothing
+was stopped; memory is report only. Claude Code reaped the runner's first background wait on `lane0_done` under memory pressure; the coordinator had it re-armed
+after step 3 began. The lane (detached) was not affected.
+
+Files: `queue_lane0.log` (pids and rc per step), `queue.log` (keep-awake start and end), `memlog.csv` (every 10 s), `logs/` (one log and one `.err` per step),
+`lane0_done`.
