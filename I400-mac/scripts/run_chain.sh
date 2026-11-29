@@ -5,7 +5,7 @@
 export NUMBA_NUM_THREADS=1
 PY=~/Source/negative-mass/.venv/bin/python
 ROOT=$1; H=$2; R388=$3; R284=$4; R387=$5; PRED=$6; CM=$7; MU=${8:-}; CD=${9:-~/Source/negative-mass-i400/notes/wormhole_evolution}
-TS=(${@:10}); (( ${#TS} )) || TS=(38 42 46 50 54 36 40 44 48 52)
+TS=(${@:10}); (( ${#TS} )) || TS=(38 42 46 50 54 36 40 44 48 52 56)
 S=$CD/settled_mass_restart_chain2.py
 MA=(); [[ -n "$MU" && "$MU" != "-" ]] && MA=(--mutate=$MU)
 GA=(--pred=$PRED --pred_commit=$CM); [[ -n "$NOGATE" ]] && GA=(--no_gate)
