@@ -83,3 +83,16 @@ The script exits 1 when a check fails. Status words used in the note: *proved* (
 ## Amendments (made before the run of record, stated here)
 
 - **A1 (2026-11-29).** The first queue (`run_01`, `ctl_01_*`, script at cc7cddc, 21 checks) ran every mutation on its declared set. Afterwards I saw that the six rows of the extended ring (the Q₁₄ and Q₂₃ rows) had an exact check (N1) but no numeric one, and that the note needs the typed rows printed. Changes: check N6 added (the six rows against `masters_145.json`, bar 1e-100: 1.4e-118 in development); `TRACE` lines added to the output; the sets of `der_C` and `der_Q23` gain N6 (computed in development), all other sets unchanged. The logs of the first queue stay as they are; the runs of record are `run_02` and `ctl_02_*` from the committed script of the final commit.
+
+## Runs of record
+
+Script at `wip/i415-weight7-trace` commit b658ffb (the note and output are the later commit 80bed55; the script is unchanged between them).
+
+| file | what | rc |
+|---|---|---|
+| `run_02.log` | base run, 22 checks, all PASS | 0 |
+| `ctl_02_<mutation>.log` | the 13 mutations, each on its declared set (table above) | 1 each |
+| `run_01.log`, `ctl_01_*` | the first queue, script at cc7cddc (21 checks, before A1); every mutation was on its declared set; kept, not of record | 0; 1 each |
+| `ctl_queue_01.sh`, `ctl_queue_02.sh` | the queues that made them | |
+
+`omega7_weight7_trace_output.txt` in the code repository is a byte copy of `run_02.log`.
