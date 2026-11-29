@@ -82,6 +82,36 @@ Nothing is relaxed after seeing data. A failed check is reported as a result. "P
 
 The count's own bars are CLD's (a step of arg g within the alias rule, verified edge points). An error bar here is the spread of one estimator over layouts, routes and Taylor orders, never a bound.
 
+## 5a. Added after the first count of record (before every other count of record): the Taylor segment plan
+
+The first count of record, `m48_D10_R48a_kt36_l1` (D = 10, l = 1, rebuilt M 48 from M 64, kt 36), gave N = 2, planted run 4 (W1 passes), where #350's native M 48 gave 3 (W2 **fails**: my prediction that
+the rebuilt state reproduces #350's count was wrong). The rebuilt state equals the native one to 1e-21 (S1), and the new build reproduces #350's native determinant at (1.0, 0) (W0), but the determinants of
+the two runs differ at all 105 shared points of the box by up to 2.46 in ln|det| and 3.07 rad in phase (real axis: up to 0.80 in ln|det|, equal phase). The pivots (pmin, pmax) differ too. What differs is the
+Taylor segment plan that CLD's `setup` computes (`Solver.plan(zh, zl, 1e-32, 0.05)`), the same code for both: native steps per block [2 2 2 2 3 4 4 5 6], rebuilt [2 2 2 3 3 4 5 5 6], segment points moved by
+up to 2.7e-3 (`logs/dev_plan_*`, `ghost_dd_m48_plan.py`, `ghost_dd_m48_dev6.sh`). Development results (before the predictions below):
+
+- **PL1** re-planning the unperturbed state repeats its plan (moves 0.0).
+- **PL2** a perturbation of the state's low parts by a relative 1e-30 N(0, 1) (three seeds) already changes the plan (D = 10 native: block 1 gets a third step); 1e-26: 4 to 5 of 9 blocks change step count; 1e-20: all 9, steps
+  [4 3 3 4 4 6 8 9 11] against [2 2 2 2 3 4 4 5 6]. The plan follows the noise floor of the stored state (the criterion's tolerance, 1e-32, is at double-double's rounding level).
+- **PL3** setting the native plan on the rebuilt state at kt 36 reproduces the native ln|det| and phase **to 0.0** at (0.2593, 0) and (-2.5, 1.7801860426916332); the rebuilt state's own plan differs by 0.80 and 2.46
+  in ln|det| (phase -0.0279 against +0.2453 at the second point). At kt 60 the own plan and the swapped plan agree to 2.3e-13 in ln|det| at (0.2593, 0) (the second point: `dev_plan_swap_D10_kt60`).
+- The kt-36 determinant of the test field is therefore a function of the plan, i.e. of the noise of the state, at O(1) in ln|det| and in phase; at kt 60 it is not (2e-13).
+
+Hypothesis **H_plan**: the extra zeros of the native M 48 states in the wide U0 boxes at D = 6, 10 are artifacts of kt 36 with the plan of that state (as #486's D = 5 M 32 zero); at kt 60 every plan gives the
+reference count. Declared predictions, written before the runs they refer to (the kt 60 count of the rebuilt D = 10, l = 1 box, queue A, was running but not read):
+
+| id | check | pass if | predicted |
+|---|---|---|---|
+| W3a | the **native** D = 10 M 48 state (plan A) at kt 60, l = 1: wide U0 count | N = 2 (M 32's and M 64's) | PASS |
+| W3b | the rebuilt D = 10 M 48 (route a, plan C) at kt 60, l = 1 | N = 2 | PASS |
+| W5 | the kt 36 count of the route-b rebuild of D = 10 (plan D), l = 1 | no bar: reported (2 or 3) as a third sample of the plan's effect | not predicted |
+| W3c | D = 6, l = 1: the native and the rebuilt state at kt 60 | N = 4 | PASS |
+| W2' | D = 6, l = 1: the rebuilt state (route a) at kt 36 | no bar: reported (4 or 6 or other) | not predicted |
+| PL3k | kt 60 swap, second point (-2.5, 1.78) | own = swap within 1e-9 in ln|det| | PASS |
+
+If W3a fails (N = 3 at kt 60 with plan A), H_plan is wrong and the extra zero is a property of M 48's kt-60 determinant: the location (L1) and the series-order checks follow. The l = 2 boxes and the M 32 references
+at kt 60 (W4) follow in queue D if time allows. The mutation of W3a/W3b is `--mutate=signL` (N = 3 at D = 6, M 32: section 6).
+
 ## 6. Mutations and their computed effects (development runs, section 7, before this file's runs of record)
 
 | check | mutation | effect (dev) | log |
@@ -91,7 +121,7 @@ The count's own bars are CLD's (a step of arg g within the alias rule, verified 
 | C1R | `--mutate=signT` (#350's) | the zero is lost, exit 1 (#350 README §6) | `mu0_D4_M64_signT` in I350 |
 | CR | the rebuilt value compared with M 64's instead of the native M 48's | differs by 2e-7 .. 3e-8: FAIL (table `--mutate=cr_m64`) | table |
 | K1 | M 80 reference moved by 1e-6 (`--mutate=refshift`, table) | rho_Q near 1 or 1e-1: FAIL | table |
-| W0 | `--kt=35` | table `--mutate=kt35` on the same point (run once with the mutation at the stored point) | `dev_repro_kt35` |
+| W0 | `--kt=35` at the same point | ln\|det\| -377.396704507513 against -380.420604406350 (difference 3.02; limit 1e-10): fires | `dev_repro_kt35` |
 | W1 | planted pair outside the box (Re -3.0 < aLL = -2.5) | D = 6, l = 1, M 32: N = 4, unchanged (inside: 6 = 4 + 2): the +2 check fails | `dev_w1_D6_M32_l1_plant`, `dev_w1_D6_M32_l1`, `dev_w1_D6_M32_l1_plantout` |
 | W2 | the M 32 state in place of the rebuilt M 48 (`--mutate=swap32` in the table: the stored M 32 count) | 4 against 6: FAIL | table |
 | W3, W4 | `--mutate=signL` (the angular term with the wrong sign), D = 6, l = 1, M 32 | N = 3 against 4: fires. (**kt = 8 has no effect** on the count: 4 at kt 8 and at kt 36, `dev_cnt_D6_M32_U0wide_l1_kt8`; `--mutate=noL` has none either: 4, `dev_cnt_D6_M32_U0wide_l1_noL`: not used) | `dev_cnt_D6_M32_U0wide_l1_signL` |
@@ -110,4 +140,10 @@ Controls that need no mutation: the planted pair is found to the bit by the loca
 - `dev_rb_D6_from64`: the D = 6 M 48 rebuilt from `m64_D6.0000` (|F| 3e-8 at the start, Newton, 55 s): |F| 4.2e-30, same nodes, **|Delta - Delta_native| 0.0, max |z - z_native| 2.9e-24** (limit 3e-14). S1 passes; and the two mutations fail it (section 6).
 - `dev_cnt_D6_M32_U0wide_l1_kt8`: the count at kt 8 is 4 (as at kt 36): kt 8 is no mutation of the count (a prediction of mine, that a short Taylor order would change it, failed).
 - `dev_cnt_D6_M32_U0wide_l1_noL`, `_signL` (queue 3, M 32 kt 36): N = 4 (noL, no effect), N = 3 (signL: fires). A second prediction of mine failed (that noL would change the count).
-- S1 and K2 (rebuilds of record, run 1, section 8) are read by `ghost_dd_m48_table.py`; `dev_w1_D6_M32_l1*` (queue 4, M 32 kt 36, D = 6, l = 1, planted pair -1.30 + 1.50 i and its image Im 2.675590856): planted inside N = 6, plain N = 4, planted outside the box N = 4 (W1's mutation fires). `dev_repro_kt35` (queue 5, W0 mutation) runs next.
+- S1 and K2 (rebuilds of record, run 1, section 8) are read by `ghost_dd_m48_table.py`; `dev_w1_D6_M32_l1*` (queue 4, M 32 kt 36, D = 6, l = 1, planted pair -1.30 + 1.50 i and its image Im 2.675590856): planted inside N = 6, plain N = 4, planted outside the box N = 4 (W1's mutation fires). `dev_repro_kt35` (queue 5): ln|det| at (1.0, 0) at kt 35 is -377.3967 against -380.4206 at kt 36 (the determinant's modulus is not converged in kt at Re lambda = 1; the zeros are what the checks use).
+- `dev_plan_sens_D10`, `dev_plan_swap_D10_kt36`, `dev_plan_swap_D10_kt60` (queue 6): section 5a.
+
+## 9. Incidents
+
+1. Queue B (run 2) was stopped by PID after its first job (the kt 36 count `m48_D10_R48a_kt36_l1`) and while `loc_D10_R48a_l1_plant` was running, because the count made the location of the extra zeros on the rebuilt state moot (section 5a); its remaining jobs are in run 3 (queues C, D). The partial cache `counts/m48loc_D10_R48a_l1_raw.jsonl` and the log `loc_D10_R48a_l1_plant.log` stay (no exit line).
+2. While checking the plans (`ghost_dd_m48_plan` was not yet written: an inline script) I sent SIGSTOP to the `gtimeout` wrapper of the locate job instead of its python, so for about 10 s three processes ran (the two queues and the check); SIGCONT sent. No other effect.
