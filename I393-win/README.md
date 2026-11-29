@@ -15,7 +15,8 @@ https://github.com/nmoinvaz/negative-mass/issues/393.
   stop condition.
 - Lanes: `run_lane.ps1 -Lane L -Set A`, L = 0 (B = 0), 1 (B = 0.01), 2 (B = 0.014), one process each. Expect about 2 to 3 h per job
   (#273 and #392 scaled by 4 per halving).
-- No pilot at this h. At the coarser h, B = 0.01's p*ₕ sits 9.3e-5 above B = 0's at both hk = 1 and 2, and B = 0's p*ₕ falls by
+- Smoke test on the Mac (B = 0.01, hk = 3, stopped after 5 bisection points by a 400 s timeout): the ends have their fates (collapse at
+  the lower, expansion at the upper), about 60 s per point. No full pilot at this h. At the coarser h, B = 0.01's p*ₕ sits 9.3e-5 above B = 0's at both hk = 1 and 2, and B = 0's p*ₕ falls by
   4.0 per halving, so the brackets hold p*ₕ(hk = 3) by a wide margin.
 
 ## Criteria (declared now; the analysis is the coordinator's)
