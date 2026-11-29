@@ -80,3 +80,11 @@ These sets are what the runs of record must reproduce: a control of record that 
 Blind spots, found in development and kept as declared: C0r and LN2r do not fire under jn2_pert or jn3_pert. A shift of Jn2 by π⁴/480 moves only the π⁹ coefficient of f₈, so f₈ stays free of ln 2; Jn3 does not enter the total (coefficient 0). The values of Jn2 and Jn3 are guarded by JT2 (translation of N2, N3) and K1 (quadrature), not by C0r or LN2r. C0r does not fire under jmx_pert or jmx_sign: it tests which symbols are left, not their values; the value of Jmx is guarded by JT, K1, SB1, SBS. The table-side control jmx_tab does not reach SB1 (the declared Jmx* is not read from the table), only JT, C0r, LN2r.
 
 Run of record: `python omega7_g9_followups_438.py` without `--chain-cache` (fresh chain, `run_01_nominal.log`). Controls of record: each `--mutate=` with `--chain-cache=<I379-mac pickle>` (no mutation of this script touches the chain; the cache holds only the chain's weights), `ctl_<name>.log`.
+
+## A2. Runs of record (script commit b64d8e9, unchanged since A1)
+
+- `run_01_nominal` (fresh chain, 3 min 44 s, 03:14:10 to 03:17:54 on 2026-11-29): exit 0, **9 checks, 0 failed**: JT, JT2, PL1, K1 (Jmx 53.7, Jn2 61.0, Jn3 59.9 digits), SB1, SBS, JNL0, C0r, LN2r.
+- SB1: ΣB, 190 boundary terms, 12 before the substitution, is 0 exactly in sympy with the declared closed forms; free symbols none. SBS: ΣB = (Jmx − Jmx*)·P, P = −512 q(−16π²q − 16π² − 121q³ − 288q² − 384q + 480ζ(3))/3, remainder 0.
+- INFO, the coefficients of #379's C0 (declared 0 there, not 0): Jn2 −100352π⁵/45, Jn3 0, Jnl 0, Jmx a nonzero polynomial in q, π, ζ(3). After the closed forms are substituted c₀ and c₃ drop out (C0r), the slope in w7 is −4π, the coefficient of ζ(5,3) in f₈ is −413696.
+- Controls of record, nine, one fresh process each with the chain cache: every one exits 1 and fires exactly its declared set (A1); `ctl_summary_01.txt` lists record against development.
+- Nothing failed; no bar was changed. The blind spots of A1 stand: C0r and LN2r do not see Jn2, Jn3 value shifts, C0r does not see a Jmx value shift.
