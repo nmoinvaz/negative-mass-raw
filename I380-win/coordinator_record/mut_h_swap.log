@@ -1,0 +1,36 @@
+settled_mass_route_order.py: raw /Users/nathan/Source/negative-mass-raw/I380-win, raw283 /Users/nathan/Source/negative-mass-raw/I283-mac, numpy 2.5.4, mutation h_swap, 2026-11-28 17:02:38
+[pass] RUNS: 16 groups; off []
+[pass] CTRL: laptop minus #283 at h = 0.01, 0.005: gamma_1 3.0e-09 (bar 2e-6), r_th 1.9e-08 (1e-6), rdot_th 2.3e-08 (1e-7)
+[pass] PLANT: pure h^2: order 2.000000000000, Richardson 0.050000000000000 (q0 0.05); with an h^3 term: order 2.0111
+
+Observed order in h (from h = 0.02, 0.01, 0.005 and from 0.01, 0.005, 0.0025) and Richardson values (finest two h)
+  point  quantity  h = 0.02        0.01            0.005           0.0025          order (coarse)  order (fine)  Richardson
+  W2     g1        0.047971448     0.0479798441    0.0479830485    0.0479823109    1.390           nan           0.047982065  (order 2 used)
+  W2     r_th      0.98917289      0.989177865     0.989179063     0.989178935     2.054           nan           0.989178892  (order 2 used)
+  W2     rdot      -0.000666984923  -0.000665601461  -0.000665174884  -0.000665269193  1.697           nan           -0.00066530063  (order 2 used)
+  W2     M         0.231795561     0.231748519     0.231738443     0.231741034     2.223           nan           0.231741898  (order 2 used)
+  W3     g1        0.0750037031    0.0750189261    0.0750231674    0.0750222712    1.844           nan           0.0750219724  (order 2 used)
+  W3     r_th      0.993615268     0.993630457     0.993634962     0.993634152     1.753           nan           0.993633882  (order 2 used)
+  W3     rdot      0.000495210464  0.000498032663  0.000499068759  0.000498848626  1.446           nan           0.000498775249  (order 2 used)
+  W3     M         0.240835887     0.240801874     0.240793065     0.240796165     1.949           nan           0.240797199  (order 2 used)
+  C2     g1        0.0480081076    0.048006045     0.0480053657    0.0480055032    1.602           nan           0.048005549  (order 2 used)
+  C2     r_th      1.00632263      1.00632169      1.00632111      1.0063213       0.699           nan           1.00632137  (order 2 used)
+  C2     rdot      -0.000292502122  -0.000291781046  -0.000291587417  -0.000291652692  1.897           nan           -0.000291674451  (order 2 used)
+  C2     M         0.236061721     0.236003622     0.235992426     0.235994237     2.376           nan           0.235994841  (order 2 used)
+  C3     g1        0.0748372451    0.0748337538    0.0748329044    0.074833068     2.039           nan           0.0748331225  (order 2 used)
+  C3     r_th      1.01936555      1.01936602      1.01936605      1.01936607      4.330           -0.286        1.01936608  (order 2 used)
+  C3     rdot      0.000993221619  0.000994600528  0.000994957458  0.000994889596  1.950           nan           0.000994866976  (order 2 used)
+  C3     M         0.247330583     0.247293007     0.247275075     0.247277324     1.067           nan           0.247278074  (order 2 used)
+[FAIL] PLAT: the plateau's observed order from h = 0.01, 0.005, 0.0025 at each point: W2 nan, W3 nan, C2 nan, C3 nan (band [1.5, 2.5])
+
+#283's P3 (M = r_th (M_0 + a g + b g^2 + c rdot), (a, b, c) = (0.2300, 0.2724, 0.7835), fitted at h = 0.005), M - P3:
+  W2 h = 0.005 : M 0.2317410, predicted 0.2316932, M - P3 +4.78e-05
+  W2 Richardson: M 0.2317419, predicted 0.2316931, M - P3 +4.87e-05
+  W3 h = 0.005 : M 0.2407962, predicted 0.2407229, M - P3 +7.33e-05
+  W3 Richardson: M 0.2407972, predicted 0.2407227, M - P3 +7.45e-05
+  C2 h = 0.005 : M 0.2359942, predicted 0.2360090, M - P3 -1.48e-05
+  C2 Richardson: M 0.2359948, predicted 0.2360090, M - P3 -1.42e-05
+  C3 h = 0.005 : M 0.2472773, predicted 0.2473008, M - P3 -2.35e-05
+  C3 Richardson: M 0.2472781, predicted 0.2473008, M - P3 -2.27e-05
+
+4 checks, 1 failed ['PLAT']; 9 s; mutation h_swap
