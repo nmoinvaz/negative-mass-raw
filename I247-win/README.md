@@ -85,3 +85,31 @@ h = 0.02, reached the limit with e_M 1.44e-4. Runs into `runs_K34\h<h>` and `pla
 Side note: the Mac's and the laptop's K = 28 series at h = 0.02 differ by up to 9.1e-5, from v = 0 on (8.8e-8 at v = 1). The
 cross-machine roundoff of the chain at the coarse h is not small. The note will report it, and h = 0.0025's cross-machine
 difference will be read in review.
+
+## A1 run history
+
+Code: `settled_mass_s_long.py` of `wip/i247-s-long` 136aa4e (the same detached worktree, `C:\Users\nathan\Source\negative-mass-i247`, checked out
+at 136aa4e), unchanged; Python 3.14.10, numba 0.68.1, numpy 2.5.4. `run_a1.ps1` is the coordinator's.
+
+- **Launch** 2026-11-28 21:01:16 through WMI with `conhost.exe --headless` (`run_a1.ps1`, conhost pid 6376; `keepawake.ps1`, conhost pid
+  20344, `-QueuePid 6376`), alone on the laptop at below-normal priority; 23.1 GiB free. No memory sampler this time (the peaks come from each
+  job's `maxrss_MB`).
+- **Steps** (`queue.log`; all `.err` files empty; `run_a1_done` holds `done`; `keep-awake end` at 21:04:17):
+
+  | step | started | ended | rc | peak working set (`maxrss_MB`) | status, F_end |
+  |---|---|---|---|---|---|
+  | `a1_planted` | 21:01:17 | 21:01:57 | 0 | not recorded | limit at all four h, e_M at h = 0.0025 2.27e-06 |
+  | `a1_job_h0.02` | 21:01:57 | 21:02:00 | 0 | 159.8 MB | limit, 2.541e+10 |
+  | `a1_job_h0.01` | 21:02:00 | 21:02:07 | 0 | 262.0 MB | limit, 2.561e+10 |
+  | `a1_job_h0.005` | 21:02:07 | 21:02:29 | 0 | 670.8 MB | limit, 2.571e+10 |
+  | `a1_job_h0.0025` | 21:02:29 | 21:03:54 | 0 | 2303.7 MB | limit, 2.576e+10 |
+  | `a1_analyze` | 21:03:54 | 21:03:55 | 0 | | all five checks `[pass]`, `failed []` |
+
+  2 min 38 s from launch to the end of `analyze_a1`. Free memory afterwards 23.1 GiB. `logs/a1_analyze.log` prints, at h = 0.02, 0.01, 0.005, 0.0025:
+  v end 15.24, 15.24, 15.25, 15.25 (LIM34 asks for ≥ 15); PREF max diff 0.0e+00 at all four; PLc (K = 34 minus #41) −4.60e-06,
+  −1.11e-06, +4.46e-08, −5.26e-08; FLAT max |M(v) − M(8)| over [8, 15] 1.39e-04, 3.16e-05, 7.86e-06, 3.84e-06 (the bar applies at h = 0.005
+  and 0.0025); PT34 e_M 1.44e-04, 3.46e-05, 8.90e-06, 2.27e-06.
+- **Mutation** `pl_shift`, run once by hand from the worktree's `notes\wormhole_evolution` at 21:04:15 into `logs/a1_analyze_pl_shift.log`
+  (`.err` empty; exit status 1, written to `logs/a1_analyze_pl_shift.rc`): `settled_mass_s_long.py analyze_a1 --raw=<this folder>
+  --raw41=<I41-rpi5> --mutate=pl_shift`. FLAT fails (`h 0.02 ok, h 0.01 ok, h 0.005 no, h 0.0025 no`; the values 1.59e-04, 5.16e-05, 2.50e-05,
+  1.95e-05), and LIM34, PREF, PLc and PT34 pass; `failed ['FLAT']`. Against the clean `analyze_a1` (exit 0), this check fires.
