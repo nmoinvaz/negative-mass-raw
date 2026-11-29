@@ -73,4 +73,26 @@ Effects computed on the planted laws before this file was committed: es_lin fail
 Effects on the stored rows are run after this file and listed below.
 
 ## Mutation effects on the stored rows
-(filled after the run)
+Run of the stored rows after this file was committed (3e9065d8). `Z3b`, `Z7a`, `Z7b` and `Z8a` fail without a mutation (Z3b is a gate; Z7 and Z8 are supplementary), so they appear in every list.
+
+| mutation | checks that fail beyond those |
+|---|---|
+| es_lin | ZP1, ZP2, ZP3, Z1a, Z1b |
+| sg_end | Z2a, Z2b, Z3a, Z4a, Z4b |
+| interp_lin | ZP1, ZP2, Z3a |
+| quad_off | ZP2 only. **Z4a and Z4b are blind**: the line over the same seven records is 0.0093 from #395's secant, inside the 0.01 bar |
+| kind_bise | Z3a |
+| ref_shift | Z6a, Z6b |
+| edge_blind | ZP3 |
+
+Logs: `logs/mutations_*.log`. Z1, Z2, Z6 are blind to the edge-sensitive mutations by construction (they read records that do not depend on it).
+
+## Post hoc (written after the first run)
+
+Z8 (supplementary, not gated) was added after Z7a failed: the six-read line without the reads closer than 10 bracket widths, for each edge (e382, e395, common-bracket ends; at
+h = 0.01 also #394's fine edge, which is known to 5.6e-17). Output: `logs/analyze_posthoc_*.log`; the output of record is `output_of_record.txt` (script at the commit that follows this README).
+
+## Result
+
+Gate failed: Z3b (h = 0.01: no #382 record in the window brackets 1e-6). All other gates pass (13 of 14 counting the planted ones). The decomposition at h = 0.005 and the
+error bars are in `notes/wormhole_evolution/settled_mass_prompt_gain412.md`: of the 0.0180 gap, 0.0125 is the edge convention and 0.0055 the estimator.
