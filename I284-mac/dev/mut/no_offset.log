@@ -1,0 +1,38 @@
+[pass] PLANT-SERIES: a synthetic pair with a known drift (residual 3e-4 at t = 30) and a known unstable-mode end (t = 36) through the extrapolation estimator  (residual 3.00e-04 against 3.00e-04, end of the stall 36.001 against 36.0)
+
+== h = 0.02: base pair 10^-11, corner (673, 600) at t_c = 18.003
+[pass] REP[0.02]: h = 0.02: a member's own rays as restart data reproduce the base continuation bit for bit (window 200 x 200), both members  (max |dG| = 0.00e+00, 0.00e+00)
+[pass] REPb[0.02]: h = 0.02: the grid arm's data(A = -/+ delta) as restart data against the members' continuation over the window  (max |dG| = 1.65e-12, 2.24e-13; ray data differ by 4.44e-16)
+    (reported) the resolve arm's r on the window rays differs from the members' by 7.52e-05, 7.51e-05 (the re-solve's change of the data)
+[pass] PLANT-EXACT[0.02]: h = 0.02: r re-solved from the ray constraint, on exact static data in another gauge (f != 0), against the exact r  (max |dr| = 6.63e-07, 1.81e-07, max |f| 0.187)
+[FAIL] PLANT-MOVE[0.02,resolve]: h = 0.02, resolve arm: a static throat moving at v = 0.130 restarted at t = 1: l = v t, r_th = 1, tau, f = 0 at the scheme's truncation error  (|dl| 3.24e-03, |dr| 5.77e-04, |dtau| 4.48e-04, |df| 1.15e-03; bars x 1.000)
+[FAIL] PLANT-MOVE[0.02,grid]: h = 0.02, grid arm: a static throat moving at v = 0.130 restarted at t = 1: l = v t, r_th = 1, tau, f = 0 at the scheme's truncation error  (|dl| 3.25e-03, |dr| 3.97e-04, |dtau| 3.33e-04, |df| 8.17e-04; bars x 1.000)
+[pass] PLANT-SHIFT[0.02,resolve]: h = 0.02, resolve arm: a planted shift of the base pair's parameter by -/+ 3e-12 moves the bisected A* by the opposite shift  (relative error 2.46e-03, 2.15e-03; A*(0) = 3.1610e-13)
+[pass] PLANT-SHIFT[0.02,grid]: h = 0.02, grid arm: a planted shift of the base pair's parameter by -/+ 3e-12 moves the bisected A* by the opposite shift  (relative error 2.60e-03, 2.08e-03; A*(0) = 5.4374e-15)
+[pass] TUNE1[0.02,resolve]: h = 0.02, resolve arm: A bisected on the fate to hi - lo <= 1e-23 with fate(lo) = collapse and fate(hi) = expansion  (hi - lo = 9.09e-24 in 43 fate runs; A* = 3.160986e-13)
+[pass] TUNE2[0.02,resolve]: h = 0.02, resolve arm: the collapse lifetime grows by 1.8 to 2.4 per decade of 1/|A - A*| (the mode's ln10/1.15 = 2.0) over 1e-18 .. 1e-12  (slope 2.035 per decade over 8 runs)
+[pass] TUNE3[0.02,resolve]: h = 0.02, resolve arm: the lifetimes of the last 10 fate runs (at the rounding floor) have median >= 40 (the original pair's floor is t = 22)  (median 50.80, range 41.1 .. 53.2)
+[pass] TUNE1[0.02,grid]: h = 0.02, grid arm: A bisected on the fate to hi - lo <= 1e-23 with fate(lo) = collapse and fate(hi) = expansion  (hi - lo = 9.09e-24 in 43 fate runs; A* = 5.437390e-15)
+[pass] TUNE2[0.02,grid]: h = 0.02, grid arm: the collapse lifetime grows by 1.8 to 2.4 per decade of 1/|A - A*| (the mode's ln10/1.15 = 2.0) over 1e-18 .. 1e-12  (slope 2.032 per decade over 6 runs)
+[pass] TUNE3[0.02,grid]: h = 0.02, grid arm: the lifetimes of the last 10 fate runs (at the rounding floor) have median >= 40 (the original pair's floor is t = 22)  (median 47.37, range 42.6 .. 53.7)
+[FAIL] R20[0.02,resolve]: h = 0.02, resolve arm: the restarted pair's r_th(t) equals #267's e12 pair's from t_c + 0.5 = 18.50 to 20 to 1e-06  (no slice in the window)
+[FAIL] R20c[0.02,resolve]: h = 0.02, resolve arm: the same after removing the reference's own offset eps Q_r(t) (one fitted number, Q_r = odd/delta of the e11 pair) to 1e-06  (max |dr - eps Q_r| = nan, fitted eps = nan)
+    (reported) resolve: (r - r_e12)/Q_r at t = 19.5, 20, 20.5, 21: 1.91e-14, 1.91e-14, 1.91e-14, 1.91e-14
+[pass] G1[0.02,resolve]: h = 0.02, resolve arm: gamma_1 of the restarted pair's mean profile equals #267's e12 rows to 1e-05 (slices up to t = 24 where both use five radii)  (max |dgamma_1| = 4.40e-06 over 4 slices)
+[FAIL] EXT[0.02,resolve]: h = 0.02, resolve arm: r_th(30) against r_th(20) + 0.00126 (tau - tau_20) within 0.0005 (or the change of speed reported, below)  (r_th(20) = 1.0312660, r_th(30) = 0.8571927, tau_30 - tau_20 = 8.9739, residual -1.854e-01; mean speed -1.9398e-02; |odd(30)| = 3.64e-01; the readable stall ends at t = 22.98)
+    (reported) resolve: dr_th/dtau at t = 18: +1.519e-03, 20: +1.531e-03, 22: +1.523e-03, 24: +nan, 26: +nan, 28: +nan, 30: +nan, 32: +nan, 34: +nan, 36: +nan
+    (reported) resolve: dr/dtau = a + c exp(-kappa (tau - tau_0)) on t = 24 .. 22.0: a = +nan +- nan, c = +nan, kappa = nan +- nan (rms nan, n = 0)
+    (reported) resolve: gamma_1 at t = 24: 0.047557, 28: 0.047270, 32: 0.046989, 36: 0.046706, 40: 0.046425; r_th at 40 = 0.857193; |odd| at 40 = 3.64e-01
+[FAIL] R20[0.02,grid]: h = 0.02, grid arm: the restarted pair's r_th(t) equals #267's e12 pair's from t_c + 0.5 = 18.50 to 20 to 1e-06  (no slice in the window)
+[FAIL] R20c[0.02,grid]: h = 0.02, grid arm: the same after removing the reference's own offset eps Q_r(t) (one fitted number, Q_r = odd/delta of the e11 pair) to 1e-06  (max |dr - eps Q_r| = nan, fitted eps = nan)
+    (reported) grid: (r - r_e12)/Q_r at t = 19.5, 20, 20.5, 21: 1.95e-14, 1.95e-14, 1.95e-14, 1.95e-14
+[pass] G1[0.02,grid]: h = 0.02, grid arm: gamma_1 of the restarted pair's mean profile equals #267's e12 rows to 1e-05 (slices up to t = 24 where both use five radii)  (max |dgamma_1| = 6.43e-06 over 4 slices)
+[FAIL] EXT[0.02,grid]: h = 0.02, grid arm: r_th(30) against r_th(20) + 0.00126 (tau - tau_20) within 0.0005 (or the change of speed reported, below)  (r_th(20) = 1.0312966, r_th(30) = 1.0395009, tau_30 - tau_20 = 9.7749, residual -4.112e-03; mean speed 8.3932e-04; |odd(30)| = 1.92e-01; the readable stall ends at t = 24.18)
+    (reported) grid: dr_th/dtau at t = 18: +1.520e-03, 20: +1.534e-03, 22: +1.548e-03, 24: +1.602e-03, 26: +nan, 28: +nan, 30: +nan, 32: +nan, 34: +nan, 36: +nan
+    (reported) grid: dr/dtau = a + c exp(-kappa (tau - tau_0)) on t = 24 .. 23.2: a = +nan +- nan, c = +nan, kappa = nan +- nan (rms nan, n = 0)
+    (reported) grid: gamma_1 at t = 24: 0.047555, 28: 0.047268, 32: 0.046988, 36: 0.046704, 40: 0.046423; r_th at 40 = 0.916751; |odd| at 40 = 4.38e-01
+    (reported) h = 0.02: resolve minus grid, r_th at t = 20, 25, 30, 35: -3.06e-05, -6.50e-04, -1.83e-01, -5.96e-02
+
+22 checks, 8 gating checks failed; 1 s
+FAILING ["EXT:grid", "EXT:resolve", "PLANT-MOVE:grid", "PLANT-MOVE:resolve", "R20:grid", "R20:resolve", "R20c:grid", "R20c:resolve"]
+mutation no_offset: newly failing ['EXT:grid', 'EXT:resolve', 'PLANT-MOVE:grid', 'PLANT-MOVE:resolve', 'R20c:grid'], declared []: DIFFERENT
