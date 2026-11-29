@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 676, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 656, in main
+    edge_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 181, in edge_cmd
+    res = edge_procedure(get, S.ps)
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 136, in edge_procedure
+    rows = [get(pf.ref_A(ps, "p", 1e-8), "ref", "ref_p", dict(side="p", dlt=1e-8)), get(pf.ref_A(ps, "m", 1e-8), "ref", "ref_m", dict(side="m", dlt=1e-8))]
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 175, in get
+    row, data = S.get(A, kind, tag, extra, save=(kind == "ref"))
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_fate.py", line 173, in get
+    rec, cr, thr, info, fj = evaluate(d)
+                             ~~~~~~~~^^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_fate.py", line 122, in evaluate
+    rec["maxrss_MB"] = pl.maxrss_mb()
+                       ~~~~~~~~~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i410\notes\wormhole_evolution\settled_mass_prompt_late.py", line 238, in maxrss_mb
+    import resource
+ModuleNotFoundError: No module named 'resource'

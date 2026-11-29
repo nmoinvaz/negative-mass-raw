@@ -1,0 +1,10 @@
+settled_mass_prompt_x60.py analyze /Users/nathan/Source/negative-mass-raw/I394-mac/dev/mut_h0.02: numpy 2.5.4, B (), h 0.02, groups logic, mutation bracket_swap
+pipeline X 60: declared bracket [0.40000305175708495, 0.40000305175781253] width 7.276e-13, ends ET | ET, 21 bisection runs
+[FAIL] PX2a: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 3e-07 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 3e-07 +- 2e-12, resolved yes  (bracket [0.40000305175781253, 0.40000305175708495] holds 0.40000153450000003, shift 1.817e-06, resolved True, bisection runs 21)
+pipeline X 60: declared bracket [0.40000123449935926, 0.40000123450008684] width 7.276e-13, ends RC | ET, 0 bisection runs
+[FAIL] PX2b: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 0 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 0 +- 2e-12, resolved no  (bracket [0.40000123450008684, 0.40000123449935926] holds 0.4000012345, shift 0.000e+00, resolved False, bisection runs 0)
+[pass] PX2c: synthetic records: the monotonicity check passes ET, ET, RC, RC, LTd and flags an ET planted below the first RC  (clean [], planted ['dip'])
+[pass] PX4: planted law start = -3.4 - 0.95 ln(dist), 21 points from 1e-10 to 1e-5: the fit returns it, and the frozen prediction gives the starts at distances 1e-12 to 1e-15 to 1e-6  (s -0.950000000, c -3.4000000, rms 5.8e-15, max |residual| 7.11e-15)
+[pass] PX5: classifier on 7 synthetic X = 60 tables (RC beyond 30, ET cut at 30, ET, LT, LTd, top end)
+
+5 checks, failed ['PX2a', 'PX2b']; mutation bracket_swap

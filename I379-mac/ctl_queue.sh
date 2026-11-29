@@ -7,8 +7,9 @@ cd $HOME/Source/negative-mass-i379/notes/wormhole_largeD
 run_one() {
   IFS='|' read -r NAME PARTS EXTRA MUT <<< "$1"
   M=""; [ -n "$MUT" ] && M="--mutate=$MUT"
-  nice -n 10 env OMP_NUM_THREADS=1 $PY omega7_g9.py $PARTS $EXTRA $M > $RAW/${PREFIX}_$NAME.log 2> $RAW/${PREFIX}_$NAME.err
-  echo $? > $RAW/${PREFIX}_$NAME.rc
+  F=${PREFIX}_$NAME; case "$NAME" in run_*) F=$NAME;; esac            # run_* jobs keep their own names
+  nice -n 10 env OMP_NUM_THREADS=1 $PY omega7_g9.py $PARTS $EXTRA $M > $RAW/$F.log 2> $RAW/$F.err
+  echo $? > $RAW/$F.rc
 }
 export -f run_one; export PREFIX RAW PY
 cat $JOBS | xargs -P ${NPAR:-2} -I{} bash -c 'run_one "{}"'

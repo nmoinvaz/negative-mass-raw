@@ -1,0 +1,10 @@
+settled_mass_prompt_x60.py analyze /Users/nathan/Source/negative-mass-raw/I394-mac/dev/real_h0.02: numpy 2.5.4, B (0.2,), h 0.02, groups law, mutation law_s
+[pass] LAW0: B 0.2: the frozen (c, s, rms) equal the fit recomputed from #382's stored rows  (frozen s -1.0526, c -3.6516, rms 0.0426; recomputed s -1.0526, c -3.6516, rms 0.0426)
+[FAIL] (supplementary) K10lit: B 0.2: origin = #382's ae: the 16 new X = 60 RC records with start > 27 are predicted to 0.1277  (max |residual| 8.658; dist 4.72e-11 to 4.74e-11)
+[FAIL] (supplementary) K10b: B 0.2: origin = the X = 60 fine edge 0.06768428220796928: all 20 new RC records with dist >= 6.86e-16, any start, against the same bar  (max |residual| 6.3732; starts 25.58 to 34.10)
+/Users/nathan/Source/negative-mass-i394/notes/wormhole_evolution/settled_mass_prompt_x60.py:457: RuntimeWarning: divide by zero encountered in log
+  return float(np.sum((st - (law["c"] + s_ * np.log(amax + np.exp(u) - A))) ** 2))
+[FAIL] (supplementary) K10o: B 0.2: (c, s) frozen, the origin refit to the 15 records of K10: the residuals stay within 0.1277  (origin 0.06768428221146612 = fine edge +3.497e-12; max |residual| 4.4318, rms 1.7880)
+[FAIL] K10: B 0.2: the frozen law, origin the X = 60 fine edge 0.06768428220796928 (width 8.3e-17), predicts the second stretch's start at the 15 new X = 60 RC records with start > 27 and dist >= 6.86e-16 to 0.1277 (= 3 x #382's rms 0.0426)  (max |residual| 6.3732; starts 27.30 to 34.10; dist 2.96e-15 to 2.37e-13)
+
+5 checks, failed ['K10']; mutation law_s

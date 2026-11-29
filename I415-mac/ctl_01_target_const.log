@@ -1,0 +1,23 @@
+# solvers built in 0.2 s; free at weight 7: old ['lt^3*th*K2', 'lt^4*P12', 'lt^4*D3', 'lt^4*th*C'], extended ['lt^4*D3', 'lt^4*th*C']
+CHECK D1 PASS typed derivatives of th, C, D3, G4, K2, P12, Q14, Q23 equal the solver's table (exact)
+CHECK D2 PASS G = th C + P12 - D3/2: G' = 0 by the typed table
+CHECK D3a PASS typed values at pi/2 equal the solver's (exact)
+CHECK D3b PASS G(pi/2) = z3/8, G(0) = z3/8, both zeta(3)/8
+CHECK D4 PASS |G - zeta(3)/8| <= 2.18e-121 at th = 0.3, 0.7, 1.1, 1.4 from the definitions (Clausen, S12 by its Nielsen form; form vs integral definition 8.73e-122), 120 digits
+CHECK B1 PASS typed <lt^4>, <lt^2 th^2>, <th^4> equal the solver's Beta table (exact)
+CHECK B2 PASS mp.quad of the three integrals vs the typed closed forms: <= 5.04e-116 (120 digits)
+CHECK H1 PASS typed f, L2, L4, S12 (re, im) equal the solver's holomorphic blocks (exact)
+CHECK R1 PASS the 10 typed rows (4 mean value, 6 IBP) equal the solver's rows (exact)
+CHECK R2 PASS sum of the 10 rows with the typed multipliers = <lt^2 th^2 G> + 2/3 f0 - 1/6 f1 - 1/3 f3 - cE (exact; residual 0)
+CHECK R3 FAIL G = zeta(3)/8 times lt^4 and lt^2 th^2 with the certificate: solving for f0, f1 gives the typed B, C and A (exact; differences 0, 0, -pi_**5*z3/15360)
+CHECK R4 FAIL the extended ring's S.known for lt^3 th K2 and lt^4 P12 equals the typed A and B (exact); free there: ['lt^4*D3', 'lt^4*th*C']
+CHECK R5 FAIL with #377's four closed forms the typed A, B and C are identities (exact; residuals pi_**5*z3/15360, 0, 0)
+CHECK R6a PASS the 10 typed rows against masters_145.json: largest residual 1.2e-117
+CHECK R6b FAIL A, B, C against masters_145.json: residuals A 0.0239, B 8.37e-121, C 1.37e-119; <lt^2 th^2 G> - (zeta(3)/8)<lt^2 th^2>: 7.6e-121
+CHECK N1 PASS the six typed rows F = (th C | P12 | D3) x (Q23 | Q14) equal the solver's (exact)
+CHECK N2 PASS rows (1, 1, -1/2) of each family sum to Q' G with G' = 0 (exact; residuals 0, 0)
+CHECK N3 FAIL rows N1 = <Re f^4 G> = 0 and N2 = <P13 G> = 0 with the old ring's values give A and C (exact; differences pi_**5*z3/15360, 0); f1 drops out of N1
+CHECK N4 PASS <(lt^4 - 6 lt^2 th^2 + th^4) G> and <P13 G> against masters_145.json: 5.53e-120, 1.83e-121
+CHECK N5 PASS the typed A and B are independent, so with them the old ring's four free masters reduce to the extended ring's two
+CHECK R7 FAIL direct quadrature of the definitions of the four masters (36 digits, no solver, no JSON): residuals of A, B, C A 2.39e-02, B 1.98e-35, C 7.73e-35; 4 s
+SUMMARY mutate=target_const checks=21 pass=15 fail=6 failed=R3,R4,R5,R6b,N3,R7
