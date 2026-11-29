@@ -110,7 +110,7 @@ for k, B in enumerate(BS):
         lab = f"d = {g['d'][i]:.0e}: M = {g['M_max'][i]:.3f}" if B != 0.155 else "S1 0.029: LIMIT (declared)"
         dg.callout(svg, xm(g["d"][i]), ym(g["M_max"][i]), lab, dx=64 if B != 0.155 else 30, dy=-2 if B != 0.155 else -60)
 bb = py0 + 2 * PH + 78 + 56
-WARN = ["h = 0.005 starts at d = 1.2e-10 (B 0.175), 6.9e-10 (B 0.2); RC | LTd flips between the h at d = 4.5e-6, 1.7e-5"]
+WARN = ["h = 0.005 starts at d = 1.2e-10 (B 0.175), 6.9e-10 (B 0.2); M_max steps up by 1.5e-2 at the RC | LTd flip, d = 4.5e-6 (B 0.175), 1.7e-5 (B 0.2), at both h"]
 open(os.path.join(outdir, "M_vs_d.svg"), "w").write(svg.finish(footer(svg, bb, WARN)))
 
 # ---- figure 2: M at the start, the maximum and the end of the stretch --------------------------------------------------------------
