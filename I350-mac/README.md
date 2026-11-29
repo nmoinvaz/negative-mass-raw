@@ -250,6 +250,28 @@ image and count once). `ghost_dd.py --zeros` runs on the whole box U0 = (-0.4451
 plain and with a planted zero at -0.2 + 1.2 i (shared cache). The layout-2 count of U0 at l = 1 follows (tier 2, not yet declared a criterion
 beyond C4's wording: the same count at two layouts).
 
+Result of `zerU_D4_M64_l1` (exit 0, 141 evaluations, 6186 s; before the next runs): the two zeros are -0.371265760050 + 1.414697757800 i and
+-0.371265760051 + 2.232536085703 i, the second the image of the first under lambda -> conj(lambda) + 2 i omega (2 omega = 3.647233844) to 1e-12; both
+inside, converged in 2 Newton steps, the power-sum estimate moved by 8e-9 (criterion 1e-3). That is a zero 0.0061 left of mu_0 = -0.36512 at D = 4,
+outside B0. The planted run (`zerU_D4_M64_l1_plant`) follows.
+
+Queue P (`ghost_dd_polish.sh P`, written before its start; runs after queue G, then queue E resumes): Newton from each located l = 1 zero (the U0
+zero U = -0.371265760050 + 1.414697757800 i; the B-box zero B = -2.398026579562 + 0.445420020347 i) at layout 2 (M 48), at a third layout (M 80, the
+U zero only), and at kt = 60 on layout 1 (C5b, C6), then the floor test (C8, relative 2^-106, 10 draws) at two neighbours of each zero, offset by
+1e-4 in Re and in Im (the zero itself has det = 0). Pass: the polished zero converged and moved from the layout-1 value by the quoted layout
+error (reported, an estimator range); C6 < 1e-9; C8 the phase of det moved by less than 1e-6 and no sign flip of Re det.
+
+Queue H (`ghost_dd_more.sh H`, preceded by `ghost_dd_diag.sh X`; both written before their start, started when queue D ends): the U0 count at
+layout 2 (M 48, D = 4, l = 1; the same count as layout 1's 2, or the finding is withdrawn), the zero of the pair the wide counts found at D = 5
+(l = 2, M 48) and D = 10 (l = 1, M 48) by the half-box Delves-Lyness of queue E (boxes (-2.5, aL) x (0, omega/2), planted zero -0.15 + 0.5 i), and
+the Taylor-order series (`ghost_dd_kt.py`, D = 4 M 64, kt = 36, 48, 60). Wide counts at the other D (aLL = -2.5): D = 5: l = 1 0, l = 2 2; D = 6: 0, 0;
+D = 10: l = 1 2, l = 2 0, the same at both layouts. Order of the chain: after queue G, queue P then E; after queue D, X then H. Never more than
+two processes: G / P / E is one chain, D / X / H the other.
+Added to H before its start (the file was edited while the chain only waited for queue D, so no running shell read it): the strip above omega/2,
+where D = 4's l = 1 zero is, at the other D and at l = 2 -- U0 with aLL = mu_0 - 0.08 at D = 5, 6, 10 (layout 1, l = 1, 2), and U0 with aLL = -2.5
+at D = 4, l = 2 (the least-damped l = 2 zero may lie there). The D = 4 finding makes these the counts without which no "least damped" claim at
+D = 5, 6, 10 stands; they are tier 2 and reported as run.
+
 ### Amendments
 
 - **A1 (2026-11-28 22:22 UTC, after the first record `ctl0_D4_M64`).** That job exits 1, not 0: `--control0` also exits 1 when the (q, y) / (p, m) /

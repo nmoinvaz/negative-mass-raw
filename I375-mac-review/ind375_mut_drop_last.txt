@@ -1,0 +1,10 @@
+g 1/10 : record R 0.37111; own Pade [n/n] n = 22..29: median 0.37055 [0.01662, 0.37381]: IND-P pass
+g 1/4  : record R 0.93246; own Pade [n/n] n = 22..29: median 0.92339 [0.51458, 0.93228]: IND-P pass
+g 1/2  : record R 1.00170; own Pade [n/n] n = 22..29: median 0.99308 [0.02441, 1.01537]: IND-P pass
+g 3/4  : record R 0.68724; own Pade [n/n] n = 22..29: median 0.63161 [0.33903, 0.68724]: IND-P FAIL
+g 1    : record R 0.52449; own Pade [n/n] n = 22..29: median 0.52371 [0.29994, 0.52795]: IND-P pass
+g 2    : record R 0.25231; own ratio fit R -0.45659, alpha +216.400: IND-R FAIL; own Pade [n/n] n = 22..29: median 0.23401 [0.11816, 0.25450]: IND-P pass
+g 4    : record R 0.12530; own ratio fit R -0.22667, alpha +216.382: IND-R FAIL; own Pade [n/n] n = 22..29: median 0.12597 [0.05165, 0.12629]: IND-P pass
+g even : record R 0.92600; own Pade [n/n] n = 22..29: median 0.92171 [0.36293, 0.92713]: IND-P pass
+failed ['IND-P 3/4', 'IND-R 2', 'IND-R 4']; mutation drop_last
+rc 1
