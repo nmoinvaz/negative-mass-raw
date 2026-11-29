@@ -138,3 +138,11 @@ r_AH is largest at the start of the stretch in these. It sets the sizes (about 0
 `read --raw=I396-mac/mut_rm_sign --B=0.2 --h=0.01 --X=30 --mutate=rm_sign --limit=60` re-reads the 43 stored points of the series with #381's reader mutation `rm_sign` (the sign of
 r_- flipped). Rows are in `mut_rm_sign/series/`, the log is `logs/mut_rm_sign_real_read.log`; the real series and profiles are untouched. Result over 44 rows (43 points; the first was read in an
 earlier call as well): 18 labels equal the stored (RC to RC), 17 LTd become U and 9 RC become U; 0 of 44 stretch lists equal the stored. G1 as gated (labels) fails on the mutated rows: it can fail on real data.
+
+## Result
+
+`analyze`: 25 checks, 0 fail (`logs/analyze_real.log`, `analysis_real.json`). Declared test on M_max: B = 0.175 and 0.2, both h, both X: LOG (M rises toward the edge, S1 0.054 to 0.095 above the
+LIMIT bar 0.05); B = 0.155: LIMIT (S1 0.029, M_gap 0.529, window 6.15 decades, local slope still negative). M_max >= 0.517 at all included points. A logarithm and a small negative power fit
+equally (0.1 % rms). Graphs: `M_vs_d.svg`, `M_start_max_end_vs_d.svg` (`graph_gap.py`, table in `logs/graph_gap.log`). Note and tables:
+`notes/wormhole_evolution/settled_mass_prompt_gap.md`, `..._output.txt`, `..._table_output.txt` on branch `wip/i396-edge-mass` (2056178). Post hoc and not gated: tables E and F of the table script
+(rise against the flat part, the two rise forms, M against the start x+).
