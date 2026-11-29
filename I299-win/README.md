@@ -36,3 +36,22 @@ https://github.com/nmoinvaz/negative-mass/issues/299.
 From PowerShell: `git -C C:\Users\nathan\Source\negative-mass-i300 pull --ff-only origin wip/i300-d5-finer`, then start
 `run.ps1` and `keepawake.ps1 -QueuePid <its pid>` through WMI with `conhost.exe --headless` as #300's lanes were. `run.ps1` runs
 `planted`, `all` and `analyze` in order, one process at below-normal priority, and writes `run_done` (`done` or `failed`).
+
+## Run history
+
+Laptop's code: the i300 worktree (`C:\Users\nathan\Source\negative-mass-i300`, `wip/i300-d5-finer-win`) at 2d294e0, `settled_mass_st17.py`
+unchanged; Python 3.14.10, numba 0.68.1, numpy 2.5.4. `run.ps1` and `keepawake.ps1` are the coordinator's.
+
+- **Launch** 2026-11-28 18:37:34 through WMI with `conhost.exe --headless` (`run.ps1`, conhost pid 4788; `keepawake.ps1`, conhost pid
+  26024, `-QueuePid 4788`), beside #300's two lanes and #287's `run.ps1` (four python processes on the 4 cores at below-normal priority,
+  #287's for 39 s); 18.2 GiB free at launch.
+- **Steps** (`queue.log`; `run_done` holds `done`; `keep-awake end` at 18:46:35; the three `.err` files are empty):
+
+  | step | started | ended | rc | what the log ends with |
+  |---|---|---|---|---|
+  | `planted` | 18:37:35 | 18:40:46 (3 min 11 s) | 0 | `4 checks, 0 failed; 190 s` (`[pass]` PT1-5S, PT1-5G, PT1-6S, PT1-6G) |
+  | `all` | 18:40:46 | 18:46:27 (5 min 41 s) | 0 | calibration, then 36 chains, all `limit` |
+  | `analyze` | 18:46:27 | 18:46:28 (1 s) | 0 | 36 rows, then `conventions whose x-_H is within 5 % of [ST17] for all four cases at the finest h: none` |
+
+  Total 8 min 53 s wall. `calib.json`, `kfit.json` and `runs/` (72 files, 7.7 MB) hold the output; `logs/analyze.log` is the table the
+  coordinator reads. The laptop's planted control passed 4 of 4, as the Mac pilot did (Mac 113 s, here 190 s with four processes running).
