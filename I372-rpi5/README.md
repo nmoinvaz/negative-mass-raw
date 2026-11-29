@@ -150,4 +150,15 @@ with the controls; the first call computes #159's series, 76 s).
 
 ## Amendments
 
-(none)
+2026-11-29, after the run of record (no check, tolerance or mutation changed):
+
+- Run of record `record/run_01`: script commit 88fd17b (`script_commit.txt`), exit code 1 (`run.rc`) by the declared failing `actual_k8`,
+  wall time about 11 minutes (2 minutes for the 13 checks with #159's series computed uncached, then the 15 controls with the cached series).
+- Checks: 12 of 13 pass. `actual_k8` fails as declared (1.26e-6). Numbers equal the development runs of section 6.
+- Controls: all 15 fired on their declared sets only (`mutate_<name>.log`). The development effects were not changed.
+- `compare172`: 76 of 76 printed digits equal; the O+ two-digit column of #172 equals mine in 16 of 16 rows, its O− column differs in 16 of 16
+  rows (theirs 2 to 3 orders larger).
+- A rerun of `python conical_actual_ind.py --no-controls` from `notes/warp` as quoted in `conical_actual_ind.md` reproduces the output of
+  record line for line apart from timings.
+- Graph: `graph/graph_actual.py record/run_01/trace.csv` writes `conical_actual_agreement.svg` and `graph_table.txt`
+  (the SVG was not opened in a browser on this machine; it was checked as well-formed XML).

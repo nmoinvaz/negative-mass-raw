@@ -1,0 +1,159 @@
+conical_actual_ind.py: commit 88fd17b, mpmath 1.3.0, sympy 1.14.0, dps 40, mutation int-crude, sercache /home/nathan/Source/negative-mass-raw/I372-rpi5/record/run_01/ser13.txt
+[PASS] ode_n: N = A0 + nu^2 A1 + nu^4 A2 symbolically, partials to 1e-18
+  (1 s)  N from det R_3 equals #347's typed A0 + nu^2 A1 + nu^4 A2 exactly, and its partials match central differences.
+    N(det R_3) - (A0 + nu^2 A1 + nu^4 A2) = 0
+    N has 32 monomials in (eta, G, F', F'')
+    partial derivatives of N against central differences: worst relative difference 4.61e-24
+[FAIL] planted_rk: relative error 4.59e-9 (tolerance 1.0e-33)
+  (0 s)  The integrator on y'' = (y - t^2)(cos^2 t - sin t) + 2, y = exp(sin t) + t^2, t = ln 1000 -> ln 100.
+    steps 10, rejected 0, evaluations 130, estimated error 1.24e-7
+    relative error of (y, y') at t = ln 100: 8.18e-11, 4.59e-9
+[FAIL] planted_manuf: worst relative error 0.00583 (tolerance 1.0e-28)
+  (0 s)  N(eta, G, F', F'') = c(eta) has the exact solution G_p; the integrator, the q root and F''' recover it.
+    eta = 200: relative errors of G, F', F'', F''' = 1.41e-8, 0.000568, 0.000947, 0.00142; F''' = 7.482991998e-11 (exact 7.493637727e-11); steps 7
+    eta = 100: relative errors of G, F', F'', F''' = 2.33e-7, 0.00233, 0.00389, 0.00583; F''' = 2.378995251e-9 (exact 2.392936808e-9); steps 3
+[PASS] start_series: series = typed table; N residual at 1000 below the limit and falling faster than nu^(K_last - 2)
+  (0 s)  #159's formal series equals #347's typed table for n <= 8; the K series solves N = 0 to the predicted order.
+    entries of the typed table (n <= 8) that differ from the formal series: []; table has 21 entries, largest n 12
+    (F_inf, C) = (1, 0), K = 8: relative N residual 1.68e-18 at 1000 (limit 1.0e-16), 9.93e-21 at 2000, exponent -7.403 (limit -6) ok
+    (F_inf, C) = (1, 0), K = 13: relative N residual 7.55e-27 at 1000 (limit 1.0e-24), 3.42e-30 at 2000, exponent -11.11 (limit -10) ok
+    (F_inf, C) = (2, 1/2), K = 8: relative N residual 6.65e-18 at 1000 (limit 1.0e-16), 3.89e-20 at 2000, exponent -7.418 (limit -6) ok
+    (F_inf, C) = (2, 1/2), K = 13: relative N residual 6.04e-26 at 1000 (limit 1.0e-24), 2.69e-29 at 2000, exponent -11.13 (limit -10) ok
+[PASS] pair_planted: O+- from exact jets agree with the K = 13 series, differences fall with eta
+  (5 s)  The O+- evaluator on the exact jets of the K = 13 series (F''' by exact differentiation, no ODE, no integrator)
+    (F_inf, C) = (1, 0), eta = 100: O+ = -6.325666975e-7, O- = 6.364793833e-7, relative differences 1.55e-10, 3.56e-14
+    (F_inf, C) = (1, 0), eta = 200: O+ = -3.986391885e-8, O- = 3.993650473e-8, relative differences 3.97e-13, 2.23e-17
+    (F_inf, C) = (1, 0), eta = 1000: O+ = -6.398839053e-11, O- = 6.399469522e-11, relative differences 2.41e-19, 5.25e-25
+    (F_inf, C) = (1, 0), eta = 10000: O+ = -6.399984263e-15, O- = 6.399992926e-15, relative differences 1.58e-28, 3.35e-36
+    (F_inf, C) = (-1, 2), eta = 100: O+ = 6.330088473e-7, O- = -6.366696234e-7, relative differences 1.05e-10, 2.43e-14
+    (F_inf, C) = (-1, 2), eta = 200: O+ = 3.987089199e-8, O- = -3.993949672e-8, relative differences 2.85e-13, 1.61e-17
+    (F_inf, C) = (-1, 2), eta = 1000: O+ = 6.398883844e-11, O- = -6.399488719e-11, relative differences 1.89e-19, 4.13e-25
+    (F_inf, C) = (-1, 2), eta = 10000: O+ = 6.399984711e-15, O- = -6.399993118e-15, relative differences 1.32e-28, 2.81e-36
+    (F_inf, C) = (1/3, -1), eta = 100: O+ = -2.348365987e-8, O- = 2.12406134e-7, relative differences 3.3e-10, 8.11e-15
+    (F_inf, C) = (1/3, -1), eta = 200: O+ = -1.477392111e-9, O- = 1.331634657e-8, relative differences 9.49e-13, 5.73e-18
+    (F_inf, C) = (1/3, -1), eta = 1000: O+ = -2.370013309e-12, O- = 2.133187885e-11, relative differences 6.79e-19, 1.6e-25
+    (F_inf, C) = (1/3, -1), eta = 10000: O+ = -2.370365441e-16, O- = 2.133331355e-15, relative differences 5.03e-28, 1.16e-36
+    (F_inf, C) = (2, 1/2), eta = 100: O+ = -5.037823893e-6, O- = 1.269858555e-6, relative differences 3.09e-10, 3.13e-13
+    (F_inf, C) = (2, 1/2), eta = 200: O+ = -3.184943195e-7, O- = 7.98179915e-8, relative differences 7.72e-13, 1.88e-16
+    (F_inf, C) = (2, 1/2), eta = 1000: O+ = -5.118716612e-10, O- = 1.279849323e-10, relative differences 4.53e-19, 4.19e-24
+    (F_inf, C) = (2, 1/2), eta = 10000: O+ = -5.119982625e-14, O- = 1.279998007e-14, relative differences 2.88e-28, 2.55e-35
+    eta = 100: worst 3.3e-10 (tolerance 1.0e-9) ok
+    eta = 200: worst 9.49e-13 (tolerance 1.0e-9) ok
+    eta = 1000: worst 6.79e-19 (tolerance 1.0e-15) ok
+    eta = 10000: worst 5.03e-28 (tolerance 1.0e-22) ok
+[FAIL] integrator_log: worst estimated error 7.0e-5
+  (0 s)  The error estimate of every leg of the real integrations stays below 1e-30.
+    (F_inf, C) = (1, 0), K = 8, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (1, 0), K = 8, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.93e-5
+    (F_inf, C) = (1, 0), K = 13, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (1, 0), K = 13, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.93e-5
+    (F_inf, C) = (-1, 2), K = 8, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (-1, 2), K = 8, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.93e-5
+    (F_inf, C) = (-1, 2), K = 13, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (-1, 2), K = 13, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.93e-5
+    (F_inf, C) = (1/3, -1), K = 8, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (1/3, -1), K = 8, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.94e-5
+    (F_inf, C) = (1/3, -1), K = 13, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (1/3, -1), K = 13, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.94e-5
+    (F_inf, C) = (2, 1/2), K = 8, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (2, 1/2), K = 8, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.92e-5
+    (F_inf, C) = (2, 1/2), K = 13, leg to eta = 200: steps 7, rejected 0, evaluations 91, estimated error 7.0e-5
+    (F_inf, C) = (2, 1/2), K = 13, leg to eta = 100: steps 3, rejected 0, evaluations 39, estimated error 6.92e-5
+[FAIL] actual: K = 8 start, K = 13 reference series: worst relative difference 0.00813 (acceptance 1e-8)
+  (1 s)  Task acceptance, reference series at K = 13 (the order #172 used): N = 0 from the K = 8 start at eta = 1000,
+    (F_inf, C) = (1, 0), eta = 200: O+ = -3.978474705e-8 (series -3.986391885e-8), O- = 3.990252026e-8 (series 3.993650473e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (1, 0), eta = 100: O+ = -6.274285549e-7 (series -6.325666974e-7), O- = 6.342649114e-7 (series 6.364793833e-7), relative differences 0.00812, 0.00348
+    (F_inf, C) = (-1, 2), eta = 200: O+ = 3.97917013e-8 (series 3.987089199e-8), O- = -3.99055064e-8 (series -3.993949672e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (-1, 2), eta = 100: O+ = 6.278663469e-7 (series 6.330088472e-7), O- = -6.344538624e-7 (series -6.366696234e-7), relative differences 0.00812, 0.00348
+    (F_inf, C) = (1/3, -1), eta = 200: O+ = -1.474457193e-9 (series -1.477392111e-9), O- = 1.330501077e-8 (series 1.331634657e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (1/3, -1), eta = 100: O+ = -2.329280154e-8 (series -2.348365986e-8), O- = 2.116664114e-7 (series 2.12406134e-7), relative differences 0.00813, 0.00348
+    (F_inf, C) = (2, 1/2), eta = 200: O+ = -3.178621133e-7 (series -3.184943195e-7), O- = 7.975011945e-8 (series 7.98179915e-8), relative differences 0.00198, 0.00085
+    (F_inf, C) = (2, 1/2), eta = 100: O+ = -4.996950978e-6 (series -5.037823891e-6), O- = 1.265448485e-6 (series 1.269858555e-6), relative differences 0.00811, 0.00347
+[FAIL] actual_k8: K = 8 start, K = 8 reference series: worst relative difference 0.00813 (acceptance 1e-8)
+  (1 s)  Task acceptance as written for the K = 8 series: the same integrated jets against #347's K = 8 O series.
+    (F_inf, C) = (1, 0), eta = 200: O+ = -3.978474705e-8 (series -3.986391929e-8), O- = 3.990252026e-8 (series 3.993650473e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (1, 0), eta = 100: O+ = -6.274285549e-7 (series -6.325669847e-7), O- = 6.342649114e-7 (series 6.36479383e-7), relative differences 0.00812, 0.00348
+    (F_inf, C) = (-1, 2), eta = 200: O+ = 3.97917013e-8 (series 3.987089237e-8), O- = -3.99055064e-8 (series -3.993949672e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (-1, 2), eta = 100: O+ = 6.278663469e-7 (series 6.330090867e-7), O- = -6.344538624e-7 (series -6.366696232e-7), relative differences 0.00812, 0.00348
+    (F_inf, C) = (1/3, -1), eta = 200: O+ = -1.474457193e-9 (series -1.47739212e-9), O- = 1.330501077e-8 (series 1.331634657e-8), relative differences 0.00199, 0.000851
+    (F_inf, C) = (1/3, -1), eta = 100: O+ = -2.329280154e-8 (series -2.348366521e-8), O- = 2.116664114e-7 (series 2.12406134e-7), relative differences 0.00813, 0.00348
+    (F_inf, C) = (2, 1/2), eta = 200: O+ = -3.178621133e-7 (series -3.184943292e-7), O- = 7.975011945e-8 (series 7.98179915e-8), relative differences 0.00199, 0.00085
+    (F_inf, C) = (2, 1/2), eta = 100: O+ = -4.996950978e-6 (series -5.037830223e-6), O- = 1.265448485e-6 (series 1.269858553e-6), relative differences 0.00811, 0.00347
+[PASS] start_trunc: worst relative difference of O+- between the two starts 1.03e-14
+  (0 s)  The K = 8 start against the K = 13 start: O+- at eta = 200, 100 agree to 1e-8 relative.
+    (F_inf, C) = (1, 0), eta = 200: O+- relative differences 6.54e-16, 2.8e-16; F''' relative difference 4.67e-16
+    (F_inf, C) = (1, 0), eta = 100: O+- relative differences 2.61e-15, 1.11e-15; F''' relative difference 1.86e-15
+    (F_inf, C) = (-1, 2), eta = 200: O+- relative differences 5.6e-16, 2.4e-16; F''' relative difference 3.99e-16
+    (F_inf, C) = (-1, 2), eta = 100: O+- relative differences 2.23e-15, 9.54e-16; F''' relative difference 1.59e-15
+    (F_inf, C) = (1/3, -1), eta = 200: O+- relative differences 3.0e-16, 1.29e-16; F''' relative difference 2.14e-16
+    (F_inf, C) = (1/3, -1), eta = 100: O+- relative differences 1.2e-15, 5.12e-16; F''' relative difference 8.54e-16
+    (F_inf, C) = (2, 1/2), eta = 200: O+- relative differences 2.58e-15, 1.1e-15; F''' relative difference 1.84e-15
+    (F_inf, C) = (2, 1/2), eta = 100: O+- relative differences 1.03e-14, 4.39e-15; F''' relative difference 7.31e-15
+[PASS] f3_fd: worst relative difference 5.57e-19 (tolerance 1.0e-15)
+  (0 s)  F''' by implicit differentiation against a five-point difference of F'' along the flow (h = 1e-5 eta).
+    (F_inf, C) = (1, 0), eta = 200: F''' = 1.49437324677e-10, five-point 1.49437324677e-10, relative difference 5.56e-19
+    (F_inf, C) = (1, 0), eta = 100: F''' = 4.73436412559e-9, five-point 4.73436412559e-9, relative difference 5.46e-19
+    (F_inf, C) = (-1, 2), eta = 200: F''' = -1.49455962734e-10, five-point -1.49455962734e-10, relative difference 5.56e-19
+    (F_inf, C) = (-1, 2), eta = 100: F''' = -4.73671447106e-9, five-point -4.73671447106e-9, relative difference 5.47e-19
+    (F_inf, C) = (1/3, -1), eta = 200: F''' = 4.98346873935e-11, five-point 4.98346873935e-11, relative difference 5.57e-19
+    (F_inf, C) = (1/3, -1), eta = 100: F''' = 1.58068510601e-9, five-point 1.58068510601e-9, relative difference 5.48e-19
+    (F_inf, C) = (2, 1/2), eta = 200: F''' = 2.98608578962e-10, five-point 2.98608578962e-10, relative difference 5.55e-19
+    (F_inf, C) = (2, 1/2), eta = 100: F''' = 9.44016247682e-9, five-point 9.44016247682e-9, relative difference 5.44e-19
+[FAIL] mirror: pair at -eta vs +eta 2.56e-32, F''' at -eta 0.0 (tolerance 1.0e-25), vs series 0.00813
+  (0 s)  u = F(-x/rho) at -x: jets (G, -F', F'', -F''') at -eta. F''' recovered by the implicit step at -eta, the unordered
+    (F_inf, C) = (1, 0), |eta| = 200: {O+, O-} at +eta [-3.9784747e-8, 3.990252e-8], at -eta [3.990252e-8, -3.9784747e-8] (labels swapped), relative differences 1.48e-37, 2.49e-33; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.000851, 0.00199
+    (F_inf, C) = (1, 0), |eta| = 100: {O+, O-} at +eta [-6.2742855e-7, 6.3426491e-7], at -eta [6.3426491e-7, -6.2742855e-7] (labels swapped), relative differences 1.55e-38, 9.86e-35; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.00348, 0.00812
+    (F_inf, C) = (-1, 2), |eta| = 200: {O+, O-} at +eta [3.9791701e-8, -3.9905506e-8], at -eta [-3.9905506e-8, 3.9791701e-8] (labels swapped), relative differences 2.27e-37, 3.5e-33; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.000851, 0.00199
+    (F_inf, C) = (-1, 2), |eta| = 100: {O+, O-} at +eta [6.2786635e-7, -6.3445386e-7], at -eta [-6.3445386e-7, 6.2786635e-7] (labels swapped), relative differences 5.47e-38, 3.02e-34; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.00348, 0.00812
+    (F_inf, C) = (1/3, -1), |eta| = 200: {O+, O-} at +eta [-1.4744572e-9, 1.3305011e-8], at -eta [1.3305011e-8, -1.4744572e-9] (labels swapped), relative differences 1.48e-37, 2.56e-32; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.000851, 0.00199
+    (F_inf, C) = (1/3, -1), |eta| = 100: {O+, O-} at +eta [-2.3292802e-8, 2.1166641e-7], at -eta [2.1166641e-7, -2.3292802e-8] (labels swapped), relative differences 4.45e-38, 2.04e-33; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.00348, 0.00813
+    (F_inf, C) = (2, 1/2), |eta| = 200: {O+, O-} at +eta [-3.1786211e-7, 7.9750119e-8], at -eta [7.9750119e-8, -3.1786211e-7] (labels swapped), relative differences 4.9e-37, 2.61e-33; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.00085, 0.00198
+    (F_inf, C) = (2, 1/2), |eta| = 100: {O+, O-} at +eta [-4.996951e-6, 1.2654485e-6], at -eta [1.2654485e-6, -4.996951e-6] (labels swapped), relative differences 1.11e-38, 1.21e-36; F''' from the implicit step at -eta: relative difference 0.0; series (K = 13) 0.00347, 0.00811
+[FAIL] compare172: 60 of 76 printed numbers equal to the printed digits
+  (1 s)  My numbers against #172's printed table (jets_num, coord_num, mirror) digit by digit.
+    parsed 8 jets_num rows, 8 coord_num rows, 6 mirror rows from conical_closure_output.txt
+      DIFFERS (1, 0) eta 200 O+: mine -3.978474704512e-8, printed -3.986391885e-8
+      DIFFERS (1, 0) eta 200 O-: mine 3.990252025817e-8, printed 3.993650473e-8
+      DIFFERS (1, 0) eta 100 O+: mine -6.274285549311e-7, printed -6.325666974e-7
+      DIFFERS (1, 0) eta 100 O-: mine 6.342649114289e-7, printed 6.364793833e-7
+      DIFFERS (-1, 2) eta 200 O+: mine 3.979170130086e-8, printed 3.987089199e-8
+      DIFFERS (-1, 2) eta 200 O-: mine -3.990550640194e-8, printed -3.993949672e-8
+      DIFFERS (-1, 2) eta 100 O+: mine 6.27866346898e-7, printed 6.330088472e-7
+      DIFFERS (-1, 2) eta 100 O-: mine -6.344538624486e-7, printed -6.366696234e-7
+      DIFFERS (1/3, -1) eta 200 O+: mine -1.474457193371e-9, printed -1.477392111e-9
+      DIFFERS (1/3, -1) eta 200 O-: mine 1.330501077028e-8, printed 1.331634657e-8
+      DIFFERS (1/3, -1) eta 100 O+: mine -2.329280154142e-8, printed -2.348365986e-8
+      DIFFERS (1/3, -1) eta 100 O-: mine 2.116664113766e-7, printed 2.12406134e-7
+      DIFFERS (2, 1/2) eta 200 O+: mine -3.17862113299e-7, printed -3.184943195e-7
+      DIFFERS (2, 1/2) eta 200 O-: mine 7.975011944667e-8, printed 7.98179915e-8
+      DIFFERS (2, 1/2) eta 100 O+: mine -4.996950978074e-6, printed -5.037823891e-6
+      DIFFERS (2, 1/2) eta 100 O-: mine 1.265448485386e-6, printed 1.269858555e-6
+    76 printed numbers compared, 16 differ
+    relative-difference columns (information, not a check: they measure each side's integrator and rounding error):
+      jets_num (integrated jets) (1, 0) eta = 200: mine 2.0e-03, 8.5e-04; printed 2.2e-14, 3.6e-15  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (1, 0) eta = 100: mine 8.1e-03, 3.5e-03; printed 1.1e-11, 1.8e-12  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (-1, 2) eta = 200: mine 2.0e-03, 8.5e-04; printed 1.7e-14, 2.8e-15  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (-1, 2) eta = 100: mine 8.1e-03, 3.5e-03; printed 7.8e-12, 1.3e-12  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (1/3, -1) eta = 200: mine 2.0e-03, 8.5e-04; printed 7.4e-15, 1.2e-15  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (1/3, -1) eta = 100: mine 8.1e-03, 3.5e-03; printed 3.3e-12, 5.4e-13  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (2, 1/2) eta = 200: mine 2.0e-03, 8.5e-04; printed 1.2e-13, 2.0e-14  <- O+ differs  <- O- differs
+      jets_num (integrated jets) (2, 1/2) eta = 100: mine 8.1e-03, 3.5e-03; printed 6.1e-11, 1.0e-11  <- O+ differs  <- O- differs
+      coord_num (series jets) (1, 0) eta = 200: mine 4.0e-13, 2.2e-17; printed 4.0e-13, 3.6e-15  <- O- differs
+      coord_num (series jets) (1, 0) eta = 100: mine 1.6e-10, 3.6e-14; printed 1.6e-10, 1.7e-12  <- O- differs
+      coord_num (series jets) (-1, 2) eta = 200: mine 2.9e-13, 1.6e-17; printed 2.9e-13, 2.8e-15  <- O- differs
+      coord_num (series jets) (-1, 2) eta = 100: mine 1.0e-10, 2.4e-14; printed 1.0e-10, 1.3e-12  <- O- differs
+      coord_num (series jets) (1/3, -1) eta = 200: mine 9.5e-13, 5.7e-18; printed 9.5e-13, 1.2e-15  <- O- differs
+      coord_num (series jets) (1/3, -1) eta = 100: mine 3.3e-10, 8.1e-15; printed 3.3e-10, 5.4e-13  <- O- differs
+      coord_num (series jets) (2, 1/2) eta = 200: mine 7.7e-13, 1.9e-16; printed 7.7e-13, 2.0e-14  <- O- differs
+      coord_num (series jets) (2, 1/2) eta = 100: mine 3.1e-10, 3.1e-13; printed 3.1e-10, 9.9e-12  <- O- differs
+    printed two digits of the relative difference: O+ column differs in 8 of 16 rows, O- column in 16 of 16 rows
+[PASS] eta_r: every pair on #180's grid has eta_R below the start eta = 1000
+  (2 s)  eta_R of #180's certificate for each pair on #180's grid: the start eta = 1000 lies above it.
+    980 rows of I180-rpi5/logs/eta_table.csv
+    (F_inf, C) = (1, 0): on #180's grid, eta_R = 45.0; start eta = 1000
+    (F_inf, C) = (-1, 2): not on #180's grid; start eta = 1000
+    (F_inf, C) = (1/3, -1): not on #180's grid; start eta = 1000
+    (F_inf, C) = (2, 1/2): not on #180's grid; start eta = 1000
+
+checks: 13 run, failed ['planted_rk', 'planted_manuf', 'integrator_log', 'actual', 'actual_k8', 'mirror', 'compare172']. 11 s
+FAILED: planted_rk,planted_manuf,integrator_log,actual,actual_k8,mirror,compare172
