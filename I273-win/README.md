@@ -30,3 +30,38 @@ https://github.com/nmoinvaz/negative-mass/issues/273. This folder holds the runs
 and 1 ran `--B=0 --hk=.` and failed at once (rc 1, nothing written to `runs/`; logs `D5_B0_hk..log` kept as the failed record). The
 runner found it and proposed the fix, now applied: `,@(...)`. Lane 2 was unaffected and was not stopped. Lanes 0 and 1 relaunch with the
 fixed script after their `lane<L>_done` files are moved aside. Nothing in the method or criteria changes.
+
+## Run history
+
+Code: `throat_drift.py` (#255) unchanged, on main 8d848fa (detached worktree `C:\Users\nathan\Source\negative-mass-i273`); Python 3.14.10,
+numba 0.68.1, numpy 2.5.4. `run_lane.ps1` and `keepawake.ps1` are the coordinator's; `memsample.ps1` is mine (every 10 s the free memory and
+each `throat_drift.py` process's pid, parent pid, working set and peak into `memlog.csv`; it only reports).
+
+- **First launch** 2026-11-28 21:26:59 through WMI with `conhost.exe --headless` (`run_lane.ps1 -Lane 0, 1, 2`, conhost pids 25852, 25064,
+  25276; one keep-awake per lane; `memsample.ps1`), 23.1 GiB free. Lanes 0 and 1 failed at once (rc 1, 1 s) on the bug of amendment A1:
+  `--B=0 --hk=.`, `ValueError` in `throat_drift.py` line 1011 (logs `D5_B0_hk..log` and `D5_B0_hk..2.log` with their `.err` are kept as the
+  record; `lane0_done` and `lane1_done` held `failed`). Lane 2 was not affected and was not stopped.
+- **Relaunch** 2026-11-28 21:28:25, after the fix 267c419c was in my clone: `lane0_done` and `lane1_done` moved with `Move-Item` to
+  `logs\failed_lane0_done` and `logs\failed_lane1_done`, then lanes 0 and 1 started through WMI as before (conhost pids 25136 and 10400, their
+  powershells 12588 and 23764), each with its keep-awake. Lane 2 kept running.
+- **Ends**: lane 0 finished 21:37:04, lane 1 at 21:37:19, lane 2 at 21:38:07 (the `lane<L>_done` files, each `done`, which the script writes
+  only if every step's rc was 0). 11 min 8 s from the first launch to the last lane. All `.err` files of the four jobs are empty. 23.1 GiB
+  free afterwards.
+- **`queue.log` is incomplete**: it holds 11 lines and nothing after 21:28:25. The later lines (the relaunched lane 1's start, every
+  `rc=` line, the relaunched keep-awakes' start and end) were not written. From 21:28:30 my reads of `queue.log` failed with "being used by
+  another process" until some time before 21:38:19, and `Add-Content` in `run_lane.ps1` and `keepawake.ps1` does not stop on such an error.
+  So the rc of each job is read from `lane<L>_done` (`done`), from each log's last line (the job's total seconds) and from the complete
+  output; the holder of the lock was not identified.
+
+  | job | lane | rc | wall | bisection runs | hi − lo | stopped | pair: side −1 / side +1 (fate40, T40) | stall npz (MB) | peak working set |
+  |---|---|---|---|---|---|---|---|---|---|
+  | B = 0.01, hk 1 (h = 0.00354) | 0 | 0 | 518.5 s (8.6 min) | 33 | 5.44e-13 | None | −1, 16.2700 / +1, 20.3275 | 11.6, 13.7 | 0.17 GiB |
+  | B = 0.014, hk 1 | 1 | 0 | 532.7 s (8.9 min) | 34 | 5.33e-13 | None | −1, 16.1575 / +1, 20.5925 | 11.6, 13.8 | 0.17 GiB |
+  | B = 0.03, hk 1 | 2 | 0 | 536.3 s (8.9 min) | 36 | 6.12e-13 | None | −1, 16.6600 / +1, 20.2875 | 11.9, 13.8 | 0.19 GiB |
+  | B = 0.04, hk 0 (h = 0.00707) | 2 | 0 | 129.5 s (2.2 min) | 37 | 5.65e-13 | None | −1, 16.6200 / +1, 20.4950 | 6.0, 7.0 | 0.15 GiB |
+
+  Wall is each log's last line (the job's total seconds); the bisections took 437, 451, 454 and 112 s, and the pair sides 34 and 46 s (the
+  hk 1 jobs) or 7 and 10 s (hk 0). The peak is the largest `PeakWorkingSet64` of the job's python process over the samples every 10 s (it may
+  miss growth in the last 10 s); the sum of the run's working sets reached 0.5 GiB and free memory stayed at or above 22.49 GiB
+  (66 samples, 21:27:03 to 21:38:04). The README's expectation of 20 to 30 min per job at hk = 1 was about 9 min here. The largest
+  `stall/*.npz` is 13.8 MB (90 MB bar not reached); `runs/` is 86 MB in all.
