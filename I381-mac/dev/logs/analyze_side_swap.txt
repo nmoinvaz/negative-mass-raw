@@ -1,0 +1,40 @@
+settled_mass_prompt_late.py analyze /Users/nathan/Source/negative-mass-raw/I381-mac/dev/mut_side_swap: numpy 2.5.4, B (0.2,), h (0.02, 0.01), mutation side_swap
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.01: lasting trapped region  (class LT, X_end 29.990000000000002, stretches [(2.0100000000000002, 29.990000000000002)])
+[pass] P2: planted Schwarzschild h = 0.01: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 7.21e-04, rel r 1.09e-04, |x- - xh|/h 0.010)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.01: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.01: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.01)  (max rel 6.56e-03)
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.005: lasting trapped region  (class LT, X_end 29.995, stretches [(2.005, 29.995)])
+[pass] P2: planted Schwarzschild h = 0.005: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 1.77e-04, rel r 2.23e-05, |x- - xh|/h 0.004)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.005: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.005: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.003)  (max rel 1.65e-03)
+[pass] P3c: planted Roberts: the error ratio h = 0.01 to 0.005 is that of second order (bar 3 to 5)  (ratio 3.97)
+[pass] P4: planted Schwarzschild r_h = 1 at h = 0.01: the crossings end before x+ = 30 with a dead node within 3 cells (the information end)  (class U, X_end 22.29, end dead, cells to the first dead node 3)
+  B      h       side  class  stretches (x+)                       X_end    r_- after (min)   r_- at X_end  throat: slope, r_min -> r_end (t)        dead cells
+  0.2    0.02    m     ET     3.680-4.760                          8.820    +0.0223           +0.6691      +1.942e-01, 1.1102 -> 2.1183 (7.1-12.1)    0 (0.00%)
+  0.2    0.01    m     ET     3.680-4.750                          8.790    +0.0225           +0.6691      +1.971e-01, 1.1109 -> 2.1340 (7.1-12.1)    0 (0.00%)
+  0.2    0.02    p     ET     3.680-4.760                          8.820    +0.0223           +0.6691      +1.942e-01, 1.1102 -> 2.1183 (7.1-12.1)    0 (0.00%)
+  0.2    0.01    p     ET     3.680-4.750                          8.790    +0.0225           +0.6691      +1.971e-01, 1.1109 -> 2.1340 (7.1-12.1)    0 (0.00%)
+[FAIL] E1: B 0.2 h 0.02 side m: the first event is collapse  (events {'expand': [431, 431]})
+   crossings end: B 0.2 h 0.02 side m: top; last crossing x+ 8.82, x- 9.954154313867004, cells to the first dead node in its column None
+[FAIL] E1: B 0.2 h 0.02 side p: the first event is expand  (events {'collapse': [175, 199]})
+   crossings end: B 0.2 h 0.02 side p: top; last crossing x+ 8.82, x- 9.953982032914823, cells to the first dead node in its column None
+[FAIL] E1: B 0.2 h 0.01 side m: the first event is collapse  (events {'expand': [859, 859]})
+   crossings end: B 0.2 h 0.01 side m: top; last crossing x+ 8.790000000000001, x- 9.947324953558752, cells to the first dead node in its column None
+[FAIL] E1: B 0.2 h 0.01 side p: the first event is expand  (events {'collapse': [347, 393]})
+   crossings end: B 0.2 h 0.01 side p: top; last crossing x+ 8.790000000000001, x- 9.947157811953309, cells to the first dead node in its column None
+[pass] C1: B 0.2 h 0.02: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.68, 4.76), map (3.69, 4.77))
+[pass] C2: B 0.2 h 0.02: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0213 over 138 crossings)
+[pass] C1: B 0.2 h 0.01: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.68, 4.75), map (3.675, 4.755))
+[pass] C2: B 0.2 h 0.01: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0219 over 276 crossings)
+[pass] HA1: B 0.2 side m: the class at h = 0.02 and 0.01  (ET and ET)
+[pass] HA2: B 0.2 side m: the stretch ends at h = 0.02 against 0.01 (bar max(2 %, 0.03))  (largest 0.11 of the bar; stretches [(3.68, 4.76)] and [(3.68, 4.75)])
+[pass] HA3: B 0.2 side m: the end of the crossings (top) at h = 0.02 against 0.01 (bar max(2 %, 0.1))  (x+ 8.820 and 8.790)
+[pass] HA1: B 0.2 side p: the class at h = 0.02 and 0.01  (ET and ET)
+[pass] HA2: B 0.2 side p: the stretch ends at h = 0.02 against 0.01 (bar max(2 %, 0.03))  (largest 0.11 of the bar; stretches [(3.68, 4.76)] and [(3.68, 4.75)])
+[pass] HA3: B 0.2 side p: the end of the crossings (top) at h = 0.02 against 0.01 (bar max(2 %, 0.1))  (x+ 8.820 and 8.790)
+[pass] HA4: B 0.2 side m: the throat radius at the last common t = 12.06, h = 0.02 against 0.01 (bar 0.02 relative)  (2.11827 and 2.13397, relative 7.35e-03)
+[pass] HA5: B 0.2 side m: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (10.390294762352392 and 10.355878439364941)
+[pass] HA4: B 0.2 side p: the throat radius at the last common t = 12.06, h = 0.02 against 0.01 (bar 0.02 relative)  (2.11826 and 2.13395, relative 7.35e-03)
+[pass] HA5: B 0.2 side p: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (10.390327433279252 and 10.355909979540707)
+
+28 checks, failed ['E1', 'E1', 'E1', 'E1']; mutation side_swap
