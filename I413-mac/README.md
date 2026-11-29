@@ -131,6 +131,59 @@ A disagreement between mine and #378's is reported as a discrepancy with both nu
 - The summary of the earlier session carried `conj Li3 = Li3 - 2i(zeta2 th - 2 th^3/3)`, which has the wrong sign. The code uses
   `Li3 + 2 i zeta2 th - (4i/3) th^3` (derived two ways, checked by ID). The first version of the code already had the right sign.
 
+## Amendment 2026-11-29 (after the reading): the script's `cmp` part parses #378's table
+
+The `cmp` part first read a JSON copy of #378's table that I had planned to type by hand. It now parses the six rows of
+`omega7_weight8.md` directly (CMP0 checks that all six are found), so no number of #378 is retyped. Code commit 77178b0 on
+`wip/i413-review-378` (the engine, checks and mutations are those of f9a2075; only `part_cmp`'s table read changed).
+`omega7_weight8_review.py` here is a copy of that commit's file.
+
 ## Real reading
 
-(filled in after the run)
+Runs, in the order declared (all `nice -n 10`, `~/Source/negative-mass/.venv/bin/python`, the coordinator's Mac under load):
+
+| run | command | checks | FAIL | exit |
+|---|---|---|---|---|
+| 1 | `--part=tab,alg,alg6,id,plant,plant7` | 50 | 0 | 0 |
+| 2 | `--part=masters,quad` | 18 | 0 | 0 |
+| 3 | `--part=cmp` | 19 | 0 | 0 |
+
+Output of record: `omega7_weight8_review_output.txt`. `first_look/` holds two earlier runs of the same code on the same masters
+(`masters_with_planted_run.txt`: 61 checks, 0 FAIL; `masters_quad.txt`: 18 checks, 0 FAIL), made before the table above was
+declared as runs of record; they gave the same values.
+
+The six masters, route A = route B exactly, imaginary and parity-odd parts zero, equal #378's table exactly (24 of 24 rationals;
+`omega7_weight8.md` sha256 116a39119d75aff292be7b6ebc79c9abef852c24442e6d6789de7cd75d47ade3). The comparison was made after the
+derivation, but not blind (see the disclosure above).
+
+| master | c1 (pi^8) | c2 (pi^2 zeta3^2) | c3 (zeta3 zeta5) | c4 (zeta(5,3)) | #378 | quadrature - closed form |
+|---|---|---|---|---|---|---|
+| `<lt^2 th C P12>` | 12049/54432000 | -15/64 | 17/16 | -41/80 | agree | 9.15e-28 |
+| `<lt^3 C K2>` | -21821/7257600 | 27/64 | 285/16 | 81/16 | agree | 5.42e-28 |
+| `<lt^3 th^3 C>` | -587/483840 | 9/16 | 9/4 | 9/4 | agree | 4.05e-27 |
+| `<lt^4 th K2>` | -42937/18144000 | 15/32 | 141/8 | 81/20 | agree | 8.32e-20 |
+| `<lt^5 D3>` | -19337/1814400 | 55/32 | 465/16 | 27/4 | agree | 5.23e-18 |
+| `<lt^5 th C>` | -57803/7257600 | 15/8 | 75/2 | 27/4 | agree | 2.15e-26 |
+
+Mutations on the real masters, `omega7_weight8_review_mutations_output.txt` (13 runs; exit 1 = a check fired):
+
+| mutation | parts | checks / FAIL | rows that fire |
+|---|---|---|---|
+| `compare_perturb` | cmp | 19 / 1 | CMP `<lt^3 th^3 C>` (mine c3 = 9/4, perturbed #378 = 2251/1000) |
+| `table_z53` | masters,quad | 18 / 11 | M-AB x5, M-Q x6 |
+| `dual_noswap` | masters,quad | 1 / 1 | CRASH-masters (no value for a word) |
+| `stuffle_diag` | masters,quad | 18 / 11 | M-AB x5, M-Q x6 |
+| `shuffle_drop` | masters,quad | 18 / 6 | M-AB x4, M-Q x2 |
+| `en_shift` | masters,quad | 18 / 11 | M-AB x5, M-Q x6 |
+| `G_coef` | masters,quad | 18 / 11 | M-AB x5, M-Q x6 |
+| `sign_sum` | masters,quad | 18 / 11 | M-AB x5, M-Q x6 |
+| `theta_phase` | masters,quad | 18 / 10 | M-AB x5, M-Q x5 |
+| `conjS_sign` | masters,quad | 18 / 2 | M-AB, M-Q |
+| `conjLi3_sign` | masters,quad | 18 / 0 | none (blind spot, as in the development run: ID and PL-CONJ catch it) |
+| `K2_third` | masters,quad | 18 / 4 | M-AB x2, M-Q x2 |
+| `half_factor` | masters,quad | 18 / 6 | M-Q x6 (routes A and B share the factor; PL7 fixes it) |
+
+The README declared six real-data mutations (table_z53, sign_sum, G_coef, conjS_sign, K2_third, half_factor); I ran all twelve
+plus `compare_perturb`. Every one fires except `conjLi3_sign`, which was declared blind on the real masters.
+
+Discrepancies: none in the values. No control fired on real data.
