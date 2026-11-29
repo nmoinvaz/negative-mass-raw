@@ -62,3 +62,53 @@ Rule of this task: a failed check is reported, not repaired; no bar is changed a
 T0 is kept as declared: the script now evaluates the clause and T0 fails by the number of carriers whose coefficient is not rational, reported as failed. The shape actually expected is declared here as a new check, **T0b**: the coefficient of ζ(5,3) in each carrier is απ with α rational and nonzero (no q). The counts clause of T0 (98 of 124, none below weight 8, first power) is unchanged. No other bar changed. `dev_01_base.*` stay as they are; the next development run is `dev_02_base`.
 
 Second slip, same cause (`dev_02_base`, stopped in PL2 before any contribution was reported): the planted coefficients of PL2 were rational primes; the coefficient of ζ(5,3) in a carrier is απ, so PL2 now plants prime·π on every second carrier (0 on the others) and keeps the shape of the table. The rest of PL2 is as declared. `dev_02_base.*` stay; the next development run is `dev_03_base`.
+
+## A0b. Amendment after the development runs `dev_04_*` (control `tab_z53`, before the declared firing sets A1)
+
+`tab_z53` as declared (+1 on the ζ(5,3) coefficient of the master) leaves the shape απ of the table, so `split_pq` stops the run with an AssertionError (`dev_04_tab_z53`, exit 1, no check printed after T0b). A crash is not a firing check. The control is redefined as **+π on that coefficient** (the shape α·π is kept: α changes by 1). The run with +1 stays as `dev_04_tab_z53.*`; the development run of the redefined control is `dev_05_tab_z53`. No check or bar changes. The other four controls ran as declared (`dev_04_red_coef`, `dev_04_norm`, `dev_04_item_dup`, `dev_04_drop_master`).
+
+## A0c. Amendment: six further controls and the position of T5 (after `dev_06_*`, before the declared firing sets A1)
+
+`dev_05` and `dev_06` showed that PL1, PL2, T0b, T4, T5 and T6 had no control that fires them. Six controls are added (the script, not a bar, changes; no declared bar is touched):
+
+| name | what it breaks |
+|---|---|
+| shape_q | the table's ζ(5,3) coefficient of the largest carrier + q (a ln 2 term in the coefficient) |
+| shape_rat | that coefficient + 1 (a rational, not a multiple of π) |
+| w7_master | π·ζ(5,3) added to a weight-7 master used by the translation (`lt*th*C*D3`) |
+| tab_missing | the entry of the largest carrier deleted from the table |
+| agg_dup | the aggregation routine counts the first master of layer B twice |
+| list_drop | the first row of the layer-A listing dropped before it is printed |
+
+Two script changes, both found by these controls (`dev_06_w7_master` crashed in `split_pq`, `dev_07_tab_missing` crashed with a KeyError after T5 had fired):
+- T5 (declared: no master missing from the table, every master with a contribution of weight 8) is evaluated before any contribution is formed. A missing master stops the run after T5 is printed. A contribution whose ζ(5,3) part is not απ + βq is reported as a failed T4 and stops the run (it was an AssertionError).
+- `dev_07_*` is the run with the first of these changes; `dev_08_*` is the run with both, over the base and all twelve controls. The firing sets of A1 are those of `dev_08_*`.
+
+T0 fails as declared in every run, base included (the coefficients are απ, not rational; A0). Every firing set below therefore contains T0.
+
+## A1. Declared firing sets (written after `dev_08_*`, before any run of record)
+
+`dev_08_*`: the script as it stands (one fresh process each, chain weights from `I379-mac/chain_weights_cache.pkl`), the base and the eleven controls (the five declared and the six of A0c). Every run exits 1 because T0 fails as declared (A0). The "checks" count is smaller where the run stops early (the stop is part of the declared behavior).
+
+| control | checks that fire | run stops after |
+|---|---|---|
+| (none) | T0 | no: 10 checks |
+| tab_z53 | T0, T1, T2, T3 | no |
+| red_coef | T0, T1, T2, T3 | no |
+| drop_master | T0, T2, T3 | no |
+| norm | T0, T1, T2, T3 | no |
+| item_dup | T0, T1, T3 | no |
+| shape_q | T0, T0b, T4 | no |
+| shape_rat | T0, T0b | T0b (3 checks) |
+| w7_master | T0, T4, T5 | T4 (5 checks) |
+| tab_missing | T0, T5 | T5 (4 checks) |
+| agg_dup | T0, PL1, PL2, T2, T3 | no |
+| list_drop | T0, T6 | no |
+
+Each check fires under at least one control: PL1 and PL2 (agg_dup), T0b (shape_q, shape_rat), T1 (tab_z53, red_coef, norm, item_dup), T2 (tab_z53, red_coef, drop_master, norm, agg_dup), T3 (tab_z53, red_coef, drop_master, norm, item_dup, agg_dup), T4 (shape_q, w7_master), T5 (w7_master, tab_missing), T6 (list_drop). T0 fires in every run and so separates nothing: its counts clause (98 of 124, none below weight 8, first power) is not broken by any control. That is a blind spot, kept as declared.
+
+Other blind spots: `red_coef` is seen by T3 only because it changes the layers and not the assembled total (T3 compares the layers to the total); `item_dup` is not seen by T2 (it duplicates a layer-A item) and `drop_master` is not seen by T1 (it removes a layer-B master). PL2 and PL1 do not fire under any table-side control (they run on planted inputs).
+
+The numbers of the base run (`dev_08_base`), before the runs of record: layer A (10 nonzero monomials of the 38), layer B (17 masters with a nonzero contribution of the 18 carriers used by the translation, all of weight 8) and the assembled total each give −413696 exactly; the q-parts are 0; the coefficients of ζ(5,3) in the table are α·π with α from −81/10 to 81/5.
+
+The runs of record: `run_01_nominal` (fresh chain, `--out=` this folder: `contrib.json`, `contrib_A.csv`, `contrib_B.csv`) and `ctl_<name>` with `--chain-cache=I379-mac/chain_weights_cache.pkl`. A control of record that fires a different set is a failure of this task.
