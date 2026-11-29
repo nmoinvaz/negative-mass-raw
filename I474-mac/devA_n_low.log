@@ -1,0 +1,20 @@
+  chain weights loaded from /Users/nathan/Source/negative-mass-raw/I379-mac/chain_weights_cache.pkl
+control: n_low; part: plant; V list: (18,); chain ready (8 s)
+
+== plant: observed (production quadrature on the shifted nodes) against predicted (algebra), N 40, J end ==
+  V 18: grid and independent end values at 140 digits (34 s)
+  V 18: artifact A(mu = 1) = 2.63089e-29 (c = 2.14078e-33)
+  V 18 mu    0: RD6 observed    14.26 predicted    14.26; q1 - q2 observed 1.76176e-6 predicted 1.76176e-6, log10 ratio -0.0000; perturbed: mu*1.25 -0.000, K2 dropped -0.000 (7 s)
+  V 18 mu  1/2: RD6 observed    14.86 predicted    14.86; q1 - q2 observed 4.40441e-7 predicted 4.40441e-7, log10 ratio 0.0000; perturbed: mu*1.25 0.250, K2 dropped -0.300 (8 s)
+  V 18 mu    1 (floor): RD6 observed    37.09 predicted    56.43; q1 - q2 observed 2.62214e-29 predicted 1.18789e-48, log10 ratio 19.3439; perturbed: mu*1.25 -21.623, K2 dropped -20.297 (7 s)
+  V 18 mu    2: RD6 observed    14.26 predicted    14.26; q1 - q2 observed 1.76176e-6 predicted 1.76176e-6, log10 ratio 0.0000; perturbed: mu*1.25 -0.352, K2 dropped -0.003 (8 s)
+  V 18 mu   -1: RD6 observed    13.66 predicted    13.66; q1 - q2 observed 7.04706e-6 predicted 7.04706e-6, log10 ratio -0.0000; perturbed: mu*1.25 -0.102, K2 dropped 0.300 (8 s)
+FAIL    PL0: production RD6 at N 40: V 18: 14.26 (recorded 28.4); bar 0.1
+PASS    PL1: plant at mu = 0, observed / predicted RD6: V 18: 14.26 / 14.26 (log10 diff ratio -0.0000); bar 0.1 digit on both
+PASS    PL2: 3 cells with mu != 0 above the floor (1 floor cells left out); out of bar: none; bar 0.1 digit on RD6 and on log10 of the diff ratio
+FAIL    PL3: 3 cells V >= 16, mu != 0, above the floor; perturbed predictors (mu*1.25 'pp', K2 at the grid value 'pk') within the bar at: [((18, 2), 'pk')]
+PASS    PL4: observed diff(mu) / [diff(0) (1 - mu)^2]: V 18 mu 1/2: 1.0; V 18 mu 2: 1.0; V 18 mu -1: 1.0; bar 1e-3
+PASS    PA1: (observed - predicted) / A at mu = 1: V 18: 0.996673; bar 0.01 (A from the first node)
+FAIL    PA2: observed diff at mu = 1 relative to V 18: no other V run; bar 1e-3
+
+7 checks, 3 failed: PL0, PL3, PA2 (84 s)
