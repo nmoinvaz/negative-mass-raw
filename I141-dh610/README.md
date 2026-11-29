@@ -80,4 +80,106 @@ runs at P = 60 and below are in `dev/` (they are not the record). `OLD` is `tanh
 
 ## Results
 
-(filled after the runs)
+Code `wip/i141-tanh-sizes` 44c3c25 (`run.log` line 1). All nine record runs ran as launched, in the order of `run.log`, with no wait for
+memory (available 29 to 30 GB at every start) and no run over its wall limit. choptuik-large-d's load average was 14 to 19 on 20 cores.
+
+| criterion | verdict | numbers |
+|---|---|---|
+| R1 own sizes unchanged | pass | main's script and the branch's: exit 0 and 0 for planted and for shift, `diff` of the logs shows only the `peak resident memory 0.20 GiB, wall 6 s` / `4 s` line (planted) and `0.55 GiB, wall 164 s` / `149 s` (shift). Lines 29-34 and 35-39 of `notes/warp/tanh_spectrum_output.txt` equal the branch's planted and shift sections, byte for byte |
+| R2 planted, P = 200, 160 panels | pass | exit 0. ρ = 1.000000000000. Worst level error 7.1×10⁻¹⁵ (m = ½), 3.6×10⁻¹⁵ (3/2), 2.2×10⁻¹⁵ (5/2), against 1e-10. Top \|μ\| = 1.0000000000, 0.6000000000, 0.4285714286. `real_identity` max \|Re μ\|/\|μ\| 4.1×10⁻¹⁶, 0 real candidates |
+| R3 shift, P = 200, 160 panels | pass | exit 0. Worst level error 2.7×10⁻¹⁴ (m = ½), 3.7×10⁻¹⁵ (3/2), 2.5×10⁻¹⁵ (5/2), against 1e-9. ρ = 1.0000000000. max \|Re μ\|/\|μ\| 2.3×10⁻¹⁵ |
+| R4 `half` on planted, P = 200 (full sizes, m = ½, 3/2, 5/2) | fires | baseline (R2) exit 0; mutated exit 1, `planted` FAIL: ρ = 2.000000000000, worst error 2.3 (m = ½), 0.93 (3/2), 0.58 (5/2). `real_identity` still passes |
+| R4 `lscale` on shift, P = 200 (quick sizes, one sector m = ½) | fires | baseline exit 0, worst error 7.5×10⁻¹¹ (against quick's 1e-5); mutated exit 1, `shift` FAIL: worst error 1.3×10⁻², ρ = 1.0134803759. 1.7×10⁸ times the baseline |
+| R5 cost | measured | below |
+
+Cost, from `/usr/bin/time -v` (`Elapsed`, `Maximum resident set size`; the script's own `peak resident memory` equals it to 0.01 GiB in
+every run):
+
+| run | exit | wall | peak RSS |
+|---|---|---|---|
+| `opt_main_planted`, `opt_new_planted` | 0, 0 | 8.1 s, 5.7 s | 0.20 GiB (206,404 kB, 207,352 kB) |
+| `opt_main_shift`, `opt_new_shift` | 0, 0 | 2 min 45 s, 2 min 31 s | 0.55 GiB (577,156 kB, 577,696 kB) |
+| `planted_p200` | 0 | 1 min 45 s | 0.72 GiB (759,792 kB) |
+| `planted_p200_half` | 1 (as designed) | 1 min 44 s | 0.72 GiB |
+| `shift_quick_p200` (pilot) | 0 | 5 min 32 s | 2.02 GiB (2,114,532 kB) |
+| `shift_quick_p200_lscale` | 1 (as designed) | 5 min 36 s | 2.02 GiB |
+| `shift_p200` | 0 | 50 min 12 s | 4.57 GiB (4,790,456 kB) |
+
+The pilot's 332 s projected 11 times, 3650 s; the full run took 3012 s (the p-scaling of the time is about p^2.5 here, not p³). The
+memory scaled as p^1.8 for shift (0.55 GiB at p = 60, 4.57 GiB at p = 200) and p^1.1 for planted (0.20 and 0.72), under the p² of the
+prediction.
+
+## What the numbers say, and what they do not
+
+- At σR = 8's size P = 200, 160 panels, the planted weight returns ρ = 1 and its levels to 7.1×10⁻¹⁵, and the shifted weight returns the
+  same spectrum to 2.7×10⁻¹⁴. Both are about 10⁴ and 4×10⁴ times under the issue's bars. Both mutations fire at P = 200.
+- The shift's worst error is smaller at P = 200 than at the own size: 2.7×10⁻¹⁴ against 1.6×10⁻¹¹ (m = ½; the other two m are about 4×10⁻¹⁵
+  and 3×10⁻¹⁵ at both). So #96's 1.6×10⁻¹¹ at p = 60 was a radial-resolution error, and P = 200 with 160 panels removes it (p and the panels changed together, so
+  which of the two matters is not separated). At quick's angular sizes (dK 14, Lw 16)
+  the error is 7.5×10⁻¹¹ at p = 60 and at p = 200 alike, so that one is an angular error.
+- These checks show that the code, the Ω basis and the angular coupling are right at P = 200 and 160 panels. They do not show that
+  P = 200 resolves the tanh wall (that is `conv`, #96), and they do not cover dK = 28 (the tanh sectors' A has dK = 28; planted uses 12,
+  shift 22).
+- The σR = 16 size (P = 340, 320 panels) is not run here. Estimate, from this run by scaling (not a measurement): planted about 1 to 2 GiB and
+  shift about 12 to 13 GiB (4.57 GiB × (340/200)^1.8 to ^2), shift about 3 to 5 h (3012 s × 1.7^2.5 to 1.7^3). That is under the 28.4 GiB of
+  #96's σR = 16 sectors (dK = 28 and 38), because `planted` and `shift` have 26 and 46 channels, not 58 and 78.
+
+## A behavior change to know about
+
+A command that names `--p` or `--npan` and also `planted` or `shift` now runs those two at the sizes. That includes the commands in
+#96's logs and in §7's "What ran" table (`--part=vc,planted,shift,tanh --sigmas=8 --p=8:200 --npan=160`): rerun with the branch's script they add
+about 1 h 52 min (planted 105 s, shift 3012 s) at σR = 8 and print a `size (...)` line in the two sections. The sectors' arrays and tables do
+not change. Without those two options nothing changes (R1).
+
+## Proposed text for §7 of `tanh_spectrum.md` (not applied)
+
+In "The σR = 8 sectors", after "They show that the code and the Ω basis are right at their sizes, not that P = 200 resolves the wall.":
+
+> #141 ran the two checks at σR = 8's size (`--part=planted --sigmas=8 --p=8:200 --npan=160`, and the same with `--part=shift`; dh610,
+> one thread, raw `I141-dh610`). `planted` returns ρ = 1.000000000000 with worst level error 7.1×10⁻¹⁵ (m = ½, 3/2, 5/2) and `real_identity`
+> 4.1×10⁻¹⁶; `shift` returns the levels to 2.7×10⁻¹⁴. `--mutate=half` (planted, error 2.3) and `--mutate=lscale` (shift, quick sizes,
+> m = ½, error 1.3×10⁻²) fail the checks at that size. The σR = 16 size (P = 340, 320 panels) is not run.
+
+and in the acceptance table, the cell "planted and shift checks pass at the sizes used": σR = 8 "pass at P = 200, 160 panels (#141): 7.1×10⁻¹⁵
+and 2.7×10⁻¹⁴", σR = 16 "not run at P = 340".
+
+## Amendment 1: `lscale` at full sizes, P = 200, and the σR = 16 size (written before any of these runs)
+
+At the coordinator's request (t2x), after the σR = 8 part above, on the same branch (`wip/i141-tanh-sizes` 44c3c25, no code change) and the same
+machine and rules. `run2.sh` and `lib.sh` hold the queue; the logs of `run.sh` are untouched, and a log is never overwritten.
+
+Sizes of the σR = 16 record: `--sigmas=16 --p=16:340 --npan=320`, so p = 340, 320 panels, m = 1/2, 3/2, 5/2, dK = 12 (planted) and 22 (shift),
+Lmap = 2, levels n ≤ 4, Lw = 26. The bars are the σR = 8 ones: R2 (planted: ρ = 1 and the worst level error of each m below 1e-10, exit 0,
+`real_identity` reported) and R3 (shift: worst level error of each m below 1e-9, ρ = 1 to 1e-9, exit 0).
+
+Rules.
+- **One process at a time**: no two `tanh_spectrum.py` solves run together. The memory sampler and the stop watcher below are not solves.
+- **Memory**: before each run `free -g` must show at least 20 GB available, else `run2.sh` waits in one loop (`waitmem`, a line every 120 s
+  in `run.log`) and the wait is reported on the issue. `mem.log` is a report-only sampler (every 120 s: available GB and the resident size of the
+  `tanh_spectrum.py` processes). Nothing stops or kills a process because of memory.
+
+Runs, in this order:
+
+| name | command | what it is |
+|---|---|---|
+| `shift_p200_lscale` | `--part=shift --sigmas=8 --p=8:200 --npan=160 --mutate=lscale` | `lscale` at P = 200, **full sizes** (dK 22, Lw 26, levels n ≤ 4, tolerance 1e-9), run to the end. The part has no option that restricts m, so this is all three m, a superset of the one sector asked. Baseline `shift_p200` (exit 0, 2.7×10⁻¹⁴) |
+| `planted_p340` | `--part=planted --sigmas=16 --p=16:340 --npan=320` | R2 at σR = 16's size |
+| `planted_p340_half` | the same with `--mutate=half` | `half` at P = 340, full sizes, all three m, run to the end |
+| `shift_p340_lscale1` | `--part=shift --sigmas=16 --p=16:340 --npan=320 --mutate=lscale`, stopped after one sector | `lscale` at P = 340, full sizes, one sector (m = 1/2); also the pilot of `shift_p340` |
+| `shift_p340` | `--part=shift --sigmas=16 --p=16:340 --npan=320` | R3 at σR = 16's size |
+
+Verdicts. A mutation fires when the baseline passes and the mutated run fails the target check.
+- `shift_p200_lscale` and `planted_p340_half`: exit 1 with `[FAIL] shift` / `[FAIL] planted`. Baselines: `shift_p200` and `planted_p340`.
+- `shift_p340_lscale1` (stopped by `run2.sh` with SIGTERM once the line `s = 1.2, a = 0.5 m = 0.5: top ...` is in the log, so no
+  `[FAIL]` line and no exit 1): it fires if that line's worst error is above 1e-9 (the check is the maximum over m, so `shift` would fail) while
+  `shift_p340` passes. This is weaker than a `[FAIL]` line and is said so in the report. The wall time to that line is the pilot's time.
+
+Stop conditions. `shift_p340` starts only if the pilot reached its first line within 9000 s (the full run is then projected at three times that,
+at most 7.5 h), and has a wall limit of 10 h. The other runs have a wall limit of 3 h. A run that hits a limit is a result, reported as it is.
+
+Predictions (expectations, not criteria). `shift_p200_lscale`: `shift` fails with the m = 1/2 error near 1×10⁻² (quick sizes at p = 60 gave
+1.3×10⁻², at p = 200 1.3×10⁻²), about 50 min, 4.6 GiB. `planted_p340`: worst errors about 1×10⁻¹⁴, 5 to 10 min, 1 to 2 GiB. `shift_p340`:
+errors about 1×10⁻¹⁴ to 1×10⁻¹¹, 3 to 6 h, 12 to 13 GiB (σR = 8's 3012 s and 4.57 GiB scaled by (340/200)^2.5 to ^3 and ^1.8 to ^2; the doubled panels
+add to the assembly). The pilot to the first line: 1 to 2 h. These are scalings of one measurement, not measurements.
+
+Not run: σR = 16 `shift_p340` at full m if the pilot is over 9000 s; anything beyond m = 5/2.
