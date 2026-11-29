@@ -195,3 +195,7 @@ rule, fixed before its first run:
   max |L'| = 2.762e-09, so the `fit_x` refactor leaves P7's numbers unchanged there.
 - Script of record for `run_03_P7P8` and `run_04_band-narrow`: commit 1e59af0 (branch `wip/i170-planar-equal-limits`),
   `script_diff_A1.patch` is its diff against c220346. P0 to P6 and the other 22 controls stand as run_02 (script c220346).
+- Results: `run_03_P7P8` 7 of 7 passed, exit 0 (1119 s), P7 identical to run_02; P8.band = 3.681e-12 against 1e-10 (margin 0.5:
+  156 panels, s in [-6.676, 5.450]). `run_04_band-narrow` exit 1, P8.band FAIL 1.425e-05: fired, as in `dev/dev3`.
+  Total: 25 checks passed, 23 of 23 controls fired. Note and output: `notes/warp/planar_equal_limits.md` and
+  `planar_equal_limits_output.txt` at commit 5e513a0 of `wip/i170-planar-equal-limits`.
