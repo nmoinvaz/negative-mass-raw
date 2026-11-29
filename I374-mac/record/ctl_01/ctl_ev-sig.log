@@ -1,0 +1,32 @@
+[PASS] geom: N from the hats equals det_classify.conical_N: True; Sigma = 4 h S11 is a polynomial of degree 8: True
+  (0 s)
+[PASS] f1_locus: N(F' = 0) = a3 F''^3: True; N_F''(F' = 0) = 3 a3 F''^2: True; Sigma(F' = 0) = -(F F'' eta)^2: True; the F''^2, F'', 1 coefficients vanish at F' = 0: True
+  (0 s)
+    P1b: F' = 0 at [0.333333333333, 1.0], exact ['0.33333333333333', '1.0'], worst error 3.33e-16; ends eta_max
+    P1c: F' = 0 at [1.0], exact ['1.0'], worst error 4.44e-16; ends eta_max
+    P4: F' = 0 at [1.0], exact ['1.0'], worst error 8.88e-16; ends eta_max
+[PASS] planted_f1: every zero of F' recovered to 1e-10 on three planted shifts, the member continuing through them: True
+  (2 s)
+    P1a: S11 = 0 at [0.09965044557, 0.120483139868], exact ['0.098527436870268', '0.11955603070084'], worst error 1.12e-03; F' = 0 at [0.21525044]
+[FAIL] planted_sig: both Sigma zeros of the window recovered to 1e-10: False
+  (0 s)
+    P2: end fold at 1.4, exact 1.4, error 6.66e-16
+[PASS] planted_fold: fold located to 1e-10: True
+  (0 s)
+    P3: end blowup, kind F->0, eta* = 1.29999999999999 (exact 1.3), error 1.27e-14, window spread 1.6e-14
+[PASS] planted_f0: F -> 0 end classified and located to 1e-9: True
+  (2 s)
+    P4: kappa = 0 at [0.19091007602643542, 1.4193360961116746, 2.8251834698396783], exact ['0.1909100760264353', '1.419336096111674', '2.825183469839679'], worst error 1.04e-15; ends eta_max
+[PASS] planted_kappa: a3 = 0 crossed and recorded to 1e-10, not an end: True
+  (1 s)
+    P1a: |S - exact|/scale at 8 points <= 5.24e-15; zeros exact [0.055129176, 0.110624952], scan_S [0.055129176, 0.110624952]; poles found [0.098527437, 0.119556031, 0.215250437] of the exact denominator's [0.098527437, 0.119556031, 0.215250437]
+    P1b: |S - exact|/scale at 8 points <= 1.43e-15; zeros exact [0.157714435, 0.259689416, 0.714179365, 0.872707494, 1.69450411], scan_S [0.157714435, 0.259689416, 0.714179365, 0.872707494, 1.69450411]; poles found [0.333333333, 0.682033591, 0.759890202, 1.0] of the exact denominator's [0.333333333, 0.682033591, 0.759890202, 1.0]
+    P1c: |S - exact|/scale at 8 points <= 1.30e-14; zeros exact [0.081274877], scan_S [0.081274877]; poles found [1.0] of the exact denominator's [1.0]
+[PASS] planted_S: S against exact derivatives to 1e-9 of its scale (worst 1.3e-14), its zeros at the exact numerator roots to 1e-9 and its poles at denominator roots, through the poles and the window of w^2 < 0: True
+  (26 s)
+    sin(7 eta): 2 sign changes, flat False, min |sn| away from them 4.19e-02; interval of zeros: flat True (run 40); noise on [0.5, 1]: flat True (run 101)
+[PASS] planted_analyzer: two simple zeros counted and not flat; the interval and the noise flagged flat: True
+  (0 s)
+
+checks: 8 passed, 1 failed ['planted_sig']. 31 s
+control ev-sig: target checks ['planted_sig'], fired ['planted_sig']
