@@ -70,22 +70,31 @@ R, K_E and the certificate are rigorous given the assumed facts of §1.
 
 ## 3. Controls (each `--mutate=NAME` must make its target checks fail, and no others)
 
-Targets are declared after the development run (§7). Intended effects:
+Targets are the checks that failed in the development run of each mutation (§7, A11-A12), declared in `MUTATIONS` of the script before the
+run of record. A mutation of code that several checks share (the certificate, the integrator's phase) has several targets.
+The first development batch crashed on four mutations (an unhandled `None` in `eta_table`, a singular matrix in `newton_solve`); the
+logs of that batch are kept as `dev/ctl/<name>.crash1.log`, and the script now records a raised exception as a failed check.
 
-| name | change |
-|---|---|
-| `E-sign` | E typed with -(b - σ)ω in the identity |
-| `KE-half` | K_E = 1/2 (below the true maximum 0.57) |
-| `phi1-6` | φ₁ = -4(g + 6) in the extraction of c |
-| `link-15` | C = F_∞(F_∞² + 14 - c)/4 |
-| `R-drop3` | the ζz/2 term left out of R |
-| `faces-swap` | the two face inequalities exchanged |
-| `Gb-low` | G_b = F_∞(1 - 2σ₀) |
-| `box-shift` | the box of `realize` shifted to G_a/(1 + 2σ₀), G_b/(1 + 2σ₀) |
-| `f-zeta` | f typed with an extra +ζ/10 |
-| `jac-nozeta` | Φ's c without the η₀²ζ₀ term |
-| `plant-E1` | the planted closed form with E1(2σ₀) in place of E1(4σ₀) |
-| `plant-neg-accept` | the negative plant given rate 2 |
+| name | change | target checks (observed in the development run, `dev/ctl/<name>.log`) |
+|---|---|---|
+| `E-sign` | E typed with -(b - sigma) omega | algebra, E_numeric |
+| `KE-half` | K_E = 1/2 in place of 1 | E_bound, E_numeric |
+| `phi1-6` | phi_1 = -4 (g + 6) in the extraction of c | planted_map, planted_cert, planted_neg, remainder, link_m11, direct_n |
+| `link-15` | C = F (F^2 + 14 - c)/4 | link_m11, direct_n |
+| `R-drop3` | R without the zeta z/2 term | remainder |
+| `faces-swap` | the two c-face inequalities exchanged | planted_cert, certificate, eta_table, suff, realize |
+| `Gb-low` | G_b = F_inf (1 - 2 sigma_0) in place of (1 - 3 sigma_0/2) | planted_cert, certificate, eta_table, suff, realize |
+| `box-shift` | the box of realize shifted by 1/(1 + 2 sigma_0) | realize |
+| `c-nozeta` | the face values without the eta_0^2/4 term | planted_cert, certificate, eta_table, suff, realize |
+| `f-zeta` | f typed with an extra zeta/10 | f_shape |
+| `int-zeta` | the integrator's f with an extra zeta/10 | remainder, link_m11, direct_n, jacobian |
+| `phi-noz` | the integrator starts at z_0 = 0 whatever zeta_0 | planted_map, planted_cert, remainder, link_m11, realize, direct_n, jacobian |
+| `plant-E1` | the planted closed form with E1(2 sigma_0) in place of E1(4 sigma_0) | planted_map, planted_cert |
+| `plant-const` | the planted certificate with G_inf in [G_0 e^{sigma_0}, G_0 e^{sigma_0}] | planted_cert |
+| `plant-neg-accept` | the rate-1 plant integrated with rate 2 | planted_neg |
+| `a-form-typo` | a_2 of the a-form with an extra F F' eta | symmetry, direct_n |
+| `deps-mut` | #168's theorem_a run with --mutate=A-u0 | deps |
+| `K1-low` | K_1(f) = 1/2 + f^2/10 | suff |
 
 ## 4. Launch plan
 
@@ -105,4 +114,35 @@ Start comment posted. Progress post after run_01's checks, closing comment after
 
 ## 7. Amendments
 
-(none yet)
+Before the first development run of the full script, the first draft of `conical_params.py` was written (it differs from §2 in the
+items below). Each change is listed with its reason. None was made after seeing a check fail on real data.
+
+| id | change | reason |
+|---|---|---|
+| A1 | `link_m11` tolerances \|ΔF_∞\| ≤ 1e-12, \|ΔC\| ≤ 1e-8 (§2 said 1e-9, 1e-5) | the exploration run gave 4e-17 and 2e-10 (the dev run of the script 0 and 1.7e-10); the §2 values left 3 to 5 orders of room |
+| A2 | ln η₀ bounds are an exact-rational atanh series on integers (`ln_bounds`), no `mp.iv` | removes an assumed fact; `certificate` is now pure `Fraction` arithmetic |
+| A3 | `planted_cert`: targets from the closed form, Newton on the integrator (started away from the exact preimage) finds the preimage, in the box | the exact preimage reproducing itself is not a test of the certificate |
+| A4 | `E_numeric`: 1500 points at 40 digits with tolerances 1e-25 u, 1e-20 u², 1e-3 (§2 said 2e4 points, 1e-13, 1e-5, 1e-2) | mpmath at 40 digits is affordable and the tolerances are then limited by the identity, not by roundoff |
+| A5 | `algebra` has eight identities A1-A8 (the fixed-point form, κ - M, κE, (1-e)² - Q, the θ-form, the first order of e, f, z′); f_ζ, f_σ moved to `f_shape` (implicit function in sympy) | the first order of e is the statement that E = O(2) |
+| A6 | `direct_n`: float64 RK4 in ln η (h = 1e-3) from η₀ to 200, F″ by Newton on #167's printed a-form, tolerance 1e-13 on F(200) and 1e-10 on the start residual (§2 said mpmath odefun, η = 100, 1e-10) | dev run: differences 2.7e-15 and 4.1e-15; the tolerance is set above them by a factor 25 and the control `link-15` moves F(200) by orders more |
+| A7 | `realize`: Newton tolerance \|G_∞ - F_∞\| ≤ 1e-14 F_∞, \|c - c*\| ≤ 1e-9(1 + \|c*\|); a second start must give the same solution; 12 face signs per target are tested on the integrator (§2 said 1e-9, 1e-6) | uniqueness and the face signs are what Theorems D and E need |
+| A8 | `eta_table`: 28 values of F_∞ × the 35 values of C of #183 (0, ±{1, 3, 10, … 1e8}); no scaling of C by F_∞ | simpler; the grid is a superset of what §2 described |
+| A9 | `planted_map` at 4 data (§2: 3) | one more η₀ |
+| A10 | new check `suff` (the closed-form η_* of the note is sufficient: R ≤ 0.0225η² + K₁(f) for η² ≥ 2000(1 + f²), and `certificate` holds at η_*, 2η_*, 10η_* on the grid and at 300 random pairs) | the hand proof of "every pair" uses η_*, the table only η_R |
+| A11 | new controls `K1-low`, `c-nozeta`, `int-zeta`, `phi-noz`, `plant-const`, `a-form-typo`, `deps-mut`; `jac-nozeta` removed (replaced by `c-nozeta` for the certificate and `phi-noz` for the integrator) | each new constant or code path needs a control that can fail |
+
+| A12 | a raised exception inside a check is recorded as that check failing; `newton_solve` returns "not converged" on a singular Jacobian; `eta_table` prints `none` for a pair that never certifies | the first development batch crashed on `faces-swap`, `Gb-low`, `c-nozeta` (None in the table printout) and `phi-noz` (singular matrix); a control must fail a check, not end the run |
+
+Superseded wording above this section: every mention of `mp.iv` for ln η₀ (§1, §2 `certificate` row, §5) is replaced by A2; the data list of
+the §2 `remainder` row is replaced by the eight data of `c_remainder` in the script.
+
+Targets of the controls are declared in the script after the development run of each (see `dev/ctl_*.log` and the final table of the
+note); they are the checks whose result the mutated line enters. `phi1-6`, `int-zeta` and `phi-noz` change the integrator's phase,
+which every numeric check shares, so their target lists are long by design.
+
+## 8. Run of record
+
+Script `notes/warp/conical_params.py`, branch `wip/i180-conical-params`, commit d95d81d, sha256
+`0a12853e12f4a142ca34c1cb753bd4d0bb9390b53e5364c3525d2af0bfd051be`; `conical_attraction.py` sha256
+`b37fa7529a80402ab805e968a81c7e0edfab6e6fc63dedf176565b8431092b31`. Launched as systemd user unit `nm-i180-run01`
+(`nice -n 10`, `OMP_NUM_THREADS=1`), `--logdir=I180-rpi5/logs`. The script is not edited between the freeze and the end of the run.

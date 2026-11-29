@@ -3,7 +3,7 @@
 usage: graph_edge_scan.py RAWROOT OUTDIR
 RAWROOT holds edge/B<B>_h<h>.json of settled_mass_prompt_edge.py (this issue's records); #382's two B (0.175, 0.2) are read from RAWROOT/../I382-mac/bisect/. Top panel: e in percent, linear; bottom
 panel: |e| on a log axis with D(B) = |e(h = 0.01) - e(h = 0.005)|, the h-difference the detachment rule compares with. The shaded columns are #286's brackets of the stall end (settled_mass_b_end.md,
-the stall at the lower B of each pair): (0.160, 0.161) at h = 0.01 and (0.156, 0.157) at h = 0.005. #382's four points carry a ring. A point with e >= 0 is drawn at the floor of the log panel.
+the stall at the lower B of each pair): (0.160, 0.161) at h = 0.01 and (0.156, 0.157) at h = 0.005. #382's four points carry a ring. A value below the floor 1e-10 of the log panel (here D at B = 0.155) is drawn at the floor.
 The graph primitives are the vendored data_graphs.py (the arriba graph-data skill's), unchanged. Prints the same numbers as a table."""
 import json
 import math
@@ -120,7 +120,7 @@ def draw(yaxis, ylab, yfmt, f, ytag, with_D, ytop, PH):
 
 draw((-1.1, 0.1), "e = edge / p*_h - 1 (percent)", lambda v: f"{v:+.1f}", lambda c: 100.0 * c["e"], "e %", False, y, PH)
 y2 = y + PH + 76
-draw((FLOOR, 0.1, "log"), "|e|, and D(B) (log; e >= 0 at the floor)", lambda v: f"1e{round(math.log10(v)):d}" if abs(math.log10(v) - round(math.log10(v))) < 1e-9 else "", lambda c: abs(c["e"]) if c["e"] < 0 else FLOOR, "|e|", True, y2, PH2)
+draw((FLOOR, 0.1, "log"), "|e|, and D(B) (log; below 1e-10 drawn at the floor)", lambda v: f"1e{round(math.log10(v)):d}" if abs(math.log10(v) - round(math.log10(v))) < 1e-9 else "", lambda c: abs(c["e"]) if c["e"] < 0 else FLOOR, "|e|", True, y2, PH2)
 bb = y2 + PH2 + 44
 warn = ["two h give a spread, not a convergence order; the edge is the midpoint of a bracket of width w (table)"]
 src = [f"settled_mass_prompt_edge.py {rev()} on settled_mass_prompt_fate.py (dn.evolve, nf = 4, rcut = 0.05)", "RAW I395-mac and I382-mac, p*_h from #266, X = 30"]
