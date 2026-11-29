@@ -1,0 +1,26 @@
+settled_mass_prompt_edge.py analyze /Users/nathan/Source/negative-mass-raw/I395-mac/dev/m_e_sign: numpy 2.5.4, mutation e_sign
+[pass] PS1: B 0.155 h 0.02: p*_h of #266's stall scan equals the other stored p*_h to 1e-11  (#266 0.03833280627586646; I286 stallscan 0.03833280627586646 (diff +0.0e+00))
+[pass] PS1: B 0.155 h 0.01: p*_h of #266's stall scan equals the other stored p*_h to 1e-11  (#266 0.03827086441888241; I286 pstar 0.038270864418749995 (diff -1.3e-13))
+[pass] PS1: B 0.175 h 0.02: p*_h of #266's stall scan equals the other stored p*_h to 1e-11  (#266 0.050378386467054954; I287 pstar 0.050378386467054954 (diff +0.0e+00))
+[pass] PS1: B 0.175 h 0.01: p*_h of #266's stall scan equals the other stored p*_h to 1e-11  (#266 0.05039488405309386; I287 pstar 0.05039488405309386 (diff +0.0e+00))
+[pass] EP0: B 0.155 h 0.02: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m RC)
+[pass] E1: B 0.155 h 0.02 side p: the first event is expand  (events {'expand': [857, 857]})
+[pass] E1: B 0.155 h 0.02 side m: the first event is collapse  (events {'collapse': [526, 686]})
+[pass] EB1: B 0.155 h 0.02: the ET-edge bracket is at most 1e-10 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.03833280627586646, 0.03833280635399146] width 7.812e-11, ends RC | ET, 8 steps)
+[pass] EM1: B 0.155 h 0.02: the labels on the ladder (12 points, p*_h + 1e-8 to p*_h (1 - 1e-2)) are ET and then not ET, none ET below the first non-ET  (labels ET RC RC RC LTd LTd LTd LTd LTd LTd LTd LTd)
+[pass] EP0: B 0.17 h 0.02: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.17 h 0.02 side p: the first event is expand  (events {'expand': [455, 455]})
+[pass] E1: B 0.17 h 0.02 side m: the first event is collapse  (events {'collapse': [179, 197]})
+[pass] EB1: B 0.17 h 0.02: the ET-edge bracket is at most 1e-10 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.047052534822468836, 0.04705253491255065] width 9.008e-11, ends RC | ET, 20 steps)
+[pass] EM1: B 0.17 h 0.02: the labels on the ladder (12 points, p*_h + 1e-8 to p*_h (1 - 1e-2)) are ET and then not ET, none ET below the first non-ET  (labels ET ET ET ET ET ET ET ET ET LTd LTd LTd)
+[FAIL] EB2: B 0.175 h 0.01: the ET edge of this procedure equals #382's bracket midpoint to 1e-10, and its e equals e of that midpoint to 2.0e-09  (0.05013786815472639 vs 0.05013786816282728, diff -8.101e-12; e +5.126183219e-03 vs -5.100039321e-03; widths 9.61e-11, 6.01e-11)
+[pass] R1: B 0.175 h 0.01 side m: the p*_h -/+ 1e-8 record equals #382's crossings and throat tables bit for bit (same A)  (tables equal True, A 0.050394874053093855)
+[pass] R1: B 0.175 h 0.01 side p: the p*_h -/+ 1e-8 record equals #382's crossings and throat tables bit for bit (same A)  (tables equal True, A 0.05039489405309386)
+[pass] GR1: B 0.155 h 0.02: T at p*_h -/+ 1e-6 and 1e-8 equals #266's stored stall-scan T bit for bit  (m6 12.6572113832392 vs 12.6572113832392; m8 17.154410511585642 vs 17.154410511585642; p6 18.62519261645366 vs 18.62519261645366; p8 24.253762594698582 vs 24.253762594698582)
+[pass] GC1: B 0.155 h 0.02 (edge): the gains at the edge are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 4.4972, gain_p 5.6286, class stall, T m6 12.6572, p6 18.6252, m8 17.1544, p8 24.2538)
+[pass] GR1: B 0.175 h 0.01: T at p*_h -/+ 1e-6 and 1e-8 equals #266's stored stall-scan T bit for bit  (m6 5.289158723275375 vs 5.289158723275375; m8 5.289158723275375 vs 5.289158723275375; p6 12.551145366061217 vs 12.551145366061217; p8 12.56528750168495 vs 12.56528750168495)
+[pass] GC1: B 0.175 h 0.01 (edge): the gains at the edge are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 0.0000, gain_p 0.0000, class prompt, T m6 5.2043, p6 5.2043, m8 5.2043, p8 5.2043)
+[reading] SG B 0.155 h 0.02 (edge): gain 4.359999999999999, labels m6 RC, m8 RC, starts 8.4, 12.76
+[pass] (supplementary) SG2: B 0.175 h 0.01 (edge): the second run's start moves out from edge - 1e-6 to edge - 1e-8 by -s ln 100 = 4.343 (#382's fit s = -0.9430), within 3 sqrt 2 rms = 0.101  (gain 4.34, labels m6 RC, m8 RC, starts 9.63, 13.97)
+
+22 checks, failed ['EB2']; mutation e_sign
