@@ -1,0 +1,16 @@
+[PASS] n_printed: 32 monomials; the coefficients of F''^3, F''^2, F'', 1 equal the printed a_3, a_2, a_1, a_0 of conical_global.md section 1: differ at powers []
+    (n_printed: 0 s)
+[PASS] planted_series: 7 planted series through the same L1, L2 and verdict code, tolerance 0.02:
+    real+ (1-x/R)^(-1/2), R = 3/2: true 1.5; L1 1.5 [1.5, 1.5] signs True half 1.1e-14; L2 1.5015 [1.5011, 1.5022] half 0.00035 n_ok 9; verdict L1 (want L1); error 3e-16, L2 error 0.001: True
+    real- (1+x/R)^(-1/2), R = 10/19: true 0.52632; L1 0.52632 [0.52632, 0.52632] signs True half 1.1e-14; L2 0.52686 [0.52672, 0.52709] half 0.00035 n_ok 9; verdict L1 (want L1); error 4.2e-16, L2 error 0.001: True
+    real- (1+x/R)^(+2/5), R = 1/2: true 0.5; L1 0.5 [0.5, 0.5] signs True half 8e-15; L2 0.50188 [0.50139, 0.50268] half 0.0013 n_ok 9; verdict L1 (want L1); error 1.1e-15, L2 error 0.0038: True
+    pair near -axis, Re(1 - x e^{i th}/R)^(-1/2), R = 1, th = pi - 0.2838: true 1; L1 3.5062 [0.0021546, 3.5062] signs False half inf; L2 1.0014 [1.001, 1.002] half 0.00049 n_ok 9; verdict L2 (want L2); error 0.0014, L2 error 0.0014: True
+    pair near +axis, R = 0.37, th = 0.2838: true 0.37; L1 1.2973 [0.00079721, 1.2973] signs False half inf; L2 0.37052 [0.37038, 0.37074] half 0.00049 n_ok 9; verdict L2 (want L2); error 0.0014, L2 error 0.0014: True
+    pair R = 0.85 th = pi - 0.927 beside real- at 1 (the even solution's picture): true 0.85; L1 0.0069198 [0.0011174, 2.6888] signs False half inf; L2 0.85158 [0.85115, 0.8524] half 0.00073 n_ok 9; verdict L2 (want L2); error 0.0019, L2 error 0.0019: True
+    real- R = 10/19 under a farther pair R = 0.7: true 0.52632; L1 0.52639 [0.5253, 0.52992] signs True half 0.0044; L2 0.52749 [0.52199, 0.5281] half 0.0058 n_ok 9; verdict L1 (want L1); error 0.00015, L2 error 0.0022: True
+    planted collapse (seeded pseudo-random coefficients): L1 signs False half inf; L2 n_ok 2 half inf; verdict COLLAPSED (want COLLAPSED): True
+    planted even map: 1/(1 + 4 z), z = eta^2: R_z 0.25, R_eta = sqrt(R_z) = 0.5 (true 1/2): True
+    (planted_series: 307 s)
+[FAIL] planted_ode: cubic N_p = (F F'' - 3 F'^2)(F'' + 1 + eta)(F'' + 4F), exact F = (1 + 19/10 eta)^(-1/2): engine coefficients equal the binomial series through eta^60: False; N_p = 0 through eta^58: False; linear at every step: False; L1 R = 0.053111, L2 R = 0.21712 (true 0.52632), verdict L2: False; integration from +-0.01 to +-0.2632 against the closed form: max |dF|, |dF'| = 2.44e+00 (tolerance 1e-10); roots near the path: [3] real, closest other root 0.34: False
+    (planted_ode: 112 s)
+3 checks, 1 failed ['planted_ode']; 419 s

@@ -1,0 +1,18 @@
+[FAIL] planted_series: 7 planted series through the same L1, L2 and verdict code, tolerance 0.02:
+    real+ (1-x/R)^(-1/2), R = 3/2: true 1.5; L1 1.5 [1.5, 1.5] signs True half 1.1e-14; L2 1.5032 [1.5024, 1.5046] half 0.00072 n_ok 9; verdict L1 (want L1); error 3e-16, L2 error 0.0021; exponent -0.5 [-0.5, -0.5] (true -0.5, tolerance 0.05): True
+    real- (1+x/R)^(-1/2), R = 10/19: true 0.52632; L1 0.52632 [0.52632, 0.52632] signs True half 1.1e-14; L2 0.52744 [0.5263, 0.52757] half 0.0012 n_ok 9; verdict L1 (want L1); error 4.2e-16, L2 error 0.0021; exponent -0.5 [-0.5, -0.5] (true -0.5, tolerance 0.05): True
+    real- (1+x/R)^(+2/5), R = 1/2: true 0.5; L1 0.5 [0.5, 0.5] signs True half 8e-15; L2 0.50318 [0.45741, 0.504] half 0.046 n_ok 9; verdict L1 (want L1); error 1.1e-15, L2 error 0.0064; exponent 0.4 [0.4, 0.4] (true 0.4, tolerance 0.05): True
+    pair near -axis, Re(1 - x e^{i th}/R)^(-1/2), R = 1, th = pi - 0.2838: true 1; L1 3.5062 [0.0021546, 3.5062] signs False half inf; L2 1.0028 [0.93568, 1.0031] half 0.034 n_ok 9; verdict COLLAPSED (want L2); error inf, L2 error 0.0028; exponent 447.2 [-11.87, 447.2] (true None, tolerance 0.05): False
+    pair near +axis, R = 0.37, th = 0.2838: true 0.37; L1 1.2973 [0.00079721, 1.2973] signs False half inf; L2 0.37094 [0.31265, 0.37111] half 0.079 n_ok 9; verdict COLLAPSED (want L2); error inf, L2 error 0.0025; exponent 447.2 [-11.87, 447.2] (true None, tolerance 0.05): False
+    pair R = 0.85 th = pi - 0.927 beside real- at 1 (the even solution's picture): true 0.85; L1 0.0069198 [0.0011174, 2.6888] signs False half inf; L2 0.85222 [0.85172, 0.8528] half 0.00063 n_ok 9; verdict L2 (want L2); error 0.0026, L2 error 0.0026; exponent 89.38 [-190.3, 380.3] (true None, tolerance 0.05): True
+    real- R = 10/19 under a farther pair R = 0.7: true 0.52632; L1 0.52639 [0.5253, 0.52992] signs True half 0.0044; L2 0.52749 [0.52211, 0.5281] half 0.0057 n_ok 9; verdict L1 (want L1); error 0.00015, L2 error 0.0022; exponent -0.5133 [-1.258, -0.2256] (true None, tolerance 0.05): True
+    planted collapse (seeded pseudo-random coefficients): L1 signs False half inf; L2 n_ok 2 half inf; verdict COLLAPSED (want COLLAPSED): True
+    planted even map: 1/(1 + 4 z), z = eta^2: R_z 0.25, R_eta = sqrt(R_z) = 0.5 (true 1/2): True
+    (planted_series: 70 s)
+[FAIL] pade_precision: tolerance 1e-12
+    even: stable estimates at n = [22, 23, 24] (150 digits, input rounded to double) and n = [22, 23, 24] (300 digits): max relative difference 6.1e-10: False
+    1/2: stable estimates at n = [22, 23, 24] (150 digits, input rounded to double) and n = [22, 23, 24] (300 digits): max relative difference 4.9e-08: False
+    2: stable estimates at n = [22, 23, 24] (150 digits, input rounded to double) and n = [22, 23, 24] (300 digits): max relative difference 9.7e-03: False
+    (pade_precision: 30 s)
+2 checks, 2 failed ['planted_series', 'pade_precision']; 100 s
+rc=1 101 s

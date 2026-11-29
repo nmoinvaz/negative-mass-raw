@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i375/notes/warp/conical_series_radius.py", line 706, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i375/notes/warp/conical_series_radius.py", line 686, in main
+    fn()
+    ~~^^
+  File "/home/nathan/Source/negative-mass-i375/notes/warp/conical_series_radius.py", line 363, in c_planted_series
+    l1, l2 = ds_estimates(c), pade_estimate(c)
+                              ~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i375/notes/warp/conical_series_radius.py", line 282, in pade_estimate
+    P = {n: pade_poles(c, n, dps=dps) for n in ns}
+            ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i375/notes/warp/conical_series_radius.py", line 271, in pade_poles
+    q = mp.lu_solve(A, b)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 224, in lu_solve
+    A, p = ctx.LU_decomp(A)
+           ~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 142, in LU_decomp
+    raise ZeroDivisionError('matrix is numerically singular')
+ZeroDivisionError: matrix is numerically singular
+rc=1 4 s
