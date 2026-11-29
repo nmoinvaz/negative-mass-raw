@@ -161,3 +161,31 @@ notes/warp/planar_equal_limits.py <args>`; runs over 10 min start detached with 
 2. `run_02_full`: no argument: checks P0 to P7, then every control as a subprocess.
 
 Development logs of the same script are in `dev/` (not of record).
+
+
+## Amendment A1 (2026-11-28, written after run_02 and before any run of the unmutated P8)
+
+Gap found while writing the note: every L' of P1 to P7 integrates s over the band [(a_J - b_H)/sqrt2 - 0.05,
+(b_J - a_H)/sqrt2 + 0.05], the leading-order range of geodesics that meet supp H' x supp J' (a, b the ends of the
+supports; q - p = sqrt2 s on a flat geodesic). At finite amplitude q - p drifts by O(eps^2), so a geodesic just outside
+the band could enter the support at its corner. No check of run_02 enlarges the band. One check is added, under this
+rule, fixed before its first run:
+
+- **P8.band**: the corrected data of P7 (the same fit: N = 44, Tikhonov 1e-3, 4 steps, 96 panels, eps 0.05, window
+  (6.6, 8.4)); L' at the 101 verification points of P7 with the band margin 0.05 (144 panels, as P7.residual) against the
+  margin 0.5 (panels scaled by the band width, rounded up, so the panel width is not larger). Pass iff the max
+  difference is <= 1e-10 (the tolerance of P7.spread).
+- Control **`band-narrow`**: the wide side uses the margin -0.3 (the band shrinks inside the supports). Its effect is
+  computed in a development run before it is declared.
+- To run P8 without re-implementing the fit, the fit block of P7 is moved into a function `fit_x` that P7 calls
+  (same arithmetic, same constants), and `Lprime`/`window_Lp` take a `margin` argument whose default is 0.05. Because
+  that touches P7's code, P7 and P8 are rerun together on the final script (`run_03`); P0 to P6 are untouched (a diff
+  against c220346 is stored as `script_diff_A1.patch`) and stand as run_02. Both runs are reported.
+- A failed P8 is a result to report, not a threshold to move.
+- Order slip: a development run of `band-narrow` (`dev/dev3_mut_band-narrow.log`, script copy `dev/scratch/peqA1.py`) was
+  started before this amendment was committed, against my own plan. It computes only the control's effect. No value of
+  the unmutated P8 has been seen. TOL_BAND = 1e-10 and the wide margin 0.5 were fixed before any P8 code ran.
+- Runs added: `run_03_P7P8` (`--only=P7,P8 --no-controls`, the amended script; P7 must reproduce run_02's numbers
+  exactly, which tests the refactor) and `run_04_band-narrow` (`--mutate=band-narrow`). The script commit of record for
+  these two is named below once it is pushed.
+
