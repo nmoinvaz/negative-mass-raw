@@ -1,0 +1,19 @@
+order9_reduce.py pslq --masters=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_145.json --masters2=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_150.json --mutate=pslq_noz53  mutate=pslq_noz53
+CHECK ND4 PASS 4 interior nodes, every generator at the node against the direct evaluator (clcos, clsin, mp.quad of the integral representation) at 40 digits: worst 5.05e-41 (Q14) (5 s)
+CHECK ND6 PASS K2 at the last node against pi^3/24: 3.53e-121; <1> against pi/2: 3.49e-122; <lt^2> against pi^3/24: 5.06e-121
+CHECK BETA PASS 24 Beta moments (exact series) against the file: 5.18e-119; seven weight-7 and 8 planted moments against mp.quad at 60 digits: 5.27e-58
+CHECK REL PASS 550 relations (Beta, MV, IBP, ES) against the quadrature: fewest digits of agreement 116.5 at IBP
+CHECK REL0 PASS 358 relations (Beta, MV, IBP) against the quadrature: fewest digits of agreement 116.5 at IBP
+  digits of agreement of the derived masters with the quadrature, worst by weight: {0: 121.7, 1: 121.0, 2: 120.4, 3: 119.9, 4: 119.4, 5: 119.0, 6: 118.3, 7: 118.0, 8: 117.3}
+CHECK SOL PASS 270 masters of weight <= 8 (closed forms, Euler-sum closure) against the quadrature: fewest digits 117.3 at lt^4*C^2
+CHECK GRID PASS the masters on two grids ([80, [1, 4], 34, 145] and [96, [1, 3], 36, 150]) agree to 117.3 digits
+CHECK PC1 PASS planted: a weight-8 combination with coefficients of height 3.5e6 and a divisor 1575 x 10^4 is found in the basis ['pi^8', 'pi^2 z3^2', 'z3 z5', 'z53'] at 97 digits: [15750000, -4818371, 20344275, -5539342725, 610046325]
+  PSLQ at 97 digits: 6 free masters of weight 8
+CHECK PS:lt^2*th*C*P12 FAIL found False equal to the derived coefficients False (derived: [12049/54432000, -15/64, 17/16, -41/80] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS:lt^3*C*K2 FAIL found False equal to the derived coefficients False (derived: [-21821/7257600, 27/64, 285/16, 81/16] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS:lt^3*th^3*C FAIL found False equal to the derived coefficients False (derived: [-587/483840, 9/16, 9/4, 9/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS:lt^4*th*K2 FAIL found False equal to the derived coefficients False (derived: [-42937/18144000, 15/32, 141/8, 81/20] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS:lt^5*D3 FAIL found False equal to the derived coefficients False (derived: [-19337/1814400, 55/32, 465/16, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS:lt^5*th*C FAIL found False equal to the derived coefficients False (derived: [-57803/7257600, 15/8, 75/2, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation None
+CHECK PS FAIL 6 free masters of weight 8 identified in pi x (pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); zeta(5,3) enters 6 of them
+SUMMARY FAIL: PS:lt^2*th*C*P12,PS:lt^3*C*K2,PS:lt^3*th^3*C,PS:lt^4*th*K2,PS:lt^5*D3,PS:lt^5*th*C,PS

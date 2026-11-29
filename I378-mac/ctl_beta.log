@@ -1,0 +1,20 @@
+order9_reduce.py exact w7 --nq=20 --mutate=beta  mutate=beta
+  MZV weight 3: unknowns 2, relations 2, rank 1, free []
+  MZV weight 4: unknowns 4, relations 5, rank 4, free []
+  MZV weight 5: unknowns 8, relations 16, rank 7, free []
+  MZV weight 6: unknowns 16, relations 36, rank 16, free []
+  MZV weight 7: unknowns 32, relations 96, rank 31, free []
+  MZV weight 8: unknowns 64, relations 208, rank 63, free []
+CHECK MZ1 PASS consistent and determined through weight 8; weight 8: 64 unknowns, rank 63 (zeta(5,3) the one free value)
+CHECK MZ2 PASS 127 admissible values of weight 2 .. 8 against the iterated-integral evaluator: worst relative difference 1.44e-67 (4 s)
+CHECK TB1 PASS A_n, B_n (n = 1 .. 8) of the exact tables against clcos, clsin at three angles: 7.46e-41
+CHECK TB2 PASS the derivative law of every generator (mp.diff of the direct function) at theta = 0.9: worst 4.59e-41 (G5)
+CHECK TB3 PASS the value of every generator at theta = pi/2 against the direct evaluators: 1.92e-38
+CHECK TB4 PASS the holomorphic blocks f, L_2 .. L_8, six Nielsen functions (real and imaginary parts of the tables) at three angles: 7.46e-41
+  weight 0: 0 masters, 1 relations, rank 0, free 0: []
+  weight 1: 1 masters, 2 relations, rank 1, free 0: []
+  weight 2: 0 masters, 4 relations, rank 0, free 0: []
+CHECK CONS FAIL without Euler sums: inconsistent relation MV f^3: {((1, 1, 0, 0, 0), -1): Fraction(-3, 8)}
+CHECK PL8 FAIL no system
+CHECK W7A FAIL the old ring without Euler sums: inconsistent relation MV f^3: {((1, 1, 0, 0, 0), -1): Fraction(-3, 8)}
+SUMMARY FAIL: CONS,PL8,W7A

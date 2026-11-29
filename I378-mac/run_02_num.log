@@ -1,0 +1,121 @@
+order9_reduce.py num pslq table --masters=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_145.json --masters2=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_150.json --digits=100 --out=/Users/nathan/Source/negative-mass-raw/I378-mac/table_270.json --stats=/Users/nathan/Source/negative-mass-raw/I378-mac/stats_270.json  mutate=None
+CHECK ND4 PASS 4 interior nodes, every generator at the node against the direct evaluator (clcos, clsin, mp.quad of the integral representation) at 40 digits: worst 5.05e-41 (Q14) (5 s)
+CHECK ND6 PASS K2 at the last node against pi^3/24: 3.53e-121; <1> against pi/2: 3.49e-122; <lt^2> against pi^3/24: 5.06e-121
+CHECK BETA PASS 24 Beta moments (exact series) against the file: 5.18e-119; seven weight-7 and 8 planted moments against mp.quad at 60 digits: 5.27e-58
+CHECK REL PASS 550 relations (Beta, MV, IBP, ES) against the quadrature: fewest digits of agreement 116.5 at IBP
+CHECK REL0 PASS 358 relations (Beta, MV, IBP) against the quadrature: fewest digits of agreement 116.5 at IBP
+  digits of agreement of the derived masters with the quadrature, worst by weight: {0: 121.7, 1: 121.0, 2: 120.4, 3: 119.9, 4: 119.4, 5: 119.0, 6: 118.3, 7: 118.0, 8: 117.3}
+CHECK SOL PASS 270 masters of weight <= 8 (closed forms, Euler-sum closure) against the quadrature: fewest digits 117.3 at lt^4*C^2
+CHECK GRID PASS the masters on two grids ([80, [1, 4], 34, 145] and [96, [1, 3], 36, 150]) agree to 117.3 digits
+CHECK PC1 PASS planted: a weight-8 combination with coefficients of height 6e6 and a divisor 2835 x 10^4 is found in the basis ['pi^8', 'pi^2 z3^2', 'z3 z5', 'z53'] at 97 digits: [-28350000, 13791394, -213615360, 17548876800, -1098083385]
+  PSLQ at 97 digits: 6 free masters of weight 8
+CHECK PS:lt^2*th*C*P12 PASS found True equal to the derived coefficients True (derived: [12049/54432000, -15/64, 17/16, -41/80] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-54432000, 12049, -12757500, 57834000, -27896400]
+CHECK PS:lt^3*C*K2 PASS found True equal to the derived coefficients True (derived: [-21821/7257600, 27/64, 285/16, 81/16] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 21821, -3061800, -129276000, -36741600]
+CHECK PS:lt^3*th^3*C PASS found True equal to the derived coefficients True (derived: [-587/483840, 9/16, 9/4, 9/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [483840, 587, -272160, -1088640, -1088640]
+CHECK PS:lt^4*th*K2 PASS found True equal to the derived coefficients True (derived: [-42937/18144000, 15/32, 141/8, 81/20] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-18144000, -42937, 8505000, 319788000, 73483200]
+CHECK PS:lt^5*D3 PASS found True equal to the derived coefficients True (derived: [-19337/1814400, 55/32, 465/16, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [1814400, 19337, -3118500, -52731000, -12247200]
+CHECK PS:lt^5*th*C PASS found True equal to the derived coefficients True (derived: [-57803/7257600, 15/8, 75/2, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 57803, -13608000, -272160000, -48988800]
+CHECK PS PASS 6 free masters of weight 8 identified in pi x (pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); zeta(5,3) enters 6 of them
+CHECK ZW PASS zeta(5,3) enters 98 of the 124 masters of weight 8 and none of weight <= 7 (by weight {8: 98})
+  masters of weight 8 with a zeta(5,3) term (coefficient of pi zeta(5,3)):
+    C*D3*K2: -11/40
+    C*K2*P12: 23/80
+    C^2*P13: -3/10
+    C^2*P22: 1/20
+    C^4: -18/5
+    K2*Q14: -3/40
+    K2*Q23: -3/40
+    K2*Q32: -1/10
+    P12*P14: -3/40
+    P12*P23: -3/40
+    P12*P32: -1/10
+    P13*P22: -3/40
+    P13^2: -3/5
+    P22^2: -1/10
+    Q13*Q22: -3/40
+    Q13^2: -3/5
+    Q22^2: -1/10
+    lt*C*Q14: -1/4
+    lt*C*Q23: 3/20
+    lt*C*Q32: -1/40
+    lt*C^2*D3: 6/5
+    lt*C^2*P12: 3/20
+    lt*D3*P13: 9/40
+    lt*D3*P22: -7/20
+    lt*G4*K2: 1/5
+    lt*K2*Q13: 11/16
+    lt*K2*Q22: -11/40
+    lt*P12*P13: 19/80
+    lt*P12*P22: -1/20
+    lt*th*C*P13: -1/8
+    lt*th*C*P22: -1/8
+    lt*th*C^3: 9/20
+    lt*th*D3*K2: 19/40
+    lt*th*K2*P12: 7/40
+    lt*th^2*C*K2: 1/16
+    lt*th^2*G5: 1/10
+    lt*th^2*P14: 7/40
+    lt*th^2*P23: -9/40
+    lt*th^2*P32: -3/40
+    lt*th^3*G4: -9/40
+    lt*th^3*Q13: 9/40
+    lt*th^3*Q22: -27/40
+    lt*th^4*D3: 9/20
+    lt*th^4*P12: -21/40
+    lt*th^5*C: 3/4
+    lt^2*C*G4: 3/20
+    lt^2*C*Q13: 1/4
+    lt^2*C*Q22: -1/40
+    lt^2*D3*P12: 3/8
+    lt^2*D3^2: 11/10
+    lt^2*P12^2: 7/10
+    lt^2*th*C*D3: 7/40
+    lt^2*th*C*P12: -41/80
+    lt^2*th*Q14: 3/20
+    lt^2*th*Q23: 6/5
+    lt^2*th*Q32: 3/20
+    lt^2*th^2*C^2: 3/5
+    lt^2*th^2*P13: 3/10
+    lt^2*th^2*P22: -21/20
+    lt^2*th^3*K2: 33/40
+    lt^3*C*K2: 81/16
+    lt^3*G5: 3/10
+    lt^3*P14: 39/40
+    lt^3*P23: 117/40
+    lt^3*P32: 9/40
+    lt^3*th*G4: -9/40
+    lt^3*th*Q13: -9/40
+    lt^3*th*Q22: -9/8
+    lt^3*th^2*D3: 9/10
+    lt^3*th^2*P12: -9/5
+    lt^3*th^3*C: 9/4
+    lt^4*C^2: 81/5
+    lt^4*P22: -81/10
+    lt^4*th*K2: 81/20
+    lt^5*D3: 27/4
+    lt^5*P12: -27/8
+    lt^5*th*C: 27/4
+    th*C*P14: 3/40
+    th*C*P23: 3/40
+    th*C*P32: 1/10
+    th*C^2*K2: -17/40
+    th*D3*Q13: 3/40
+    th*D3*Q22: 1/10
+    th*G4*P12: -1/10
+    th*K2*P13: -9/16
+    th*K2*P22: -1/40
+    th*P12*Q13: 3/16
+    th*P12*Q22: 1/40
+    th^2*C*G4: 1/10
+    th^2*C*Q13: -3/20
+    th^2*C*Q22: 1/40
+    th^2*D3*P12: -1/8
+    th^2*D3^2: -1/10
+    th^2*K2^2: -11/20
+    th^2*P12^2: -7/10
+    th^3*C*D3: 3/40
+    th^3*C*P12: 51/80
+    th^4*C^2: -3/5
+table of 270 derived masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/table_270.json
+per-master digits of 270 masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/stats_270.json
+SUMMARY all checks pass

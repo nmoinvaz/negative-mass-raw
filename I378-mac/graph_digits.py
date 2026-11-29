@@ -36,12 +36,14 @@ for key, (x, y) in grid_pts.items():
     marker(svg, "diamond", x, y, SERIES[1], f"{name}: {grid:.1f} digits between the two grids")
 better_hint(svg, X0, Y0, PW, PH, "right", label="more digits")
 worst = min(rows, key=lambda r: r[2])
-callout(svg, *sol_pts[(worst[0], [n for n, _, _ in per_w[worst[0]]].index(worst[1]))], f"fewest: {worst[2]:.1f} ({worst[1]}, w={worst[0]})", dx=-30, dy=-46)
-legend(svg, X0 + PW, Y0 - 8, [("closed form against grid 1", SERIES[0]), ("grid 1 against grid 2", SERIES[1])])
-svg.text(16, Y0 + PH + 56, "free weight-8 masters (the system without Euler sums leaves them free): "
-         + ", ".join(f"{n} {stats[n]['sol']:.1f}" for n in FREE if n in stats), size=10)
+callout(svg, *sol_pts[(worst[0], [n for n, _, _ in per_w[worst[0]]].index(worst[1]))], f"fewest: {worst[2]:.1f} ({worst[1]}, w={worst[0]})", dx=-110, dy=46)
+legend(svg, X0 + PW - 8, ymap(112.7), [("circle: closed form against grid 1", SERIES[0]), ("diamond: grid 1 against grid 2", SERIES[1])])
+free = [f"{n} {stats[n]['sol']:.1f}" for n in FREE if n in stats]
+svg.text(16, Y0 + PH + 56, "free weight-8 masters (left free by the system without Euler sums), digits against grid 1:", size=10)
+svg.text(16, Y0 + PH + 70, ", ".join(free[:3]) + ",", size=10)
+svg.text(16, Y0 + PH + 84, ", ".join(free[3:]), size=10)
 warn = ["quadrature tail cutoff limits both grids to about 118 digits; the markers at weight 8 are the lowest"]
-h = footnote(svg, ["order9_reduce.py num (#378)", "grids (80, 1/4, 34, 145) and (96, 1/3, 36, 150)"], host_specs(), warn, Y0 + PH + 66,
+h = footnote(svg, ["order9_reduce.py num (#378)", "grids (80, 1/4, 34, 145) and (96, 1/3, 36, 150)"], host_specs(), warn, Y0 + PH + 100,
              repo_url="https://github.com/nmoinvaz/negative-mass-raw")
 open(sys.argv[2], "w").write(svg.finish(h))
 print("weight  masters  worst digits vs quadrature  worst digits between grids")
