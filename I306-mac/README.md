@@ -169,3 +169,46 @@ Rerun, from `notes/wormhole_evolution` of the code checkout, with `~/Source/nega
 `python settled_mass_fourth.py controls`, `python settled_mass_fourth.py analyze --part=dev`,
 `python settled_mass_fourth.py analyze --part=record --json=results.json` (needs `I342-mac/runs` and `I320-win/runs` of
 this repository's sibling `negative-mass-raw` beside it).
+
+## 2026-11-28: the record, read
+
+The declared criteria, columns, readings and priors above are unchanged. Nothing below alters what was declared; it
+reports what ran.
+
+Record: `record/record.1.log` and `record/results.json`, from the code at commit `e49644d` (`wip/i306-fourth-quantity`),
+`python settled_mass_fourth.py analyze --part=record --json=results.json`, exit 1 by design (63 of 96 checks fail, all
+outcome checks; every control and planted check of the record passes). 170 s on the loaded Mac.
+
+- The selection rule on the fifteen picked `rm1` (score 2.31e-5; P4 7.93e-5), the column declared.
+- The issue's bar is not met: in-sample 5.23e-5 (e12) and leave-one-out 7.52e-5 (e12) on the fifteen against 1e-5 and
+  2e-5; 1.58e-5 (e7) and 2.50e-5 (e7) on the fourteen without e12.
+- Held-out with the fifteen's fit and `rm1`: N passes (+3.2e-7, -1.0e-6, +1.7e-6, as P4 does), X, Y and T fail, Z passes.
+  On the 30 members the `rm1` coefficient is -5.4e-5, a term of about 1e-6 in M. `rm1` fits the fifteen's own structure
+  and predicts no better than P4.
+- Post hoc (gating nothing): `td` has the smallest in-sample maximum on the 30 (9.8e-5 REF) but the rule cannot select
+  it (8 of 20 seeds on the made-up design, 16 of 20 on the real one) and its delta-route leave-route-out is 3.5e-4.
+
+### The `z_as_t` mutation was blind as declared, fixed afterwards
+
+The record-only mutation `z_as_t` (swap the stored Z and T runs) did nothing in `record/mutations/z_as_t.1.log`: the
+swap took the member names from the swapped specs, so every member kept its own data under its own name and only the
+group label changed. The run exited 1 (DIFFERENT) because the declared CTRL320, CTRL342 and LEV342 did not fire. That
+is a defect of the mutation, not of any check or of the record. Commit `d98486a` swaps the stored runs and keeps the
+names. `record/mutations/z_as_t.2.log` (code `d98486a`, command as the lane script's with `--mutate=z_as_t` and the same
+baseline `record/record.1.log`) fires CTRL320, CTRL342 and LEV342 as declared: MATCH, exit 0. HO_Z newly fires too (the
+Z label now carries T's data); outcome checks do not gate MATCH. The record itself ran at `e49644d`, and `d98486a`
+changes only the `z_as_t` branch of `load_members`.
+
+Both logs are kept; `z_as_t.1.log` is the run as declared.
+
+### Files of `record/`
+
+| path | what |
+|---|---|
+| `record.1.log` | the record's output (also copied to `notes/wormhole_evolution/settled_mass_fourth_output.txt`) |
+| `results.json` | every fit of the record: coefficients, residuals, in-sample, leave-one-out, predicted, by reading, column, set |
+| `mutations/` | the four record-only mutations: `proj_off.1.log`, `lev_off.1.log`, `sign_res.1.log` (MATCH), `z_as_t.1.log` (DIFFERENT, as declared), `z_as_t.2.log` (MATCH, fixed mutation) |
+| `graph_residuals.py`, `data_graphs.py` | the residual graph's script and the vendored drawing primitives |
+| `residuals.svg`, `graph_residuals.out.txt` | the graph (code `e49644d`, results.json) and the table it prints |
+
+Rerun the graph: `python3 graph_residuals.py results.json residuals.svg e49644d`.
