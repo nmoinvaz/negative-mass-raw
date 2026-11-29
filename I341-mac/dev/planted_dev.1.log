@@ -1,0 +1,17 @@
+settled_mass_projected.py planted []: numpy 2.5.4, mutation None, part record, 2026-11-28 16:16:24
+[pass] CFG: M_0 = 0.223086, the bars 6e-5 and 5e-6, eps = 1e-2, the fifteen of #295, the trend points e7-e10, h = 0.005  (M_0 0.223086, bars 6e-05, 5e-06)
+[pass] PLP0: the planted rows' profile fit (every sixth row, mean and collapse side) returns the planted s to 1e-8  (max |fit - planted| 5.0e-09)
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i341/notes/wormhole_evolution/settled_mass_projected.py", line 678, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i341/notes/wormhole_evolution/settled_mass_projected.py", line 667, in main
+    check_plp1()
+    ~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-i341/notes/wormhole_evolution/settled_mass_projected.py", line 313, in check_plp1
+    mod = planted_model(DELTA12, KB, m_pl, EPS)
+  File "/Users/nathan/Source/negative-mass-i341/notes/wormhole_evolution/settled_mass_projected.py", line 216, in planted_model
+    tdep = brentq(f, 5.0, 28.0, xtol=1e-14)
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs
