@@ -57,3 +57,17 @@ C1 at h = 0.02 failed at its bisection: `jobs.txt` gave it #283's bracket (0.000
 and both ends collapse at h = 0.02 (p*ₕ there is about 0.0008025 by the laptop's three finer h: differences 4.45e-6 and 1.78e-5,
 ratio 4.00). The coordinator's mistake. `jobs2.txt` reruns that one group with (0.0004, 0.0016); the lane runner reruns its pstar
 stage as `pstar.2.log` (the first failure is kept) and then the chain and the member.
+
+## Run history, A1 rerun
+
+- Foreground, 2026-11-28 16:03:19 to 16:04:06 (48 s wall), same code 62867aa, below-normal priority, from the worktree:
+  `settled_mass_route_jobs.py --raw=<this folder> --jobs=<this folder>\jobs2.txt --lane=0 --nlanes=1`. C1 at h = 0.02, bracket
+  (0.0004, 0.0016): pstar (log `pstar.2.*`) rc 0 in 19 s, job rc 0 in 4 s, member rc 0 in 25 s; the three `.err` files are empty. The first
+  failure's `pstar.err`, `pstar.log` and `pstar.rc` are kept.
+- Bisection: p*ₕ = 0.0008024925122517743, lo = 0.0008024925122474087, hi = 0.0008024925122561399, hi − lo = 8.73e-15, no stop, 39 runs;
+  chain `limit`.
+- `pstar/points.jsonl` has 41 lines: the failed attempt's two points (A = 0.0004 and 0.0008, both fate −1) stay at the top, then the
+  rerun's 39 runs (the first, A = 0.0004, repeats the failed attempt's first point).
+- `route_table.txt` rewritten after the rerun: 8 groups, 24 of 24 stages rc 0, failed checks 0, exit 0. Its lane-log lines are the first
+  launch's; the rerun's is in the terminal output above and in the stage logs.
+
