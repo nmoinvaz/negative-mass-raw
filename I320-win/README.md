@@ -44,3 +44,10 @@ unchanged; Python 3.14.10, numba 0.68.1, numpy 2.5.4. No pilot (the same code an
   hi − lo = 6.98e-15, no stop, every chain `limit`. It can fail: on this folder `--mutate=rc` (a chain rc of 1), `--mutate=stop`
   ('static through X') and `--mutate=status` ('columns exhausted') each added one FAIL line (on the first group of `jobs.txt`,
   B = 0.05128 at h = 0.005) and exit 1.
+
+## Amendment A1 (coordinator, 2026-11-29): the analysis, written and dry-run before the results were read
+
+`settled_mass_route_speed.py` (wip/i320-route-speed 72e29f4): RUNS and RANGE as declared, with M − P4, FITQ and the member at two h
+reported. Dry folder: #283's W1, W2, W3 standing in for the three members (`coordinator_dry/`); RANGE fails there, as stand-ins on
+another route may. Mutations: runs_tol fails RUNS; range_up (the range moved to [−0.035, 0.010]) fails RANGE if the values lie in the
+declared range. SEP is not computed (declared above).
