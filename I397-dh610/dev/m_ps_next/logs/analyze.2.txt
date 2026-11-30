@@ -1,0 +1,25 @@
+settled_mass_prompt_edge0025.py analyze /home/nathan/Source/negative-mass-raw/I397-dh610/dev/m_ps_next: numpy 2.5.4, h 0.02, block 1 (0.158, 0.159), block 2 (), triple (0.0025, 0.005, 0.01), stall end 0.159, mutation None
+[FAIL] RUNS: B 0.158 h 0.02: edge status ok and bracket width <= 2e-09 of p*_h  (status no bracket, width nan in A, w nan)
+[FAIL] PS2: B 0.158 h 0.02: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.04055444230005378 vs 0.03999201284983427 (I286-win/stallscan_B0.158_h0.02); record's source I286-win/stallscan_B0.159_h0.02)
+[pass] EP0: B 0.158 h 0.02: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.158 h 0.02 side p: the first event is expand  (events {'expand': [389, 389]})
+[FAIL] E1: B 0.158 h 0.02 side m: the first event is collapse  (events {'expand': [389, 389]})
+[FAIL] EB1: B 0.158 h 0.02: the ET-edge bracket exists  (status no bracket)
+[FAIL] GR1: B 0.158 h 0.02: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.158_h0.02) to 1e-06 in T, same fates  (m6 None vs 12.756206332605316; m8 None vs 17.253405460951758; p6 None vs 18.823182515185895; p8 None vs 24.5366053071732)
+[FAIL] RUNS: B 0.159 h 0.02: edge status ok and bracket width <= 2e-09 of p*_h  (status no bracket, width nan in A, w nan)
+[FAIL] PS2: B 0.159 h 0.02: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.041164792724594015 vs 0.04055444230005378 (I286-win/stallscan_B0.159_h0.02); record's source stallscan_h0.02.json)
+[pass] EP0: B 0.159 h 0.02: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.159 h 0.02 side p: the first event is expand  (events {'expand': [387, 387]})
+[FAIL] E1: B 0.159 h 0.02 side m: the first event is collapse  (events {'expand': [387, 387]})
+[FAIL] EB1: B 0.159 h 0.02: the ET-edge bracket exists  (status no bracket)
+[FAIL] GR1: B 0.159 h 0.02: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.159_h0.02) to 1e-06 in T, same fates  (m6 None vs 12.81277487510024; m8 None vs 17.324116139070412; p6 None vs 18.879751057680817; p8 None vs 24.621458120915584)
+[FAIL] DET: h = 0.02: every B of the block has an edge record  (records for [] of [0.158, 0.159])
+[FAIL] CLS: h = 0.02: every B of the block has gains at p*_h  (gains for [] of [0.158, 0.159])
+
+[reading] block 1 at h = 0.02: B, p*_h, e = edge/p*_h - 1, w, e < -2w, gains at p*_h (m, p), class; e at h = 0.005 and 0.01 where stored (I410-win, I395-mac)
+  0.158  ps 4.0554442300e-02  edge status: no bracket
+  0.159  ps 4.1164792725e-02  edge status: no bracket
+
+[reading] block 2: e at h = 0.0025, 0.005, 0.01 (this folder's edge record, else #382's), the differences and the observed order
+
+16 checks, failed ['CLS', 'DET', 'E1', 'EB1', 'GR1', 'PS2', 'RUNS']; mutation None
