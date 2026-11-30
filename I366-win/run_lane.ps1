@@ -11,6 +11,7 @@ $wt = "C:\Users\nathan\Source\negative-mass-i366\phase2\nonradial"
 $py = "C:\Users\nathan\Source\negative-mass-venv314\Scripts\python.exe"
 $env:OMP_NUM_THREADS = "1"; $env:OPENBLAS_NUM_THREADS = "1"; $env:MKL_NUM_THREADS = "1"; $env:NUMBA_NUM_THREADS = "1"
 $env:CP_SNAP = "$root\I6-mac\stars\snap"
+$env:PYTHONIOENCODING = "utf-8"            # winding2 prints non-ASCII (in, <=); redirected stdout is cp1252 otherwise
 New-Item -ItemType Directory -Force "$raw\logs", "$raw\cache" | Out-Null
 function Step($name, $argv) {
   $log = "$raw\logs\$name.log"; $n = 1

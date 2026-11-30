@@ -39,3 +39,9 @@ Code worktree `negative-mass-i366` detached at main 06a3f50. Python: the venv 3.
 | memsample.ps1 | 13988 |
 
 First steps: rep_l2 (python 18400), rep_l3 (21356), n1_l2 (20716).
+
+## Amendment A1 (2026-11-30, after attempt 1)
+
+Attempt 1: n1_l2 finished its count (108 evaluations, cached) and then exited 1 at its RESULT print. Windows' redirected stdout is cp1252
+and the line holds non-ASCII characters (UnicodeEncodeError). `run_lane.ps1` now sets `PYTHONIOENCODING=utf-8`. Nothing else changes;
+the cached evaluations are reused.
