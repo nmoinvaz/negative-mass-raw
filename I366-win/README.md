@@ -24,3 +24,18 @@ box n1, l = 2: winding +0.0000, planted pair counted +2.0000, 108 evaluations, 4
 - R2: t1 and t2 give the same count at both outer radii.
 - MUT: each of the four mutations makes PL fail (winding2 exits 1).
 The runner reports numbers only.
+
+## Run history
+
+Launch 2026-11-30 14:16:56 (laptop local time), through WMI `conhost.exe --headless cmd.exe /c laneN.cmd` (one `.cmd` per lane, scratch copies outside this folder).
+Code worktree `negative-mass-i366` detached at main 06a3f50. Python: the venv 3.14 at `negative-mass-venv314`. One thread per step, below-normal priority.
+
+| item | pid |
+|---|---|
+| lane 0 powershell (`run_lane.ps1 -Lane 0`) | 6724 |
+| lane 1 powershell (`run_lane.ps1 -Lane 1`) | 21224 |
+| lane 2 powershell (`run_lane.ps1 -Lane 2`) | 3204 |
+| keep-awake, lane 0 / 1 / 2 | 2172 / 14040 / 1476 |
+| memsample.ps1 | 13988 |
+
+First steps: rep_l2 (python 18400), rep_l3 (21356), n1_l2 (20716).
