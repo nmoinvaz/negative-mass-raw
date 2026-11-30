@@ -40,14 +40,14 @@ function Pairs($B, $hk, $bis, $tcap) {
 }
 $steps = @()
 if ($Lane -eq 0) {
-  $steps += Bisect "0.04" "1" "0.0025" "0,0"
+  $steps += ,(Bisect "0.04" "1" "0.0025" "0,0")
   $steps += Pairs "0.04" "1" $BIS "28"
-  $steps += Bisect "0.04" "2" "0.00125" "0,0"
+  $steps += ,(Bisect "0.04" "2" "0.00125" "0,0")
   $steps += Pairs "0.04" "2" $BIS "28"
 } elseif ($Lane -eq 1) {
-  $steps += Bisect "0.07" "2" "0.00125" "0,0"
+  $steps += ,(Bisect "0.07" "2" "0.00125" "0,0")
   $steps += Pairs "0.07" "2" $BIS "28"
-  $steps += Bisect "0.2" "1" "0.0025" ""
+  $steps += ,(Bisect "0.2" "1" "0.0025" "")
   $steps += Pairs "0.2" "1" $BIS "75"
 } else {
   $steps += Pairs "0.2" "2" $B2 "75"
