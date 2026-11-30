@@ -13,6 +13,7 @@ groups = {
                   "wrong_Om6", "wrong_Om7", "coarse_B", "short_tail", "stale_cache"], 22),
     "t2": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target", "wrong_Om8_series", "wrong_closed5", "wrong_closed6", "wrong_closed7"], 26),
     "t2b": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target"], 27),
+    "t2c": (None, ["nominal", "pslq_wrong_basis", "pslq_wrong_target"], 28),
     "st": (None, ["nominal", "ln2_leak", "f9_rel", "ln2_zl", "zeta53_wrong"], 25),
 }
 
@@ -31,6 +32,8 @@ def cmd(group, ctl, dev):
     if group == "t2b":
         bases = "F2,F4,F5,F6,F8,F8m,X1" if dev else "F2,F4,F5,F6,F8,F8m,X1,X2,X3"        # dev: the cheap bases read the effect; the record adds X2, X3
         return f"$PY -I order10.py pslq --no-real --bases={bases} --pslq-cap=300 --load={plant if dev else load}{mut}"
+    if group == "t2c":                                     # added in A4 (PF7 had no control): the record only, declared before it ran
+        return f"$PY -I order10.py pslq --no-real --bases=F7 --pslq-cap=300 --load={load}{mut}"
     if group == "st":
         nm = f"{'dev' if dev else 'ctl'}_st_{ctl}"
         return f"$PY -I order10.py pslq --bases=F8 --pslq-cap=300 --save-rel=$RAW/{nm}_rel.json closed8 --rel=$RAW/{nm}_rel.json --load={plant}{mut}"
