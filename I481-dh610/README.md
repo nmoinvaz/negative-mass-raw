@@ -102,9 +102,32 @@ The effects at h = 0.005 are not recomputed in development. After the real recor
 ## Development findings (none changes a bar)
 
 - A first stand-in used `I394-mac/dev/real_h0.02`'s stored X = 30 rows as they are (`dev_stale1/`, log `logs/dev_analyze_none_20261129T214636.log`). K6 failed on one RC row (`bise_decl_021`: the restricted
-  X = 60 stretch starts at 26.40, the stored X = 30 one at 26.46), and G1 on the X = 30 series read 16 of 17 stretch lists equal. The control on that A with the current code (K1 to K5 true, max |dG| 0.0) shows the
-  stored row predates the current reader. The stand-in was rebuilt from the same A with the current code (`dev/`); K6 then passes. K6 can fail on stale rows.
+  X = 60 stretch starts at 26.40, the stored X = 30 one at 26.46), and G1 on the X = 30 series read 16 of 17 stretch lists equal. The control on that A with the current code (K1 to K5 true, max |dG| 0.0)
+  shows X = 60 equals X = 30 on this machine; the stored row (made on the Mac, 4.7e-13 from the edge) differs from this machine's X = 30 row. The cause is not established (an older reader or another
+  machine's roundoff). The stand-in was rebuilt from the same A on this machine (`dev/`); K6 then passes. K6 fails on a row made elsewhere.
 - The reader names a profile file `<source folder>_<tag>.npz`; a source folder with a slash fails. Development uses a symlink `I481dev -> I481-dh610/dev` as the `PROMPT_GAP_EXTRA` folder (not committed).
+
+## Amendment 1: after the pilot, before any series record (2026-11-29)
+
+The pilot (`pilot/`, `logs/pilot_B0.2_h0.005_20261129T215834.*`): B = 0.2, A = 0.06761884399369564, X = 60, h = 0.005, exit 0, wall 62.7 s (evolve 49 s), peak RSS 22 835 740 kB (21.8 GiB),
+label ET (end `top`), M start / max / end 0.55587 / 0.55587 / 0.54163. I470-win stored this A as RC (`reaches`). Its two ends and B = 0.175's two were rerun on X = 30 on this machine (`pilot30/`):
+
+| bracket end (I470-win) | stored | this machine, X = 30 | this machine, X = 60 |
+|---|---|---|---|
+| B = 0.2, A = 0.06761884399369564 | RC | ET (`reaches`), M_start 0.5558721558683613 | ET (`top`), M_start 0.5558721558683613 |
+| B = 0.2, A = 0.06761884399370557 | ET | ET | not run |
+| B = 0.175, A = 0.050123330051260684 | RC | RC | not run |
+| B = 0.175, A = 0.05012333005126801 | ET | RC | not run |
+
+X = 60 equals X = 30 on this machine to 16 digits where both were run; two of the four stored ends do not reproduce here, in opposite directions: the edge at 1e-14 is machine dependent (roundoff), as
+#394's K9 found at one machine. Consequences, declared here before any series record:
+
+- The X = 30 input is built on this machine: `fine30` from I382's bracket (`--fine=1e-14`), `x30` (#394's `standin`, the member at X = 30) at every A of I382's rows, `root` from those rows and this machine's
+  fine bracket. K6 (gate, unchanged bar, exact) then compares X = 60 with X = 30 rows of the same machine. The first root (I382 and I470-win rows, the other machines') is kept as `x30root_i382_i470_other_machines/`.
+  The stored rows are compared with this machine's by `xm` (report: label and stretch list at the same A, by distance to the edge; no bar, so no mutation).
+- G6H and G7H (supplementary) compare this machine's X = 60 with I470-win's X = 30 series, made on another machine; a difference near the edge may be that.
+- The pilot's peak is below 24 GB: two lanes (B = 0.175 and 0.2). Pilot wall 63 s for an ET point; the lanes' estimate is about 200 X = 60 evolutions per B.
+- The lane script is `run_lane.sh` (fine30, x30, root, xm, bisect, ladder, reads, read60, fill60), the driver at 426aad6 adds `x30` and `xm` (2702994 is the commit named at the top).
 
 ## Run history
 
