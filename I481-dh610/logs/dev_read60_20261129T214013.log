@@ -1,0 +1,35 @@
+series X60_B0.2_h0.02: edge 0.0676842822079867 (width 5.81e-15, I481-dh610/dev fine), p*_h 0.06830546671583478, 36 points to read (limit None)
+{"N": 3000, "h": 0.02, "nf": 4, "fcut": 1e+300, "rcut": 0.05, "events": {"collapse": [170, 191]}, "dead": {"frac_dead": 0.32069772144151437, "n_dead": 2888204, "first_row": {"j": 960, "i": 1756, "xp": 35.12, "xm": 19.2}, "x_alive_end": 60.0}, "n_cross": 1710, "n_throat": 2587, "secs_evolve": 2.4, "secs_read": 0.1, "secs_throat": 0.1, "x0p": 0.0, "x0m": 0.0}
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_x60h005.py", line 340, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_x60h005.py", line 326, in main
+    run_inner(g, rest)
+    ~~~~~~~~~^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_x60h005.py", line 82, in run_inner
+    mod.main()
+    ~~~~~~~~^^
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_gap.py", line 710, in main
+    read_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)), int(o["limit"]) if "limit" in o else None,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             float(o["stop_wall"]) if "stop_wall" in o else None, "fill" in o, As, o.get("edge_json"), o.get("order", "incl_first"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_gap.py", line 387, in read_cmd
+    read_point(raw, B, h, X, A, src, tag, lab, st, edge, ps, width, kind)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_gap.py", line 315, in read_point
+    np.savez_compressed(os.path.join(pd, f"{src}_{tag}{'_' + MUT if MUT else ''}.npz"), i=P["i"], x=P["x"], r=P["r"], rm=P["rm"], mult=P["mult"])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
+    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I481-dh610/dev/prof/X60_B0.2_h0.02/I481-dh610/dev_lad_20.npz'
