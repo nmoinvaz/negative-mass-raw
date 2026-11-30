@@ -66,9 +66,9 @@ Equivalent shift of C: |cert F - S17 F| L^4, reported only (a change dC in C cha
 |-------|------|-----|
 | port | e-hat of the mpmath port against `conical_params.huge_state` (float64) at 6 states | relative 1e-12 |
 | phi_f64 | Phi of the mpmath integrator against `conical_params.phi` (float64) at 3 data | G_inf 1e-12, c 1e-9 (float64 tail) |
-| state_def | N(F, F', F''; eta) of the state built from (G, zeta, eta) at 4 data | |N| / sum |terms| <= 1e-30 |
+| state_def | N(F, F', F''; eta) of the state built from (G, zeta, eta) at 4 data | abs(N) / sum abs(terms) <= 1e-30 |
 | series_odd | series at (-F, -C) is minus the series at (F, C), 3 pairs x 2 L | 1e-38 |
-| series_on_N | stored |N|/sum|terms| of the scans (at the start and at every rung of the stored list) against mine | relative 1e-3 where stored >= 1e-26, else mine <= 1e-20 |
+| series_on_N | stored abs(N)/sum abs(terms) of the scans (at the start and at every rung of the stored list) against mine | relative 1e-3 where stored >= 1e-26, else mine <= 1e-20 |
 | start_rule | smallest rung of 200 4^k with residual <= 1e-20 against the stored start (last rung of the stored residual list where there is one) | equal for every record; the stored start is never below it |
 | grid167 | #167's 187 grid points are in the dumps, with start counts 115 / 58 / 14 | exact |
 | planted_noise | compare() on the certified state plus an offset of 0.5 and 2 times the allowed difference in each component | r equals the offset to 1e-3, verdict follows |
@@ -158,3 +158,21 @@ below eta_R nothing is certified.
   (where the reduced continuation stops), by pair class (scan, outside).
 - Attempt 1's 33 rows are not mixed in: everything is rerun into `results/` with 5a728f2. No criterion, bar or declared target
   of the earlier sections changed.
+
+## Run of record, 2026-11-30
+
+Script 5a728f2 (sha256 eec3f8f18eeb1050ebfdc72c7ad119232a368ab28fb5433647f726f3c88ab611). Workers `logs/run_{0,1}of2_20261130-005826.*`
+(rc 0) wrote `results/pairs_{0,1}of2.jsonl`, 1128 rows each (2256 pairs, 0 errors). The report is
+`logs/report_20261130-030946.log` (rc 1, 2008 s), copied to `notes/warp/conical_params_starts_output.txt` of branch
+`wip/i417-starts` (note `conical_params_starts.md`, commit b039918).
+
+- 27 of 28 checks pass. `start_rule` FAILS: 4 of 6109 records differ. All 4 are `series --lk 6` dumps of `I183-rpi5/dump_run_03a`
+  (F = 0.001, C = 1e5 and F = 1, C = 1e8, dd and qd) whose start was forced by the command line and which carry no residual list;
+  the check, as declared above, takes the stored L as the rule's rung where there is no list. The scans' records of the same pairs
+  end their lists at 204800 with `l` = 819200 (the `--lk` extra rung), so rule and scans agree. The bar and the script were not
+  changed after the run.
+- Comparison: planted 755 points, scan 2311, outside 2; max r 0.0098, none above 1.
+- At 200 (descriptive): 1636 pairs attempted, 1131 reached 200, 505 did not (452 `ContinuationStop`, eta* 205.3 to 20000.0,
+  median 1224.7; 53 `e_solve did not converge`); the report line wording "1131 pairs ... 505 inward continuations" reads as if 505
+  were part of 1131; it is 1131 + 505 = 1636.
+- 11 of 11 controls fire on their declared targets only.
