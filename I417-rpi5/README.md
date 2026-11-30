@@ -75,7 +75,9 @@ Equivalent shift of C: |cert F - S17 F| L^4, reported only (a change dC in C cha
 | prec | certified (F, F', F'') at 44 and 52 digits, 3 sample pairs | relative 1e-28 |
 | indep | F(L) of the germ by `conical_params.direct_run` (float64 RK4 on the cubic N = 0, no reduced variables), sample pairs with F > 0 | relative 1e-11 |
 | germ_resid | Phi(germ) = (F_inf, c*), every pair | relative 1e-30 |
-| coverage | every pair of the universe has a result without error | all |
+| stall_guard | planted pole: y' = y^2, y(0) = 1 integrated to t = 2 with the controller of Phi | stops with ContinuationStop at abs(t - 1) < 1e-6 within 8 s |
+| cap_timer | `arm(1)` around a 4 s busy loop | PairTimeout between 0.9 and 2 s |
+| coverage | every pair of the universe has a result without error; a pair that timed out is not covered | all |
 | planted_pairs | class planted: r_c <= 1 | every point |
 | scan_starts | class scan: r_c <= 1 | every point |
 | outside | class outside: r_c <= 1 | every point (a result either way) |
@@ -101,6 +103,8 @@ the next table, fixed before the run of record:
 | `mirror-sign` | the certified state of F < 0 pairs not negated | planted_pairs, scan_starts |
 | `cmp-F-only` | compare() looks at F only | planted_noise |
 | `prec-low` | integration to infinity stopped at sigma = 1e-12 | prec, planted_pairs, scan_starts |
+| `no-guard` | no floor on an accepted step in `integrate()` | stall_guard |
+| `no-cap` | `arm()` does nothing, no wall cap | cap_timer |
 
 Under `port-km` and `phi-z` the germ stops converging for some or all sample pairs, so checks that need a germ raise; a raise counts as that check failing (`guard`), and `coverage` fails because a pair raised. `indep` compares F only (`direct_run` returns F), so it is not a target of `q-sign`, which changes F'' only; F' and F'' are covered by `state_def` (N = 0 at the state, shared with the series through `det_classify.conical_N`) and by the comparison with the series.
 
@@ -123,3 +127,34 @@ appended per pair), per-run `.rc`, then `--report` (library checks, pair checks,
    at the rule's rung while `l` is higher; the check was changed to compare the rule with the end of that list
    (this README's text for `start_rule`), not the bar.
 3. `dev_ctl_*.log`: one development run per mutation (below).
+
+## Run history
+
+**Attempt 1, 2026-11-29 14:37 PST (22:37 UTC), script 49ee987.** Two workers (`--run=0/2`, `--run=1/2`, `launch_I417.sh`), no per-pair
+time limit. They wrote 17 and 16 pairs by 14:38:47 PST and then neither wrote again. The coordinator found them at 99.9 % CPU
+10 h later and had me stop them (pids 3595 and 3610 only, SIGTERM at 2026-11-30 08:47 UTC, rc 143, not a memory stop). Their
+rows are kept in `results_attempt1/`; their logs are `logs/run_*of2_20261129-143702.*`.
+
+**Diagnosis (`logs/stall_worker0.log`, `logs/stall_worker1.log`, `dev_stall_diagnosis.py`).** The next pairs were F = -128 with
+C = +1e8 and C = +3e7 (eta_R 4048). The germ, the outward sweep and the scanned start finished in about 20 s. The hang is the
+supplementary inward continuation from eta_R to 200 (class `at200`, descriptive, no bar). There the reduced variable z = zeta/sigma
+of #180's system grows without bound at a finite tau (tau = -1.6004 and -2.4021, that is eta about 817 and 366, above 200), while
+ln G stays near 4.85. The controller's error estimate sits at 3.4e-36, below the tolerance 1e-34, so each accepted step is shrunk
+by about 0.95 and t never reaches the end: 4000 steps, step 1e-76, z 1e80, t constant to six digits. Only rejected steps had a
+floor (1e-10), accepted ones had none. This says where the reduced continuation stops. Whether F or F' itself diverges there was not examined;
+below eta_R nothing is certified.
+
+**Amendment 2026-11-30, before the rerun (script 5a728f2, by agreement with the coordinator).**
+- `integrate()` raises `ContinuationStop` when an accepted step (not the final step clipped to the end) is below 1e-10. In the
+  at-200 stage the row stores `inward_error` and `inward_eta_stop` = eta_R e^t at the stop (where the reduced continuation
+  stops); the scanned starts of that pair are kept. Planted check `stall_guard`: y' = y^2 stops at |t - 1| = 2e-9 in 0.7 s.
+- Wall caps: 600 s per pair (`--cap`), 120 s for the at-200 stage (`--cap200`), by `signal.setitimer`. A pair over 600 s writes a row with
+  `error` starting `PairTimeout`; it counts as not covered (check `coverage` fails and the closing report lists it), never as
+  passing. An at-200 stage over 120 s stores `inward_error` `PairTimeout` and keeps the scanned points. Planted check
+  `cap_timer`; controls `no-guard` and `no-cap` (dev runs `dev_fix_*.log`: no mutation 16 of 16 pass, `no-guard` fails
+  `stall_guard` only, `no-cap` fails `cap_timer` only).
+- The two stalled pairs now finish in 17 s each with the stop at eta* = 817 and 366 (`dev7_pairs.log`).
+- Reporting added: the closing report gives the number of at-200 points whose continuation stopped, with the range of eta*
+  (where the reduced continuation stops), by pair class (scan, outside).
+- Attempt 1's 33 rows are not mixed in: everything is rerun into `results/` with 5a728f2. No criterion, bar or declared target
+  of the earlier sections changed.
