@@ -68,3 +68,12 @@ Same launch as attempt 1 (WMI `conhost.exe --headless cmd.exe /c laneN.cmd`); ne
 | keep-awake, lane 0 / 1 / 2 | 17164 / 24856 / 20208 |
 | memsample.ps1 | 6988 |
 | first steps rep_l2 / rep_l3 / n1_l2 (launcher pids) | 25416 / 17684 / 20140 |
+
+## Amendment A2 (2026-11-30, by the coordinator, after n1_l2; post hoc)
+
+n1_l2 (attempt 2) counted 0 with the planted pair found, but its planted check failed on resolution: a 1.24 rad step on the left edge
+Re s = 1e-4 at Im s = 0.01907. The coordinator located the cause on the Mac (`phase2/nonradial/compact_polar_zero366.py`, main c2c56d5): D has
+a zero at s = 9.92681e-5 + 0.0190681 i, 7e-7 left of that edge, stable under #6's variants and a farther Zerilli start, and winding2 counts
+one zero in Re s in [5e-5, 1.5e-4], Im s in [0.018, 0.020]. Lane 2 is replaced by lane 4: n1b_l2 with its left edge at 2e-4 (expected 0),
+n3b_l2 across the axis with its right edge at 2e-4 (expected 1, the zero), the box around the zero (expected 1), then lane 2's remaining boxes
+unchanged. These three boxes are chosen after the zero was seen, so they are not blind; they test the count on the laptop's own run.
