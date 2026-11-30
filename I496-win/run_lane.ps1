@@ -26,7 +26,7 @@ function Step($name, $argv) {
   "$(Get-Date -Format s) $name rc=$($p.ExitCode)" | Add-Content "$raw\queue_lane$Lane.log"
   return $p.ExitCode
 }
-$box = @{ 0 = @("1", "-0.8", "0.1", "0.9118", "1.9", "D4_l1_box1"); 1 = @("1", "-3.0", "-1.9", "-0.9118", "0.9118", "D4_l1_box2"); 2 = @("2", "-2.0", "-1.2", "-0.9118", "0.9118", "D4_l2_box3") }[$Lane]
+$box = @{ 0 = @("1", "-0.8", "0.1", "0.9118", "1.9", "D4_l1_box1"); 1 = @("1", "-3.0", "-1.9", "-0.9118", "0.9118", "D4_l1_box2"); 2 = @("2", "-2.0", "-1.2", "-0.9118", "0.9118", "D4_l2_box3"); 3 = @("1", "-3.0", "-1.9", "-0.85", "0.85", "D4_l1_box2b") }[$Lane]
 $ell, $tag = $box[0], $box[5]
 $steps = @()
 $steps += ,@("find_$tag", @("ghost_indep_search.py", "find", "--D", "4", "--ell", $ell, "--rect", $box[1], $box[2], $box[3], $box[4], "--tag=$tag", "--raw=$raw"))
