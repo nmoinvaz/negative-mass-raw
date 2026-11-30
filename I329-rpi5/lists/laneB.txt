@@ -1,0 +1,11 @@
+fbD5|timeout 43200 $PY -u extended_bisect_fine.py fbisect --D=5 --h=0.0017677669529663686 --variant=F --lo=$($PY $RAW/scripts/bracket.py 5 | cut -d' ' -f1) --hi=$($PY $RAW/scripts/bracket.py 5 | cut -d' ' -f2) --tol=1e-16 --tmax0=19 --jmax=40000 --out=$RAW/runs/D5F
+ctlD5|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fcontrols --Ds 5  > $RAW/runs/ctl/D5.txt
+ctlD5_quad_h|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fcontrols --Ds 5 --only FK1,FK4 --mutate=quad_h > $RAW/runs/ctl/D5_quad_h.txt
+ctlD5_x_small|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fcontrols --Ds 5 --only FX --mutate=x_small > $RAW/runs/ctl/D5_x_small.txt
+ctlD5_floor_off|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fcontrols --Ds 5 --only FPL --mutate=floor_off > $RAW/runs/ctl/D5_floor_off.txt
+ctlD5_amp_scale|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fcontrols --Ds 5 --only FK3 --mutate=amp_scale > $RAW/runs/ctl/D5_amp_scale.txt
+ps1D5|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fps --D=5 --h=0.0017677669529663686 --pc=1.8020931233877496e-05 --tmax=11 --shift=1e-12 --out=$RAW/runs/ps1 > $RAW/runs/ps1/D5.txt
+ps1D5_mut|timeout 14400 $PY -u $HOME/Source/negative-mass-i329-ctl/notes/wormhole_evolution/extended_bisect_fine.py fps --D=5 --h=0.0017677669529663686 --pc=1.8020931233877496e-05 --tmax=11 --shift=1e-12 --mutate=ps_shift2 --out=$RAW/runs/ps1_mut > $RAW/runs/ps1/D5_mut.txt
+stD5|timeout 21600 $PY -u extended_bisect_fine.py fstall --D=5 --h=0.0017677669529663686 --variant=F --pc=1.8020931233877496e-05 --delta=1e-10 --tmax=11 --snap=0.25 --L0=4 --k0=0 --k1=8 --noise=1 --out=$RAW/runs/stall/D5
+f64D6|timeout 36000 $PY -u extended_bisect.py f64 --D=6 --h=0.00125 --k0=0 --k1=8 --X=16.0 --f64tol=1e-16 --out=$RAW/runs/f64_D6
+csD5|timeout 7200 $PY -u extended_bisect_fine.py fstall --D=5 --h=0.0070710678118654745 --variant=F --pc=0.0002884790369034818 --delta=1e-10 --tmax=11 --snap=0.25 --L0=4 --k0=0 --k1=8 --noise=1 --out=$RAW/coarse/runs/stall/D5
