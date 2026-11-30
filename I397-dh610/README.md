@@ -150,3 +150,46 @@ queue (B = 0.157, 0.155, 0.158, then block 2); `run_lane3.sh` resumes B = 0.156 
 - 02:36 B = 0.155 done; B = 0.158 done; 03:21 `edge_B0.156.2` (rc 0, 4 min 51 s wall, peak RSS 22 844 688 kB) resumed B = 0.156 from the 19 stored points and **reran the killed point in full**: `bise_008`,
   A = 0.03880012512980162 (the A of the killed step's last log line), label RC, 76.8 s; the file now holds 21 lines, one per A. `gain_ps_B0.156.1` rc 0; `lane 3 DONE` 03:22:29. Block 1 is complete (four cells, edge and gains).
   Block 2 follows in `run_lane4.sh` (scan of B = 0.175 started 03:22:56).
+- 04:56 block 2 done (`lane 4 DONE`): stall scans of B = 0.175 (6 min 13 s) and 0.2 (7 min 1 s), edges of both (44 min 20 s and 36 min 5 s). `memlog.stop` made after the lanes; the sampler (437 samples) ended.
+  Then `real_mutations.sh` (the analysis of record and nine mutations on the real records), `graph_edge0025.py`, `run_output.sh` (the note's output file).
+
+## Results (records of record; every number is in `notes/wormhole_evolution/settled_mass_prompt_edge0025_output.txt`)
+
+Exit codes: all lane steps rc 0 (edges, `gain --center=ps`, the two new scans) except `edge_B0.156.1`, killed (rc 137 written afterwards, see Run history); `analyze` of record exits 0 with 78 checks, none failing.
+
+| acceptance | verdict | number |
+|---|---|---|
+| RUNS | pass | every edge status ok, w 7.2e-10 to 1.02e-9 (bar 2e-9); scans of B = 0.175 and 0.2: rc 0, hi - lo 5.82e-13, no stop, fates as required |
+| PL | pass | PE1, PE2, PE3 (and DET1, DET2, GN1 to GN3, SG1 of the same function, and PD1, PD2, PC1, PO1 to PO3, PR1, PR2: 18 planted checks of the 78) |
+| DET (#411) | pass | the edge leaves p*_h between B = 0.156 and 0.157 (e < -2w at 0.157 and 0.158 only); #286's stall end at h = 0.0025 is the same interval, offset 0.000 |
+| CLS (#411) | pass | stall with the edge at p*_h at B = 0.155 and 0.156; prompt with it detached at 0.157 and 0.158; no disagreeing cell |
+| E3 (#397) | pass | B = 0.175: \|e(0.0025) - e(0.005)\| = 1.503e-4 < 2.597e-4, order 0.789; B = 0.2: 4.059e-5 < 1.141e-4, order 1.491 |
+| mutations | each fires | `shift_e`: DET and PD1; `det_one_h`, `det_noD`: DET1, DET2; `e3_swap`: E3 at both B (and PO1 to PO3); also `runs_bar` (RUNS x8, PR1, PR2), `cls_swap` (CLS, PC1), `gr1_T` (GR1 x4), `ctrl_T` (CTRL), `ps_next` (PS2 x4, GR1 x4, CLS) |
+
+Per cell at h = 0.0025: p*_h, e, w, gains at p*_h (`gain --center=ps`: T(-1e-8) - T(-1e-6), T(+1e-8) - T(+1e-6)) and class:
+
+| B | p*_h | e | w | gains | class | edge |
+|---|---|---|---|---|---|---|
+| 0.155 | 0.038251503492 | +5.106e-10 | 1.02e-9 | 4.4742, 5.6215 | stall | at p*_h |
+| 0.156 | 0.038800125208 | -5.034e-10 | 1.01e-9 | 4.4954, 5.6462 | stall | at p*_h |
+| 0.157 | 0.039357719055 | -1.0929e-4 | 7.6e-10 | 0.0000, 0.2546 | prompt | detached |
+| 0.158 | 0.039916544790 | -1.2914e-4 | 7.6e-10 | 0.0124, 0.2157 | prompt | detached |
+| 0.175 | 0.050397384421 (new scan) | -5.5100e-3 | 9.5e-10 | 0.0000, 0.0035 (scan) | prompt | detached |
+| 0.2 | 0.068269045065 (new scan) | -9.5720e-3 | 7.2e-10 | 0.0000, 0.0035 (scan) | prompt | detached |
+
+The T at p*_h -/+ 1e-6, 1e-8 of `gain --center=ps` equal #286's laptop values bit for bit in all four cells (GR1, difference +0.0e+00), and the stall-scan code run here reproduces #266's stored (B = 0.175, h = 0.02) row bit for bit (CTRL).
+The pilot's point and the lane's record of the same A agree in label, stretches and events (PIL1).
+
+Costs (single lane, beside choptuik-large-d's `form_s.py` at 16.9 GB and load ~11): an edge point median 76.8 s (min 41.1, max 116.3, 169 stored points), peak RSS 22.5 GB per point (22.85 to 23.01 GB per edge step under `/usr/bin/time -v`);
+an edge step 25 to 44 min; `gain --center=ps` (four T) 45 to 81 s at 195 MB; a stall scan at h = 0.0025 6 to 7 min at 196 MB. The pilot alone took 56.9 s per point; two lanes took ~95 s per point each.
+Memory log: minimum MemAvailable 0.38 GB at the OOM kill (01:53:55); one lane at a time afterwards.
+
+Reported, not repaired:
+- The killed step and its rerun (Run history, Incident). The OOM was the kernel's, not a stop condition of this runner; the guard of the script cannot see the 50 s RSS ramp of a point that has just started.
+- #395's tolerance 1e-10 would have given w = 2.01e-9 at B = 0.156 from the reference pair (above the RUNS bar); `--tol=5e-11` was declared and approved before any record.
+- Development at h = 0.02 (not a result): B = 0.161 reads stall again with the edge at p*_h, so the DET rule's "every larger B tested also detached" fails there; #286's h = 0.02 grid ends at B = 0.160.
+- At h = 0.0025 the detached e is not smaller than at h = 0.005 at every cell: B = 0.157 -1.344e-4 (h = 0.005) to -1.093e-4; B = 0.158 -5.685e-4 to -1.291e-4. Reading only; no bar.
+
+Files: `points/`, `edge/`, `gains/`, `runs/` (references' tables, stall scans), `pilot/`, `planted/`, `dev/` (development at h = 0.02 and the mutation trees), `logs/` (every step's log, `.time`, `.rc`; `analyze_record.log`, `real_<MUT>.log`),
+`memlog.csv`, scripts `run_pilot.sh`, `run_lane.sh`, `run_lane3.sh`, `run_lane4.sh`, `run_planted.sh`, `real_mutations.sh`, `run_output.sh`, `dev_*.sh`, `memsample.sh`, `graph_edge0025.py` with `data_graphs.py`, and the graphs
+`edge_vs_B_h.svg` (|e| against B at three h) and `e_vs_h.svg` (e against h at B = 0.175 and 0.2).
