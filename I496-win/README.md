@@ -43,3 +43,7 @@ Lane 1's box has its top and bottom edges on Im = ±0.9118 = ±ω/2. After 1076 
 had finished no cell: it is refining the top edge near Re −2.63 in steps of 4e-4 μ, where the phase of ln det turns by about 6500 rad per
 unit Re. Lane 3 runs the same search on Re −3.0 … −1.9, |Im| ≤ 0.85, which still holds #350's target (Im 0.445), then k7. Z2 is read
 from whichever of lanes 1 and 3 finishes; if both do, both are reported. The criteria are unchanged.
+
+Lane 3 (amendment A1), launched 2026-11-30 12:20:28 local time the same way (a `lane3.cmd`, WMI, `conhost.exe --headless`): conhost 7444, lane powershell 17560, keepawake 25780; find pid 21384, started 12:20:29. First find line: `find D 4 l 1 kf 63 rect [-3.0, -1.9, -0.85, 0.85]: 0 poles inside`. `memsample.ps1` (pid 20136, launched with the three lanes) waits only for `lane0_done`, `lane1_done` and `lane2_done`, so it stops when lane 1 ends, even if lane 3 still runs; I did not change it.
+
+Lanes 0 and 2 ended earlier: lane 0 find 06:57:00 to 09:06:54 rc 0, k7 09:06:54 to 10:06:31 rc 0; lane 2 find 06:57:00 to 07:36:17 rc 0, k7 07:36:17 (no zero inside) rc 0.
