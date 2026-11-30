@@ -1,0 +1,26 @@
+# I366-win: complex polar modes of the compact phantom star at alpha_0 = 1.30, winding counts in #5's boxes (#366)
+
+Machine: surface-laptop-4 (Windows, 4 cores). Issue: https://github.com/nmoinvaz/negative-mass/issues/366. Code: main 06a3f50 or later
+(`phase2/nonradial/winding2.py --star=a1.30`; 06a3f50 adds the option, the weak-field path is unchanged), worktree
+`C:\Users\nathan\Source\negative-mass-i366`. Star: #6's T10 star from `I6-mac/stars/snap` (read only), eps = −1, w = 0.43283, |M| = 6.5;
+polar problem at rtol 1e-10, phi_cut 1e-9 as #6's scans. Kit by the coordinator; the coordinator does the analysis. Mac test before the kit:
+box n1, l = 2: winding +0.0000, planted pair counted +2.0000, 108 evaluations, 4.7 min.
+
+## What runs (box: Re s in [x0, x1], Im s in [y0, y1] (upper box) or |Im s| <= y1 (symmetric); planted zero s0)
+
+| lane | steps |
+|---|---|
+| 0 | rep_l2 [0.1, 2.0] x |Im| <= 2.5 (s0 0.3 + 1.76i), the same with `--guard=all`, s1_l2 [0.03, 0.1] x 2.5, s2_l2 [0.01, 0.03] x 2.5, then the mutations reverse, wrongdouble, misplant, onesided on rep_l2 (cache reused) |
+| 1 | rep_l3, rep_l3 `--guard=all`, s1_l3, n1_l3 [1e-4, 0.1] x 0.23, h1_l3 [0.1, 2] x [2.5, 6], s3_l3 [0.03, 0.1] x [2.5, 6] |
+| 2 | n1_l2, n3_l2 [−1e-3, 1e-4] x [0.01, 0.23], h1_l2, h2_l2 [0.1, 2] x [6, 10], s3_l2, t1 at 1 − w: [0.02, 0.1] x [0.49, 0.65] at two outer radii (rsmult 40; 80 with zfac 2), t2 at 1 + w: [0.02, 0.1] x [1.35, 1.51] at both radii |
+
+#5's boxes for the weak star, with the threshold boxes t1, t2 moved from 1 ∓ 0.7603 to 1 ∓ 0.43283. Estimate 3 to 6 h per lane; cap 8 h per step.
+
+## Criteria (declared by the coordinator before the runs, 2026-11-30)
+
+- C0: every box's winding is 0 within 0.05 (no complex growing mode there), or the zeros are reported.
+- PL: every box's planted check passes (the counts with and without the factor differ by the planted number within 0.05; winding2 exits 0).
+- GA: rep_l2 and rep_l3 with `--guard=all` give the same count and pass PL.
+- R2: t1 and t2 give the same count at both outer radii.
+- MUT: each of the four mutations makes PL fail (winding2 exits 1).
+The runner reports numbers only.
