@@ -1,0 +1,100 @@
+**Answer.** ℓ = 1 and 2 decay faster than the ℓ = 0 ghost in every box this run covers: no zero with Re λ > μ₀ − 0.08 … μ₀ − 0.03 and |Im λ| < ω/2 at D = 4, 5, 6, 10 (count 0 at two layouts, planted pairs counted), and the nearest located zero, at D = 4, is the ℓ = 1 pair −0.37127 ± 1.41470 i, 0.0061 left of μ₀. Fifteen zeros are located (table below); #36's D = 4 brackets are contradicted (ℓ = 1: its pair is at −2.398; ℓ = 2: none in (−2.0, −1.2)) and its candidate near 0.16 + 0.81 i is absent. Seven table rows fail and stay failed (the ℓ = 0 control at D = 4 M 48; the wide-box counts at D = 6 and 10, where M 48 differs from M 32 and M 64), so "least damped" is open at D = 5 (ℓ = 1), D = 6 (ℓ = 1, 2) and D = 10 (ℓ = 2).
+
+Status: **numerical evidence**, double-double, no bounds. Error bars are spreads over layouts and Taylor orders.
+
+## Acceptance criteria
+
+| criterion | verdict | numbers |
+|---|---|---|
+| ℓ = 0 μ₀ within 1e-9 of §1.3, D = 4, 5, 6, 10 | **FAIL at D = 4 M 48**, pass at the other 7 layouts | D4 M 64 −1.3e-15, **M 48 −3.3e-8**; D5 −1.7e-16, −1.6e-12; D6 −8.9e-16, +4.9e-15; D10 −1.0e-12, −9.9e-13 |
+| ℓ = 0 counts | pass | B0 = 2 at every D; D = 4: U0 = 1 (the zero of det T at λ = iω, an artifact of the (q, y) form), `full` = 0 |
+| planted pair raises each count by exactly 2 | pass | B0 at D = 4, 5, 6, 10 and ℓ = 0, 1, 2 (2 → 4, 0 → 2); U0 and `full` at D = 4 only (not planted in U0 at D = 5, 6, 10) |
+| each count the same at two layouts | pass for B0 (D = 4, 5, 6, 10, ℓ = 1, 2: 0 and 0), U0 and `full` at D = 4 (U0: ℓ = 1 → 2, ℓ = 2 → 0; `full`: 0); **not met** elsewhere | narrow U0 at D = 5, 6, 10 has one layout (0); wide U0: D = 4, 5 two layouts agree, **D = 6 (4 / 6 / 4) and D = 10 (2 / 3 / 2) at M 32 / 48 / 64 do not** (C4 fails) |
+| least-damped ℓ = 1, 2 zero per D, error from two layouts | **partial** | located and accounted: D4 ℓ1, ℓ2; D5 ℓ2; D10 ℓ1. Open (a counted image pair is not located): D5 ℓ1, D6 ℓ1 and ℓ2, D10 ℓ2 |
+| vs #36: D = 5, 6 none in B0 | agrees | 0 at two layouts |
+| vs #36: D = 4 brackets | **disagrees** | ℓ = 1 B pair at −2.398 (outside (−2.0, −1.2)); ℓ = 2 one pair at −0.6407 in (−0.65, −0.4451) (agrees), none in (−2.0, −1.2) (disagrees) |
+| #36's candidate near 0.16 + 0.81 i, D = 4 ℓ = 1 | absent | count 0 at M 64 and M 48 |
+| CLD #838 floor test at relative 2⁻¹⁰⁶ | pass, below resolution | 0 sign flips, 0 phase change; ln\|det\| moves by < 2e-13 (the output's resolution), est. 3e-26 from the 1e-6 sensitivity |
+| each check has a `--mutate=` computed before | met except one | 14 mutation jobs exit 1 as computed. The line scan is **blind** to `signT` (exit 0); replaced by a candidate-list shift of 0.3, which fires (exit 1) |
+
+Other checks: ℓ = 0 (p, m) determinant = CLD's own bit for bit (4 of 4), (q, y)/(p, m) = det T × const (6.2e-13), flat r^ℓ solution ≤ 1.8e-27, against #36's float64 code ≤ 7.1e-10 (limit 1e-8), series orders 0.0.
+
+## Located zeros (Im > 0 member; every orbit also holds the conjugate and the 2iω translates)
+
+| D | ℓ | zero λ | where | layout spread | kt = 60 shift |
+|---|---|---|---|---|---|
+| 4 | 1 | −0.371265760050 + 1.414697757800 i (image 2.232536085703 i) | U0 | M 48 1.8e-7, M 80 1.3e-9 | 2.3e-13 |
+| 4 | 1 | −2.398026579562 + 0.445420020347 i | wide B0 | 7.2e-8 | 5.5e-13 |
+| 4 | 2 | −0.640689550604 + 0.863581773322 i | wide B0 | 1.6e-7, 1.0e-9 | 5.6e-13 |
+| 4 | 2 | −2.1159374776091 + iω (ω = 1.823616922) | line Im = ω | 1.4e-7, 9.7e-10 | 3.3e-14 |
+| 5 | 2 | −1.250319846341 + 0.784632275012 i | wide B0 | 5.5e-12 | 3.6e-13 |
+| 5 | 2 | −2.0281069587249 + iω (ω = 1.950268962) | line | not run | 7e-11 |
+| 5 | 1 | −1.0095223058198 + iω, −1.9283364989936 + iω | line | not run | 7e-11 |
+| 6 | 1 | −1.0023984723947 + iω, −1.9541094600971 + iω (ω = 2.087795428) | line | not run | 4e-10 |
+| 6 | 2 | −2.0091659889236 + iω | line | not run | 4e-10 |
+| 10 | 1 | −1.065425807770 + 0.788066258198 i | wide B0 | 3.9e-13 | 3.9e-13 |
+| 10 | 1 | −0.9997960374704 + iω, −1.9935644961723 + iω (ω = 2.492260460) | line | not run | 2.3e-10 |
+| 10 | 2 | −1.9999913964834 + iω | line | not run | 2.3e-10 |
+
+The D = 4 spreads are the M 48 background's: its Δ is 3.445452661587 against 3.445452404078 (M 64) and 3.445452402241 (M 80); M 80 agrees with M 64 to 1e-9. That fits the C1 miss; the cause was not otherwise tested. Observation, not tested: the line zeros approach −1 and −2 as D grows.
+
+Wide upper strip (counts of zeros in Re ∈ (−2.5, aL), Im ∈ (ω/2, 3ω/2)): count = zeros on the line Im λ = ω (each once) + an even number off it (pairs). Agreeing layouts: D4 ℓ2 1 = 1 + 0; D5 ℓ2 1 = 1 + 0; D5 ℓ1 4 = 2 + one pair; D6 ℓ1 4 = 2 + one pair; D6 ℓ2 3 = 1 + one pair; D10 ℓ1 2 = 2 + 0; D10 ℓ2 3 = 1 + one pair. M 48 at D = 6 gives 6, 5; at D = 10 it gives 3, 4 (parity violated). Why M 48 differs is not known.
+
+Graphs (zero maps, one period of the odd sector; kt constraint): [D = 4](https://github.com/nmoinvaz/negative-mass-raw/blob/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/zero_map_D4.svg), [D = 5](https://github.com/nmoinvaz/negative-mass-raw/blob/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/zero_map_D5.svg), [D = 6](https://github.com/nmoinvaz/negative-mass-raw/blob/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/zero_map_D6.svg), [D = 10](https://github.com/nmoinvaz/negative-mass-raw/blob/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/zero_map_D10.svg), [kt constraint](https://github.com/nmoinvaz/negative-mass-raw/blob/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/kt_constraint.svg) (CLD's kt = 36 violates the (q, y) constraint by 4.1e-4 at D = 4; kt = 60: 1.9e-15; it moves ln\|det\| smoothly, no zero by more than 5.6e-13).
+
+![D = 4](https://raw.githubusercontent.com/nmoinvaz/negative-mass-raw/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac/zero_map_D4.svg)
+
+## What ran
+
+234 logs. 205 queue jobs: 188 exit 0, 14 exit 1 as computed (mutations), 3 exit 1 not as planned and reported: `mu0_D4_M48` (C1 fail), `ctl0_D4_M64` (amendment A1: the spread at kt 36 is 4.5e-4; the criterion is the four bit-for-bit equalities, all hold), `line_D4_M64_l0_qy` (a grid point on the zero of det T, declared inconclusive, rerun shifted). `zer_D4_M64_l1` hit the 2 h limit (exit 124) and was finished from its cache. The other 29 logs are builds, development runs and state builds. The table `ghost_dd_table.py` exits 1 (7 FAIL, 208 PASS, 23 n/a): C1 D = 4 M 48; C4 wide U0 at D = 6 (ℓ = 1, 2) and D = 10 (ℓ = 1, 2); wide U0 accounting at D = 10 M 48 (ℓ = 1, 2). No bar was changed.
+
+- Branch `wip/i350-ghost-dd`: [9bed0a7](https://github.com/nmoinvaz/negative-mass/commit/9bed0a74ccce9ec78c7f88cc3592adbd91e11c0e), note `notes/wormhole_next/ghost_dd.md` (with proposed text for `wormhole_next.md` §2.6, §3 and `bh_to_wormhole.md` §6, **not applied**), crate `ghost_dd/`, table output `ghost_dd_output.txt`.
+- Raw: [`negative-mass-raw/I350-mac`](https://github.com/nmoinvaz/negative-mass-raw/tree/4cc6dddb8ad7c387488ad9dabb31e9c2ebbc90d8/I350-mac) at 4cc6dddb: README (declarations before each run, computed mutation effects, results), `logs/`, `counts/`, `results/table_final_2026-11-29.txt`.
+- Environment: CLD pin 794247c8 read-only, multidouble =5.1.0, multishoot =4.1.0, Python 3.13.15, Apple M5, 2 processes at 2 threads, nice 10.
+
+## Failing or disagreeing, and incidents
+
+- C1 at D = 4 M 48 fails by 3.3e-8; reported, not fixed.
+- Wide U0 counts at D = 6 and 10: M 48 differs from M 32 and M 64 (C4 fails). The accounting uses the two that agree.
+- The line scan does not see `--mutate=signT`; its zeros are confirmed by Newton on the determinant and by the counts.
+- Disagreements with #36 are in the table above. Its kf = 21 and 41 counts are consistent with truncation artifacts; not tested here.
+- From 08:23 to 10:35 UTC on 11-29 two chains ran queues P and E in lock-step, up to three processes where two are allowed (recorded in the README; results equal one copy's). I killed queue B2 twice by PID to free a slot, and a bug of mine in the line scan (exp of a large ln) cost one rerun.
+
+## Recommended tasks
+
+1. **Regenerate the D = 4 M 48 background.** What: rebuild or drop it, rerun C1 and the D = 4 zeros there. Why: its Δ is 2.6e-7 off M 64/M 80, consistent with the C1 miss and the 1e-7 spreads. Acceptance: μ₀ within 1e-9 of §1.3; every D = 4 zero within 1e-9 of M 64. Depends on: CLD's solver (read-only here).
+2. **Why M 48 differs in the wide U0 box at D = 6 and 10.** What: resample `down_D6` and `up_D10` to M 48 again, rerun the wide counts at kt = 60. Why: M 32 and M 64 agree, the production layout does not, and the parity rule only caught it at D = 10. Acceptance: a test that changes M 48's count to (4, 3) and (2, 3), or a reason it is a real zero. Depends on: none.
+3. **Locate the remaining off-line image pairs** at D = 5 ℓ = 1, D = 6 ℓ = 1, 2, D = 10 ℓ = 2 by Delves–Lyness in the wide U0 box at M 32 (a wide count took 3 min there against 30 min at M 64). Why: they block "least damped" at those (D, ℓ). Acceptance: each pair located at M 32 and M 64 to 1e-9, planted control to 1e-8, located count equals the count. Depends on: none.
+4. **ℓ = 3, 4** at D = 4, 5, 6, 10 in the same boxes. Acceptance: counts at two layouts, planted pairs, flat r^ℓ check. Depends on: the crate (done).
+5. **D > 10, including 20.04** where #36's float64 failed. Acceptance: ℓ = 1, 2 counts at two layouts and the located zeros, mutations as above. Depends on: CLD states at those D and M 32 / M 64 resamples.
+6. **kt = 60 as a production option** in CLD's test field. Why: kt = 36 leaves 4e-4 constraint error in the high harmonics (smooth in λ; no zero moves by more than 5.6e-13). Acceptance: cost per determinant measured; counts unchanged at kt = 60. Depends on: CLD maintainers.
+
+Removing the `running` label; the issue stays open for review.
+
+=====
+## Coordinator's review: accepted, merged into main (text f4af47d)
+
+**ℓ = 1 and 2 decay faster than the ℓ = 0 ghost in every box covered: no zero with Re λ > μ₀ − 0.08 and |Im λ| < ω/2 at D = 4, 5, 6, 10 (counts 0 at two layouts, planted pairs counted). The nearest located zero, at D = 4, is the ℓ = 1 pair −0.37127 ± 1.41470 i, 0.0061 left of μ₀. Status: *numerical evidence*, double-double, no bound. Seven rows fail and stand: C1 at D = 4 M 48, the wide U0 counts at D = 6, 10, and the D = 10 parity at M 48. #36's D = 4 brackets disagree.**
+
+| check | result |
+|---|---|
+| reproduction from the stored logs | `ghost_dd_table.py`: the 215 lines of the output of record, identical, with the same 7 FAIL rows |
+| a fresh computation on the Mac | crate and CLD's extension built in a review worktree; `--polish` of the D = 4 ℓ = 1 zero at M 64, kt = 60 gives −0.3712657600502 + 1.4146977578001 i, moved 2.31e-13, as your table's kt = 60 column |
+
+Applied:
+- `wormhole_next.md` §2.6: the float64 sub-bullet replaced, and the §3 rank-4 row.
+- `bh_to_wormhole.md` §6 item 2.
+
+Two changes to your proposed text:
+- (1) It said "the ℓ = 0 control reproduces §1.3 to 1e-9 at all four D". That holds on the M 64 layout; at D = 4 M 48 it misses by 3.3e-8, and the text says so.
+- (2) Only the float64 sub-bullet was replaced, so the [MGG99] context and the conjecture it refers to stay.
+
+#36's bracket disagreement is now stated in §2.6.
+
+Follow-ups:
+- #485: the M 48 layout, your tasks 1 and 2.
+- #486: the remaining image pairs, task 3.
+- #487: ℓ = 3, 4 and D > 10, tasks 4 and 5.
+- Task 6 asks CLD's maintainers for a production option, so it is not filed here.
+
+The independent check (#365) is running on t55.
