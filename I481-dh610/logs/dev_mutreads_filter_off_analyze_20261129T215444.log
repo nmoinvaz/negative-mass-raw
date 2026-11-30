@@ -1,0 +1,22 @@
+settled_mass_prompt_x60h005.py analyze: root /tmp/x60h005_zbiz59po, EXTRA ['I481dev'], h 0.02, href 0.01, grids [(0.2, 0.01, 60.0), (0.2, 0.02, 60.0), (0.2, 0.02, 30.0)], parts ['x394'], mutation None
+== #394's checks (logic, reads, bisect, shift) on the X = 60 points at h
+settled_mass_prompt_x60.py analyze /home/nathan/Source/negative-mass-raw/I481-dh610/dev/mut_filter_off: numpy 2.5.4, B (0.2,), h 0.02, groups logic,reads,bisect,shift, mutation None
+pipeline X 60: declared bracket [0.40000153450018844, 0.40000153449946085] width 7.276e-13, ends ET | RC, 21 bisection runs
+[pass] PX2a: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 3e-07 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 3e-07 +- 2e-12, resolved yes  (bracket [0.40000153449946085, 0.40000153450018844] holds 0.40000153450000003, shift 3.000e-07, resolved True, bisection runs 21)
+pipeline X 60: declared bracket [0.40000123450008684, 0.40000123449935926] width 7.276e-13, ends ET | RC, 0 bisection runs
+[pass] PX2b: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 0 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 0 +- 2e-12, resolved no  (bracket [0.40000123449935926, 0.40000123450008684] holds 0.4000012345, shift 0.000e+00, resolved False, bisection runs 0)
+[pass] PX2c: synthetic records: the monotonicity check passes ET, ET, RC, RC, LTd and flags an ET planted below the first RC  (clean [], planted ['dip'])
+[pass] PX4: planted law start = -3.4 - 0.95 ln(dist), 21 points from 1e-10 to 1e-5: the fit returns it, and the frozen prediction gives the starts at distances 1e-12 to 1e-15 to 1e-6  (s -0.950000000, c -3.4000000, rms 3.6e-15, max |residual| 3.55e-15)
+/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_x60.py:457: RuntimeWarning: divide by zero encountered in log
+  return float(np.sum((st - (law["c"] + s_ * np.log(amax + np.exp(u) - A))) ** 2))
+[pass] PX4b: planted ladder records through K10's code: K10 passes (origin the measured edge) and K10lit fails (origin #382's ae, 3e-11 away)  (K10 True, K10lit False, K10o True, K10b True)
+[pass] PX5: classifier on 7 synthetic X = 60 tables (RC beyond 30, ET cut at 30, ET, LT, LTd, top end)
+[pass] K7: B 0.2 h 0.02: all 7 X = 60 records carry X = 60 and N = 3000  (bad [])
+[pass] K11: B 0.2 h 0.02: no X = 60 record is an error  (errors [])
+[FAIL] K6: B 0.2 h 0.02: for all 7 re-reads the stretches of the X = 60 crossings restricted to the X = 30 reader's range equal the stored X = 30 stretches exactly  (differ: ['rd1_bise_fine_014', 'rd1_bise_fine_013', 'rd1_bise_fine_012', 'rd1_bise_fine_008', 'rd1_sc_20'])
+[pass] K13: B 0.2 h 0.02: tier 1 has at least 3 ET, 3 RC and 1 LTd re-reads  (ET 3, RC 3, LTd 1)
+[pass] (supplementary) K9: B 0.2 h 0.02: along A the X = 60 labels are ET down to one A and not ET below it (no ET below the first not-ET)  (ET below: [])
+
+11 checks, failed ['K6']; mutation None
+
+analyze (this script's checks): 0 checks, failed []; mutation None; exit 1

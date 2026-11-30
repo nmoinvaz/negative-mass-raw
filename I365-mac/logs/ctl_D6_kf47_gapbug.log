@@ -1,0 +1,17 @@
+ghost_indep_check: D 6 kf 47 {'xm': 0.5, 'u0': 0.1, 'K': 40} mutate {}
+K1   centre series vs node 0 (p, m, a, c: max)                  2.220e-16    bar 1e-13     pass p 2.8e-17 m 1.4e-17 a 2.2e-16 c 1.1e-16
+K1   light-cone series vs last node (p, m, a, c: max)           2.442e-15    bar 1e-12     pass p 2.4e-15 m 1.2e-15 a 8.9e-16 c 8.9e-16
+K1   node-to-node integration, a and c                          1.021e-13    bar 1e-11     pass 
+K1   node-to-node integration, p and m                          3.802e-11    bar 1e-9      pass 
+K2   boost solves the (psi, s) system at l = 0, mu = 0, all nodes 1.040e-11    bar 1e-11     FAIL worst node 9 (x = 0.70)
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+     real sign change -0.505224330674  |sigma| 2.2e-14  zero
+     real sign change 0.000000442473  |sigma| 8.5e-15  zero
+K4   l = 0, D = 6, kf = 47: real zero against section 1.3 mu_0  2.480e-07    bar 1e-8      FAIL zero -0.505224330674
+K4   l = 0 boost zero at mu = 0 (reported)                      4.425e-07    bar 1e-8      FAIL 
+done in 100 s: 7 checks, 3 fail

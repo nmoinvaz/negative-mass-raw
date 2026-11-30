@@ -245,6 +245,67 @@ After a restart (`--resume`) the log says so. A grid that does not give the expe
 - **What the development runs show about sensitivity** (reported, nothing changed): `wrong_c10` (the sign of the l⁹/R term of c₁₀) moves Ω₈ by 0.0028 (2.6e−12 relative) on the control grids and `wrong_Om7` (Ω₇ fed into the chain wrong) by 0.028. **Only X6 (the #195 extrapolation, bar 1e−10, nominal differences 2.6e−15 … 7.8e−13) sees them in the grid controls**, and E0 sees `wrong_c10` symbolically; M8 (grid against grid), RNG, R9 and R10 cannot, and the PLk see nothing above their own order. M8 agrees with any error both grids share, so it is a check on the grids, not on the equations.
 - **Timing so far:** PX3 (planted relation and perturbed basis in X3, n = 55, d = 640) **finished at 09:31, exit 0, PASS, 3 h 56 min** (relation recovered in 3906 s); my estimate of 21 h was 5× high. G2's panel setup ended at about 07:23 (1 h 50 min), then k = 2 took 2641 s and k = 3 took 4129 s; G1's k = 2 took 3249 s. The stop condition is unchanged.
 
+**A3 (2026-11-29, 15:25 PST; no grid result of record read; no check, bar, mutation or target changed):** controls of record so far, and one failed launch.
+- **On target** (`ctl_summary.py ctl_GROUP --declared declared_GROUP.json`): CHK 11 of 11 (`ctl_chk_*`), ZVC 4 of 4, ST 5 of 5, T1 18 of 18 (`ctl_t1_*`, started 11:16, finished before 15:16), each nominal firing nothing. Every control fired exactly its declared set.
+- **T2b of record did not run.** Its jobs (`make_jobs.py`) load `G1.json,G2.json` to take d from the grids' agreement (capped at 300), and those files do not exist until the grids finish; the three jobs died at the load (`FileNotFoundError`, no PSLQ ran; kept as `failed_noG1_ctl_t2b_*`). They, and T2 (`ctl_jobs_t2.txt`), run after G1 and G2 finish; the declared sets are unchanged.
+- **Grids** (steps in s, k = 2 …): G1 3249, 3731, 3411, 4290, 3851, 3049 (through k = 7 at 14:35); G2 2641, 4129, 3505, 3900, 4613, 3777, 3389 (through k = 8 at 14:36). The steps are roughly constant, not growing; ETA G2 about 17:00 and G1 about 18:00 PST.
+
+**A4 (2026-11-29, 19:07 PST; after run_05, run_06a, run_06b and run_07 were read, before the control below ran; no check, bar, mutation or target changed):** a check without a control gets one.
+- Counting the checks of the runs of record against the declared targets (`declared_*.json`) shows four that no control fires: ZV2b, ZV3 (the one ζ(5,3) mutation does not reach them), TBL (no mutation of the README was made) and **PF7**: F7 is in neither T2 (F1, F3) nor T2b (F2, F4, F5, F6, F8, F8m, X1, X2, X3), and F7 is the basis where the relation is first found.
+- **T2c** (`ctl_jobs_t2c.txt`, `declared_t2c.json`): `pslq --no-real --bases=F7 --pslq-cap=300 --load=$RAW/G1.json,$RAW/G2.json` with `pslq_wrong_basis` and `pslq_wrong_target`, and the nominal run. **Declared target (a prediction by analogy with PF1 … PF8m, not read from a development run): each mutation fires PF7 alone; the nominal run fires nothing.** If it differs it is reported as off target. ZV2b, ZV3 and TBL stay without a control and are reported as such.
+
+**A5 (2026-11-29, 19:13 PST; after run_07 was read; no criterion changed):** one extra check, not a declared one. `indep_eval_om8.py` (log `indep_eval_om8.log`, exit 0) evaluates the printed Ω₈ of `run_07_closed8.log` at 55 digits with code that shares only mpmath with `order10.py` (the expression parsed by sympy, ζ(5,3) = Σ n⁻⁵(ζ(3) − ζ(3, n)) by `nsum`, `order9.mzv2` not used): relative difference from Ω₈ of G1 and of G2 7.0e−55, the script's precision. It adds nothing to ID8's 685 digits; it checks the convention of ζ(5,3) and the evaluation code of `run_07` independently.
+
 ## Results of record (written after the runs; the criteria above and the amendments are unchanged)
 
-(not yet)
+**Code:** `order10.py` at **f05c491** of `wip/i440-omega8` for every run of record (and for the controls); **4f14c71** (same branch) adds `omega8.md`, `order10_output.txt` and `order10_graph.svg` and leaves `order10.py` unchanged. `order9.py`, `order8.py`, `order4.py` are main's at 09ac7ea. The note is `notes/wormhole_largeD/omega8.md`; `order10_output.txt` there concatenates the runs of record and the control summaries (`assemble_output.py`). Every number below is in a log of this folder.
+
+| run | exit | wall | peak RSS (kB, reported only) | started (UTC) | checks |
+|---|---|---|---|---|---|
+| `run_01_sym_struct_cache_ckpt_zv_table` | 0 | 3:43.16 | 71644 | 2026-11-29T13:30:17Z | 16 pass, 0 fail |
+| `run_02_evals_G1` | 0 | 12:07:14 | 2024800 | 2026-11-29T13:34:32Z | 0 pass, 0 fail |
+| `run_03_evals_G2` | 0 | 11:23:55 | 2389236 | 2026-11-29T13:34:32Z | 0 pass, 0 fail |
+| `run_04_evals_B` | 0 | 31:50.22 | 567352 | 2026-11-29T17:55:13Z | 0 pass, 0 fail |
+| `run_05_values_remainder` | 0 | 0:05.96 | 62628 | 2026-11-30T01:43:35Z | 17 pass, 0 fail |
+| `run_06a_pslq_F` | 0 | 24:49.37 | 63232 | 2026-11-30T01:44:23Z | 9 pass, 0 fail |
+| `run_06b_pslq_X1` | 0 | 52:54.23 | 64152 | 2026-11-30T02:09:54Z | 0 pass, 0 fail |
+| `dev_13_planted_pslq_F_X1` | 0 | 49:02.47 | 64456 | 2026-11-29T13:01:28Z | 10 pass, 0 fail |
+| `run_06x_planted_X2` | 0 | 2:11:21 | 66272 | 2026-11-29T17:02:55Z | 1 pass, 0 fail |
+| `run_06x_planted_X3` | 0 | 3:56:03 | 67468 | 2026-11-29T13:35:33Z | 1 pass, 0 fail |
+| `run_07_closed8` | 0 | 0:05.16 | 62688 | 2026-11-30T03:03:04Z | 2 pass, 0 fail |
+
+(`dev_13` is PX1's record; its PF lines repeat run_06a's and are counted once.) `run_06c` and `run_06d` (X2, X3 on the real f₉) were **not run**, by the rule of the PSLQ section: the height of F8's relation, 1.08e13, is above X2's H (10¹²) and X3's H (10¹⁰).
+
+**Answer.**
+
+- **Ω₈ = −1093831752.38593349484964067934595986734394789895935242676329126589783673429118041384765…** (G1). G2 agrees to **685.1 digits** (bar 100). Ω₀ … Ω₇ planted: G1 690.2 … 691.1 digits, G2 684.3 … 685.3 (bar 100; the README expected about 695 and 697, so both grids are 4 to 12 digits low: reported, not rerun). B1 … B3 give 77.8, 148.9 and 250.9 digits of Ω₈ against G1.
+- **#195's W² (X6, the independent check):** the refit with Ω₀ … Ω₇ planted gives Ω₈ to 2.6e-15 … 7.8e-13 in absolute difference over windows K = 14 … 44 (bar 1e-10). R9 5.71e-7 (bar 1e-5), R10 6.12e6 (bar 2.5e7).
+- **f₉ is found by PSLQ at d = 640 in the ln 2-free basis of weight ≤ 9 (F7, F8) and again in X1 (ln 2 to the first power; the same relation, zero on every ln 2 monomial):** 18 monomials of weights 9 … 3, none of π², 1; height 1.08e13 = 2¹⁴·3³·5³·7²·3989; the coefficient of ζ(5,3) is −34045952/5, of the new ζ(9) −2057216, of the pure ζ(3) 215875584. F8m (F8 without ζ(5,3)) finds nothing: ζ(5,3) stays. Closed form of Ω₈ (55 terms, weights 9 … 3): `run_07_closed8.log`; it equals G1 and G2 to 685 digits (ID8), and a second evaluation (A5, 55 digits) agrees to 7.01e-55.
+
+| basis | constants besides f₉ | n | H | budget | result |
+|---|---|---|---|---|---|
+| F1 | the 5 monomials of weight 9 | 5 | 1e18 | 110.8 | not found |
+| F2 | F1 and the 4 of weight 8 | 9 | 1e18 | 184.0 | not found |
+| F3 | F2 and the 3 of weight 7 | 12 | 1e18 | 238.9 | not found |
+| F4 | F3 and the 2 of weight 6 | 14 | 1e18 | 275.5 | not found |
+| F5 | F4 and the 2 of weight 5 | 16 | 1e18 | 312.1 | not found |
+| F6 | F5 and π⁴ | 17 | 1e18 | 330.4 | not found |
+| F7 | F6 and ζ(3) | 18 | 1e18 | 348.7 | **found** |
+| F8 | F7 and π², 1 (the ln 2-free basis, weight ≤ 9) | 20 | 1e18 | 385.3 | **found**, the same relation, zero on π², 1 |
+| F8m | F8 without ζ(5,3) | 19 | 1e18 | 367.0 | **not found**: ζ(5,3) stays in f₉ |
+| X1 | F8 and ln 2 × the 15 monomials of weight ≤ 8 | 35 | 1e16 | 587.8 | **found**, the same relation, zero on the 15 ln 2 monomials |
+| X2 | X1 and ln²2 × the 11 of weight ≤ 7 | 46 | 1e12 | 579.1 | **real run not made** (height 1.08e13 above H); planted check PX2 passes |
+| X3 | X2 and ln³2 × the 8 of weight ≤ 6 | 54 | 1e10 | 567.6 | **real run not made** (height above H); planted check PX3 passes |
+
+**Checks of the runs of record: 56 PASS, 0 FAIL of 56 (47 distinct; `dev_13`'s repeated lines counted).**
+
+**Controls of record: 51 runs, 50 on target.** T1 18/18, CHK 11/11, T2 7/7, T2c 3/3, ST 5/5, ZVC 4/4, **T2b 2/3: the nominal run fires PX3 (declared silent), off target.** At d = 300 (n = 55, H = 10⁴, den 13, seed 440011) PSLQ did not recover the planted relation of X3 in 2194 s although the declared budget (237.6 + 30) is below 300; PX2 (n = 47, budget 203.1) recovered at d = 300 in 967 s, PX3 at d = 640 in 3906 s. The cause is not established; the criterion was not changed. The two T2b mutated controls fire the other eight checks of the group (silent in the nominal run) and PX3, which fired for another reason, so they do not show that PX3 fires for a wrong basis or target. **43 of the 47 checks have a demonstrated firing control; ZV2b, ZV3, TBL have no mutation that fires them, PX3's control is off target.** 32 distinct mutations. `python3 ctl_summary.py ctl_<group> --declared declared_<group>.json` prints each comparison.
+
+**Disclosures and discrepancies.**
+
+- `run_02_evals_G1.env` and the other `.env` files say "cores 1": `nproc` honors `OMP_NUM_THREADS=1`; the machine has 20 threads, shared with choptuik-large-d (load average 17 to 20), runs at nice 10.
+- Five processes of mine ran at the start (A1); later never above four.
+- Projections: the grids 13 h and 12 h (actual 12 h 07 m and 11 h 24 m, 7 and 5 % high), PX3 21 h (actual 3 h 56 m, 5 times high).
+- The T2b controls of record first died at launch (no `G1.json` yet; logs `failed_noG1_ctl_t2b_*`) and were rerun after the grids (A3). The `ctl_t2b_*.log` committed earlier (0bfd364c) are partial copies of the reruns taken while they ran; the files now hold the complete logs.
+- README.md (Paper III summary) says "F free of ln 2" with no order or status; `notes/wormhole_largeD/README.md` lines 87 and 202 still call Ω₇ an estimate and say F is free through ε⁷. Not edited (proposed text in omega8.md).
+- XF (71 constants) is #441's.

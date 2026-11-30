@@ -1,0 +1,66 @@
+settled_mass_prompt_x60h005.py analyze: root /tmp/x60h005_701vt2ro, EXTRA ['I481dev'], h 0.02, href 0.01, grids [(0.2, 0.01, 60.0), (0.2, 0.02, 60.0), (0.2, 0.02, 30.0)], parts ['g396', 'x394', 'new'], mutation x60_flip
+== #396's analysis, unchanged, on the root
+-- X60_B0.2_h0.01: edge 0.06763193314570577 (width 8.33e-17, I394 fine), read 68, included 53, excluded {'floor': 15}
+[pass] G1.X60_B0.2_h0.01: every rerun point has its stored label  (66 of 66 labels, 66 of 66 stretch lists, 4 of 4 bit-equal crossings)
+[pass] G3.X60_B0.2_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 10.98, per decade [11, 2, 2, 2, 3, 2], d_lo 1.00e-13, d_hi 9.60e-03)
+-- X60_B0.2_h0.02: edge 0.0676842822079867 (width 5.81e-15, I481dev fine), read 42, included 32, excluded {'floor': 10}
+[pass] G1.X60_B0.2_h0.02: every rerun point has its stored label  (36 of 36 labels, 36 of 36 stretch lists, 6 of 6 bit-equal crossings)
+[pass] G3.X60_B0.2_h0.02: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 10.23, per decade [11, 2, 2, 2, 2, 2], d_lo 1.00e-13, d_hi 1.68e-03)
+-- X30_B0.2_h0.02: edge 0.06768428220795758 (width 5.81e-15, I481dev fine), read 19, included 17, excluded {'end': 2}
+[pass] G1.X30_B0.2_h0.02: every rerun point has its stored label  (17 of 17 labels, 17 of 17 stretch lists, 16 of 16 bit-equal crossings)
+[pass] G3.X30_B0.2_h0.02: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 7.24, per decade [2, 2, 2, 3, 3, 2], d_lo 9.58e-11, d_hi 1.68e-03)
+
+verdicts on M_max (last three decades: d <= 1e3 d_lo; six decades: d <= 1e6 d_lo)
+series                       n      d_lo      S1    M_gap     gam6    rms6     kap6   rrel6  outcome
+X60_B0.2_h0.01              53  1.00e-13   0.044   0.7018   0.0056  0.0029   0.0040  0.0027  limit
+X60_B0.2_h0.02              32  1.00e-13   0.048   0.7011   0.0057  0.0033   0.0040  0.0031  limit
+X30_B0.2_h0.02              17  9.58e-11   0.083   0.6022  -0.0105  0.0155  -0.0061  0.0158  log
+
+analyze: 6 checks, 0 fail, mutation x60_flip
+== #394's checks (logic, reads, bisect, shift) on the X = 60 points at h
+settled_mass_prompt_x60.py analyze /home/nathan/Source/negative-mass-raw/I481-dh610/dev: numpy 2.5.4, B (0.2,), h 0.02, groups logic,reads,bisect,shift, mutation x60_flip
+pipeline X 60: declared bracket [0.40000153450018844, 0.40000153449946085] width 7.276e-13, ends ET | RC, 21 bisection runs
+[pass] PX2a: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 3e-07 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 3e-07 +- 2e-12, resolved yes  (bracket [0.40000153449946085, 0.40000153450018844] holds 0.40000153450000003, shift 3.000e-07, resolved True, bisection runs 21)
+pipeline X 60: declared bracket [0.40000123450008684, 0.40000123449935926] width 7.276e-13, ends ET | RC, 0 bisection runs
+[pass] PX2b: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 0 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 0 +- 2e-12, resolved no  (bracket [0.40000123449935926, 0.40000123450008684] holds 0.4000012345, shift 0.000e+00, resolved False, bisection runs 0)
+[pass] PX2c: synthetic records: the monotonicity check passes ET, ET, RC, RC, LTd and flags an ET planted below the first RC  (clean [], planted ['dip'])
+[pass] PX4: planted law start = -3.4 - 0.95 ln(dist), 21 points from 1e-10 to 1e-5: the fit returns it, and the frozen prediction gives the starts at distances 1e-12 to 1e-15 to 1e-6  (s -0.950000000, c -3.4000000, rms 3.6e-15, max |residual| 3.55e-15)
+/home/nathan/Source/negative-mass-i481/notes/wormhole_evolution/settled_mass_prompt_x60.py:457: RuntimeWarning: divide by zero encountered in log
+  return float(np.sum((st - (law["c"] + s_ * np.log(amax + np.exp(u) - A))) ** 2))
+[pass] PX4b: planted ladder records through K10's code: K10 passes (origin the measured edge) and K10lit fails (origin #382's ae, 3e-11 away)  (K10 True, K10lit False, K10o True, K10b True)
+[pass] PX5: classifier on 7 synthetic X = 60 tables (RC beyond 30, ET cut at 30, ET, LT, LTd, top end)
+[pass] K7: B 0.2 h 0.02: all 71 X = 60 records carry X = 60 and N = 3000  (bad [])
+[pass] K11: B 0.2 h 0.02: no X = 60 record is an error  (errors [])
+[pass] K6: B 0.2 h 0.02: for all 40 re-reads the stretches of the X = 60 crossings restricted to the X = 30 reader's range equal the stored X = 30 stretches exactly  (differ: [])
+[pass] K13: B 0.2 h 0.02: tier 1 has at least 3 ET, 3 RC and 1 LTd re-reads  (ET 4, RC 3, LTd 1)
+[FAIL] (supplementary) K9: B 0.2 h 0.02: along A the X = 60 labels are ET down to one A and not ET below it (no ET below the first not-ET)  (ET below: ['lad_05'])
+[pass] K8: B 0.2 h 0.02: the declared X = 60 bracket is at most 1e-10 wide, ET on the high end and not ET on the low end  ([0.06768428220797795, 0.06768428220800124] width 2.329e-14, ends ET | RC, 0 new runs)
+[pass] (supplementary) K8f: B 0.2 h 0.02: the fine X = 60 bracket is at most 1e-14 wide, ET on the high end and not ET on the low end  ([0.06768428220798378, 0.0676842822079896] width 5.815e-15, ends ET | RC, 2 new runs)
+[pass] (supplementary) SH0: B 0.2: the declared X = 60 bracket overlaps or lies above the X = 30 bracket (the edge does not move down)  (shift +3.202e-14 (midpoints), widths 5.81e-15 and 2.33e-14, resolved True)
+
+14 checks, failed []; mutation x60_flip
+== this issue's checks
+[pass] PX481a: planted PS8 law (M = 0.5 - 0.02 ln(d / 1e-9)), both series from d = 1e-13: G5X passes (LOG, LOG, M_gap equal to 1 %)  (outcomes log (h 0.01), log (h 0.02); M_gap 0.6143, 0.6106 (rel diff 0.0060); gam6 -0.0373, -0.0374; kappa6 -0.02002, -0.01995; S1 0.226, 0.212; window d_lo 1.069e-13, 1.485e-13 (ratio 1.39), n 66, 65, coverage True, True)
+[pass] PX481b: planted PS8 law, the reference series from 5e-13 and the fine one from 1e-13: G5X restricts both to d >= 5e-13 and passes with equal windows (ratio <= 3)  (outcomes log (h 0.01), log (h 0.02); M_gap 0.5862, 0.5803 (rel diff 0.0102); gam6 -0.0393, -0.0397; kappa6 -0.02005, -0.01999; S1 0.223, 0.219; window d_lo 5.176e-13, 6.970e-13 (ratio 1.35), n 62, 61, coverage True, True)
+[pass] PX481c: planted: the fine series 20 % above the reference: G5X fails (M_gap differs by 0.18, bar 0.05)  (outcomes log (h 0.01), log (h 0.02); M_gap 0.5862, 0.6961 (rel diff 0.1713); gam6 -0.0393, -0.0398; kappa6 -0.02005, -0.02403; S1 0.223, 0.227; window d_lo 5.176e-13, 6.819e-13 (ratio 1.32), n 62, 61, coverage True, True)
+[pass] PX481d: planted: a series reaching d = 1e-13 passes D1 and one reaching d = 5e-12 fails it (bar 2e-13)  (True, False)
+[pass] D1.B0.2: X60_B0.2_h0.02: the verdict series reaches d <= 2e-13  (d_lo 1.000e-13, 32 included points, excluded {'floor': 10})
+[pass] G5X.B0.2: B = 0.2, X = 60: h = 0.01 and h = 0.02 on the common window agree (same outcome, M_gap to 0.05, coverage, windows within 3)  (outcomes limit (h 0.01), limit (h 0.02); M_gap 0.7018, 0.7011 (rel diff 0.0010); gam6 +0.0056, +0.0057; kappa6 +0.00398, +0.00404; S1 0.044, 0.048; window d_lo 1.000e-13, 1.000e-13 (ratio 1.00), n 53, 32, coverage True, True)
+[pass] (supplementary) G5X396.B0.2: B = 0.2, X = 60: #396's G5 on the two series with their own windows (d_lo 1.000e-13, 1.000e-13)  (outcomes limit, limit; M_gap 0.7018, 0.7011)
+[pass] (supplementary) G6H.B0.2: h = 0.02: X = 30 and X = 60 give the same start of the last stretch (x+ and M_start, 1e-12) at the common A, where the X = 30 stretch ends before x+ = 29  (15 of 15 common points)
+[FAIL] (supplementary) G7H.B0.2: h = 0.02: X = 30 and X = 60 give the same outcome on M_max  (log (X 30), limit (X 60))
+  B 0.2: M_max by decade of d, X = 60 (median; n)
+      decade           h 0.01           h 0.02  difference
+       1e-13      0.6961 (10)      0.6959 (10)     -0.0002
+       1e-12       0.7069 (3)       0.7066 (3)     -0.0003
+       1e-11       0.7202 (2)       0.7205 (2)     +0.0003
+       1e-10       0.7280 (2)       0.7267 (2)     -0.0013
+        1e-9       0.7337 (3)       0.7341 (2)     +0.0003
+        1e-8       0.7391 (2)       0.7393 (2)     +0.0002
+        1e-7       0.7443 (2)       0.7449 (3)     +0.0006
+        1e-6       0.7515 (3)       0.7523 (3)     +0.0008
+        1e-5      0.7842 (19)       0.7983 (2)     +0.0141
+        1e-4       0.8275 (1)       0.8223 (2)     -0.0052
+        1e-3       0.8350 (6)       0.8346 (1)     -0.0004
+
+analyze (this script's checks): 9 checks, failed []; mutation x60_flip; exit 0
