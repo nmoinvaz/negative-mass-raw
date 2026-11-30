@@ -63,3 +63,18 @@ python process ran at launch; free memory 22.0 GiB.
   (`I6-mac/data/scan_a1.30_l2.csv`), and every 2nd equals `np.logspace(-3, np.log10(300), 199)`. Only the text format is wrong. Kit and code
   untouched.
 - Files of the attempt kept in `logs/attempt2/` (same list as attempt 1, `launch370b.out`).
+
+### Attempt 3 (the run)
+
+- Code: worktree `negative-mass-i370` at main d47243b. Kit: `I370-win` at b10179c9 (`g397.csv` rewritten as plain floats by the coordinator;
+  the run_lane.ps1, keepawake.ps1 and memsample.ps1 are the 7e0d4d5a ones). Attempt 2's `lane*_done` and `memlog.csv` were moved to
+  `logs/attempt2/` before the launch.
+- Launch 2026-11-30T03:09:55 through WMI (`conhost.exe --headless powershell.exe -File run_lane.ps1 -Lane L`):
+
+| lane | conhost pid | lane powershell pid | keepawake pid |
+|---|---|---|---|
+| 0 | 24960 | 19504 | 26412 |
+| 1 | 20612 | 4936 | 21100 |
+
+  `memsample.ps1` pid 13416. First steps started 03:09:56: `scan_l2_g397` (lane 0, python launcher pid 13172) and `scan_l3_g397` (lane 1,
+  python launcher pid 25168).
