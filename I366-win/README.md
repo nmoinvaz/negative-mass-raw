@@ -77,3 +77,15 @@ a zero at s = 9.92681e-5 + 0.0190681 i, 7e-7 left of that edge, stable under #6'
 one zero in Re s in [5e-5, 1.5e-4], Im s in [0.018, 0.020]. Lane 2 is replaced by lane 4: n1b_l2 with its left edge at 2e-4 (expected 0),
 n3b_l2 across the axis with its right edge at 2e-4 (expected 1, the zero), the box around the zero (expected 1), then lane 2's remaining boxes
 unchanged. These three boxes are chosen after the zero was seen, so they are not blind; they test the count on the laptop's own run.
+
+### Lane 2 end and lane 4 (amendment A2)
+
+Lane 2 ended at its first step, n1_l2 (attempt 2): `failed at n1_l2 rc 1`; the cause is in A2. Its `lane2_done` is moved to `logs\attempt2\` (so `memsample.ps1`, which stops on `lane0_done`, `lane1_done` and `lane2_done`, keeps sampling lane 4; the runner stops it by PID at the end). `queue_lane2.log` stays in place.
+
+Lane 4 launched 2026-11-30 14:50:01 (same WMI pattern, `lane4.cmd`), lanes 0 and 1 untouched and still on their first steps. The wait is on `lane0_done`, `lane1_done` and `lane4_done`.
+
+| item | pid |
+|---|---|
+| lane 4 powershell (`run_lane.ps1 -Lane 4`) | 13976 |
+| keep-awake, lane 4 | 18288 |
+| first step n1b_l2 (launcher pid) | 15884 |
