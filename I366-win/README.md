@@ -89,3 +89,7 @@ Lane 4 launched 2026-11-30 14:50:01 (same WMI pattern, `lane4.cmd`), lanes 0 and
 | lane 4 powershell (`run_lane.ps1 -Lane 4`) | 13976 |
 | keep-awake, lane 4 | 18288 |
 | first step n1b_l2 (launcher pid) | 15884 |
+
+### Disagreement with A2: n3b_l2 (runner, 2026-11-30)
+
+n3b_l2 (Re s in [-0.001, 0.0002], Im s in [0.01, 0.23]) counted +2.0000 with the planted check PASS (difference +1.0000); A2 expects 1 (the zero near 9.92681e-5 + 0.0190681 i). The coordinator wrote after seeing the log that the count of 2 is right and A2's expected 1 was its error: a second zero at s2 = 6.8925e-7 + 0.2154688 i also lies right of the axis, and splitting n3b's box at Re s = 0 on the Mac (main 4933c32) gives 2 on the right and 0 on the left. Nothing was changed on the laptop; the count stands as logged in `logs\n3b_l2.log`.
