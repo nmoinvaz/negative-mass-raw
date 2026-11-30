@@ -250,6 +250,10 @@ After a restart (`--resume`) the log says so. A grid that does not give the expe
 - **T2b of record did not run.** Its jobs (`make_jobs.py`) load `G1.json,G2.json` to take d from the grids' agreement (capped at 300), and those files do not exist until the grids finish; the three jobs died at the load (`FileNotFoundError`, no PSLQ ran; kept as `failed_noG1_ctl_t2b_*`). They, and T2 (`ctl_jobs_t2.txt`), run after G1 and G2 finish; the declared sets are unchanged.
 - **Grids** (steps in s, k = 2 …): G1 3249, 3731, 3411, 4290, 3851, 3049 (through k = 7 at 14:35); G2 2641, 4129, 3505, 3900, 4613, 3777, 3389 (through k = 8 at 14:36). The steps are roughly constant, not growing; ETA G2 about 17:00 and G1 about 18:00 PST.
 
+**A4 (2026-11-29, 19:15 PST; after run_05, run_06a, run_06b and run_07 were read, before the control below ran; no check, bar, mutation or target changed):** a check without a control gets one.
+- Counting the checks of the runs of record against the declared targets (`declared_*.json`) shows four that no control fires: ZV2b, ZV3 (the one ζ(5,3) mutation does not reach them), TBL (no mutation of the README was made) and **PF7**: F7 is in neither T2 (F1, F3) nor T2b (F2, F4, F5, F6, F8, F8m, X1, X2, X3), and F7 is the basis where the relation is first found.
+- **T2c** (`ctl_jobs_t2c.txt`, `declared_t2c.json`): `pslq --no-real --bases=F7 --pslq-cap=300 --load=$RAW/G1.json,$RAW/G2.json` with `pslq_wrong_basis` and `pslq_wrong_target`, and the nominal run. **Declared target (a prediction by analogy with PF1 … PF8m, not read from a development run): each mutation fires PF7 alone; the nominal run fires nothing.** If it differs it is reported as off target. ZV2b, ZV3 and TBL stay without a control and are reported as such.
+
 ## Results of record (written after the runs; the criteria above and the amendments are unchanged)
 
 (not yet)
