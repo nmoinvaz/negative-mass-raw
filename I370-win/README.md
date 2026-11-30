@@ -31,3 +31,35 @@ as in #6. Kit by the coordinator; the coordinator does the analysis.
 - PLP: a planted pair of roots, separated in ln gamma by 2.5 steps of the 397-point grid, multiplied into the stored D at three places:
   two sign changes found at the 397-point level at each place; the 100-point level reported.
 The runner reports numbers only.
+
+## Run history
+
+Machine note: Windows reports 8 logical processors; the four workers (two lanes of `NPROC=2`) are the only load of ours. No other
+python process ran at launch; free memory 22.0 GiB.
+
+### Attempt 1 (failed at launch, no data)
+
+- Code: worktree `negative-mass-i370` at main bf3ec1a. Launch 2026-11-30T03:05:32 through WMI (`conhost.exe --headless powershell.exe -File
+  run_lane.ps1 -Lane L`): lane 0 conhost pid 19960, lane 1 conhost pid 5776, `memsample.ps1` pid 22532. `keepawake.ps1` did not start
+  (the lanes' powershell processes had already exited when the launcher looked for them).
+- Lane 0 `scan_l2_g397` and lane 1 `scan_l3_g397` ended rc 1 at 03:05:34, within a second: `compact_polar.py:42` imports `phantom_follow`,
+  whose line 21 `import resource` raises `ModuleNotFoundError` on Windows. Each lane wrote `lane<L>_done` ("failed at ..."), and the sampler
+  exited. Kit and code untouched.
+- Coordinator's decision: option (a), main d47243b (`phantom_follow` imports `resource` only where it exists; `rss_mb()` returns nan on
+  Windows).
+- Files of the attempt kept in `logs/attempt1/` (step logs and `.err`, `queue_lane0.log`, `queue_lane1.log`, `lane0_done`, `lane1_done`,
+  `memlog.csv`, `launch370.out`).
+
+### Attempt 2 (failed at launch, no data)
+
+- Code: worktree `negative-mass-i370` at main d47243b. Launch 2026-11-30T03:07:39 as in attempt 1: lane 0 conhost pid 16704, lane 1 conhost
+  pid 2740, `memsample.ps1` pid 25976. `keepawake.ps1` did not start again (the lanes' powershell processes had exited before the launcher
+  looked).
+- `import resource` now passes. Lane 0 `scan_l2_g397` and lane 1 `scan_l3_g397` ended rc 1 at 03:07:41 at `compact_polar.py:362`,
+  `np.loadtxt(a.grid, ...)`: `ValueError: could not convert string 'np.float64(0.001)' to float64 at row 0, column 1`. The kit's `g397.csv` holds
+  every gamma as the text `np.float64(<repr>)` (397 of 397 lines), not as a number.
+- Read-only check (`check_g397.py` in this folder, my file, not the kit): with the wrapper stripped in memory the 397 values equal
+  `np.logspace(-3, np.log10(300), 397)` bit for bit; every 4th value equals `np.logspace(-3, np.log10(300), 100)` and #6's stored grid
+  (`I6-mac/data/scan_a1.30_l2.csv`), and every 2nd equals `np.logspace(-3, np.log10(300), 199)`. Only the text format is wrong. Kit and code
+  untouched.
+- Files of the attempt kept in `logs/attempt2/` (same list as attempt 1, `launch370b.out`).
