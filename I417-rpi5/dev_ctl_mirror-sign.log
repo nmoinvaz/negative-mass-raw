@@ -1,0 +1,17 @@
+universe: 2256 pairs, 3068 (pair, start) points; eta_R > 200 for 1638 pairs; sha256 of the series table 58a82bb71f93247d9a42809fd29967378f9f4fbf4a0c689419fde5b4f9a4a3e4  (15 s)
+[PASS] port: e-hat of the mpmath port against conical_params.huge_state (float64) at 6 states: worst relative difference 1.79e-16 (bar 1e-12)
+[PASS] phi_f64: Phi of the mpmath integrator against conical_params.phi (float64) at 3 data: G_inf 9.89e-16 (bar 1e-12), c 5.04e-12 (bar 1e-9; float64's tail)
+[PASS] state_def: N(F, F', F''; eta) of the state built from (G, zeta, eta) at 4 data: worst |N| / sum |terms| 1.17e-45 (bar 1e-30)
+[PASS] series_odd: series at (F, C) and (-F, -C): sum / value, 3 pairs x 2 L: worst 0.0 (bar 1e-38)
+[PASS] series_on_N: 453 stored |N|/sum|terms| of the scans (at the start and at each rung) against the recomputed one, mpmath: 0 differ (bar: relative 1e-3 where the stored value is >= 1e-26, else <= 1e-20); worst relative difference 4.91e-8; 
+[PASS] start_rule: smallest rung of 200 4^k with |N|/sum|terms| <= 1e-20 against the stored start (the last rung of the stored residual list where there is one), 100 records: 0 differ ; 12 records start above that rung (runs with --lk extra rungs)
+[PASS] grid167: #167's 187 grid points: 187 in the scans' dumps; recomputed starts {200: 115, 800: 58, 3200: 14}, #167 logged {200: 115, 800: 58, 3200: 14}
+[PASS] planted_noise: offsets 0.5 and 2 times the allowed difference in each of F, F', F'' of the certified state of (F 0.001, C -1.0), same compare(): r equals the offset to 1e-3 and the verdict follows (pass below 1, fail above): 0 of 6 wrong []
+[PASS] prec: certified (F, F', F'') of 3 sample pairs at 44 and 52 digits: worst relative difference 3.09e-36 (bar 1e-28)
+[PASS] indep: F(L) of the germ by direct float64 RK4 on N = 0 (conical_params.direct_run, h = 1e-3) against the reduced system, 4 sample pairs: worst relative difference 1.91e-15 (bar 1e-11)
+[PASS] coverage: 6 of 6 pairs have a result, 0 raised []
+[PASS] germ_resid: 6 germs: Phi(germ) = (F_inf, c*) with relative residuals G 7.0e-35, c 2.1e-33 (bar 1e-30)
+[FAIL] planted_pairs: pairs with eta_R <= 200 (the scan's start inside the certified region by the issue's own reckoning): 3 (pair, start) points, ratio r = |cert - series| / (|S17 - S15| + 1e-30 |S|) per component F, F', F'': max r [5.545936521624565e+25, 3.818850905647572e+20, 7.39367998725658e+19]; points with r > 1: [1, 1, 1]; largest [(-2.0, '10', 200.0, 5.545936521624565e+25), (0.1, '5339858868587011/2251799813685248', 200.0, 0.0016), (5.0, '6953922115222831/2199023255552', 800.0, 0.0015)]; max relative |cert - series| ['2.0e+00', '2.0e+00', '2.0e+00']
+[FAIL] scan_starts: pairs with eta_R > 200 and the scan's start L >= eta_R: 3 (pair, start) points, ratio r = |cert - series| / (|S17 - S15| + 1e-30 |S|) per component F, F', F'': max r [1.741182197867474e+25, 4.470729360153381e+17, 8.28369827988271e+16]; points with r > 1: [1, 1, 1]; largest [(-64.0, '-10', 3200.0, 1.741182197867474e+25), (1.0, '4122587013814625/549755813888', 3200.0, 0.0008), (0.1, '1909412977316837/1073741824', 204800.0, 0.0005)]; max relative |cert - series| ['2.0e+00', '2.0e+00', '2.0e+00']
+[----] outside: no point of the run lies below its pair's eta_R
+12 of 14 checks pass  (131 s)

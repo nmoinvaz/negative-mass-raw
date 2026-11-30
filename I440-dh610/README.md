@@ -245,6 +245,11 @@ After a restart (`--resume`) the log says so. A grid that does not give the expe
 - **What the development runs show about sensitivity** (reported, nothing changed): `wrong_c10` (the sign of the l⁹/R term of c₁₀) moves Ω₈ by 0.0028 (2.6e−12 relative) on the control grids and `wrong_Om7` (Ω₇ fed into the chain wrong) by 0.028. **Only X6 (the #195 extrapolation, bar 1e−10, nominal differences 2.6e−15 … 7.8e−13) sees them in the grid controls**, and E0 sees `wrong_c10` symbolically; M8 (grid against grid), RNG, R9 and R10 cannot, and the PLk see nothing above their own order. M8 agrees with any error both grids share, so it is a check on the grids, not on the equations.
 - **Timing so far:** PX3 (planted relation and perturbed basis in X3, n = 55, d = 640) **finished at 09:31, exit 0, PASS, 3 h 56 min** (relation recovered in 3906 s); my estimate of 21 h was 5× high. G2's panel setup ended at about 07:23 (1 h 50 min), then k = 2 took 2641 s and k = 3 took 4129 s; G1's k = 2 took 3249 s. The stop condition is unchanged.
 
+**A3 (2026-11-29, 15:25 PST; no grid result of record read; no check, bar, mutation or target changed):** controls of record so far, and one failed launch.
+- **On target** (`ctl_summary.py ctl_GROUP --declared declared_GROUP.json`): CHK 11 of 11 (`ctl_chk_*`), ZVC 4 of 4, ST 5 of 5, T1 18 of 18 (`ctl_t1_*`, started 11:16, finished before 15:16), each nominal firing nothing. Every control fired exactly its declared set.
+- **T2b of record did not run.** Its jobs (`make_jobs.py`) load `G1.json,G2.json` to take d from the grids' agreement (capped at 300), and those files do not exist until the grids finish; the three jobs died at the load (`FileNotFoundError`, no PSLQ ran; kept as `failed_noG1_ctl_t2b_*`). They, and T2 (`ctl_jobs_t2.txt`), run after G1 and G2 finish; the declared sets are unchanged.
+- **Grids** (steps in s, k = 2 …): G1 3249, 3731, 3411, 4290, 3851, 3049 (through k = 7 at 14:35); G2 2641, 4129, 3505, 3900, 4613, 3777, 3389 (through k = 8 at 14:36). The steps are roughly constant, not growing; ETA G2 about 17:00 and G1 about 18:00 PST.
+
 ## Results of record (written after the runs; the criteria above and the amendments are unchanged)
 
 (not yet)
