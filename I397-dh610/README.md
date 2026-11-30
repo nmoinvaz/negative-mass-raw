@@ -138,3 +138,10 @@ a point's RSS ramps from 4.5 to 22.5 GB over its first ~50 s, so two points that
 
 Change: one lane at a time from here on (two lanes gave 95 s per point against 57 s alone, so about 1.2 times the throughput, and do not fit beside a 17 GB neighbor: 2 x 22.9 + 17 + 3 > 62 GB). Lane 2 continues through the
 queue (B = 0.157, 0.155, 0.158, then block 2); `run_lane3.sh` resumes B = 0.156 after lane 2 ends. No bar, check or mutation changes. The per-point time of the single lane is read from `logs/*.time` and the point records (`wall`).
+
+## Run history
+
+- 01:28:25 lane 1 and 01:29:40 lane 2 started (`run_lane.sh`, transient units, Nice=10).
+- **01:53:56 `edge_B0.156.1` KILLED** (kernel OOM kill, see Incident). Its partial output is marked in `logs/edge_B0.156.1.killed` and `logs/edge_B0.156.1.rc` (137, written afterwards). It is kept out of every
+  series: the 19 completed points it stored are complete records (each line parses; the point in flight wrote nothing); its log, `.err` and `.time` are read by no analysis. The point in flight is rerun in full by
+  `edge_B0.156.2` (`run_lane3.sh`, after lane 2) (coordinator, 2026-11-30: one lane at a time, mark the killed point as killed, keep it out of every series, rerun it in full).
