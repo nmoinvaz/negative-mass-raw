@@ -86,3 +86,24 @@ would fail); `--mutate=noise_off`: 8.0e-22 (4e-8 times, fails). Each is a dev ru
 
 **Not tested here (caveat declared now).** X1 compares family S one-machine offsets with family G cross-machine offsets: the rms of S at (D = 6, h = 0.00125) is not the rms of G at the same (D, h, B), and X1
 passing or failing says only whether the S floor is of the size of the G offsets. Offsets at the other (B, h) of #451/#493 (1e-12 to 2.5e-12) are reported next to the S rms, not checked.
+
+## Declaration, part 2 (written 2026-11-30 10:40 PST; `fbD5` and `fbD6` have finished and are unread; `stD5`, `stD6`, the float64 and the coarse noisy runs are still to run or running)
+
+The development runs of the controls at the fine h finished (`runs/ctl/`, `runs/ps1/`; exit 0 unmutated, exit 1 mutated). Each unmutated control passes and each mutation fires on its target:
+
+| id | unmutated (D5 / D6) | mutation | mutated (D5 / D6) |
+|---|---|---|---|
+| FK1 | 6 of 6 equal / 6 of 6 equal | `quad_h` | FAIL 0 of 6 / FAIL 0 of 6 |
+| FK3 | r 6.6e-15, phi 1.1e-16 / r 6.1e-15, phi 1.1e-16 (bars 1e-13, 1e-14), mirror 0 | `amp_scale` | FAIL r 6.4e-14, phi 1.8e-13 / FAIL r 5.1e-14, phi 6.9e-13 |
+| FK4 | 8 of 8 equal / 8 of 8 | `quad_h` | FAIL 0 of 8 / FAIL 0 of 8 |
+| FX | 2 of 2 ends equal for X = 18, 20, 24 (latest event column 8101) / X = 15, 16, 20 (7506) | `x_small` | FAIL 0 of 2 / FAIL 0 of 2 |
+| FPL1 | \|p* - p0\| 5.9e-26, slope 0.84605 / 5.9e-26, 0.84604 | `float_cast` (#227's) | D6 FAIL 2.1e-21 (`dev/planted_runs/fpl_float_cast.txt`) |
+| FPL3 3e-12 | first wrong e 12.0 in all 8 draws, window [10.5, 13.5] / the same | `floor_off` | FAIL, no wrong-side point in any draw / FAIL |
+| FPL3 3e-11 | first wrong e 11.0 to 12.0, window [9.5, 12.5] / the same | `floor_off` | FAIL, none / FAIL |
+| PS1 | eps/shift 1.0000 both sides (shift 1e-12; 16 diagonals) / 1.0000 (shift 5e-12; 13 diagonals) | `ps_shift2` | FAIL 2.0000 / FAIL 2.0000 |
+
+`FPL1` also passes unmutated under `floor_off` (the floor is not part of PL1), which is expected: `floor_off` targets FPL3 only.
+
+All checks declared in part 1 and part 2 are the checks of this task. No other check is added; plots and the closing table report their values.
+
+**Reading order from here.** `stD5`/`stD6` and the float64 runs feed `fanalyze`; I read their outputs only through `fanalyze` and `plot_floor.py`, after the coarse noisy stalls (`csD5`, `csD6`) have run. The binary128 bisection results (`runs/D5F`, `runs/D6F`) enter `fanalyze` through the same path.
