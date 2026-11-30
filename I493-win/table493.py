@@ -122,6 +122,34 @@ for (B, hk), (lo, hi, ps, sp) in sorted(brk.items()):
         print(f"| {B:g} | {hk} | {os.path.relpath(sp, root).replace(os.sep, '/')} | {ps!r} | (not found) | | |")
 print()
 
+# new runs here at an amplitude the earlier bisection (dh610) also ran: same fate or not (copied from both points.jsonl)
+print("### New runs at amplitudes the earlier bisection also ran\n")
+print("| B | hk | new runs also in the earlier points | same fate | different fate |")
+print("|---|---|---|---|---|")
+diffs = []
+for sp in sorted(glob.glob(os.path.join(raw, "runs", "bisect", "*", "summary.json"))):
+    s = json.load(open(sp))
+    ep = os.path.join(root, "I326-dh610" if s["B"] == 0.2 else "I228-dh610", "runs", "bisect", f"D6_B{s['B']:g}_h{s['h']:g}")
+    if not os.path.exists(os.path.join(ep, "points.jsonl")):
+        continue
+
+    def pts(d):
+        return {p["A"]: p for p in (json.loads(x) for x in open(os.path.join(d, "points.jsonl")) if x.strip()) if p.get("phase") == "bisect"}
+    po, pn = pts(ep), pts(os.path.dirname(sp))
+    both = [A for A in pn if not pn[A].get("memo") and A in po]
+    dif = [A for A in both if po[A]["fate"] != pn[A]["fate"]]
+    eps = json.load(open(os.path.join(ep, "summary.json")))["pstar"]
+    print(f"| {s['B']:g} | {s['hk']} | {len(both)} | {len(both) - len(dif)} | {len(dif)} |")
+    for A in dif:
+        diffs.append((s["B"], s["hk"], A, po[A], pn[A], A - eps))
+print()
+if diffs:
+    print("| B | hk | A | earlier fate (T) | here fate (T) | A minus the earlier p*_h |")
+    print("|---|---|---|---|---|---|")
+    for B, hk, A, o, n, d in diffs:
+        print(f"| {B:g} | {hk} | {A!r} | {o['fate']} ({o['T']:.4f}) | {n['fate']} ({n['T']:.4f}) | {d:+.3e} |")
+    print()
+
 # the pairs
 runs = {}
 for pth in sorted(glob.glob(os.path.join(raw, "runs", "pairs", "pair_D6_B*.npz"))):
