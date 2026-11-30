@@ -47,3 +47,64 @@ per lane and one `memsample.ps1`. Tables below are copied from `queue_lane<L>.lo
 
 - Pids: lane 0 powershell 4140, lane 1 powershell 20708; keepawake powershell 23600 (lane 0) and 7060 (lane 1); memsample powershell 9352.
 - Same commands as attempt 1 (`run_lane.ps1 -Lane 0` and `-Lane 1`). Both scan steps skipped their finished groups (rc 0, in the same second) and each lane went to its edges.
+
+### Tables (copied from `tables.md`, written by `tables498.py`)
+
+Attempt 2 (live, the one that produced the edge records). The scan rows read 0 s because the relaunch skipped their finished groups; the scans' own wall times are the `secs` column below and attempt 1's rows.
+
+#### Attempt 2: steps
+
+| lane | step | start | end | rc | wall | peak GiB (samples) |
+|---|---|---|---|---|---|---|
+| 0 | scan_lane0 | 2026-11-30T06:47:08 | 2026-11-30T06:47:08 | 0 | 0:00:00 | not sampled (0) |
+| 0 | edge_B0.175_h0.0125 | 2026-11-30T06:47:08 | 2026-11-30T06:49:12 | 0 | 0:02:04 | 1.00 (12) |
+| 0 | edge_B0.175_h0.02 | 2026-11-30T06:49:12 | 2026-11-30T06:50:04 | 0 | 0:00:52 | 0.47 (5) |
+| 1 | scan_lane1 | 2026-11-30T06:47:08 | 2026-11-30T06:47:08 | 0 | 0:00:00 | not sampled (0) |
+| 1 | edge_B0.2_h0.0125 | 2026-11-30T06:47:08 | 2026-11-30T06:49:20 | 0 | 0:02:12 | 1.00 (13) |
+| 1 | edge_B0.2_h0.02 | 2026-11-30T06:49:20 | 2026-11-30T06:50:13 | 0 | 0:00:53 | 0.47 (5) |
+
+memlog: 18 samples, free memory min 20.04 GiB, max sample gap 11 s
+
+#### Stall scans (from attempt 1, json in `runs/`)
+
+| B | h | hi - lo | p*_h | stopped | secs |
+|---|---|---|---|---|---|
+| 0.175 | 0.0125 | 5.820760540231618e-13 | 0.0503696000968921 | None | 23.2 |
+| 0.2 | 0.0125 | 5.820760540231618e-13 | 0.06821775630611229 | None | 22.0 |
+| 0.2 | 0.02 | 5.820760540231618e-13 | 0.06830546671553747 | None | 8.5 |
+
+#### Edge records (`edge/B<B>_h<h>.json`)
+
+| file | e | edge | w_rel | status |
+|---|---|---|---|---|
+| B0.175_h0.0125.json | -0.004384171962738104 | 0.05014877110837297 | 9.536742993075336e-10 | ok |
+| B0.175_h0.02.json | -0.003620133876800824 | 0.050196009963547006 | 9.536743558481971e-10 | ok |
+| B0.2_h0.0125.json | -0.008443647503852736 | 0.06764174961835975 | 7.152556583531013e-10 | ok |
+| B0.2_h0.02.json | -0.009094213366508397 | 0.06768428222712744 | 7.152557478340989e-10 | ok |
+
+
+#### p*_h each edge was read against (from the edge records)
+
+| file | p*_h | p*_h source | n_runs | monotone |
+|---|---|---|---|---|
+| edge\B0.175_h0.0125.json | 0.0503696000968921 | I397-dh610/stallscan_B0.175_h0.0125 | 21 | True |
+| edge\B0.175_h0.02.json | 0.050378386467054954 | stallscan_h0.02.json | 21 | True |
+| edge\B0.2_h0.0125.json | 0.06821775630611229 | I397-dh610/stallscan_B0.2_h0.0125 | 22 | True |
+| edge\B0.2_h0.02.json | 0.06830546671553747 | I397-dh610/stallscan_B0.2_h0.02 | 22 | True |
+
+The `I397-dh610/...` in `ps_src` is the driver's fixed label for the scans under its `--raw` folder (`scan_files`, line 54 of `settled_mass_prompt_edge0025.py`): those three values equal this folder's `runs/stallscan_*` json. B = 0.175, h = 0.02 read `I266-mac/runs/stallscan_h0.02.json`, as the kit says.
+
+#### Attempt 1: steps
+
+| lane | step | start | end | rc | wall | peak GiB (samples) |
+|---|---|---|---|---|---|---|
+| 0 | scan_lane0 | 2026-11-30T06:44:36 | 2026-11-30T06:45:00 | 0 | 0:00:24 | 0.16 (2) |
+| 0 | edge_B0.175_h0.0125 | 2026-11-30T06:45:00 | 2026-11-30T06:45:00 | 1 | 0:00:00 | not sampled (0) |
+| 1 | scan_lane1 | 2026-11-30T06:44:36 | 2026-11-30T06:45:08 | 0 | 0:00:32 | 0.16 (3) |
+| 1 | edge_B0.2_h0.0125 | 2026-11-30T06:45:08 | 2026-11-30T06:45:09 | 1 | 0:00:01 | not sampled (0) |
+
+memlog: 3 samples, free memory min 21.19 GiB, max sample gap 10 s
+
+Attempt 1's lane files `lane0_done` and `lane1_done` read `failed at edge_B0.175_h0.0125 rc 1` and `failed at edge_B0.2_h0.0125 rc 1`. Attempt 2's both read `done`.
+
+Raw files per edge record: `points/*.jsonl` (one line per point), `runs/B<B>_h<h>/`, `logs/<step>.log` (+ `.err`, all empty in attempt 2), `memlog.csv`, `queue_lane<L>.log`, `queue.log` (keep-awake).

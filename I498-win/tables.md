@@ -1,13 +1,15 @@
-### Steps (logs\attempt1)
+### Steps (live attempt)
 
 | lane | step | start | end | rc | wall | peak GiB (samples) |
 |---|---|---|---|---|---|---|
-| 0 | scan_lane0 | 2026-11-30T06:44:36 | 2026-11-30T06:45:00 | 0 | 0:00:24 | 0.16 (2) |
-| 0 | edge_B0.175_h0.0125 | 2026-11-30T06:45:00 | 2026-11-30T06:45:00 | 1 | 0:00:00 | not sampled (0) |
-| 1 | scan_lane1 | 2026-11-30T06:44:36 | 2026-11-30T06:45:08 | 0 | 0:00:32 | 0.16 (3) |
-| 1 | edge_B0.2_h0.0125 | 2026-11-30T06:45:08 | 2026-11-30T06:45:09 | 1 | 0:00:01 | not sampled (0) |
+| 0 | scan_lane0 | 2026-11-30T06:47:08 | 2026-11-30T06:47:08 | 0 | 0:00:00 | not sampled (0) |
+| 0 | edge_B0.175_h0.0125 | 2026-11-30T06:47:08 | 2026-11-30T06:49:12 | 0 | 0:02:04 | 1.00 (12) |
+| 0 | edge_B0.175_h0.02 | 2026-11-30T06:49:12 | 2026-11-30T06:50:04 | 0 | 0:00:52 | 0.47 (5) |
+| 1 | scan_lane1 | 2026-11-30T06:47:08 | 2026-11-30T06:47:08 | 0 | 0:00:00 | not sampled (0) |
+| 1 | edge_B0.2_h0.0125 | 2026-11-30T06:47:08 | 2026-11-30T06:49:20 | 0 | 0:02:12 | 1.00 (13) |
+| 1 | edge_B0.2_h0.02 | 2026-11-30T06:49:20 | 2026-11-30T06:50:13 | 0 | 0:00:53 | 0.47 (5) |
 
-memlog: 3 samples, free memory min 21.19 GiB, max sample gap 10 s
+memlog: 18 samples, free memory min 20.04 GiB, max sample gap 11 s
 
 ### Stall scans
 
@@ -21,5 +23,9 @@ memlog: 3 samples, free memory min 21.19 GiB, max sample gap 10 s
 
 | file | e | edge | w_rel | status |
 |---|---|---|---|---|
+| B0.175_h0.0125.json | -0.004384171962738104 | 0.05014877110837297 | 9.536742993075336e-10 | ok |
+| B0.175_h0.02.json | -0.003620133876800824 | 0.050196009963547006 | 9.536743558481971e-10 | ok |
+| B0.2_h0.0125.json | -0.008443647503852736 | 0.06764174961835975 | 7.152556583531013e-10 | ok |
+| B0.2_h0.02.json | -0.009094213366508397 | 0.06768428222712744 | 7.152557478340989e-10 | ok |
 
-edge record keys (first file): no edge record yet
+edge record keys (first file): ['B', 'X', 'a_et', 'a_non', 'e', 'e_et', 'e_non', 'edge', 'ends', 'h', 'inner0', 'inner_tag', 'labels_seen', 'ladder', 'monotone', 'mutation', 'n_runs', 'outer0', 'outer_tag', 'ps', 'ps_hi_lo', 'ps_src', 'status', 'steps', 'tol', 'w_rel', 'width']
