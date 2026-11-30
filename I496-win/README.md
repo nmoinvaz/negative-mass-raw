@@ -36,3 +36,10 @@ Launch 2026-11-30 06:56:59 local time (WMI `Win32_Process.Create` of `conhost.ex
 | 2 | 7268 | 26128 | 25984 |
 
 `memsample.ps1` pid 20136. First steps started 06:57:00 (find pids 14440, 8560, 16656 for lanes 0, 1, 2). First find lines: box 1 `1 poles inside`, box 2 `0 poles inside`, box 3 `0 poles inside`.
+
+## Amendment A1 (2026-11-30 20:25 UTC, before any box-2 result)
+
+Lane 1's box has its top and bottom edges on Im = ±0.9118 = ±ω/2. After 1076 evaluations (6.6 h of its 12 h cap remain) it
+had finished no cell: it is refining the top edge near Re −2.63 in steps of 4e-4 μ, where the phase of ln det turns by about 6500 rad per
+unit Re. Lane 3 runs the same search on Re −3.0 … −1.9, |Im| ≤ 0.85, which still holds #350's target (Im 0.445), then k7. Z2 is read
+from whichever of lanes 1 and 3 finishes; if both do, both are reported. The criteria are unchanged.
