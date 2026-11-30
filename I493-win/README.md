@@ -41,3 +41,17 @@ offset is the machine's. Here each threshold whose pairs run on the laptop is bi
 - XM (reported): each p*_h here minus #228's or #326's.
 Controls: `--mutate=memo_ends` fails RUNS for each bisection, `--mutate=xs_flip` fails XS, `--mutate=w_scale` fails SLOPE and #324's PLR
 (each tested on the Mac on stored folders before the runs). The runner reports numbers only.
+
+## Run history
+
+Launched 2026-11-30 00:26:45 (local time, surface-laptop-4) through WMI, one `conhost.exe --headless powershell.exe -File run_lane.ps1 -Lane L`
+per lane; below-normal priority, one thread per step.
+
+| lane | conhost pid | lane powershell pid | keepawake pid |
+|---|---|---|---|
+| 0 | 21368 | 23176 | 9796 |
+| 1 | 24604 | 8456 | 14924 |
+| 2 | 23632 | 19812 | 22640 |
+
+`memsample.ps1` pid 23256. The machine had no other python load at launch (19.5 GiB free). The numbers by step are in `tables.md`
+(`table493.py`, run after the last lane ended).
