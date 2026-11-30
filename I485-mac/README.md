@@ -112,6 +112,23 @@ reference count. Declared predictions, written before the runs they refer to (th
 If W3a fails (N = 3 at kt 60 with plan A), H_plan is wrong and the extra zero is a property of M 48's kt-60 determinant: the location (L1) and the series-order checks follow. The l = 2 boxes and the M 32 references
 at kt 60 (W4) follow in queue D if time allows. The mutation of W3a/W3b is `--mutate=signL` (N = 3 at D = 6, M 32: section 6).
 
+**First results of the 5a predictions** (before the D = 6 counts): D = 10, l = 1, wide U0: native M 48 (plan A) kt 36 **3** (#350), kt 60 **2** (W3a PASS); rebuilt route a (plan C) kt 36 **2** (W2 fails as said), kt 60
+**2** (W3b PASS); rebuilt route b (plan D) kt 36 **2** (W5). Planted pairs counted +2 in every run (W1).
+
+## 5b. Added before queue E: does the plan also explain #486's D = 5 M 32 extra zero?
+
+#486 found, in the D = 5, l = 1 wide U0 box at M 32 and kt 36, one unpaired zero (-1.5484 + 1.9933 i) that is absent at kt 60 and at M 64 (N = 5 against 4); it asked whether #485's extra zeros are the same.
+The test with this folder's tool: rebuild the D = 5 M 32 background from `m64_D5.0000` (a different plan from the `down_D5.0000`-derived M 32 state of #486, whose count was 5), count the wide U0 box at kt 36
+with a planted pair, and compare.
+
+| id | check | pass if | predicted |
+|---|---|---|---|
+| S1d5 | the rebuilt D = 5 M 32 equals #486's M 32 state | |Delta - Delta_ref| <= 1e-14 Delta (the two are resamples of different states: not required to be equal; reported) | reported (#486 found the D = 5 M 32 Delta 1.7e-7 off M 48 and M 64) |
+| W6 | the planted pair counted | N + 2 | PASS |
+| W7 | the plain count on the rebuilt D = 5 M 32 at kt 36 | N = 4 (the reference; #486's M 32 state gave 5) | PASS if the unpaired zero is a plan artifact; **not known** |
+
+Mutation of W6/W7: planted outside (as section 6). The plants: p = -1.30 + 1.50 i and conj(p) + 2 i omega (omega 1.9503: Im 2.4005).
+
 ## 6. Mutations and their computed effects (development runs, section 7, before this file's runs of record)
 
 | check | mutation | effect (dev) | log |
@@ -143,7 +160,35 @@ Controls that need no mutation: the planted pair is found to the bit by the loca
 - S1 and K2 (rebuilds of record, run 1, section 8) are read by `ghost_dd_m48_table.py`; `dev_w1_D6_M32_l1*` (queue 4, M 32 kt 36, D = 6, l = 1, planted pair -1.30 + 1.50 i and its image Im 2.675590856): planted inside N = 6, plain N = 4, planted outside the box N = 4 (W1's mutation fires). `dev_repro_kt35` (queue 5): ln|det| at (1.0, 0) at kt 35 is -377.3967 against -380.4206 at kt 36 (the determinant's modulus is not converged in kt at Re lambda = 1; the zeros are what the checks use).
 - `dev_plan_sens_D10`, `dev_plan_swap_D10_kt36`, `dev_plan_swap_D10_kt60` (queue 6): section 5a.
 
+## 8. Runs of record (queues; every log is in `logs/`, the checks are read by `ghost_dd_m48_table.py`, output `results/table_final_2026-11-30.txt`)
+
+| queue | what | logs |
+|---|---|---|
+| run 1 (`ghost_dd_m48_run1.sh R1`) | S1: the M 48 backgrounds rebuilt by two routes at D = 4 (from M 64, from M 80), D = 6 and 10 (from M 64, from M 32); the D = 4 M 32 background from M 64 (K2) | `rb_*` |
+| run 2 (`ghost_dd_m48_run2.sh A`, B stopped after its first job) | the rebuilt D = 10 / D = 6 M 48 (route a) at kt 60, l = 1 then l = 2 (planted run, then plain), the kt 36 count of the rebuilt D = 10, l = 1 | `m48_D10_R48a_kt36_l1*`, `m48_D10_R48a_kt60_l1*`, `m48_D6_R48a_kt60_l1_plant`, `loc_D10_R48a_l1_plant` (stopped, section 9) |
+| run 3 (`ghost_dd_m48_run3.sh C`) | the D = 4 chain (mu_0, four zeros polished, mu_0 at M 32), the native D = 10 and D = 6 M 48 at kt 60 (l = 1), the route-b kt 36 count, the M 32 kt 60 references (l = 1), the rebuilt D = 6 M 48 at kt 36 | `mu0_D4_*`, `pol_D4_R48a_*`, `m48_D10_N48_kt60_l1*`, `m48_D10_R48b_kt36_l1*`, `m48_D*_M32_kt60_l1*`, `m48_D6_R48a_kt36_l1*`, `m48_D6_N48_kt60_l1*` |
+| run 4 (`ghost_dd_m48_run4.sh E`) | the D = 5 M 32 background rebuilt from M 64, its wide U0 count at kt 36 (section 5b) | `rb_D5_M32_from64`, `m48_D5_R32_kt36_l1*` |
+| run 5 (`ghost_dd_m48_run5.sh A2`) | queue A's rest: the plain D = 6, l = 1 kt 60 count, the rebuilt D = 10 and D = 6 at kt 60, l = 2 | `m48_D6_R48a_kt60_l1`, `m48_D10_R48a_kt60_l2*`, `m48_D6_R48a_kt60_l2*` |
+| run 6 (`ghost_dd_m48_run6.sh D1`, D2) | the native D = 10 and D = 6 M 48 at kt 60, l = 2; the M 32 D = 10, l = 2 reference at kt 60 (D2's second job, the M 32 D = 6, l = 2 reference, was not run: its shell was stopped by PID) | `m48_D10_N48_kt60_l2*`, `m48_D6_N48_kt60_l2*`, `m48_D10_M32_kt60_l2*` |
+
+Not run, as declared in section 5 and not replaced: L1, E1, E2 (the location of the extra zeros and the boxes around them: the counts and the plan swap made them moot for the cause, section 10), W4 for D = 6, l = 2, and kt 60 at M 64.
+
 ## 9. Incidents
 
 1. Queue B (run 2) was stopped by PID after its first job (the kt 36 count `m48_D10_R48a_kt36_l1`) and while `loc_D10_R48a_l1_plant` was running, because the count made the location of the extra zeros on the rebuilt state moot (section 5a); its remaining jobs are in run 3 (queues C, D). The partial cache `counts/m48loc_D10_R48a_l1_raw.jsonl` and the log `loc_D10_R48a_l1_plant.log` stay (no exit line).
 2. While checking the plans (`ghost_dd_m48_plan` was not yet written: an inline script) I sent SIGSTOP to the `gtimeout` wrapper of the locate job instead of its python, so for about 10 s three processes ran (the two queues and the check); SIGCONT sent. No other effect.
+3. Queue A (run 2) was stopped by PID (its shell, not its job) during `m48_D6_R48a_kt60_l1_plant` so that queue E could run before its l = 2 jobs; the job finished as an orphan, so its log has no `== ... exit` line (the count line is there), and its plain run and the l = 2 jobs run in queue A2 (`ghost_dd_m48_run5.sh`). The waiter that would have started `ghost_dd_m48_run3.sh D` after queue A was killed by PID (obsolete: run 6 replaced it).
+4. I tried `rm -f gr/*` on scratch preview thumbnails; the safety check refused and the command did not run. The rule is no `rm` at all (coordinator's reply): the previews are written into fresh directories in the scratchpad and nothing was deleted.
+5. The machine load was 20 to 33 for part of the runs (other jobs): determinants took up to 3 times as long as in the development runs. No check uses a timing.
+6. Predictions of mine that failed: kt 8 and `noL` change the count (section 6: they do not); the rebuilt state reproduces #350's M 48 counts (W2: it does not, section 5a). The table's mutations `cr_m64`, `refshift` and `kt35` were run after the D = 4 rows existed (their effect does not depend on the data, but it was not computed before the rows).
+
+## 10. Final table and answer (`results/table_final_2026-11-30.txt`, `ghost_dd_m48_table.py`, exit 1: 55 rows, 47 PASS, 7 FAIL, 1 n/a)
+
+The 7 FAIL rows: C1R and the four ZR (declared as predicted fails) and the two W2 (a prediction of mine that failed). Mutations: `table_mutate_cr_m64.txt`, `table_mutate_refshift.txt`, `table_mutate_kt35.txt` (section 6).
+
+- **Acceptance (a), (b) at D = 4: not met.** The M 48 background rebuilt from M 64 and from M 80 equals CLD's native M 48 (3.2e-26 and 1.5e-26, Delta identical), so the state is the M 48 solution; mu_0 misses §1.3 by -3.33e-8 and the four zeros
+  sit 7.2e-8 .. 1.84e-7 from M 64's, exactly as on the native state. The cause is the truncation in M: Delta, mu_0 and three zeros have |Q(48) - Q(80)| / |Q(64) - Q(80)| = 141, 158, 141, 150, 141 (K1), and the blind M 32 background follows (K2: 3.85e-5 and 5.45e-6 from M 80, declared ranges met).
+- **Acceptance (c) at D = 6, 10: met, with the cause shown.** At kt 60 the native and the rebuilt M 48 states give M 32's and M 64's wide counts in all four boxes (4, 3 at D = 6; 2, 3 at D = 10), each with its planted pair counted +2; M 32 at kt 60 equals its kt 36 count (D = 10 l = 1, 2; D = 6 l = 1).
+  The extra zeros of #350's M 48 counts (6, 5, 3, 4) come from kt 36 on that state's Taylor segment plan, which follows the state's last bits: the rebuilt state (equal to 1e-21) counts 4 and 2 at kt 36 (route b: 2); the native plan set on the rebuilt state reproduces #350's determinant to 0.0 (rebuilt own plan: 0.80 and 2.46 away in ln|det|); native and rebuilt determinants differ by up to 2.46 at kt 36 and 1.4e-12 at kt 60.
+  The same rebuilt-state test removes #486's D = 5, l = 1 M 32 extra zero (N = 4 against 5 at kt 36).
+- Not done: L1, E1, E2 (locating the extra zeros), M 64 and the D = 6, l = 2 M 32 reference at kt 60, other D, l >= 3. `plan_sensitivity.svg` (script `ghost_dd_m48_graph.py`).
