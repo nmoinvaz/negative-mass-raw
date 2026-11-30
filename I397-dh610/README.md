@@ -128,3 +128,13 @@ Blind cells are stated, not hidden: `gr1_T`, `ctrl_T` and `ps_next` act on store
 Two lanes (`run_lane.sh 1` and `2`, transient units `nm-i397-lane1`, `nm-i397-lane2`, Nice=10, started a minute apart), a shared queue by `mkdir logs/claim_<group>`: cells B = 0.156, 0.157 (block 1, decisive), 0.155, 0.158
 (`edge --tol=5e-11`, then `gain --center=ps`), then block 2 at B = 0.175 and 0.2 (#286's stall scan at h = 0.0025, then `edge --tol=5e-11`). `memsample.sh` reports MemAvailable and RSS every 30 s to `memlog.csv`.
 After the lanes: `analyze` of the records of record (`logs/analyze_record.log`), the same under each mutation on the real records, the output file and the graph.
+
+## Incident: kernel OOM kill of lane 1 (2026-11-30 01:53:56) and the change of plan
+
+Lane 1 (`nm-i397-lane1`, B = 0.156, bisection step 8) was killed by the kernel's global OOM killer (`journalctl -k`: "Out of memory: Killed process 313494 (python) ... anon-rss 22 507 740 kB"; MemAvailable 0.38 GB,
+swap full at 8 GB in `memlog.csv` at 01:53:55). At that moment the two lanes held 41.8 GB RSS beside choptuik-large-d's `form_s.py` with 16.9 GB. The memory guard checks MemAvailable only when a point starts, but
+a point's RSS ramps from 4.5 to 22.5 GB over its first ~50 s, so two points that start close together both pass it. The rule "nothing is stopped or killed over memory" was not broken by this runner: the kernel chose the victim
+(oom_score_adj 200 of the transient unit). Lane 2 survived. Stored points of B = 0.156 (19, none partial) and the ladder are intact; a rerun resumes from them (`Store` returns a stored A without rerunning).
+
+Change: one lane at a time from here on (two lanes gave 95 s per point against 57 s alone, so about 1.2 times the throughput, and do not fit beside a 17 GB neighbor: 2 x 22.9 + 17 + 3 > 62 GB). Lane 2 continues through the
+queue (B = 0.157, 0.155, 0.158, then block 2); `run_lane3.sh` resumes B = 0.156 after lane 2 ends. No bar, check or mutation changes. The per-point time of the single lane is read from `logs/*.time` and the point records (`wall`).
