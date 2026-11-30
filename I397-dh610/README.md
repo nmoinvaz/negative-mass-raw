@@ -145,3 +145,8 @@ queue (B = 0.157, 0.155, 0.158, then block 2); `run_lane3.sh` resumes B = 0.156 
 - **01:53:56 `edge_B0.156.1` KILLED** (kernel OOM kill, see Incident). Its partial output is marked in `logs/edge_B0.156.1.killed` and `logs/edge_B0.156.1.rc` (137, written afterwards). It is kept out of every
   series: the 19 completed points it stored are complete records (each line parses; the point in flight wrote nothing); its log, `.err` and `.time` are read by no analysis. The point in flight is rerun in full by
   `edge_B0.156.2` (`run_lane3.sh`, after lane 2) (coordinator, 2026-11-30: one lane at a time, mark the killed point as killed, keep it out of every series, rerun it in full).
+- 02:10 B = 0.157 done (edge rc 0, 39 min 44 s wall, peak RSS 22 884 328 kB; `gain --center=ps` 48 s wall, peak RSS 193 MB: the T runs are small). Reordered by hand so the decisive B = 0.156 is read before block 2:
+  `logs/claim_scan_edge_B0.175` and `claim_scan_edge_B0.2` were made so lane 2 ends after B = 0.158; `run_lane3.sh` (B = 0.156 resume) then `run_lane4.sh` (block 2) follow, one lane at a time.
+- 02:36 B = 0.155 done; B = 0.158 done; 03:21 `edge_B0.156.2` (rc 0, 4 min 51 s wall, peak RSS 22 844 688 kB) resumed B = 0.156 from the 19 stored points and **reran the killed point in full**: `bise_008`,
+  A = 0.03880012512980162 (the A of the killed step's last log line), label RC, 76.8 s; the file now holds 21 lines, one per A. `gain_ps_B0.156.1` rc 0; `lane 3 DONE` 03:22:29. Block 1 is complete (four cells, edge and gains).
+  Block 2 follows in `run_lane4.sh` (scan of B = 0.175 started 03:22:56).
