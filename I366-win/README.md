@@ -45,3 +45,26 @@ First steps: rep_l2 (python 18400), rep_l3 (21356), n1_l2 (20716).
 Attempt 1: n1_l2 finished its count (108 evaluations, cached) and then exited 1 at its RESULT print. Windows' redirected stdout is cp1252
 and the line holds non-ASCII characters (UnicodeEncodeError). `run_lane.ps1` now sets `PYTHONIOENCODING=utf-8`. Nothing else changes;
 the cached evaluations are reused.
+
+## Run history, attempts (runner)
+
+### Attempt 1 (launch 14:16:56)
+
+| step | start | end | rc | note |
+|---|---|---|---|---|
+| n1_l2 (lane 2) | 14:16:56 | 14:25:49 | 1 | count finished (108 evaluations, 532 s) and cached; `UnicodeEncodeError` at the RESULT print, no RESULT or PLANTED line; log `logs\n1_l2.log`, `.err` |
+| rep_l2 (lane 0) | 14:16:56 | 14:27:36 | -1 | stopped by the runner by PID (python 736 and its launcher 18400), at the coordinator's word; log `logs\rep_l2.log`; cache kept |
+| rep_l3 (lane 1) | 14:16:56 | 14:27:36 | -1 | stopped by the runner by PID (python 3008 and its launcher 21356), same reason; log `logs\rep_l3.log`; cache kept |
+
+Attempt 1's `queue_lane*.log`, `lane*_done` (`stopped`, `stopped`, `failed at n1_l2 rc 1`) and `memlog.csv` are in `logs\attempt1\`. `queue.log` (keep-awake) is continuous over both attempts.
+
+### Attempt 2 (launch 2026-11-30 14:28:22, kit at dd3ab8cf)
+
+Same launch as attempt 1 (WMI `conhost.exe --headless cmd.exe /c laneN.cmd`); new step logs are numbered `<step>.2.log`. The cached evaluations of attempt 1 are replayed.
+
+| item | pid |
+|---|---|
+| lane 0 / 1 / 2 powershell | 13772 / 22952 / 18900 |
+| keep-awake, lane 0 / 1 / 2 | 17164 / 24856 / 20208 |
+| memsample.ps1 | 6988 |
+| first steps rep_l2 / rep_l3 / n1_l2 (launcher pids) | 25416 / 17684 / 20140 |
