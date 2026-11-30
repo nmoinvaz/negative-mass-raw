@@ -117,14 +117,14 @@ for k, B in enumerate(B2):
     vals = [ee[h][0] for h in HS3]
     lo, hi = min(vals), max(vals)
     p_ = 0.15 * (hi - lo or 1e-4)
-    xmap, ymap = dg.axes(svg2, [86, 556][k], py0, PW, PH, (hlo, hhi, "log"), (lo - p_, hi + p_), f"grid spacing h, B = {B:g}", "e = edge / p*_h - 1", xfmt=lambda v: dec(v) if False else (f"{v:g}" if round(v / 10 ** math.floor(math.log10(v)), 3) in (1.0, 2.0, 5.0) else ""),
-                           yfmt=lambda v: f"{v:+.4f}")
+    xmap, ymap = dg.axes(svg2, [108, 578][k], py0, PW, PH, (hlo, hhi, "log"), (lo - p_, hi + p_), f"grid spacing h, B = {B:g}", "e = edge / p*_h - 1", xfmt=lambda v: dec(v) if False else (f"{v:g}" if round(v / 10 ** math.floor(math.log10(v)), 3) in (1.0, 2.0, 5.0) else ""),
+                           yfmt=lambda v: f"{v:+.2e}")
     svg2.line(xmap(HS3[0]), ymap(ee[HS3[0]][0]), xmap(HS3[1]), ymap(ee[HS3[1]][0]), dg.INK_SOFT, 1)
     svg2.line(xmap(HS3[1]), ymap(ee[HS3[1]][0]), xmap(HS3[2]), ymap(ee[HS3[2]][0]), dg.INK_SOFT, 1)
     for h in HS3:
         fine = h == HS3[0]
         dg.marker(svg2, "square" if fine else "circle", xmap(h), ymap(ee[h][0]), dg.SERIES[1] if fine else dg.SERIES[0], f"B = {B:g}, h = {h:g}: e = {ee[h][0]:+.6e} ({ee[h][2]})")
     dg.callout(svg2, xmap(HS3[0]), ymap(ee[HS3[0]][0]), f"observed order {order:.2f}" if order is not None else "order undefined", dx=40, dy=-34)
-    svg2.text([86, 556][k] + 4, py0 - 8, f"B = {B:g}: |d fine| {d3:.2e} {'<' if ok else '>='} |d coarse| {d2:.2e}", size=11, fill=dg.INK)
+    svg2.text([108, 578][k] + 4, py0 - 8, f"B = {B:g}: |d fine| {d3:.2e} {'<' if ok else '>='} |d coarse| {d2:.2e}", size=11, fill=dg.INK)
 open(os.path.join(outdir, "e_vs_h.svg"), "w").write(svg2.finish(footer(svg2, py0 + PH + 56, warn)))
 print("wrote", os.path.join(outdir, "edge_vs_B_h.svg"), os.path.join(outdir, "e_vs_h.svg"))

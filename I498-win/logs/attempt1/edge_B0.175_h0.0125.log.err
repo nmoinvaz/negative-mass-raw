@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge0025.py", line 458, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge0025.py", line 450, in main
+    E.main()
+    ~~~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 659, in main
+    edge_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)), float(o.get("tol", TOL)))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 181, in edge_cmd
+    res = edge_procedure(get, S.ps, tol)                 # #470: tol below TOL resumes a stored bisection from its points
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 136, in edge_procedure
+    rows = [get(pf.ref_A(ps, "p", 1e-8), "ref", "ref_p", dict(side="p", dlt=1e-8)), get(pf.ref_A(ps, "m", 1e-8), "ref", "ref_m", dict(side="m", dlt=1e-8))]
+            ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge.py", line 175, in get
+    row, data = S.get(A, kind, tag, extra, save=(kind == "ref"))
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_fate.py", line 172, in get
+    d = member_at(self.B, self.h, A, self.X)
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge0025.py", line 95, in member_at
+    wait(X, h, A)
+    ~~~~^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge0025.py", line 87, in wait
+    while need > 1.0 and meminfo_gb() < need:
+                         ~~~~~~~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i498\notes\wormhole_evolution\settled_mass_prompt_edge0025.py", line 77, in meminfo_gb
+    for ln in open("/proc/meminfo"):
+              ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/meminfo'
