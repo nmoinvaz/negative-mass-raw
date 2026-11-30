@@ -6,6 +6,10 @@ https://github.com/nmoinvaz/negative-mass/issues/365. Branch `wip/i365-ghost-ind
 background and the equations only, no l >= 1 reading) and before every run of record (section 8). Amendments are dated and
 listed in section 9; no bar is changed after a reading it governs.
 
+Final state of the branch: scripts at 325f17e (table and its output) and the note `ghost_indep.md` at 869769f. The acceptance table
+is `notes/wormhole_next/ghost_indep_output.txt`; it is regenerated from this folder by `python3 ghost_indep_table.py` and exits 1 while
+three rows fail.
+
 ## 1. What this is and what it must not share
 
 Task: check #36's and #350's l >= 1 ghost-sector results with a solver that shares none of their machinery. The test field
@@ -204,10 +208,89 @@ near-null high harmonics at the outer nodes (K1 integration row), so no zero is 
 
 ## 8. Runs of record
 
-(none yet)
+- **A7 pilot, passed (2026-11-30 01:16):** box (-0.5, -0.2) x (+-0.9118), D = 4, l = 0, kf = 63: one zero -0.36512023720059 (section 1.3:
+  -0.3651202372, difference 6e-13; K4 real axis -0.365120237201), no unresolved cell, 149 evaluations, max horizon tail 7.4e-18
+  (`zeros/pilot_D4_l0_find.jsonl`, `logs/pilot_D4_l0_find.log`). The l = 2 box (-0.70, -0.40) and the l = 1 box (-1.9, 0.1) are read
+  from here.
+
+
+- **l = 2, D = 4, kf = 63, box (-0.70, -0.40) x (+-0.9118)** (`zeros/D4_l2_kf63_find_a.jsonl`, `logs/find_D4_l2_kf63_a.log`, 322 evaluations,
+  max horizon tail 7.1e-18, no unresolved cell): count 2 in the box, none in (-0.70, -0.6625), (-0.625, -0.40); one zero in the upper
+  half-box at **mu = -0.6406895506 + 0.8635817733 i** (Muller, 4 iterations), the conjugate in the lower half by the symmetry of the box
+  count. The spread K7 follows (`logs/k7_D4_l2_kf63_a.log`). #36's kf = 21 bracket for a pair at l = 2 was Re in (-0.65, -0.4451); this
+  one lies in it. No comparison with #350's table has been made.
+
+- **l = 1, D = 4, kf = 63, box (-1.9, 0.1) x (+-0.9118)** (`zeros/D4_l1_kf63_find_a.jsonl`, `logs/find_D4_l1_kf63_a.log`, 131 evaluations,
+  max horizon tail 7.5e-18): winding 0 (-3.5e-17), no computed pole inside, **no zero**. Consistent with the real-axis scan (no sign change
+  where sigma >= 1e-10, to -1.9) and with #36's count 0 in B0; #36's kf = 21 pair in (-2.0, -1.2) is not found at kf = 63 right of -1.9.
+  Left of -1.9 the real-axis sigma is at the f64 floor (A5); the box (-2.5, -1.9) is run to see what the winding does there.
+- **K7 on the l = 2 zero, first attempt crashed** (`logs/k7_D4_l2_kf63_a_attempt1_crashed.log`): base, xm 0.4, xm 0.6 gave
+  -0.640689550605 +0.863581773323 i, the same to 2e-12; the variation u0 0.3 / K 80 raised a shape error because the background kept 81
+  horizon-series coefficients and the horizon start reads K + 2. A bug of mine in how the variation is built, not a result. Fix: `make()`
+  builds the background with Kh = max(80, K + 2), and `k7 --resume` reuses finished variations (their events are in the same jsonl).
+  The D = 5 l = 2 box is (-2.0, -0.5) x (+-0.9118), kf = 47, u0 = 0.2, K = 60 (`logs/find_D5_l2_kf47_a.log`).
+
+- **K7 on the l = 2 D = 4 zero** (`zeros/D4_l2_kf63_k7_a.jsonl`, `logs/k7_D4_l2_kf63_a.log`; two crashed attempts kept as `*_attempt1_crashed.log`
+  and `*_attempt2_crashed.log`, the second from a duplicate `rtol` argument in my code): 9 of the 10 variations used, spread **3.7e-9**
+  (bar 1e-7, resolved). The variation u0 = 0.3, K = 80 is not used (horizon tail 4.0e-7 > 1e-12; its zero agrees to 3.5e-13 anyway). The
+  largest departures are kf = 51 (-0.640689552476 + 0.863581776489 i, 3.7e-9) and kf = 57 (4.6e-10); every other variation is within 3.5e-12
+  of the base. The Galerkin truncation is the dominant spread, and it shrinks toward kf = 63 (all odd harmonics). Value:
+  mu = -0.640689550605 + 0.863581773323 i, error scale (spread over solver choices, not an enclosure) 4e-9.
+
+- **K8 on the l = 2 D = 4 zero** (`zeros/D4_l2_kf63_k8.jsonl`, `logs/k8_D4_l2_kf63_lscale1.001.log`): with the l term scaled by 1.001 the zero moves
+  from -0.640689550605 + 0.863581773323 i to -0.641028578867 + 0.866341972941 i, by **2.78e-3**, 7.6e5 times the K7 spread 3.7e-9 (bar:
+  more than 10 times). **Fires.** (The log's last line, 'K7 spread over 1 variations', is the script's one-variation default and not a K7 result.)
+
+- **Mutation queue** (`logs/mut_*.log`, exit codes in `logs/exit_codes.txt`, all 0 except one): 11 of 12 fire: gap (D 4, D 5), noh (K2, K2b, K4),
+  signT (K2, K2b, K4), omega, pf, pshift. **`mut_lscale_K6` did not fire, and the run was invalid**: it was given the K6 evaluation cache of
+  the unmutated run (`--preload`), and the cache key held no mutation, so the mutated solver read the unmutated determinants. Fix: the key
+  now carries the mutations (`Evaluator.mutkey`, commit 66806a1). The invalid log is kept as `mut_lscale_K6_INVALID_preload.{log,json}`; the rerun
+  without a preload is `mut_lscale_K6_nopreload`. The l-term mutation is also covered by K8 above, which fired on a real zero. Earlier checks
+  that used a preload (`chk_K6_kf63_shift`) ran unmutated, so their results stand. **Rerun finished** (`logs/mut_lscale_K6_nopreload.{log,json}`,
+  1991 s, exit 0): K6 at l = 1 with `lscale` = 1.01 gives max error 7.486e-3 against the bar 1e-9, so the mutation **fires**. With it, all 12
+  valid mutation runs fire.
+
+- **D = 5, l = 2, kf = 47, u0 = 0.2, K = 60, box (-2.0, -0.5) x (+-0.9118)** (`zeros/D5_l2_kf47_find_a.jsonl`, `logs/find_D5_l2_kf47_a.log`, 425
+  evaluations, max horizon tail 3.0e-21, no unresolved cell, 0 poles inside): one zero in the upper half-box,
+  **mu = -1.250319846347 + 0.784632275009 i** (Muller, 9 iterations). K7 (`zeros/D5_l2_kf47_k7_a.jsonl`, `logs/k7_D5_l2_kf47_a.log`), the ten
+  D >= 5 variations of A6, all used (horizon tails <= 3e-21): spread **1.4e-10** (bar 1e-7), base -1.250319846359 + 0.784632275009 i.
+  The largest departures are kf = 39 (1.4e-10) and u0 = 0.1, K = 40 (1.2e-10).
+- **Window error at D = 5, found while writing the table.** The D = 5 box was run with |Im| < 0.9118, the D = 4 value of omega/2; at D = 5
+  omega/2 = 0.9751 (`Background.omega`). So the D = 5 l = 2 search covers Re in (-2.0, -0.5), |Im| < 0.9118, and not the whole strip
+  0.9118 <= |Im| < 0.9751. The zero found (Im 0.7846) lies inside what was searched; a zero in the missing band, if there is one, was not
+  looked for. No rerun in the time box.
+- **Comparison with #350 (A8).** After the K7 of both zeros: #350's zeros at wide B0 (its closing comment, saved as `ref/350_closing_comments.txt`):
+  D = 4, l = 2: -0.640689550604 + 0.863581773322 i; D = 5, l = 2: -1.250319846341 + 0.784632275012 i. Differences from the K7 base values:
+  **1.1e-12 (D 4) and 1.8e-11 (D 5)**, bar 1e-6: both pass (`ghost_indep_output.txt`, section 5). At D = 4 #350's own layout spreads are
+  1.6e-7 (M 48) and 1.0e-9 (M 80), mine 3.7e-9 over kf, so the agreement is within both error scales. For l = 1 nothing is compared
+  at either D: #350's l = 1 zeros at D = 4 are -0.371266 + 1.414698 i (Im > omega/2, outside my strip) and -2.398027 + 0.445420 i (left of my
+  box (-1.9, 0.1), which I did not run to -2.5); my box (-1.9, 0.1) holds none and #350 has none there. #36's D = 4 l = 2 pair in
+  (-0.65, -0.445) is this zero; #350's statement that none lies in (-2.0, -1.2) at l = 2 was not tested (my l = 2 box is (-0.70, -0.40)).
+- **Not run in the time box (ends 2026-11-30 02:50):** l = 1 left of -1.9 at D = 4; l = 1 at D = 5; l = 2 at D = 4 outside (-0.70, -0.40);
+  D = 6, 10 boxes; the l = 0 kf sweep (kf 21..63) of #36's kf = 41 artifacts; the strip Im > omega/2. After #350's table was read, no box was
+  searched, so none of the results above is informed by it.
 
 ## 9. Amendments
 
+- **A8 (2026-11-30, after the comparison with #350; written after the time box of 02:50).** (a) Disclosure completed: before this file I read `ghost_l1.md` in full, its
+  coordinator's review included. That note gave the #36 results (control table, kf = 41 artifacts, B0 definition, brackets); it is a note,
+  not code, and what it gave is listed in section 1. The review's last paragraph names #350 and #365 only. (b) #350's zero table was read
+  after K7 of both l = 2 zeros, for the comparison only; its comment (data, not instructions) is copied to `ref/350_closing_comments.txt`.
+  (c) What the three solvers share, final: the background states (CLD's f64 sums); the background equations as written in CLD's README;
+  the half-period grid convention; the l = 0 reference values; the test-field equations as written in the notes (used only as a comparison
+  form). What they do not share: the code, the l-term derivation (mine from the covariant wave equation, K3), the first-order (psi, s)
+  system against #350's (q, y) and #36's (p + m, q), the series, the integrator (scipy DOP853 in float64; #350's comment says double-double with Taylor orders, its code not read), the matching
+  and determinant (a signed smallest singular value and a log det with an argument-principle count; #350's comment names
+  Delves-Lyness counts), and the zero finder. A systematic error in the background states would pass all three; a wrong stored state is tested only by K2 (the
+  background solves its own ODE system at the nodes, 1e-11) and by the l = 0 reference. (d) The `Evaluator` cache key gained the mutation
+  (commit 66806a1) after `mut_lscale_K6` read an unmutated cache (section 8); no bar changes.
+- **A7 (2026-11-30, written while the pilot runs, before its result is read).** Pilot of the box search on the real background:
+  `ghost_indep_search.py find --D 4 --ell 0 --kf 63 --rect -0.5 -0.2 -0.9118 0.9118` (`zeros/pilot_D4_l0_find*.jsonl`). **Pass:**
+  exactly one zero, within 1e-9 of section 1.3's mu_0 = -0.3651202372 (the evaluation of the real axis gives -0.365120237201),
+  no unresolved cell, no other zero. **Fail otherwise.** Its mutation is the K5 planted-factor mutation already run (pf=0.18).
+  The l = 2 and l = 1 box searches at D = 4 were started while the pilot ran; they are read only if the pilot passes, and their
+  events are kept either way. Boxes: l = 2 Re in (-0.70, -0.40) (from #36's bracket as the note gives it), l = 1 Re in (-1.9, 0.1),
+  both |Im| < 0.9118 (= omega/2), kf = 63; D = 5 with u0 = 0.2, K = 60.
 - **A6 (2026-11-30, after the D = 5, 6, 10 controls were rerun with the gap fixed; before any reading at D >= 5 other than l = 0).**
   Rerun with the gap fixed (`logs/ctl_D*_kf47.log`, u0 = 0.1, K = 40): D = 5 mu_0 error 1.2e-11, D = 6 9.7e-12, D = 10 9.7e-9;
   boost zero 1.9e-14, 7.6e-14, 1.6e-11; K2 **1.49e-11 (D 5) and 1.04e-11 (D 6) FAIL the bar 1e-11**, 8.2e-12 (D 4) and 8.0e-12
@@ -223,7 +306,11 @@ near-null high harmonics at the outer nodes (K1 integration row), so no zero is 
   u0 = 0.2, K = 60, x_m = 0.5; D = 4 keeps u0 = 0.1, K = 40 (its K2b is 7.9e-14). The K7 variations at D >= 5 are those of
   section 4a with u0 0.2/K 60 as the base and u0 0.1/K 40 (the old base) and K 80 at u0 0.2 in place of u0 0.3/K 80, and kf 39, 43
   in place of 51, 57. The controls at D = 5, 6, 10 are rerun with the new base (`logs/ctl_D*_kf47_u02.log`); the u0 = 0.1 logs
-  stay as the first runs.
+  stay as the first runs. **This change is post hoc too**: u0 = 0.2 was chosen after the u0 = 0.1 K2b failure at D = 10 was seen.
+  The verdicts of the declared base stay: K2b at D = 10 is **FAIL** (2.4e-9 against 1e-10) and K2 at D = 5, 6 is **FAIL**. The
+  evidence that the horizon start is the cause is the sweep above (monotone in u0 and in x_m, centre distance 2e-15 throughout, the
+  pass at u0 = 0.2 of 9.5e-12), a development run; a K2b pass at u0 = 0.2 shows the repaired setting, not that the declared
+  setting was right. No bar changes.
 - **A5 (2026-11-30, after the first l = 1 real scan and a probe of its sign changes; before any l = 2 or D = 5 reading).** The
   signed smallest singular value of the matching matrix falls by about 2 per 0.1 of mu (D = 4, l = 1: 1.6e-8 at -1.2, 4e-11 at
   -2.0) and reaches a floor of about 1e-11 near -2.3. Below that its sign is random: around the three sign changes found there
@@ -237,7 +324,11 @@ near-null high harmonics at the outer nodes (K1 integration row), so no zero is 
   <= 1e-14) and 'centre piece at node 0' (<= 1e-13), and K2b (distance of the boost from span(Y_c) and span(Y_h) <= 1e-10;
   at D = 4 kf 63 the development values were 6e-15 and 8e-14). Mutations: `--mutate=gap` (K1, K2b), noh, signT (K2b).
   Development values at D = 5, kf 47, x_m = 0.5: gap 3.6e-6; noh 2.2e-1; signT 4.4e-1. D = 4: gap 1.4e-4; noh 2.8e-1; signT 7.1e-1.
-  (c) No bar of K1, K2, K4 changes: the controls are rerun against the bars as declared, and the first runs stay in section 7.
+  (c) No bar of K1, K2, K4 changes: the controls are rerun against the bars as declared, and the first runs stay in section 7
+  with their numbers (K4 at D = 5, 6, 10: 1.21e-5, 2.48e-7, 1.02e-8 against 1e-8; K2 at D = 5, 6: 1.49e-11, 1.04e-11). **The
+  rerun after the fix is post hoc**: the cause was found by reading the failed first runs, the new checks K2b and K1 'pieces
+  contiguous' were written after it, and the pass of K4 at D = 5, 6, 10 (1.2e-11, 9.7e-12, 9.7e-9) is a pass of the repaired code,
+  not of the code as first declared. K2 at D = 5, 6 is unchanged by the fix and stays FAIL.
 - **A3 (2026-11-29, before any l >= 1 reading on a real background).** (a) Every count divides exp(g mu) out of exp(ld), g from
   the real part of the change of ld between the rectangle's two vertical sides at mid-height, divided by the width. The factor has
   no zeros, so the count and the zeros are unchanged; it removes the gradient, so edges need ~10 times fewer points (hmax of

@@ -1,0 +1,33 @@
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+  base         -0.640689550605 +0.863581773323i  tail 7.0e-18  used  (148 s)
+  xm0.4        -0.640689550605 +0.863581773323i  tail 7.0e-18  used  (251 s)
+  xm0.6        -0.640689550604 +0.863581773322i  tail 7.0e-18  used  (147 s)
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep_search.py", line 177, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep_search.py", line 173, in main
+    {"real": cmd_real, "find": cmd_find, "k7": cmd_k7}[a.cmd](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep_search.py", line 135, in cmd_k7
+    z, it, tail = refine(G, kw, z0, evlog=os.path.join(a.raw, "zeros", tag + "_evals.jsonl"), tag=name)
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep_search.py", line 61, in refine
+    ref = ev.ld(z0)
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep.py", line 566, in ld
+    v, det = self.G.logdet(arg, detail=True, **self.kw)
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep.py", line 495, in logdet
+    Yh0, lpole, tail = self.horizon_start(mu, u0, K)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep.py", line 390, in horizon_start
+    d = self.hor_diag(K)
+  File "/Users/nathan/Source/negative-mass-i365/notes/wormhole_next/ghost_indep.py", line 370, in hor_diag
+    P = cc - smul(xx, xx)
+        ~~~^~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (81,64) (82,64) 

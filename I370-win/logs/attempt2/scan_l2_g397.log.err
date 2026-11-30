@@ -1,0 +1,26 @@
+ValueError: could not convert string to float: 'np.float64(0.001)'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\negative-mass-i370\phase2\nonradial\compact_polar.py", line 838, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\negative-mass-i370\phase2\nonradial\compact_polar.py", line 834, in main
+    sys.exit(fn(a))
+             ~~^^^
+  File "C:\Users\nathan\Source\negative-mass-i370\phase2\nonradial\compact_polar.py", line 362, in cmd_scan
+    grid = np.loadtxt(a.grid, delimiter=",", skiprows=1)[:, 0]
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\negative-mass-venv314\Lib\site-packages\numpy\lib\_npyio_impl.py", line 1381, in loadtxt
+    arr = _read(fname, dtype=dtype, comment=comment, delimiter=delimiter,
+                converters=converters, skiplines=skiprows, usecols=usecols,
+                unpack=unpack, ndmin=ndmin, encoding=encoding,
+                max_rows=max_rows, quote=quotechar)
+  File "C:\Users\nathan\Source\negative-mass-venv314\Lib\site-packages\numpy\lib\_npyio_impl.py", line 1035, in _read
+    arr = _load_from_filelike(
+        data, delimiter=delimiter, comment=comment, quote=quote,
+    ...<3 lines>...
+        encoding=encoding, filelike=filelike,
+        byte_converters=byte_converters)
+ValueError: could not convert string 'np.float64(0.001)' to float64 at row 0, column 1.

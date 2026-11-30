@@ -129,6 +129,74 @@ X = 60 equals X = 30 on this machine to 16 digits where both were run; two of th
 - The pilot's peak is below 24 GB: two lanes (B = 0.175 and 0.2). Pilot wall 63 s for an ET point; the lanes' estimate is about 200 X = 60 evolutions per B.
 - The lane script is `run_lane.sh` (fine30, x30, root, xm, bisect, ladder, reads, read60, fill60), the driver at 426aad6 adds `x30` and `xm` (2702994 is the commit named at the top).
 
-## Run history
+## Run history (written after the records; nothing above was changed)
 
-(written after the records)
+Two lanes, `run_lane.sh <B>` as transient units `nm-i481-lane0.175` and `nm-i481-lane0.2` (Nice 10, one process each, `NUMBA_NUM_THREADS=1`), started 2026-11-29 22:03:35 PST, every step rc 0
+(`logs/lane_B<B>_status.txt`), done 2026-11-30 00:48:18 (B = 0.175) and 00:50:50 (B = 0.2), 2 h 44 m and 2 h 47 m:
+
+| step | B = 0.175 | B = 0.2 |
+|---|---|---|
+| fine30 (X = 30 edge to 1e-14) | 3 m 09 s | 3 m 19 s |
+| x30 (X = 30 re-read of I382's A) | 16 m 54 s | 17 m 17 s |
+| root, xm | 0 s | 0 s |
+| bisect (X = 60) | 6 m 46 s | 6 m 49 s |
+| ladder (29 points) | 26 m 08 s | 26 m 27 s |
+| reads (tier all) | 1 h 09 m 35 s | 1 h 11 m 00 s |
+| read60 (series) | 41 m 25 s | 41 m 04 s |
+| fill60 | 46 s | 1 m 19 s |
+
+X = 60 records 118 and 120, series reads 58 and 60 (52 and 54 included, 6 and 6 cut by d_floor, none by `end`). Cost per X = 60 point: median 50 s per record, 34 s per series read, peak RSS
+22.35 GB (21.82 GiB), unit cgroup peak 23.4 GB; the pilot's 62.7 s and 22.84 GB agree (`settled_mass_prompt_x60h005_detail_output.txt` in the code branch, command `detail`).
+
+**Analysis of record**: `logs/analyze_real_20261130T005217.log` (exit 0; `analysis/analysis_real.json`, `analysis481_real.json`), code 426aad6 at the time, 91 pass, 4 FAIL, all four supplementary:
+
+- K9 at both B (as at h = 0.01): the ET records below the first not-ET record are within 3.2 (B = 0.175: lad_06, lad_14, lad_15) and 1.0 (B = 0.2: lad_01, 02, 04, 05, 10, 12) bracket
+  widths of the edge, at d = 1.8e-15 to 2.4e-14 and 4.2e-16 to 1.0e-14: roundoff scale, below d_floor, none in a series.
+- G6H at both B: 17 of 40 and 21 of 39 common A equal to 1e-12. Every differing row has its X = 30 side stored by another machine (I382 on the Mac, I470-win); the relative difference of M_start
+  falls with d: at most 2.3e-4 in the 1e-12 decade, 2.7e-8 in the 1e-8 decade, 9.9e-10 in the 1e-6 decade, 6.9e-11 in the 1e-5 decade and about 1e-12 from 1e-4 up. Amendment 1 declared this possibility; the same-machine control K6 passes (89 of 89 and 91 of 91 stretch lists exactly
+  equal). That the other machine's roundoff is the cause of G6H is consistent with `xm` (this machine's X = 30 rows differ from the stored ones in label or stretch list at 9 of 84 and 10 of 90
+  common A, out to d = 1.1e-9 and 3.3e-9) and with G1 (stored X = 30 rows: 0 of 9 and 0 of 8 crossings bit equal when rerun here); it was not tested by reading X = 30 here with the series reader.
+- Edges: this machine's X = 30 bracket midpoint minus I470-win's: +6.599e-14 (B = 0.175, 9 bracket widths), -9.936e-15 (B = 0.2, 1 width). The X = 60 bracket equals this machine's X = 30
+  bracket (SH0: shift 0.000, unresolved at the 7.3e-15 and 9.9e-15 widths).
+
+**Mutations on the real data** (analysis side, `real_mutations.sh`, logs `logs/real_analyze_<mutation>_20261130T005443.log`, summary `logs/real_mutations_summary_20261130T005443.txt`; the
+unmutated run's four supplementary failures are in every line and not listed):
+
+| `--mutate=` | fires on the real data | differs from the table above |
+|---|---|---|
+| `hx_shift` | G5X.B0.175, G5X.B0.2 (M_gap 0.7208 against 0.6007 and 0.8067 against 0.6714: relative difference 0.18) | G5X396 does not fire (#396's G5 asks only the same outcome for LOG; it stays LOG) |
+| `h_shift` | G5X.B0.175, G5X.B0.2, G5.B0.155 (#396's) | measured now (nothing at h = 0.02) |
+| `depth_x10` | D1.B0.175, D1.B0.2, PX481d | as in development |
+| `win_min` | PX481b | as in development (G5X itself does not fire: the two windows are equal) |
+| `no_mgap` | PX481c | as in development |
+| `lab_flip` | G1 on all ten grids | as in development (three) |
+| `drop_dec` | G3 on all ten grids, G5.B0.2, G7.B0.2 (#396's), G5X.B0.175, G5X.B0.2 | G7H does not fire (it fired at h = 0.02) |
+| `x60_shift` | G6.B0.175, G6.B0.2 (#396's, gate) | G6H cannot show it: it fails unmutated |
+| `x60_flip` | G7.B0.175, G7.B0.2 (#396's), G7H.B0.175, G7H.B0.2 | as in development |
+| `fate_swap` | PX5 | as in development |
+| `edge_flip`, `bracket_swap` | PX2a, PX2b | as in development |
+| `shift_sign` | PX2a | SH0 does not fire: the measured shift is 0 (nothing to flip); it fired at h = 0.02 |
+
+Reading mutation `rm_sign` (#381's reader, the sign of r_- flipped) on real X = 60 points, B = 0.2 (`mut_rm_sign/`, logs `logs/real_rm_sign_20261130T005443.log`, `logs/real_rm_sign_ltd_20261130T010142.log`;
+the real series and profiles untouched): the three deepest RC points (lad_20, 21, 22, d = 1.0e-13 to 1.8e-13) keep label RC and none of their stretch lists equals the stored one (0 of 3), so G1 as
+gated (labels) does not fire on them; the two LTd points (A = 0.06760233484952194 and 0.06690415990909582, d = 1.65e-5 and 7.1e-4, stored LTd in the series) read U. G1 compares labels, so it fires on
+LTd, as in #396 (17 LTd and 9 RC became U at X = 30). The `--As` path does not pair a row with its stored label (`same_label` is None for the two); the comparison is by A.
+
+**Disagreements with the text above, reported and not fixed:**
+
+- The checks table lists `hx_shift` as a mutation of G5X396; it does not fire it (row 1 above). The development table (declared before) lists G5X only.
+- The first `rm_sign` call used `--raw=I481-dh610/mut_rm_sign`, a relative path, and wrote `notes/wormhole_evolution/I481-dh610/mut_rm_sign/` in the code worktree (untracked, never committed); it was
+  moved here as `mut_rm_sign/`. The second call used an absolute path.
+- M_max steps by 0.015 (0.5263 to 0.5415 at d = 4.47e-6, B = 0.175; 0.5404 to 0.5558 at 1.65e-5, B = 0.2) at the RC | LTd flip, at the same d at both h, as #396's caveat 1 states for X = 30 and X = 60 at
+  h = 0.01; the by-decade table's -0.0152 at 1e-6 (B = 0.175) and `dM_vs_d_x60_h.svg`'s largest points are interpolation across it (`detail` prints the steps). Both flips lie above the six-decade window of
+  every test.
+
+**Memory** (`memsample.sh`, `memlog.csv`, 347 samples every 30 s, 21:58:34 to 00:51:45; a watcher only reports): minimum MemAvailable 4.99 GB at 00:20:43 (22 samples under 25 GB, one under 10 GB),
+swap peak 4.3 GB at 00:22:13, this issue's processes at most 39.5 GB RSS together (23:00:38). At about 00:21 choptuik-large-d's `form_s.py` held 19.3 GB RSS (`ps`) beside the two lanes' 4.9 GB each, which were then growing toward their 22 GB peaks; the guard (25 GB
+before an X = 60 point starts) checks MemAvailable only at the start, so it cannot see the growth of a point already running: two lanes and a 19 GB neighbor came within 5 GB of the limit.
+No OOM event in the kernel log (`journalctl -k`), nothing stopped or killed. Claude Code ended my first background waiter at that time (low memory, its own rule); the lanes are separate units and were
+not touched. A second waiter (a shell loop, `sleep 300`) was started on the coordinator's message.
+
+**Files**: `points/` (X = 60 records, X = 30 re-reads), `bisect/`, `series/`, `prof/`, `runs/` (crossings and throat tables of every read, G1's stored tables), `x30root/`, `analysis/`, `logs/` (kept, none
+overwritten), `memlog.csv`, `mut_rm_sign/`, the graphs `M_vs_d_x60_h.svg` and `dM_vs_d_x60_h.svg` (`graph_x60h005.py`, vendored `data_graphs.py`, table in `logs/graph_x60h005_*.log`; the newest log
+is the figure's), the commands `run_lane.sh`, `real_mutations.sh`, `dev_*.sh`, `memsample.sh`.
