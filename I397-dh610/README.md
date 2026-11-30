@@ -27,3 +27,104 @@ Python `~/Source/negative-mass-venv314/bin/python`, `NUMBA_NUM_THREADS=1`, long 
 One X = 30 point at h = 0.0025, B = 0.156, A = p*_h (1 - 1e-6) (the ladder's first rung), into `pilot/` (not into `points/`), under `/usr/bin/time -v`, stop condition 3 h. It is run before the
 checks below are written because its purpose is its wall time and peak memory for the plan on #411. Its label is printed and read but no bar depends on it; the lane's first rung at B = 0.156
 runs the same A again, and the two records must agree (PIL1 below).
+
+The coordinator approved the plan and the tolerance on #411 (2026-11-30, "the --tol=5e-11 change is fine: it tightens the bracket rather than loosens RUNS"). Pilot result: B = 0.156, A = 0.03880008640780141 reads RC; wall 56.9 s,
+evolve 52.0 s, peak RSS 22 854 204 kB (21.8 GiB), exit 0 (`logs/pilot_*.time`, `.log`).
+
+## Acceptance (declared by the coordinator on both issues, each can fail)
+
+- **RUNS**: every edge bracket has status ok and w <= 2e-9 of p*_h; each new p*_h scan reaches #286's tolerance (hi - lo <= 1e-12, no stop, rc 0).
+- **PL**: #395's planted edges (`at`, `det`, `nonmono`) through the same code at h = 0.02 give their planted answers.
+- **DET (#411)**: at h = 0.0025, the 0.001 interval of B where the edge first leaves p*_h by more than 2w (e < -2w), with every larger tested B also detached, is compared with #286's stall end at
+  h = 0.0025 (0.156 to 0.157). Pass if they coincide; otherwise the offset is reported.
+- **CLS (#411)**: the gain class at p*_h (stall when both gains >= 2, #286's bands) and the edge (at p*_h or detached) agree in every cell; otherwise the disagreeing cells are named.
+- **E3 (#397)**: at B = 0.175 and 0.2 an ET edge exists below p*_h within the ladder, and |e(0.0025) - e(0.005)| < |e(0.005) - e(0.01)|, e = edge/p*_h - 1, e(0.01) and e(0.005) from #382's bisections
+  (`I382-mac/bisect/B<B>_h<h>_dn_et.json`). The observed order log2(|e(0.005) - e(0.01)| / |e(0.0025) - e(0.005)|) is reported.
+- **Mutations**: #410's `shift_e` moves DET; #395's `det_one_h` and `det_noD` act as before; one of mine makes E3 fail. Each is shown firing.
+
+## Checks and bars (declared before any record of record; a failed check is a result, never a reason to change the check)
+
+`analyze` (the script's command) prints one line per check, exit 1 when a gate fails. Cells: block 1 = B = 0.155, 0.156, 0.157, 0.158 at h = 0.0025; block 2 = B = 0.175, 0.2.
+
+| id | what | bar | gate |
+|---|---|---|---|
+| PL0 | the three planted edge records (at, det, nonmono at h = 0.02) exist | three files | yes |
+| PE1, PE2, PE3 | #395's planted edges | as #395: one bracket <= 1e-10, ends ET and LT, \|e - e0\| <= 1e-10, ladder monotone (PE3: not monotone, topmost transition) | yes |
+| DET1, DET2, GN1 to GN3, SG1 | #395's planted tables and laws (same function, no data) | as #395 | yes |
+| PD1 | planted DET table (e = -1e-9, -1e-9, -1.34e-4, -5.69e-4 at B = 0.155 to 0.158) | interval (0.156, 0.157), equal to the stall end | yes |
+| PD2 | planted table with a gap (detached, at p*_h, detached) | interval (0.157, 0.158), not the stall end | yes |
+| PC1 | planted CLS cells | agree at c1; c2 names 0.156 (stall, detached) and 0.158 (mixed) | yes |
+| PO1, PO2, PO3 | planted E3 tables e(h) = -5e-3 - a h^p | p = 2 and p = 1: E3 holds, order 2.000 and 1.000 to 1e-9; p = -1: E3 fails | yes |
+| PR1, PR2 | planted RUNS inputs | edge: pass at w = 1.3e-9, fail at 2.1e-9 and at "no bracket"; scan: pass at 5.8e-13, fail at 2.3e-12, a stop, a wrong fate, rc 1 | yes |
+| RUNS | each edge record: status ok, w <= 2e-9; each new scan (B = 0.175, 0.2): rc 0, hi - lo <= 1e-12, no stop, fates (-1, -1, +1, +1) | as stated | yes |
+| CTRL | this machine's run of #286's stall-scan code at (B = 0.175, h = 0.02) equals #266's stored row (I266-mac) bit for bit | bit equality of p*_h, hi - lo, four T, fates | yes |
+| PS2 | the edge record's p*_h equals the stored scan's, bit for bit | equality | yes |
+| EP0 | the reference p*_h + 1e-8 reads ET | label | yes |
+| E1 | first event at the references: collapse below, expansion above | event key | yes |
+| EB1 | bracket <= 5e-11 wide in A, ET on the upper end, RC, LTd, LT or U on the lower | as stated | yes |
+| EM1 | the ladder is monotone | monotone | yes |
+| GR1 | the four T of `gain --center=ps` equal #286's stored T (laptop) | 1e-6 in T, same fates | yes |
+| GC1 | gains at p*_h are #286's stall (both in 4.4 to 5.8) or prompt (both in 0.00 to 0.26) | bands | no (reading) |
+| PIL1 | the pilot point and the lane's record of the same A (B = 0.156, ladder rung 1) agree | label, stretches, events | yes |
+| DET | the leave-interval at h = 0.0025 over block 1 | (0.156, 0.157) | yes |
+| CLS | class at p*_h against edge, per cell of block 1 | no disagreeing cell | yes |
+| E3a | at B = 0.175 and 0.2 the edge exists below p*_h within the ladder | status ok, e < -2w | yes |
+| E3 | \|e(0.0025) - e(0.005)\| < \|e(0.005) - e(0.01)\| | strict inequality | yes |
+
+Readings with no bar: e, w, p*_h, the gains and classes per cell, e at h = 0.005 and 0.01 where stored (I410-win, I395-mac), the three-h table of block 2 and its observed order.
+The tolerance of GR1 (1e-6 in T) is declared from the development control CTRL (this machine's scan equals the Mac's bit for bit at h = 0.02), not from the real records.
+
+## Mutations (names; the effects are computed in development at h = 0.02 and entered below before the records of record)
+
+`shift_e` (#410's: e of the first detached cell set to 0), `det_one_h`, `det_noD` (#395's), `e3_swap` (mine: e(0.0025) and e(0.01) exchanged, so E3 reads the refinement the wrong way round),
+`runs_bar` (RUNS bars tightened 200-fold on edges, 100-fold on scans), `cls_swap` (the names stall and prompt exchanged), `gr1_T` (1e-3 added to the stored T), `ctrl_T` (1e-9 added to the stored T),
+`ps_next` (p*_h read at B + 0.001, at B where that has none; fires in the analysis and, run in the lane's code, in the records), and #395's `drop_ref_p`, `walk_up`, `em_rev`, `em_off`, `e_sign` for the planted edges.
+
+## Development (h = 0.02; the stand-in for h = 0.0025; `dev/base`, `dev/m_*`, `dev_base.sh`, `dev_analyze.sh`, `dev_mut_tree.sh`; script commit 656e371 and the table fix after it)
+
+Records: stall scans of B = 0.161, 0.175, 0.2 by `settled_mass_b_stall_jobs.py` (#286's code), `edge --tol=5e-11` and `gain --center=ps` at B = 0.158, 0.159, 0.16, 0.161 (block-1 stand-in; #286's p*_h at
+h = 0.02 for 0.158 to 0.16, #286's stall end at h = 0.02 is 0.159 to 0.160), `edge` at B = 0.175, 0.2 (E3's triple 0.005, 0.01, 0.02 stands in for 0.0025, 0.005, 0.01), and the three planted edges.
+
+- Unmutated base on B = 0.158, 0.159, 0.16 and 0.175, 0.2 (`dev/base/logs/analyze_none.2.log`, `.3.log`): 68 checks, none fails. DET reads the interval (0.159, 0.160), equal to #286's stall end at h = 0.02;
+  CLS agrees in all three cells (stall, stall, prompt); E3 holds at both B with observed orders 2.51 (B = 0.175) and 1.50 (B = 0.2).
+- The four-cell run with B = 0.161 (`analyze_none.log`): DET **fails**, interval (None, None): the scan of B = 0.161 at h = 0.02 reads stall again (gains 4.53, 5.77) with the edge at p*_h, so a larger B is not
+  detached. CLS agrees in that cell. A development observation at h = 0.02 (#286's h = 0.02 grid ends at B = 0.160), not a result; it shows the DET rule's "every larger B tested also detached" can fail on real data.
+- CTRL: this machine's stall scan of (B = 0.175, h = 0.02) equals #266's stored row (Mac) bit for bit; GR1's four T equal the stored scan's bit for bit in all four cells (B = 0.158, 0.159: #286's laptop; B = 0.16: #266's Mac; B = 0.161: this machine's own scan).
+- Two code faults found by the mutations and fixed before any record: `ps_next` first read B + 0.005 (no row, a crash instead of a check firing; now B + 0.001, B itself where there is none), and the readings
+  crashed on a record without a bracket or without gains (now printed as such).
+
+### Mutation effects (computed here, before the records of record)
+
+Analysis-time mutations on `dev/base` (`analyze --mutate=NAME`, logs `dev/base/logs/analyze_<NAME>.log`); "real" = the development records, "planted" = the planted checks.
+
+| mutation | what it does | fires, real | fires, planted |
+|---|---|---|---|
+| `shift_e` (#410) | e of the first detached cell set to 0 | DET | PD1 |
+| `det_one_h` (#395) | detached needs one h only | not applicable | DET1, DET2 |
+| `det_noD` (#395) | detached drops the D(B) test | not applicable | DET1, DET2 |
+| `e3_swap` (mine) | e(h3) and e(h1) exchanged | E3 at B = 0.175 and 0.2 | PO1, PO2, PO3 |
+| `runs_bar` | RUNS bars tightened 200-fold (edges), 100-fold (scans) | RUNS x7 (edges at 0.158, 0.159, 0.16, 0.175, 0.2; scans at 0.175, 0.2) | PR1, PR2 |
+| `cls_swap` | the names stall and prompt exchanged | CLS | PC1 |
+| `gr1_T` | 1e-3 added to the stored T | GR1 x3 | blind (no planted T) |
+| `ctrl_T` | 1e-9 added to #266's stored T | CTRL | blind |
+| `ps_next` (analysis) | the stored p*_h read at B + 0.001 | PS2 x3, GR1 x3, CLS | blind |
+
+Mutations that act where the records are made, one development tree each (`dev/m_<NAME>`, `dev_mut_tree.sh`):
+
+| mutation | fires, real (analysis of the mutated records, unmutated) | fires, planted |
+|---|---|---|
+| `ps_next` (run in `edge` and `gain`, B = 0.158, 0.159) | RUNS x2 (no bracket), E1 x2, EB1 x2, GR1 x2, PS2 x2, CLS, DET | not run on planted data |
+| `walk_up` | not run | PE1, PE2, PE3 |
+| `drop_ref_p` | not run | PE1 |
+| `em_rev` | not run | PE1, PE2 |
+| `em_off` | blind on real data by construction (real ladders are monotone) | PE3 |
+| `e_sign` | not run | PE1, PE2 |
+
+Blind cells are stated, not hidden: `gr1_T`, `ctrl_T` and `ps_next` act on stored real data that has no planted counterpart, and PR1 and PR2 carry the planted RUNS inputs.
+`em_off` is blind on real data (PE3 carries it). Each mutation required by the acceptance fires: `shift_e` moves DET, `det_one_h` and `det_noD` fire DET1 and DET2 as in #395, and `e3_swap` makes E3 fail.
+
+## Launch order
+
+Two lanes (`run_lane.sh 1` and `2`, transient units `nm-i397-lane1`, `nm-i397-lane2`, Nice=10, started a minute apart), a shared queue by `mkdir logs/claim_<group>`: cells B = 0.156, 0.157 (block 1, decisive), 0.155, 0.158
+(`edge --tol=5e-11`, then `gain --center=ps`), then block 2 at B = 0.175 and 0.2 (#286's stall scan at h = 0.0025, then `edge --tol=5e-11`). `memsample.sh` reports MemAvailable and RSS every 30 s to `memlog.csv`.
+After the lanes: `analyze` of the records of record (`logs/analyze_record.log`), the same under each mutation on the real records, the output file and the graph.
