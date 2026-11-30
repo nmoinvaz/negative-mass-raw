@@ -29,7 +29,11 @@ function Step($name, $argv) {
   return $p.ExitCode
 }
 function L4($l) {
-  return @(,@("scan_l$l", @("compact_polar.py", "scan", "a1.30", "$l")), @("conv_l$l", @("compact_polar.py", "conv", "a1.30", "$l")), @("kappa_l$l", @("compact_polar.py", "kappa", "a1.30", "$l")))
+  $s = @()
+  $s += ,@("scan_l$l", @("compact_polar.py", "scan", "a1.30", "$l"))
+  $s += ,@("conv_l$l", @("compact_polar.py", "conv", "a1.30", "$l"))
+  $s += ,@("kappa_l$l", @("compact_polar.py", "kappa", "a1.30", "$l"))
+  return $s
 }
 $steps = @()
 if ($Lane -eq 0) {
