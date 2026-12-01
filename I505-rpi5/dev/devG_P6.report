@@ -1,0 +1,28 @@
+== P6 up (plant P6, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.01, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.0007, 'A_START': 1.3, 'A_END': 2.0, 'TAIL': 3, 'REFINE': True}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +1.000000000e-04   +0.110000000000  0.0e+00  2.83e-04    nan     8     start       growing         -  ok
+  1.3100 +9.800000000e-05   +0.109800000000  0.0e+00  2.00e-04    0.3     7  accepted       growing         -  ok
+  1.3200 +9.600000000e-05   +0.109600000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3300 +9.400000000e-05   +0.109400000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3400 +9.200000000e-05   +0.109200000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3500 +9.000000000e-05   +0.109000000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3600 +8.800000000e-05   +0.108800000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3700 +8.600000000e-05   +0.108600000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3800 +8.400000000e-05   +0.108400000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.3900 +8.200000000e-05   +0.108200000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.4000 +8.000000000e-05   +0.108000000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.4100 -2.920000000e-03   +0.107800000000  0.0e+00  3.01e-03   15.0     9     ratio             -         -  ok
+  1.4050 -1.420000000e-03   +0.107900000000  0.0e+00  1.50e-03    7.5     9  accepted      decaying         -  ok
+  1.4100 -2.920000000e-03   +0.107800000000  0.0e+00  1.50e-03    1.0     9  accepted      decaying         -  ok
+  1.4200 -5.920000000e-03   +0.107600000000  0.0e+00  3.01e-03    2.0     9  accepted      decaying         -  ok
+  1.4300 -8.920000000e-03   +0.107400000000  0.0e+00  3.01e-03    1.0    10  accepted      decaying         -  ok
+  1.4025 -6.700000000e-04   +0.107950000000  0.0e+00  7.52e-04    nan     8  accepted      decaying         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.4, 1.4025, 'lo']
+PASS  F1 P6 recovered, sequence and rejections: accepted [1.3, 1.31, 1.32, 1.33, 1.34, 1.35, 1.36, 1.37, 1.38, 1.39, 1.4, 1.405, 1.41, 1.42, 1.43, 1.4025] (expected [1.3, 1.31, 1.32, 1.33, 1.34, 1.35, 1.36, 1.37, 1.38, 1.39, 1.4, 1.405, 1.41, 1.42, 1.43, 1.4025]), max error 0.00e+00 (bar 1e-09), rejected [(1.4, 1.41, 'ratio')] (expected [(1.4, 1.41, 'ratio')])
+PASS  F2 P6 bracket: bracket [1.4, 1.4025, 'lo'] (expected [1.4, 1.4025, 'lo'])
+PASS  F3 P6 window rule holds on every accepted step: 14 accepted steps
+PASS  F4 P6 reaches 2.0 (up) or stops after its tail past the bracket: reached 1.43; stopped after the bracket [1.4, 1.4025, 'lo']
+PASS  F5 P6 no star given up at the limit: no star passed the limit
+PASS  F6 P6 star identity at every star: dac max 0.0e+00, dw max 3.6e-10
+PASS  F8 P6 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 17 attempts, all equal
+7 of 7 checks pass

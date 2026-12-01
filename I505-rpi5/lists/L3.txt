@@ -1,0 +1,6 @@
+l3_a1.30_N_misplant|$PY -u $NR/winding2.py 3 -1e-3 1e-3 0.3 --y0=0.005 --star=a1.30 --plant=5e-4,0.1 --cachedir=$R505/cache --mutate=misplant
+l3_a1.30_N|$PY -u $NR/winding2.py 3 -1e-3 1e-3 0.3 --y0=0.005 --star=a1.30 --plant=5e-4,0.1 --cachedir=$R505/cache
+devG_P5|$PY -u $NR/compact_polar_onset505.py track --plant=P5 --dir=down --start-alpha=1.25 --end=1.10 --ref0=1e-3 --refine --out=$R505/dev/devG_P5.json
+devG_P6|$PY -u $NR/compact_polar_onset505.py track --plant=P6 --dir=up --start-alpha=1.30 --end=2.00 --ref0=7e-4 --refine --out=$R505/dev/devG_P6.json
+devG_P7|$PY -u $NR/compact_polar_onset505.py guard --out=$R505/dev/devG_P7.json
+devG_P7_wim_const|$PY -u $NR/compact_polar_onset505.py guard --mutate=wim_const --out=$R505/dev/devG_P7_wim_const.json
