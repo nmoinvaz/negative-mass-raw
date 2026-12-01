@@ -1,0 +1,3 @@
+@echo off
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\nathan\Source\negative-mass-raw\I513-win\memsample.ps1"
+
