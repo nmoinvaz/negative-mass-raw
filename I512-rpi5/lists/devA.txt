@@ -1,0 +1,21 @@
+devG_P4|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.25 --ref0=2e-3 --out=$R512/dev/devG_P4.json
+devG_P4_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P4.json
+devG_P4p|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.25 --ref0=2e-3 --predict --out=$R512/dev/devG_P4p.json
+devG_P4p_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P4p.json
+devG_P4p_m_predict_sign|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.275 --ref0=2e-3 --predict --mutate=predict_sign --out=$R512/dev/devG_P4p_m_predict_sign.json
+devG_P4p_m_predict_sign_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P4p_m_predict_sign.json
+devG_m_no_window|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.27 --ref0=2e-3 --mutate=no_window --out=$R512/dev/devG_m_no_window.json
+devG_m_no_window_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_no_window.json
+devG_m_sign_flip|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.275 --ref0=2e-3 --mutate=sign_flip --out=$R512/dev/devG_m_sign_flip.json
+devG_m_sign_flip_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_sign_flip.json
+devG_m_bracket_shift|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.275 --ref0=2e-3 --mutate=bracket_shift --out=$R512/dev/devG_m_bracket_shift.json
+devG_m_bracket_shift_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_bracket_shift.json
+devG_m_secant_cap|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.29 --ref0=2e-3 --mutate=secant_cap --out=$R512/dev/devG_m_secant_cap.json
+devG_m_secant_cap_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_secant_cap.json
+devG_m_timeout|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.29 --ref0=2e-3 --mutate=timeout --out=$R512/dev/devG_m_timeout.json
+devG_m_timeout_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_timeout.json
+devG_m_star_shift|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.29 --ref0=2e-3 --mutate=star_shift --out=$R512/dev/devG_m_star_shift.json
+devG_m_star_shift_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_star_shift.json
+devG_m_wim_const|$PY -u $NR/compact_polar_dilute512.py track --plant=P4 --dir=down --start-alpha=1.30 --end=1.29 --ref0=2e-3 --mutate=wim_const --out=$R512/dev/devG_m_wim_const.json
+devG_m_wim_const_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_wim_const.json
+diag_l3_needle|env PYTHONPATH=$NR $PY -u $R512/diag/l3_needle.py $R512/diag/l3_needle.json

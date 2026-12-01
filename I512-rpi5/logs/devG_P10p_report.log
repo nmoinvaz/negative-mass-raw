@@ -1,0 +1,23 @@
+== P10 down (plant P10, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.01, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.002, 'A_START': 1.1, 'A_END': 1.0095759485, 'TAIL': 3, 'REFINE': True}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.1000 +1.400000000e-04   +0.140000000000  0.0e+00  2.83e-04    nan     8     start       growing         -  ok
+  1.0900 +9.800000000e-05   +0.143000000000  0.0e+00  3.00e-03    1.5     4  accepted       growing         -  ok
+  1.0800 +5.600000000e-05   +0.146000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0700 +1.400000000e-05   +0.149000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0600 -2.800000000e-05   +0.152000000000  0.0e+00  3.00e-03    1.0     4  accepted      decaying         -  ok
+  1.0500 -7.000000000e-05   +0.155000000000  0.0e+00  3.00e-03    1.0     4  accepted      decaying         -  ok
+  1.0400 -1.120000000e-04   +0.158000000000  0.0e+00  3.00e-03    1.0     4  accepted      decaying         -  ok
+  1.0300 -1.540000000e-04   +0.161000000000  0.0e+00  3.00e-03    1.0     4  accepted      decaying         -  ok
+  1.0650 -7.000000000e-06   +0.150500000000  0.0e+00  1.50e-03    nan    11  accepted      decaying         -  ok
+  1.0675 +3.500000000e-06   +0.149750000000  0.0e+00  7.50e-04    nan     9  accepted       growing         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.065, 1.0675, 'hi']
+PASS  F1 P10 recovered, sequence and rejections: accepted [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.065, 1.0675] (expected [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.065, 1.0675]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+PASS  F2 P10 bracket: bracket [1.065, 1.0675, 'hi'] (expected [1.065, 1.0675, 'hi'])
+PASS  F3 P10 window rule holds on every accepted step: 7 accepted steps
+PASS  F4 P10 reaches 1.0095759485 (down) or stops after its tail past the bracket: reached 1.03; stopped after the bracket [1.065, 1.0675, 'hi']
+PASS  P8 P10 predictor starts nearer to the root than the previous root: 7 accepted stars, worst start_err/move 0.000 at 1.0600, max start_err 2.71e-20
+PASS  F5 P10 no star given up at the limit: no star passed the limit
+PASS  F6 P10 star identity at every star: dac max 0.0e+00, dw max 6.3e-10
+PASS  F8 P10 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 10 attempts, all equal
+PASS  F1 P10 simulator equals the declared sequence (1.0675 last; rejections []; bracket [1.065, 1.0675, 'hi']): simulated [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.065, 1.0675] [] [1.065, 1.0675, 'hi']
+9 of 9 checks pass
