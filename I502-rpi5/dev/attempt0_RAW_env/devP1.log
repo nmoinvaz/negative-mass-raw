@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar_track502.py", line 418, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar_track502.py", line 414, in main
+    return {"root": cmd_root, "track": cmd_track, "kappa": cmd_kappa, "boxes": cmd_boxes, "report": cmd_report}[a.cmd](a)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar_track502.py", line 167, in cmd_track
+    st, ac = CP.make_star(spec, 1e-10)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar.py", line 118, in make_star
+    st8, ac = load_star(SNAP, a0)
+              ~~~~~~~~~^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar.py", line 101, in load_star
+    guess, ac = PF.load_checkpoint(snap_path(snapdir, alpha0))
+                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i502/phase2/nonradial/../radial/phantom_follow.py", line 80, in load_checkpoint
+    z = np.load(path)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I502-rpi5/stars/snap/star_a1.3000.npz'

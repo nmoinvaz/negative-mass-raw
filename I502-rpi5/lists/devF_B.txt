@@ -1,0 +1,24 @@
+devF_tr_s1_v8|$PY -u $NR/compact_polar_track502.py track --zero=s1 --alphas=1.30 --variants=v8 --out=$R502/dev/devF_tr_s1_v8.json
+devF_tr_s1_v8_rep|$PY -u $NR/compact_polar_track502.py report --tracks=$R502/dev/devF_tr_s1_v8.json
+devF_refbox|$PY -u $NR/winding2.py 2 5e-05 0.00015 0.02 --y0=0.018 --star=a1.30 --plant=0.00012,0.0195 --cachedir=$R502/cache
+devF_refbox_misplant|$PY -u $NR/winding2.py 2 5e-05 0.00015 0.02 --y0=0.018 --star=a1.30 --plant=0.00012,0.0195 --cachedir=$R502/cache --mutate=misplant
+devF_m_wrong_l|$PY -u $NR/compact_polar_track502.py root --alpha=1.30 --mutate=wrong_l
+devF_m_star_shift|$PY -u $NR/compact_polar_track502.py track --zero=s1 --alphas=1.30,1.25 --variants=none --mutate=star_shift --out=$R502/dev/devF_m_star_shift.json
+devF_m_star_shift_rep|$PY -u $NR/compact_polar_track502.py report --tracks=$R502/dev/devF_m_star_shift.json
+devF_m_secant_cap|$PY -u $NR/compact_polar_track502.py track --zero=s1 --alphas=1.30 --variants=none --mutate=secant_cap --out=$R502/dev/devF_m_secant_cap.json
+devF_m_secant_cap_rep|$PY -u $NR/compact_polar_track502.py report --tracks=$R502/dev/devF_m_secant_cap.json
+devF_m_track_offset|$PY -u $NR/compact_polar_track502.py track --zero=s1 --alphas=1.30,1.25 --variants=none --mutate=track_offset --out=$R502/dev/devF_m_track_offset.json
+devF_m_track_offset_rep|$PY -u $NR/compact_polar_track502.py report --tracks=$R502/dev/devF_m_track_offset.json
+devF_m_variant_noop|$PY -u $NR/compact_polar_track502.py track --zero=s1 --alphas=1.30 --variants=v8 --mutate=variant_noop --out=$R502/dev/devF_m_variant_noop.json
+devF_m_variant_noop_rep|$PY -u $NR/compact_polar_track502.py report --tracks=$R502/dev/devF_m_variant_noop.json
+devF_kappa|$PY -u $NR/compact_polar_track502.py kappa --alphas=1.30,1.20 --out=$R502/dev/devF_kappa.json
+devF_kappa_rep|$PY -u $NR/compact_polar_track502.py report --kappa=$R502/dev/devF_kappa.json
+devF_m_kappa_l3|$PY -u $NR/compact_polar_track502.py kappa --alphas=1.30,1.20 --mutate=kappa_l3 --out=$R502/dev/devF_m_kappa_l3.json
+devF_m_kappa_l3_rep|$PY -u $NR/compact_polar_track502.py report --kappa=$R502/dev/devF_m_kappa_l3.json
+devF_m_kappa_star|$PY -u $NR/compact_polar_track502.py kappa --alphas=1.30,1.20 --mutate=kappa_star --out=$R502/dev/devF_m_kappa_star.json
+devF_m_kappa_star_rep|$PY -u $NR/compact_polar_track502.py report --kappa=$R502/dev/devF_m_kappa_star.json
+devF_m_kappa_ident|$PY -u $NR/compact_polar_track502.py kappa --alphas=1.30,1.20 --mutate=kappa_ident --out=$R502/dev/devF_m_kappa_ident.json
+devF_m_kappa_ident_rep|$PY -u $NR/compact_polar_track502.py report --kappa=$R502/dev/devF_m_kappa_ident.json
+devF_s1_a1.30_CB|$PY -u $NR/winding2.py 2 -1.007319e-04 3.000000e-04 0.020068 --y0=0.018068 --star=a1.30 --plant=-5.488924e-07,0.019568 --cachedir=$R502/cache
+devF_s1_a1.30_SBR|$PY -u $NR/winding2.py 2 0.000000e+00 3.970726e-04 0.020068 --y0=0.018068 --star=a1.30 --plant=1.985363e-04,0.019568 --cachedir=$R502/cache
+devF_s1_a1.30_SBL|$PY -u $NR/winding2.py 2 -3.970726e-04 0.000000e+00 0.020068 --y0=0.018068 --star=a1.30 --plant=-1.985363e-04,0.019568 --cachedir=$R502/cache
