@@ -134,3 +134,74 @@ lane A `track --zero=s1 --variants=v8`, lane B `track --zero=s2 --variants=v8` t
 
 **Before the runs.** If a zero is lost before the class changes, the report says where it was lost and no bracket is claimed. Midpoint stars (the contingency above) would be a dated amendment at the end of this file, written before
 the midpoint run is read. Nothing under `runs/` has been read at the time of this part.
+
+## Declaration, part 3 (2026-11-30 19:00 PST; written after the runs of record of part 1 ended and before any run named below)
+
+**What the runs of record gave (the facts that prompt this part; read before this part was written).** Both zeros are lost at the first step, alpha_0 = 1.25 (`logs/rec_track_s1`, `rec_track_s2`, the reports
+`*_rep`; `runs/track_s1.json`, `track_s2.json`). The classes at 1.30 are growing for both (spread 2.48e-10 and 4.23e-12). No bracket exists.
+
+| zero | at 1.25 | secant | where s went |
+|---|---|---|---|
+| s1 | LOST, T3 fails | 42 evaluations, 5539 s (the job ended 18:51:04, before the 2 h rule) | s = -7.2252497554e-03 - 0.6429092984461i, \|D\| 5.0e-04, last step 9.9e-04, jump 6.62e-01 |
+| s2 | LOST, T3 fails | 42 evaluations, 203 s | s = -5.7686531686 + 0.1439915899633i, \|D\| 4.7e-05, last step 2.5e-02, jump 5.77 |
+
+The s1 job was slow, not hung. A traced rerun of the same call (`diag/trace_s1_a1.25.log`, `compact_polar_track502_trace.py`, not a record; stopped by me at evaluation 16) shows evaluation 1 at the
+1.30 root giving \|D\| = 5.95e-2 and evaluation 2 (relative offset 1e-6) the same \|D\|, so the first secant step is 0.176 and the iterate leaves the zero's neighbourhood at once (eval 3: -0.102 - 0.124i). By
+evaluation 11 it is at Im s = -0.58 and after that stays at Im s = -0.63, where the evaluation time rises from 3.5 s to 15, 31, 21, 74 and 170 s: the outer radius R_s = r_m + 40/(min Re k) grows without bound
+toward the branch point of k at Im s = -(1 - w) = -0.567. D is evaluated there on either side of the cut Re s = 0, so the iterates are not on one analytic sheet. This is the reason for the window guard below.
+The rounded-reference note is settled: the coordinator confirmed that the full-digit #366 value is the reference (T1 passes at 5.3e-14 for s1 and 2.9e-14 for s2).
+
+The record boxes (CB at 1.30 for both zeros, `lists/run3.txt`, no side boxes because no bracket exists) run first. The CB box of s1 is a replay of the cache of the dev box `devF_s1_a1.30_CB` (the same
+star and the same box edges, so the same evaluations); that is recorded here and not hidden.
+
+**Amendment, requested by the coordinator (hc, 2026-11-30 18:50): two parts.**
+
+*(a) Near-axis count at alpha_0 = 1.25 (does any zero with small Re s remain?).* `winding2.py 2 -1e-3 1e-3 0.3 --y0=0.005 --star=a1.25 --plant=5e-4,0.1 --cachedir=$R502/cache`: the upper box
+-1e-3 < Re s < 1e-3, 0.005 < Im s < 0.3, on the I6-mac star a1.25. The count N is the result and has no expected value. It is read only if winding2 exits 0, which needs its planted difference to be
+1 +- 0.05; a run with another difference is reported as a failed control and N is not used. Control that can fail: winding2's `--mutate=misplant` on the same cache (the plant moved out of the box, the
+expectation not) must give rc 1; this is the T5 mutation already shown on `devF_refbox_misplant`. If N >= 1, the box is split into the right half [0, 1e-3] and the left half [-1e-3, 0] (plant at +-5e-4 + 0.1i), 
+and N_R + N_L must equal N (a mismatch is reported as a result). A zero with \|Re s\| < 1e-5 is not resolved by a count at an edge of Re s = 0 (as in part 1); the report says so if N_R or N_L cannot decide.
+Beyond the box nothing is claimed: N = 0 means that no zero lies within 1e-3 of the axis between Im s = 0.005 and 0.3.
+
+*(b) Smaller steps in alpha_0.* Stars at 1.26, 1.27, 1.28, 1.29 are built with `compact_polar.py stars --out $R502/stars502 --targets 1.10,1.15,1.20,1.25,1.26,1.27,1.28,1.29,1.30` (job `stars502`, the same
+steps of 0.01 as #6, so the stars at 1.10 ... 1.30 repeat #6's). All runs of (b) read `CP_SNAP=$R502/stars502/snap`; I6-mac is not written. Control S1: the target rows of `stars502/follow.jsonl` against
+I6-mac's `stars/follow.jsonl` at 1.10, 1.15, 1.20, 1.25, 1.30: \|w - w_6\| <= 1e-6 (BAR_W) and alpha_c equal to 1e-9; the largest differences are printed. The continuation is
+`compact_polar_track502_fine.py track` (imports `compact_polar_track502.py` unchanged, so #366's secant, the bars BAR_D 1e-8, BAR_STEP 1e-10, BAR_SPREAD 1e-8 and BAR_PLANT 1e-9 and the 8 variants are the same):
+
+| rule | value |
+|---|---|
+| start | the accepted 1.30 root of the record track (for s1 and s2), `m_prev` undefined |
+| nominal step | h = 0.01 down to 1.25; the stars are the nodes 1.29, 1.28, 1.27, 1.26, 1.25 |
+| window rule (the coordinator's) | a step whose move \|s_new - s_prev\| is more than 10 times the previous accepted move is halved (the star at the midpoint is built on demand and the secant restarts from s_prev) |
+| reference move | the previous accepted move, but not less than REF_FLOOR = 1e-5; for the first step FIRST_REF = 2e-3 (a tenth of \|s1\| = 0.0191: my choice, not the coordinator's) |
+| halving | also when the secant does not meet the root bars within 40 evaluations or leaves the window below; at most to HMIN = 0.0025; a failure at HMIN ends the zero's track as lost, with the reason |
+| after an accepted step | h doubles, up to 0.01, never past the next node |
+| window guard (my addition, from the s1 trace above) | an iterate with \|Re s\| > 0.2 or \|Im s\| > 0.5 aborts the secant at once (the branch point is at Im s = +-0.567; D is not computed there); counted as a failure of the step (halved) |
+| star limit | 7200 s per star; at the limit the star is given up, the zero is recorded as not converged with its last s, \|D\|, step, and the track ends there (no halving) |
+| absolute cap | the part-1 BAR_JUMP 0.05 stays |
+| roots | at each accepted star the 8 variants as in part 1, class from the 8, bracket = first adjacent pair growing -> not growing |
+| midpoint stars | `compact_polar.py stars --out $R502/stars502/mid/a<alpha> --targets 1.10,<alpha>` (4 decimals), copied into `stars502/snap`; the star identity (w against that build's `follow.jsonl`) is checked as in part 1 |
+
+Boxes after the tracks: CB at every accepted star, side boxes SBR/SBL at the bracket stars if \|Re s\| >= 1e-5 (job names with 4 decimals, `fine_` prefix), `boxcheck` as in part 1 (T5). kappa_eff - kappa_c
+at gamma = 1e-4 is added at 1.26 ... 1.29 (`kappa --alphas=1.26,1.27,1.28,1.29`, own stars, `runs/kappa_fine.json`) and the onset is compared with the bracket of Re s: both are reported as brackets in alpha_0
+with their widths. If a zero is still growing at 1.25 the report says that the sign change lies below 1.25 and does not claim an onset; the extension below 1.25 is a recommended task.
+
+**Planted truth, first.** P4(alpha) is a planted zero (D times (s - p), p known): Re p = 5e-4 - 0.02 (1.30 - alpha) for alpha >= 1.28 and 1e-4 - 0.30 (1.28 - alpha) below, Im p = 0.11, started 2.8e-4 off p(1.30).
+Its moves per node are 2e-4, 2e-4, 3e-3 (1.28 -> 1.27, 15 times the previous move), 3e-3, 3e-3. Expected (written before the run): the step 1.28 -> 1.27 is rejected by the window rule and halved;
+the accepted stars are 1.29, 1.28, 1.275, 1.27, 1.26, 1.25 (1.275 move 1.5e-3 is 7.5 times 2e-4, accepted; then 1.275 -> 1.27 with h = 0.005 move 1.5e-3); Re p crosses 0 at alpha = 1.27967, so the
+bracket is (1.28, 1.275); p is recovered to 1e-9 at every accepted star.
+
+**Checks (new, fine part), each with a mutation that must fire it.**
+
+| id | check | `--mutate=` |
+|---|---|---|
+| S1 | own stars at 1.10 ... 1.30 reproduce #6's rows (w to 1e-6) | `star_shift` (compares with the neighbouring target row) |
+| F1 | P4 recovered at every accepted star to 1e-9, accepted alphas exactly as listed, one rejected step 1.28 -> 1.27 | `no_window` (window rule off: the step is accepted, the sequence differs) |
+| F2 | P4 bracket (1.28, 1.275) contains the planted crossing 1.27967 | `sign_flip`, `bracket_shift` |
+| F3 | every accepted step of every track obeys the window rule when recomputed from the JSON (move <= 10 x max(previous move, floor), or at HMIN) | `no_window` |
+| F4 | a track reaches 1.25 without loss (a lost zero is a result, as T3) | `secant_cap` (2 evaluations: non-convergence, halving down to HMIN, lost with the reason) |
+| F5 | the star limit gives the star up and records s, \|D\|, step | `timeout` (limit 1 s) |
+| F6 | star identity at every star (own follow rows) | `star_shift` |
+| F7 | variants at every accepted star: spread <= 1e-8 | `variant_noop` |
+
+The dev runs use `dev/` and the prefix `devG_`, and the dev stars are the same `stars502` folder (the stars are deterministic builds). The real tracks are read only after F1-F3 pass and every mutation fires.
