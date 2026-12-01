@@ -40,4 +40,17 @@ at XP = 10; least r 0.172.
 
 ## Results
 
-(Filled in after the record runs.)
+Record runs 2026-12-01 on the Mac (code main bbc4565; `logs/`, `runs/`), compared with I513-win 696bea78 (`compare.txt`, from
+`python3 bh_endstate_second.py compare --c1=../I513-win/runs --c2=runs`, exit 1).
+
+- IC0 passes: `planted` PL1 (ratio 3.97, 1.44e-4 at h = 0.01) and PL2 (ratio 3.99, 7.0e-4); `--mutate=normal_sign` fails PL2 (rc 1).
+- IC1 passes in all five: both codes read H (a horizon) at C = 0, phantom 0.15, 0.2, 0.3 and normal 0.2.
+- IC3 passes in all five (boundary within 8.3e-5). IC4 passes in all five (least r of coarse rays within 4.3e-4).
+- **IC2 fails** at phantom C = 0.2 (r_min 0.12409 under test, 0.14914 here, +20 %) and C = 0.3 (0.07157, 0.07519, +5 %); it passes at
+  C = 0 (−0.25 %), 0.15 (+1.5 %) and normal 0.2 (0 %).
+- **IC5 fails** at C = 0 (crash x+ 0.116 apart) and phantom 0.15 (0.054, bar 0.05): rays crashing near x+ = 14; passes at 0.2 (0.007)
+  and 0.3 (0.026).
+- Diagnostic after the failure, not a declared check (`diag/`): the second code at h = 0.0003125 gives r_min 0.1347 at C = 0.2 (from
+  0.1491, toward the code under test's 0.1235 at that h) and 0.0781 at C = 0.3 (from 0.0752, away from 0.0718). The second code's r_min
+  for small holes is not converged at h = 0.000625; the two codes agree that a horizon remains and disagree on the least radius of the
+  small holes by up to 20 %.
