@@ -205,3 +205,40 @@ bracket is (1.28, 1.275); p is recovered to 1e-9 at every accepted star.
 | F7 | variants at every accepted star: spread <= 1e-8 | `variant_noop` |
 
 The dev runs use `dev/` and the prefix `devG_`, and the dev stars are the same `stars502` folder (the stars are deterministic builds). The real tracks are read only after F1-F3 pass and every mutation fires.
+
+## Dev results, fine part (written before the real tracks `fine_s1`, `fine_s2` were started or read)
+
+**Unmutated.** S1 (`devG_stars`, rc 0): 5 of 5 target rows reproduce #6's `follow.jsonl` (w to 1e-6, alpha_c to 1e-9). P4 (`devG_P4`, `devG_P4_rep`, rc 0): F1-F6 pass; accepted alphas
+[1.30, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25] as declared, one rejection (1.28 -> 1.27, ratio), bracket (1.28, 1.275), planted error 0 at every star, star identity dw 5.5e-10. The midpoint star 1.275 was
+built on demand (150 s). Real s1 pilot to 1.29 (`devG_s1_pilot`): F3-F7 pass; s1(1.29) = 1.0124303176e-04 + 0.01975318685i, move 6.85e-4 = 0.3 x the first reference, 17 evaluations, 56 s, spread 2.56e-10.
+
+**Mutations (all fire, each on its declared check).**
+
+| mutation | log | check that fired | other checks that fired | rc |
+|---|---|---|---|---|
+| `star_shift` (S1) | `devG_stars_star_shift` | S1, all 5 rows | | 1 |
+| `star_shift` (P4) | `devG_P4_star_shift_rep` | F6 | | 1 |
+| `no_window` | `devG_P4_no_window_rep` | F1, F3 | F2 (bracket (1.28, 1.27)) | 1 |
+| `sign_flip` | `devG_P4_sign_flip_rep` | F2 | | 1 |
+| `bracket_shift` | `devG_P4_bracket_shift_rep` | F2 | | 1 |
+| `secant_cap` | `devG_P4_secant_cap_rep` | F4 | F1, F2 | 1 |
+| `timeout` | `devG_P4_timeout_rep` | F5 | F1, F2, F4 | 1 |
+| `variant_noop` | `devG_s1_pilot_variant_noop_rep` | F7 (spread 4.7e-14, 4 liveness failures) | | 1 |
+
+None is inert. The real tracks were started at 19:42 after every row above was read.
+
+## Part (a) as run (near-axis count at alpha_0 = 1.25), read against the declaration of part 3
+
+| job | box (Re s, Im s) | winding | planted difference | max phase step | rc |
+|---|---|---|---|---|---|
+| `axis_a1.25_N` | [-1e-3, 1e-3] x [0.005, 0.3] | +2.0000 | +1.0000 | 0.40 | 0 |
+| `axis_a1.25_N_misplant` | same, `--mutate=misplant` | +2.0000 | -0.0000 | 0.40 | 1 (fires) |
+| `axis_a1.25_R` | [0, 1e-3] x [0.005, 0.3] | +2.0000 | +1.0000 | 1.65 | 1 (FAIL: step above 0.45) |
+| `axis_a1.25_L` | [-1e-3, 0] x [0.005, 0.3] | +0.0000 | +1.0000 | 1.65 | 1 (FAIL: step above 0.45) |
+
+N = 2 is read (rc 0, plant difference 1): two zeros lie in |Re s| < 1e-3, 0.005 < Im s < 0.3 at alpha_0 = 1.25. N_R + N_L = 2 + 0 = N. Neither half passes winding2's own bar (max phase step
+0.45 with the plant factor): the step of 1.65 rad is the same in both halves, so it lies on their shared edge Re s = 0, at the finest bisection (1e-5 of the edge, 3e-6 in Im s); a zero lies within a few 1e-6 of that edge. As declared, N_R
+and N_L are reported as not decided, and the side of that zero is not claimed by the boxes; the tracks (s2 has Re s = 6.9e-7 at 1.30) are the instrument for it.
+
+Fine kappa table (`kappa_fine`, rc 0, K1 4 of 4, K2 not applicable: no stored table at 1.26 ... 1.29): kappa_eff - kappa_c at gamma 1e-4 is +2.233e-07 (1.26), +1.490e-07 (1.27), +7.727e-08 (1.28),
++8.392e-09 (1.29), negative at 0 of 14 gamma at each. With the record's 1.30 (-5.830e-08, 9 of 14 negative) the onset of kappa_eff < kappa_c at gamma 1e-4 lies in (1.29, 1.30).

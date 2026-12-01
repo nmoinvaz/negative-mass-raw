@@ -1,0 +1,20 @@
+devG_stars|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py stars
+devG_stars_star_shift|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py stars --mutate=star_shift
+devG_P4|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --out=$R502/dev/devG_P4.json
+devG_P4_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4.json
+devG_P4_no_window|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=no_window --out=$R502/dev/devG_P4_no_window.json
+devG_P4_no_window_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_no_window.json
+devG_P4_secant_cap|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=secant_cap --out=$R502/dev/devG_P4_secant_cap.json
+devG_P4_secant_cap_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_secant_cap.json
+devG_P4_star_shift|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=star_shift --out=$R502/dev/devG_P4_star_shift.json
+devG_P4_star_shift_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_star_shift.json
+devG_P4_sign_flip|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=sign_flip --out=$R502/dev/devG_P4_sign_flip.json
+devG_P4_sign_flip_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_sign_flip.json
+devG_P4_bracket_shift|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=bracket_shift --out=$R502/dev/devG_P4_bracket_shift.json
+devG_P4_bracket_shift_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_bracket_shift.json
+devG_P4_timeout|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --plant=P4 --mutate=timeout --out=$R502/dev/devG_P4_timeout.json
+devG_P4_timeout_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_P4_timeout.json
+devG_s1_pilot|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --zero=s1 --record=$R502/runs/track_s1.json --end=1.29 --out=$R502/dev/devG_s1_pilot.json
+devG_s1_pilot_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_s1_pilot.json
+devG_s1_pilot_variant_noop|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py track --zero=s1 --record=$R502/runs/track_s1.json --end=1.29 --mutate=variant_noop --out=$R502/dev/devG_s1_pilot_variant_noop.json
+devG_s1_pilot_variant_noop_rep|env CP_SNAP=$R502/stars502/snap $PY -u $NR/compact_polar_track502_fine.py report --tracks=$R502/dev/devG_s1_pilot_variant_noop.json

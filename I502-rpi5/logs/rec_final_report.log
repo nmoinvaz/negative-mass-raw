@@ -1,0 +1,33 @@
+== s1 (plant None, mutate None), l = 2, start (0.0001+0.019068j)
+ alpha_0             Re s              Im s      |D|      jump         class    spread  ident
+    1.30 +9.926814342e-05   +0.019068073056  4.6e-12  7.35e-07       growing  2.48e-10  ok
+    1.25 -7.225249755e-03   -0.642909298446  5.0e-04  6.62e-01          lost         -  ok
+lost at 1.25; bracket None
+== s2 (plant None, mutate None), l = 2, start (1e-06+0.215469j)
+ alpha_0             Re s              Im s      |D|      jump         class    spread  ident
+    1.30 +6.892530030e-07   +0.215468755230  4.6e-10  3.96e-07       growing  4.23e-12  ok
+    1.25 -5.768653169e+00   +0.143991589963  4.7e-05  5.77e+00          lost         -  ok
+lost at 1.25; bracket None
+== kappa_eff - kappa_c, l = 2 (mutate None)
+  alpha_0 1.10: gamma 1e-4 +2.892e-06, negative at 0 of 14
+  alpha_0 1.15: gamma 1e-4 +1.453e-06, negative at 0 of 14
+  alpha_0 1.20: gamma 1e-4 +7.605e-07, negative at 0 of 14
+  alpha_0 1.25: gamma 1e-4 +3.013e-07, negative at 0 of 14
+  alpha_0 1.30: gamma 1e-4 -5.830e-08, negative at 9 of 14 up to 4.436e-03
+PASS  T1 s1 1.30 root: |s - s_366| = 5.33e-14 (bar 1e-12)
+PASS  T2 s1 star identity: dac max 0.0e+00, dw max 4.9e-10
+FAIL  T3 s1 followed at every star: lost at 1.25
+PASS  T4 s1 1.30 variants: spread 2.48e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  T1 s2 1.30 root: |s - s_366| = 2.86e-14 (bar 1e-12)
+PASS  T2 s2 star identity: dac max 0.0e+00, dw max 4.9e-10
+FAIL  T3 s2 followed at every star: lost at 1.25
+PASS  T4 s2 1.30 variants: spread 4.23e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  K1 1.10 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.0e-15 (bar 1e-07)
+PASS  K2 1.10 reproduces #6's stored table: max relative difference 1.0e-11 over 14 gamma (bar 1e-06), file kappa_a1.10_l2.csv
+PASS  K1 1.15 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.9e-16 (bar 1e-07)
+PASS  K1 1.20 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 8.3e-16 (bar 1e-07)
+PASS  K2 1.20 reproduces #6's stored table: max relative difference 1.4e-11 over 14 gamma (bar 1e-06), file kappa_a1.20_l2.csv
+PASS  K1 1.25 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 3.3e-16 (bar 1e-07)
+PASS  K1 1.30 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.6e-15 (bar 1e-07)
+PASS  K2 1.30 reproduces #6's stored table: max relative difference 2.4e-10 over 14 gamma (bar 1e-06), file kappa_a1.30_l2.csv
+14 of 16 checks pass

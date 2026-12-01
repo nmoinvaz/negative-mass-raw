@@ -1,0 +1,18 @@
+== P4 (plant P4, mutate bracket_shift), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'RATIO': 10.0, 'FIRST_REF': 0.002, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'A_END': 1.25}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  2.83e-04    nan     8     start       growing         -  ok
+  1.2900 +3.000000000e-04   +0.110000000000  0.0e+00  2.00e-04    0.1     7  accepted       growing         -  ok
+  1.2800 +1.000000000e-04   +0.110000000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.2700 -2.900000000e-03   +0.110000000000  0.0e+00  3.00e-03   15.0    10     ratio             -         -  ok
+  1.2750 -1.400000000e-03   +0.110000000000  0.0e+00  1.50e-03    7.5     9  accepted      decaying         -  ok
+  1.2700 -2.900000000e-03   +0.110000000000  0.0e+00  1.50e-03    1.0     9  accepted      decaying         -  ok
+  1.2600 -5.900000000e-03   +0.110000000000  0.0e+00  3.00e-03    2.0    10  accepted      decaying         -  ok
+  1.2500 -8.900000000e-03   +0.110000000000  0.0e+00  3.00e-03    1.0    11  accepted      decaying         -  ok
+lost at None; given up at None (None); bracket [1.28, 1.325]; class changes [[1.28, 'growing', 1.275, 'decaying']]
+PASS  F1 P4 recovered, sequence and rejections: accepted [1.3, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25] (expected [1.3, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25]), max error 0.00e+00 (bar 1e-09), rejected [(1.28, 1.27, 'ratio')] (expected [(1.28, 1.27, 'ratio')])
+FAIL  F2 P4 bracket: bracket [1.28, 1.325] (expected [1.28, 1.275]), planted crossing 1.279667
+PASS  F3 P4 window rule holds on every accepted step: 6 accepted steps
+PASS  F4 P4 reaches 1.25: reached 1.25
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 5.5e-10
+5 of 6 checks pass
