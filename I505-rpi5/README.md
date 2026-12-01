@@ -178,3 +178,34 @@ One D evaluation at s near s1 costs 5 s up to alpha_0 = 1.51 and 145-340 s from 
 
 A reach shorter than 2.00 is a result of the cost, not of the family; the report says which star ended each stage and why. The 12 h and the step 0.05 are cost policy declared here, not a criterion; no bar of part 1 changes.
 - `diag_timeD_g` was stopped by me (systemctl stop) after its first evaluation (1.52: 339 s) to free a process slot; its 1.53 and second 1.52 evaluations were not made. No rc file.
+
+## Result and ruling: the down track (read 2026-12-01 02:00; `logs/down_s1.log`, `runs/down_s1.json`, `runs/down_s1.report`)
+
+`down_s1` ended with rc 0 after 2 h 51 min. **It did not reach 1.10: it reached 1.165 and was lost at 1.1625** (window rule: at the smallest step 0.0025 the secant iterate left the window, last
+s = -2.566e-01 - 1.754e-02i, |D| 1.3e-02, 34 evaluations; the 0.005 step to 1.16 had also left it). Check F4 FAILS ("reached 1.165; lost at 1.1625: window"); `report` gives 27 of 28 checks passing
+(F3, F5, F6, F8, T1', F7 at 21 stars all pass), rc 1. F4 stays failed and no bar, step or HMIN is changed: the loss is a result of the declared tracker.
+All 21 accepted stars (1.24 ... 1.165) are class growing at all 8 variants (spreads 2.99e-10 ... 3.85e-10); Re s rises from 1.1297e-4 (1.23) to 1.2635e-4 (1.165), Im s from 0.0249 to 0.0339.
+No bracket: Re s is positive at every star in [1.165, 1.30], and the track's own finish (`refine`) had nothing to bisect.
+Of the 41 attempts in `down_s1.json` (the start, 21 accepted stars, 19 rejected: 11 nonconv, 8 window), the rejected ones had step h = 0.0100 (7: 1.22, 1.21, 1.20, 1.19, 1.18, 1.17, 1.16), h = 0.0050 (11, from 1.19 down)
+and h = 0.0025 (1: the last, at 1.1625). More rejections as alpha_0 falls are consistent with a shrinking secant basin of s1 (s2 is a needle zero, #506); this is a reading, not shown; whether the zero still exists at 1.1625 is what the probe below asks.
+
+### Probe L1 at the lost star, declared before it runs (a diagnostic, not a check of the acceptance table)
+
+One continuity box at alpha_0 = 1.1625, built by #502's `boxes` rule (`T.boxes`) on a synthetic record: it encloses the last accepted root (1.165) and the linear extrapolation of the last two accepted
+roots to 1.1625 (s = +1.2691e-4 + 0.0343089i); box Re s in [-1.2746e-4, 3.8072e-4], Im s in [0.032851, 0.035309]; `lists/lost_probe.txt`, made by `diag/lost_probe_list.py` (the first version of this
+script took the two stars in the wrong order and its output, which gave a different box, was not run). The box tool is `winding2.py` with its planted-zero check (difference 1 +- 0.05 or the box fails),
+and its `--mutate=misplant` gives rc 1 (run in dev, part 2a). The control for the construction is `on_s1_a1.1650_CB`, the same box at the last accepted star (expected 1).
+Readings, fixed now: count 1 with a passing plant = a zero of D lies in the box, so the loss at 1.1625 is a failure of the secant, not the end of the branch inside the box; count 0 with a passing plant =
+no zero in the box (the branch left it, or ended); anything else, or a failed plant or resolution, = undecided. No other reading is made of this box, and a count of 1 does not turn F4 into a pass.
+
+## Result and ruling: the up track U1 (read 2026-12-01 02:42; `logs/up1_s1.log`, `runs/up1_s1.json`, `runs/up1_s1.report`)
+
+`up1_s1` ended with rc 0 after 3 h 33 min: **reached 1.51, no rejected step (22 attempts = the start and 21 accepted stars, 1.31 ... 1.51), no bracket.** `report`: 28 of 28 checks pass
+(F3, F4, F5, F6, F8, T1' = 1.33e-14, F7 at all 22 stars). Every star is class growing at all 8 variants (spreads 1.34e-10 ... 2.48e-10). Re s falls from 9.9268e-5 (1.30) to 5.4149e-5 (1.51) and
+Im s from 0.019068 to 0.009791; Re s is positive at every star in [1.165, 1.51], so over the reached range there is no sign change of Re s, with the one exception that nothing is known below 1.165 or above 1.51.
+Boxes of the two tracks: `lists/down_s1_boxes.txt` (21 CB, queue worker `nm-i505-down_s1-boxes`, started by `scripts/chain_boxes.sh` when `down_s1` ended) and `lists/up1_s1_boxes.txt` (21 CB, started by
+`scripts/chain_boxes_after.sh` when the first worker ends, so that two processes are never exceeded). No SBR/SBL box is made, because neither track has a bracket.
+
+U2 launched 2026-12-01 02:42 from the accepted star 1.51 (`lists/up2.txt`, worker `nm-i505-up2`): `track --dir=up --start-json=$R505/runs/up1_s1.json --start-alpha=1.51 --hmax=0.05 --end=2.00 --variants v8 --refine`,
+exactly the declaration above (12 h cap by wall time since launch: if it is still running at 2026-12-01 14:42 I stop it with `systemctl --user stop nm-i505-up2` and the json written so far stands). The probe L1
+(`diag_lost_s1_a1.1625_CB`) runs first in the same worker, so U2 starts about 11 min later.
