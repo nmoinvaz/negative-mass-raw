@@ -93,3 +93,11 @@ Lane 4 launched 2026-11-30 14:50:01 (same WMI pattern, `lane4.cmd`), lanes 0 and
 ### Disagreement with A2: n3b_l2 (runner, 2026-11-30)
 
 n3b_l2 (Re s in [-0.001, 0.0002], Im s in [0.01, 0.23]) counted +2.0000 with the planted check PASS (difference +1.0000); A2 expects 1 (the zero near 9.92681e-5 + 0.0190681 i). The coordinator wrote after seeing the log that the count of 2 is right and A2's expected 1 was its error: a second zero at s2 = 6.8925e-7 + 0.2154688 i also lies right of the axis, and splitting n3b's box at Re s = 0 on the Mac (main 4933c32) gives 2 on the right and 0 on the left. Nothing was changed on the laptop; the count stands as logged in `logs\n3b_l2.log`.
+
+## Amendment A3 (2026-12-01, by the coordinator, when lanes 0 and 1 reached their 8 h caps)
+
+rep_l2 and rep_l3 (Re s in [0.1, 2], |Im s| <= 2.5) finished no edge in 8 h; h1_l2 (Im s in [2.5, 6]) is on the same course. At large |s| each
+evaluation of D is slow on this star (R_s about 430), so the large boxes rep, h1 and h2 are not covered by this task, and that is reported.
+Two new lanes run the remaining declared boxes, all with Re s <= 0.1: lane 5 runs s1_l2, s2_l2, t1 and t2 at both radii, then the four
+mutations on n1b_l2's box (its cache is stored); lane 6 runs s1_l3, n1_l3, s3_l3 and s3_l2. The criteria are unchanged, except that MUT now
+reads n1b_l2's box and GA (the `--guard=all` reruns of the rep boxes) is not run.
