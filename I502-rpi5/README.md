@@ -242,3 +242,75 @@ and N_L are reported as not decided, and the side of that zero is not claimed by
 
 Fine kappa table (`kappa_fine`, rc 0, K1 4 of 4, K2 not applicable: no stored table at 1.26 ... 1.29): kappa_eff - kappa_c at gamma 1e-4 is +2.233e-07 (1.26), +1.490e-07 (1.27), +7.727e-08 (1.28),
 +8.392e-09 (1.29), negative at 0 of 14 gamma at each. With the record's 1.30 (-5.830e-08, 9 of 14 negative) the onset of kappa_eff < kappa_c at gamma 1e-4 lies in (1.29, 1.30).
+
+## Real tracks as run (part b), read against the declaration of part 3
+
+All mutations of part 3 fired before the tracks were started (see "Dev results, fine part"). Logs: `logs/fine_s1.log`, `logs/fine_s1_rep.log`, `logs/fine_s2.log`, `logs/fine_s2_rep.log`; tracks
+`runs/fine_s1.json`, `runs/fine_s2.json`; kappa `runs/kappa_fine.json`.
+
+**s1: reaches 1.25, no halving needed (rc 0, 9 of 9 checks: F3, F4, F5, F6 and F7 at five stars).**
+
+| alpha_0 | Re s | Im s | move | ratio to previous move | evals | class | spread over 8 variants |
+|---|---|---|---|---|---|---|---|
+| 1.30 | +9.9268e-05 | 0.019068073 | start | | 5 | growing | 2.5e-10 |
+| 1.29 | +1.0124e-04 | 0.019753187 | 6.85e-04 | 0.3 (first step: ref 2e-3) | 17 | growing | 2.6e-10 |
+| 1.28 | +1.0321e-04 | 0.020477915 | 7.25e-04 | 1.1 | 31 | growing | 2.6e-10 |
+| 1.27 | +1.0516e-04 | 0.021246468 | 7.69e-04 | 1.1 | 22 | growing | 2.7e-10 |
+| 1.26 | +1.0711e-04 | 0.022063683 | 8.17e-04 | 1.1 | 14 | growing | 2.8e-10 |
+| 1.25 | +1.0906e-04 | 0.022935144 | 8.71e-04 | 1.1 | 12 | growing | 2.9e-10 |
+
+Re s grows by about 2e-6 per 0.01 as alpha_0 falls and never nears 0; the class is growing at all 8 variants at every star. No bracket of a sign change exists in [1.25, 1.30], so no onset is
+claimed for s1 and the sign change, if there is one, lies outside this interval. The comparison with kappa_eff - kappa_c (onset in (1.29, 1.30), negative only at 1.30 among the stars here) is
+therefore: s1 is growing at stars where kappa_eff - kappa_c is positive (1.25 ... 1.29, +8.4e-09 ... +3.0e-07 at gamma 1e-4), so the two do not change sign together on this interval. This reads s1 at
+1.25 as one of the N = 2 zeros of part (a) (Re s = +1.09e-04, Im s = 0.0229, inside the box |Re s| < 1e-3, 0.005 < Im s < 0.3), on the right of the axis.
+
+**s2: lost at the first step.** Three attempts from the 1.30 root (`logs/fine_s2.log`):
+
+| alpha_0 | h | s reached | \|D\| | move | ratio to ref (2e-3) | reason |
+|---|---|---|---|---|---|---|
+| 1.2900 | 0.0100 | -2.35e-02 + 0.3571i | 1.0e-06 | 1.44e-01 | 71.8 | NONCONV (42 evaluations, last step 3.9e-06) |
+| 1.2950 | 0.0050 | +1.53e-01 + 0.7974i | 3.6e-03 | 6.02e-01 | 300.8 | WINDOW (iterate left the guard) |
+| 1.2975 | 0.0025 = HMIN | -8.46e-02 + 0.2987i | 4.4e-03 | 1.19e-01 | 59.3 | NONCONV (42 evaluations, last step 1.1e-02) |
+
+s2 is "lost at 1.2975: nonconv" and F4 fails (3 of 4 checks). The track is not tuned or retried with other settings. The diagnosis below is a diagnostic, not a run of record (`diag/`,
+`compact_polar_track502_trace.py`).
+
+**Why the secant cannot follow s2 (numerical evidence; the mechanism is not established).**
+
+- At the 1.30 root, \|D\| = 5.9e-10 and \|D'\| = 2.3e3 (Re direction) and 2.5e3 (Im direction). One step away, \|D\| is already 3.9e-03 at delta = +1e-5 and it stays between 2.6e-3 and 7e-3 out to
+  delta = 1e-2 (`diag/scan_s2_a1.30.log`). D is a plateau of about 4e-3 with a zero of width below 1e-5: \|D'\| times that width is 2.3e-2, six times the value of D at 1e-5.
+- A zero of the form D = c (s - z) / (s - p) with \|c\| = 4.1e-3 (the plateau) and \|D'(z)\| = \|c\| / \|z - p\| = 2.3e3 has \|z - p\| = 1.8e-6. This is consistent with the scan; I did not locate p, so
+  the form is a reading and not a fit.
+- With that width, the basin of a secant or Newton step is of order 1e-6 in s, and a change in alpha_0 of 0.0025 moves the root by more than that: at 1.2975 and 1.29 the first secant step lands on
+  the plateau (`diag/trace_s2_a1.29.log`, `trace_s2_a1.2975.log`: \|D\| 4.5e-3 and then 1.7e-3 ... 8.7e-3). A damped Newton iteration with a finite-difference derivative and backtracking, started at the
+  1.30 root on the 1.2975 star, makes 135 evaluations and ends at \|D\| = 4.105e-03, step 1.4e-06 (`diag/trace_s2_a1.2975_newton.log`), so the failure is not a defect of the secant alone.
+- The root bar of part 1 (\|D\| <= 1e-8) is a statement about this normalization of D. A tracker that does not rely on \|D\| basins (a smooth unnormalized determinant, or a step in alpha_0 of order
+  1e-6 and below) is a recommended task; it is not tried here.
+
+The first record attempt at 1.25 (0.05 step, `diag/trace_s1_a1.25.log`) of s1 left the window at once, as described in part 3.
+
+Boxes: the 5 CB boxes of s1 (1.29 ... 1.25, `lists/run8.txt`) are the only fine boxes: s2 has no accepted fine star and s1 has no bracket, so no side boxes (SBR/SBL) exist. They were started at 20:12
+after the tracks ended and are read against T5 as in part 1 (count 1, planted difference 1 +- 0.05, max phase step < 0.45, `boxcheck --digits=4 --prefix=fine_`).
+
+## Fine boxes and the final report (read against the declaration of part 3)
+
+`lists/run8.txt` (5 CB boxes of s1 at 1.29 ... 1.25, run in two lanes from `lists/run8_a.txt` and `lists/run8_b.txt`; 6 to 7 minutes each, rc 0). Each box is [-|Re s| - m, |Re s| + m] around the
+root and its previous root, planted zero inside, expected winding 1 and planted difference 1 (T5).
+
+| alpha_0 | winding | max phase step | planted difference | max step with plant | min \|D\| on the boundary | rc |
+|---|---|---|---|---|---|---|
+| 1.29 | +1.0000 | 0.40 | +1.0000 | 0.38 | 1.40e-02 | 0 |
+| 1.28 | +1.0000 | 0.34 | +1.0000 | 0.40 | 1.57e-02 | 0 |
+| 1.27 | +1.0000 | 0.34 | +1.0000 | 0.39 | 1.80e-02 | 0 |
+| 1.26 | +1.0000 | 0.34 | +1.0000 | 0.39 | 2.08e-02 | 0 |
+| 1.25 | +1.0000 | 0.33 | +1.0000 | 0.40 | 2.39e-02 | 0 |
+
+`logs/fine_boxcheck.log`: 5 of 7 pass. The two rows that read NOT RUN are `fine_s1_a1.3000_CB` and `fine_s2_a1.3000_CB`: boxcheck expects a box at every accepted star including the 1.30 start, and none was
+run under the `fine_` prefix because the 1.30 stars are the record's (`s1_a1.30_CB`, `s2_a1.30_CB`; `logs/rec_boxcheck_final.log`: T5 2 of 2). This departs from the part 3 wording "CB at every accepted
+star" and is not hidden. No side boxes exist: s1 has no bracket and s2 has no accepted fine star. The boxes establish that exactly one zero, the tracked one, lies in each box; they straddle Re s = 0 and do not decide
+its sign, which comes from the root of the track (Re s = +1.0e-04 .. +1.1e-04, 8 of 8 variants growing).
+
+`logs/fine_final_report.log`: 24 of 25 checks pass; the one failure is F4 for s2. The kappa comparison it prints: kappa_eff - kappa_c at gamma 1e-4 first goes negative (alpha_0 rising) in (1.29, 1.30);
+neither zero has a bracket of Re s, so the intervals do not overlap. Output of record, graph and note are in the branch `wip/i502-track` (`compact_polar_track502_output.txt`, `.svg`, `.md`).
+
+Not run: the l = 3 near-axis search at 1.30 (outside the list; no protocol was declared for it).

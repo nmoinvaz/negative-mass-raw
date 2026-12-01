@@ -1,0 +1,12 @@
+== s2 (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'RATIO': 10.0, 'FIRST_REF': 0.002, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'A_END': 1.25}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +6.892530001e-07   +0.215468755230  3.2e-10  5.29e-14    nan    23     start       growing  4.23e-12  ok
+  1.2900 -2.349657380e-02   +0.357082850574  1.0e-06  1.44e-01   71.8    42   nonconv             -         -  ok
+  1.2950 +1.528272693e-01   +0.797432303360  3.6e-03  6.02e-01  300.8    15    window             -         -  ok
+  1.2975 -8.458536573e-02   +0.298696271462  4.4e-03  1.19e-01   59.3    42   nonconv             -         -  ok
+lost at 1.2975; given up at None (nonconv); bracket None; class changes []
+PASS  F3 s2 window rule holds on every accepted step: 0 accepted steps
+FAIL  F4 s2 reaches 1.25: reached 1.3; lost at 1.2975: nonconv
+PASS  F5 s2 no star given up at the limit: no star passed the limit
+PASS  F6 s2 star identity at every star: dac max 0.0e+00, dw max 2.3e-10
+3 of 4 checks pass
