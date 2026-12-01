@@ -1,0 +1,12 @@
+== P4 down (plant P4, mutate timeout), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.01, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.002, 'A_START': 1.3, 'A_END': 1.29, 'TAIL': 3, 'REFINE': False}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +7.000000000e-04   +0.110200000000      inf  0.00e+00    nan     0     start             -         -  ok
+lost at None; given up at 1.3 (timeout); bracket (alpha_lo, alpha_hi, growing side) None
+FAIL  F1 P4 recovered, sequence and rejections: accepted [] (expected [1.3, 1.29]), max error nan (bar 1e-09), rejected [(1.3, 1.3, 'start')] (expected [])
+PASS  F2 P4 bracket: bracket None (expected None)
+PASS  F3 P4 window rule holds on every accepted step: 0 accepted steps
+FAIL  F4 P4 reaches 1.29 (down) or stops after its tail past the bracket: reached None
+FAIL  F5 P4 no star given up at the limit: given up at 1.3: s = +7.000000e-04 +0.110200000i, |D| inf, last step inf (record complete)
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 2.3e-10
+PASS  F8 P4 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 1 attempts, all equal
+4 of 7 checks pass

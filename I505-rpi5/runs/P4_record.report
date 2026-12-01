@@ -1,0 +1,20 @@
+== P4 down (plant P4, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.01, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.002, 'A_START': 1.3, 'A_END': 1.25, 'TAIL': 3, 'REFINE': False}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  2.83e-04    nan     8     start       growing         -  ok
+  1.2900 +3.000000000e-04   +0.110000000000  0.0e+00  2.00e-04    0.1     7  accepted       growing         -  ok
+  1.2800 +1.000000000e-04   +0.110000000000  0.0e+00  2.00e-04    1.0     7  accepted       growing         -  ok
+  1.2700 -2.900000000e-03   +0.110000000000  0.0e+00  3.00e-03   15.0    10     ratio             -         -  ok
+  1.2750 -1.400000000e-03   +0.110000000000  0.0e+00  1.50e-03    7.5     9  accepted      decaying         -  ok
+  1.2700 -2.900000000e-03   +0.110000000000  0.0e+00  1.50e-03    1.0     9  accepted      decaying         -  ok
+  1.2600 -5.900000000e-03   +0.110000000000  0.0e+00  3.00e-03    2.0    10  accepted      decaying         -  ok
+  1.2500 -8.900000000e-03   +0.110000000000  0.0e+00  3.00e-03    1.0    11  accepted      decaying         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.275, 1.28, 'hi']
+PASS  F1 P4 recovered, sequence and rejections: accepted [1.3, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25] (expected [1.3, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25]), max error 0.00e+00 (bar 1e-09), rejected [(1.28, 1.27, 'ratio')] (expected [(1.28, 1.27, 'ratio')])
+PASS  F2 P4 bracket: bracket [1.275, 1.28, 'hi'] (expected [1.275, 1.28, 'hi'])
+PASS  F1 P4 simulator equals the declared sequence (1.30, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25; one rejection 1.28 -> 1.27; bracket (1.275, 1.28) growing side hi): simulated [1.3, 1.29, 1.28, 1.275, 1.27, 1.26, 1.25] [(1.28, 1.27, 'ratio')] [1.275, 1.28, 'hi']
+PASS  F3 P4 window rule holds on every accepted step: 6 accepted steps
+PASS  F4 P4 reaches 1.25 (down) or stops after its tail past the bracket: reached 1.25
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 5.5e-10
+PASS  F8 P4 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 8 attempts, all equal
+8 of 8 checks pass
