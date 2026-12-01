@@ -101,3 +101,15 @@ evaluation of D is slow on this star (R_s about 430), so the large boxes rep, h1
 Two new lanes run the remaining declared boxes, all with Re s <= 0.1: lane 5 runs s1_l2, s2_l2, t1 and t2 at both radii, then the four
 mutations on n1b_l2's box (its cache is stored); lane 6 runs s1_l3, n1_l3, s3_l3 and s3_l2. The criteria are unchanged, except that MUT now
 reads n1b_l2's box and GA (the `--guard=all` reruns of the rep boxes) is not run.
+
+### Lanes 0 and 1 end, lanes 5 and 6 (amendment A3)
+
+rep_l2 (lane 0) and rep_l3 (lane 1) ran from 14:28:23 to 22:28:23 and were stopped by the kit at its 8 h cap (`stopped at 8 h`, rc -1; `lane0_done`, `lane1_done`: `stopped`). rep_l2's log holds two finished edges (the first, (2+0j)->(2+2.5j), cumulative phase -230.5835 after 641 evals and 19615 s; the second, (2+2.5j)->(0.1+2.5j), -257.8229 after 740 evals and 22816 s; rep_l3: -232.8954 after 641 evals and 19113 s, then -261.1590 after 745 evals and 22413 s); no RESULT line in either. The large boxes rep, h1 and h2 are not covered (A3).
+
+Lanes 5 and 6 launched 2026-11-30 22:28:51 (WMI pattern as before, `lane5.cmd`, `lane6.cmd`), kit at ca91e1f5. Lane 4 keeps running on h1_l2 (since 15:23:11).
+
+| item | pid |
+|---|---|
+| lane 5 / 6 powershell | 21956 / 19484 |
+| keep-awake, lane 5 / 6 | 21484 / 7584 |
+| first steps s1_l2 / s1_l3 (launcher pids) | 24216 / 20752 |
