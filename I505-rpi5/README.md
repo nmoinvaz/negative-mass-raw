@@ -209,3 +209,86 @@ Boxes of the two tracks: `lists/down_s1_boxes.txt` (21 CB, queue worker `nm-i505
 U2 launched 2026-12-01 02:42 from the accepted star 1.51 (`lists/up2.txt`, worker `nm-i505-up2`): `track --dir=up --start-json=$R505/runs/up1_s1.json --start-alpha=1.51 --hmax=0.05 --end=2.00 --variants v8 --refine`,
 exactly the declaration above (12 h cap by wall time since launch: if it is still running at 2026-12-01 14:42 I stop it with `systemctl --user stop nm-i505-up2` and the json written so far stands). The probe L1
 (`diag_lost_s1_a1.1625_CB`) runs first in the same worker, so U2 starts about 11 min later.
+
+## Declaration, part 3: probe L1 read, and a second down run with a predictor start (written 2026-12-01 02:52, before any run with the new option)
+
+**Probe L1 read** (`logs/diag_lost_s1_a1.1625_CB.log`, rc 0): box Re s in [-1.2746e-4, 3.8072e-4], Im s in [0.032851, 0.035309] at alpha_0 = 1.1625: winding +1.0000 (max phase step 0.34 rad, min|D| 7.65e-2),
+plant check PASS (with the factor +2.0000, without +1.0000, difference +1.0000). By the reading declared above, **a zero of D lies in the box at 1.1625: the loss of `down_s1` there is a failure of the
+secant, not the end of the branch inside the box.** The secant of `down_s1` started at the last accepted root, 4.6e-4 from the new root (1.0 x ref); from 1.20 on the secant needed the halved steps. That the
+zero in the box is the continuation of s1 is not shown by the box alone (it is the only zero inside a box that holds the extrapolation).
+
+**A second down run, `down2_s1`, with one change: the start of the secant.** New option `track --predict`: the secant starts at the linear extrapolation
+`s_guess = s_prev + (s_prev - s_pp) |alpha - alpha_prev| / |alpha_prev - alpha_pp|` (s_pp = the accepted root before s_prev; at the first step the accepted neighbor of the start star in the start json)
+instead of at `s_prev`. Nothing else changes: #366's secant, the root bars, the window guard, `move` and `ratio` are still |root - s_prev|, RATIO, HMIN, the 8 variants, the boxes. A predictor is a
+start point, so a wrong root can only come in through the ratio and jump rules and the boxes, which are unchanged. Each record carries `guess` and `start_err = |root - s_guess|`.
+- **New check P8** (tracks run with `--predict`): at every accepted star after the start, `start_err < move` (the predictor starts nearer to the root than `s_prev` does).
+- **New mutation `--mutate=predict_sign`**: `s_guess = s_prev - (extrapolation step)`, so start_err is about 2 move. Predicted: P8 FAILS and the planted P4 run still recovers its zero (a large basin), so
+  F1-F8 pass and only P8 fires. The prediction is checked in the dev run; a different outcome is recorded, not repaired.
+- **Dev runs first** (not of record, `dev/devG_P4p*`): `devG_P4p` = the P4 run of the record (down 1.30 -> 1.25, `--ref0=2e-3`) with `--predict`: expected 8 of 8 checks of `P4_record.report` plus P8. `devG_P4p_m_predict_sign` =
+  the same to 1.275 with the mutation: expected P8 FAIL, rc 1. The planted zeros have a large basin, so these runs show that the predictor does not change the recovered sequence, bracket or planted error
+  (<= 1e-9) and that P8 can fail; they do not show that the predictor rescues the small basin of the real s1. That is shown only by the real run and its boxes.
+- **Real run**: `down2_s1`: `track --dir=down --start-json=$R505/runs/down_s1.json --start-alpha=1.165 --end=1.10 --predict --variants v8 --refine --out=$R505/runs/down2_s1.json` (the start star 1.165 and its
+  neighbor 1.175 are accepted stars of `down_s1`). All bars, rules, variants and checks as for `down_s1`; boxes: `boxes --tracks=runs/down2_s1.json`, CB at every accepted star (and SBR/SBL at a bracket
+  if |Re s| >= 1e-5 there). **A star of `down2_s1` counts only with F6, F7 and its CB box (winding 1, plant passing); if one of them fails at a star, that star failed.** The F4 failure of `down_s1` at 1.1625
+  stays reported as it is and is not replaced by `down2_s1`; if `down2_s1` is lost, it is reported the same way, and the follow-up is a recommended task.
+- Order in the queue (amended 02:53, nothing of this part had run): `nm-i505-down_s1-boxes` finishes, then the U1 boxes (21 CB, needed for the acceptance table) start as already chained, then the two dev runs and
+  `down2_s1` (list `lists/down2.txt`, chained after the U1 boxes unit); U2 keeps its slot. If U2 ends first, `down2.txt` starts in its slot. At the first step the predictor uses the accepted neighbor of
+  the start star; in the planted runs it uses the planted root at the node before the start (no start offset).
+
+## Result and ruling: the down track boxes (2026-12-01 04:05)
+
+`boxcheck --tracks=runs/down_s1.json` (`runs/down_s1.boxcheck`, rc 0): **21 of 21** CB boxes (1.24 ... 1.165) have winding +1.0000 and a plant difference +1.0000 (B1/B2 pass; each box runs
+5-6 min). Every accepted star of the down track is therefore the only zero in a box that holds it and the previous root. F4 of `down_s1` (lost at 1.1625) stays failed. The up track's 21 boxes run next
+(queue chained), then `lists/down2.txt` (two dev runs of `--predict`, then `down2_s1`).
+
+## Session resumed 2026-12-01 11:45 (new session, the first one reached its account limit): what had finished, and the remaining declared work
+
+Read from `queue.log` and `done/`, before any new run:
+- `down_s1` rc 0 (lost at 1.1625; 21 of 21 CB boxes pass, `runs/down_s1.boxcheck`). `up1_s1` rc 0 (to 1.51, 28 of 28 checks), its 21 CB boxes 1.31 ... 1.51 all rc 0 (not yet read by `boxcheck`).
+- `up2_s1` rc 0 at 05:04: **given up at 1.56** (nominal step 0.05 from 1.51; the star passed the 7200 s limit with a secant at |D| 3.5e-3, 28 evaluations, a D evaluation costs 340 s above 1.51).
+  F5 FAILS for U2. U2 stays at the accepted star 1.51; nothing above 1.51 is reached. No smaller-step rerun was made (the brief asks to finish); it is a recommended task.
+- `devG_P4p` rc 0 and `devG_P4p_m_predict_sign` rc 0 (06:52-06:57), then `down2_s1` rc 0 (06:57-08:00): reached 1.10, F3-F8 and T1' pass, 19 of 19 (`runs/down2_s1.report`).
+  Dev runs (`dev/devG_P4p.report`, `dev/devG_P4p_m_predict_sign.report`): P4 with `--predict` 9 of 9 (the 8 of 8 of the record plus P8); `predict_sign` fires P8 only (7 of 8, rc 1), as predicted.
+- No process of this session ran after 08:00; nothing is running at 11:45.
+
+Remaining declared work, in order (no check below is changed after seeing data):
+1. CB boxes at the 11 accepted stars of `down2_s1` after the start (lists `down2_boxesA.txt`, `down2_boxesB.txt`, prefix `on_`, two workers). A star of `down2_s1` counts only with its CB box (winding +1, plant difference +1, rc 0).
+2. B2's mutation `box_swap` needs SBR/SBL logs, and no real track has a bracket. Dev run: `boxes --sb-all --prefix=dev_` on the pilot track at 1.24 (`dev_s1_a1.2400_CB/SBR/SBL`, the class of that star is growing,
+   no variants, Re s = +1.1e-4 so |Re s| >= 1e-5). Predicted: `boxcheck --prefix=dev_ --sb-all` on `pilot/pilot_a1.24.json` passes 3 of 3 (SBR 1, SBL 0, plant difference 1) and with `--mutate=box_swap`
+   the two SB lines FAIL (rc 1) and the CB line still passes. A different outcome is recorded, not repaired.
+3. `boxcheck` on `up1_s1.json` (21 boxes) and on `down2_s1.json`; the Re s table of the whole range; the extrapolation to Re s = 0 is printed by the graph script as an extrapolation, not a result.
+4. Output of record, note with proposed text (not applied), graph, commits, closing comment.
+
+## Results and rulings: the boxes and checks of the resumed session (read 2026-12-01 12:29, after the six declarations above; nothing below changed a check, a bar or a step)
+
+Workers `nm-i505-down2_boxesA` and `nm-i505-down2_boxesB` ran 11:46-12:28 (two processes, nice 10), all 14 jobs rc 0.
+
+| what | file | result |
+|---|---|---|
+| `boxcheck` on `down2_s1.json` | `runs/down2_s1.boxcheck` | **11 of 11** CB boxes (1.16 ... 1.10) have winding +1.0000 and plant difference +1.0000, rc 0. Every star of `down2_s1` therefore counts (F6, F7 and its box pass) |
+| `boxcheck` on `up1_s1.json` | `runs/up1_s1.boxcheck` | **21 of 21** CB boxes (1.31 ... 1.51) pass; run again at 12:28, byte-identical to the 11:46 file (the copy is in Trash) |
+| dev run of B2 on the pilot's 1.24 star | `dev/dev_SB.boxcheck` | **3 of 3**: CB +1, SBR +1 (expected 1, growing), SBL -0.0000 (expected 0), plant difference +1.0000 in all three. As predicted in the part above |
+| the same with `--mutate=box_swap` | `dev/dev_SB_m_box_swap.boxcheck` | rc 1, **1 of 3**: SBR FAIL (+1 expected 0), SBL FAIL (-0 expected 1), CB still passes. As predicted. B2's mutation fires on the two SB lines only, and no real track had a bracket, so B2 is exercised by the dev star only |
+| `report` on `down2_s1.json` | `runs/down2_s1.report` | 19 of 19 (F3, F4 reached 1.10, P8 worst start_err/move 0.114 at 1.14, F5, F6, F8, T1' 5.3e-14, F7 at 12 stars) |
+| `report` on `up2_s1.json` | output of record | 5 of 7: F4 FAIL (reached 1.51 of 2.00), F5 FAIL (given up at 1.56). T1' 8.85e-12 (bar 1e-11) passes, within a factor 1.13 of the bar |
+
+### The range statement (the acceptance item "a bracket, or its stated absence")
+
+Re s > 0 and class growing at all 8 variants at **every accepted star of s1 in [1.10, 1.51]** (59 stars: 11 of `down2_s1`, 22 of `down_s1` with its start 1.25, #502's 1.26 ... 1.29, 22 of `up1_s1` with
+its start 1.30), each with its own box (CB winding +1, plant passing) for the stars of the three runs of this task (53 boxes: 21 + 11 + 21). **There is no bracket of Re s = 0 on [1.10, 1.51].** The statement holds
+on [1.10, 1.51] and nowhere else: the up track is cost-limited above 1.51 (one D evaluation 145-340 s, U2 given up at 1.56 after 7200 s), and the family continues above. Re s falls monotonically as alpha_0 rises
+(1.4415e-4 at 1.10, 1.0906e-4 at 1.25, 9.93e-5 at 1.30, 5.415e-5 at 1.51), its slope is -3.5e-4 per unit near 1.10, -2.0e-4 near 1.25 and -2.3e-4 near 1.50; Im s falls from 0.0528 to 0.00979.
+The extrapolation of the graph script (a line or a quadratic through the top stars) puts Re s = 0 at alpha_0 = 1.73 ... 1.75 (spread over four fit choices, the only error bar) and a zero of Im s at 1.79 ... 1.81 (or none, for the quadratics).
+It is an extrapolation of a slope that is not constant over the range; it is not a result and no search or claim rests on it.
+
+### The reading of the loss of `down_s1` at 1.1625 (probe L1 and `down2_s1`)
+
+Probe L1 (box at 1.1625: winding +1, plant passing) and `down2_s1` (predictor start, which passes 1.1625's neighborhood, 1.16 accepted and its box passing) together show that the zero exists at 1.1625 and below
+and that the loss was a failure of the secant's start, not the end of the branch. `down2_s1` still has 4 rejected steps of kind nonconv (at 1.13, 1.12, 1.11, 1.10, each at step 0.01, accepted after one
+halving to 0.005): the predictor widens the basin without removing the halving. Reading, not shown: the basin of s1 shrinks toward lower alpha_0.
+
+### Failures and corrections kept (all in this README above, listed here for the closing comment)
+
+`down_s1` F4 FAIL (27 of 28, lost at 1.1625); `up2_s1` F4 and F5 FAIL (5 of 7, given up at 1.56); first P5 design failed F1, F2, F4; P7 designs 1 and 2 failed F9 by timeout and by non-convergence;
+`diag_timeD_b` rc 127 (a `cd` in the nice command; the only rc 127 in `queue.log`), `diag_timeD_g` stopped by me after one evaluation; `l3_hi` L3-root FAILS (upper l = 3 zero not polished);
+part 2a's statement of what each mutation fires was wrong for `no_window`, `secant_cap`, `timeout` (erratum above); `lost_probe_list.py` first version had the stars in the wrong order (never run).
