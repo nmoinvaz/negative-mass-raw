@@ -296,3 +296,12 @@ Observed (`dev/fake_lb_D.out`, `dev/fake_lb_E.out`, `dev/fake_lb_{A,B,C}.regr.ou
 `fake_lb_D` 6 of 6 pass, READING equal x 2. `fake_lb_E` LB1 fires once, on `ln1_a1.0550` (its misplant exits 0), 5 of 6 pass. The third row of the table above was worded too strongly: the edited code prints the check names
 as `lb_a<star>` and prints each box's ranges, so the text of `fake_lb_{A,B,C}.out` is not reproduced byte for byte. After removing those two changes (`sed`, in the command history of this session) the output is identical for A, B, C and A with `--mutate=anchor_off`:
 same PASS and FAIL lines, same counts, same "4 of 4", "3 of 4", "3 of 4". The `.regr.out` files hold the normalized new output.
+
+## Closing (2026-12-01)
+
+Code: `compact_polar_dilute512.py` at `beded91` on `wip/i512-dilute` ran the loss boxes (`lb_*`), the localization boxes (`ln*_*`) and the CB boxes at the stars still queued; `c5d6ad1`
+ran everything before. A later commit on the same branch adds only the graph script, the note, the output of record and the SVG; the script is unchanged by it.
+All jobs of every list have a `done/<name>.rc` and a non-empty log; no log was overwritten (the two logs that changed after the previous raw push, `lb_a1.0525.log` and
+`on_s1_a1.0800_CB.log`, gained their PLANTED line). Output of record: `phase2/nonradial/compact_polar_dilute512_output.txt`, from `scripts/make_output512.sh`.
+Result: s1 growing at all 15 accepted stars 1.0975 ... 1.0575, lost at 1.055 (F4 fails); boxes +1 at 1.0575, 1.0550 and 1.0525 and in `ln1`, `ln2` at 1.0550; the dilute star's two boxes count 0
+(B4 not evaluated); the l = 3 upper zero at 1.30 polished, 5 of 5.
