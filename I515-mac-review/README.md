@@ -21,4 +21,11 @@ Runs: second code, w3 = 0.05, C = 0.143, eps3 = −1, h = 0.0003125, XP = 14, YM
 
 ## Results
 
-(Filled in after the runs.)
+Runs 2026-12-02 on the Mac, code main (see `logs/code_commit.txt`), `runs/`, readings in `logs/check.txt`.
+
+- **IC1 passes**: the second code reads U at rcut 0.02 (b = 0.006, crash x+ 5.53, 5.57, 5.59 over the last levels) and its escaping
+  rays' least r is 0.03232 at rcut 0.02, 0.01 and 0.005, so the final class is S, as the first code's.
+- **IC2 fails**: r_min 0.0323 against the first code's 0.0213 (+52 %, bar 20 %). The second code's r_min is not converged in zoom depth
+  here (0.0289, 0.0302, 0.0323 at levels 4 to 6), as #514 found for small holes; #516 is that question.
+- The mutation (twice the first code's r_min) also fails IC2, which shows nothing since IC2 fails without it; IC1 does not use the
+  reference.
