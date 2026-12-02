@@ -1,0 +1,16 @@
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.005, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.003214079893053417, 'A_START': 1.0575, 'A_END': 1.055, 'TAIL': 3, 'REFINE': False, 'PRED': 'quadratic through the last three roots', 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0575 +1.655787345e-04   +0.086217093325  1.2e-13  1.47e-15    nan     4     start       growing         -  ok
+  1.0550 +1.675001981e-04   +0.089714521165  1.8e-12  3.50e-03    1.1     5  accepted       growing  6.88e-10  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+PASS  F3 s1 window rule holds on every accepted step: 1 accepted steps
+PASS  F4 s1 reaches 1.055 (down) or stops after its tail past the bracket: reached 1.055
+PASS  P8 s1 predictor starts nearer to the root than the previous root: 1 accepted stars, worst start_err/move 0.010 at 1.0550, max start_err 3.39e-05
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 7.4e-10
+PASS  F8 s1 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 2 attempts, all equal
+PASS  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 1.47e-15 (bar 1e-11)
+PASS  F7 s1 1.0550 variants: spread 6.88e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 1 scanned stars, max |s - estimate| 5.97e-10
+PASS  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 4 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 1 excluded
+10 of 10 checks pass

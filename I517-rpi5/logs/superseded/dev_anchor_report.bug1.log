@@ -1,0 +1,20 @@
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.005, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.003214079893053417, 'A_START': 1.0575, 'A_END': 1.0575, 'TAIL': 3, 'REFINE': False, 'PRED': 'quadratic through the last three roots', 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0575 +1.655787345e-04   +0.086217093325  1.2e-13  1.47e-15    nan     4     start       growing         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_restart517.py", line 565, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_restart517.py", line 560, in main
+    return {"sim": cmd_sim, "track": cmd_track, "restart": cmd_restart, "report": O.cmd_report, "boxes": O.cmd_boxes, "boxcheck": cmd_boxcheck, "step1jobs": cmd_step1jobs,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "step1": cmd_step1, "dilute": D.cmd_dilute}[a.cmd](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_onset505.py", line 534, in cmd_report
+    allc += checks_track(tr)
+            ~~~~~~~~~~~~^^^^
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_restart517.py", line 349, in checks_track
+    f"{len(sc)} scanned stars" + (f", failing: {'; '.join(bad_s)}" if bad_s else ", max |s - estimate| %.2e" % max(abs(complex(*s['s']) - complex(*s['scan']['estimate'])) for s in sc))))
+                                                                                                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty
