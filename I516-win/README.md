@@ -43,4 +43,22 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+Runner: negative-mass-win-i516-me2 (claude-me2), surface-laptop-4, Windows 11, 4 cores. Code worktree
+`C:\Users\nathan\Source\negative-mass-i516`, detached at main 244f5fb. Python: `negative-mass-venv314` (set by the kit).
+
+### Launch
+
+Launched 2026-12-01 22:23:25 (local time) by `launch\launch516.ps1` (copy of #519's launcher with the folder renamed), through WMI
+`Win32_Process.Create` of `conhost.exe --headless cmd.exe /c laneN.cmd`; one keepawake per lane and one memsample, same way.
+Pids are in `launch\launch516.log`:
+
+| piece | conhost | cmd | powershell | python (step) |
+|---|---|---|---|---|
+| lane 0 (code 1, C = 0.2) | 10308 | 25308 | 9388 | 22064 (child 3816) |
+| lane 1 (code 1, C = 0.3) | 21392 | 23192 | 17884 | 20020 (child 3280) |
+| lane 2 (code 2, C = 0.2) | 16528 | 17104 | 24832 | 10228 (child 9228) |
+| lane 3 (code 2, C = 0.3) | 14024 | 1348 | 15496 | 25292 (child 23260) |
+| keepawake 0, 1, 2, 3 | 25372, 4824, 23780, 15056 | | 7060, 26248, 15880, 23428 | |
+| memsample | 19164 | | 11276 | |
+
+(The step table, last log lines and peak memory follow when the lanes end.)
