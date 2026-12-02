@@ -1,0 +1,35 @@
+stars_S1|$PY -u $NR/compact_polar_dilute512.py stars
+devG_stars_S1_star_shift|$PY -u $NR/compact_polar_dilute512.py stars --mutate=star_shift
+devG_P9|$PY -u $NR/compact_polar_dilute512.py track --plant=P9 --dir=down --start-alpha=1.10 --end=1.0095759485 --ref0=2e-3 --predict --out=$R512/dev/devG_P9.json
+devG_P9_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P9.json
+devG_P10|$PY -u $NR/compact_polar_dilute512.py track --plant=P10 --dir=down --start-alpha=1.10 --end=1.0095759485 --ref0=2e-3 --refine --out=$R512/dev/devG_P10.json
+devG_P10_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P10.json
+devG_P9b|$PY -u $NR/compact_polar_dilute512.py track --plant=P9b --dir=down --start-alpha=1.10 --end=1.0095759485 --ref0=2e-3 --predict --out=$R512/dev/devG_P9b.json
+devG_P9b_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P9b.json
+devG_P10p|$PY -u $NR/compact_polar_dilute512.py track --plant=P10 --dir=down --start-alpha=1.10 --end=1.0095759485 --ref0=2e-3 --predict --refine --out=$R512/dev/devG_P10p.json
+devG_P10p_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_P10p.json
+pilot_s1_109|$PY -u $NR/compact_polar_dilute512.py track --dir=down --start-json=$HOME/Source/negative-mass-raw/I505-rpi5/runs/down2_s1.json --start-alpha=1.10 --end=1.09 --predict --variants none --out=$R512/pilot/pilot_s1_109.json
+pilot_s1_109_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/pilot/pilot_s1_109.json
+devG_m_mid_shift|$PY -u $NR/compact_polar_dilute512.py track --plant=P9b --dir=down --start-alpha=1.10 --end=1.02 --ref0=2e-3 --predict --mutate=mid_shift --out=$R512/dev/devG_m_mid_shift.json
+devG_m_mid_shift_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_mid_shift.json
+devG_m_round_end|$PY -u $NR/compact_polar_dilute512.py track --plant=P9b --dir=down --start-alpha=1.10 --end=1.0095759485 --ref0=2e-3 --predict --mutate=round_end --out=$R512/dev/devG_m_round_end.json
+devG_m_round_end_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_round_end.json
+devG_start110|$PY -u $NR/compact_polar_dilute512.py track --dir=down --start-json=$HOME/Source/negative-mass-raw/I505-rpi5/runs/down2_s1.json --start-alpha=1.10 --end=1.10 --variants none --out=$R512/dev/devG_start110.json
+devG_start110_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_start110.json
+devG_m_start_offset|$PY -u $NR/compact_polar_dilute512.py track --dir=down --start-json=$HOME/Source/negative-mass-raw/I505-rpi5/runs/down2_s1.json --start-alpha=1.10 --end=1.10 --variants none --mutate=start_offset --out=$R512/dev/devG_m_start_offset.json
+devG_m_start_offset_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_start_offset.json
+devG_m_variant_noop|$PY -u $NR/compact_polar_dilute512.py track --dir=down --start-json=$HOME/Source/negative-mass-raw/I505-rpi5/runs/down2_s1.json --start-alpha=1.10 --end=1.10 --mutate=variant_noop --out=$R512/dev/devG_m_variant_noop.json
+devG_m_variant_noop_report|$PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_variant_noop.json
+devG_build_star_off|$PY -u $NR/compact_polar_dilute512.py build --mutate=star_off
+devG_build_omega_shift|$PY -u $NR/compact_polar_dilute512.py build --mutate=omega_shift
+devG_build_short_R|$PY -u $NR/compact_polar_dilute512.py build --mutate=short_R
+devG_build_end_shift|$PY -u $NR/compact_polar_dilute512.py build --mutate=end_shift
+mk_mstree|bash -c 'T=$R512/dev/mstree; mkdir -p $T/snap $T/mid && for f in $R512/stars512/snap/*.npz; do case $f in *star_a1.0250.npz) ;; *) ln -sf $f $T/snap/;; esac; done; cp $R512/stars512/follow.jsonl $T/follow.jsonl; ls $T/snap | wc -l'
+devG_m_mid_shift2|env CP_SNAP=$R512/dev/mstree/snap $PY -u $NR/compact_polar_dilute512.py track --plant=P9b --dir=down --start-alpha=1.10 --end=1.02 --ref0=2e-3 --predict --mutate=mid_shift --out=$R512/dev/devG_m_mid_shift2.json
+devG_m_mid_shift2_report|env CP_SNAP=$R512/dev/mstree/snap $PY -u $NR/compact_polar_dilute512.py report --tracks=$R512/dev/devG_m_mid_shift2.json
+fake_dil_A|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_A
+fake_dil_A_m_n5_off|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_A --mutate=n5_off
+fake_dil_B|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_B
+fake_dil_C|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_C --track=$R512/dev/devG_P9b.json
+fake_dil_C_m_s1_in|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_C --track=$R512/dev/devG_P9b.json --mutate=s1_in
+fake_dil_D|$PY -u $NR/compact_polar_dilute512.py dilute --root=$R512/dev/fake_dilute_D --track=$R512/dev/devG_P9b.json

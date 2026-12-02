@@ -1,0 +1,31 @@
+== P9 down (plant P9, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.01, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.002, 'A_START': 1.1, 'A_END': 1.0095759485, 'TAIL': 3, 'REFINE': False}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.1000 +1.400000000e-04   +0.140000000000  0.0e+00  2.83e-04    nan     8     start       growing         -  ok
+  1.0900 +1.300000000e-04   +0.143000000000  0.0e+00  3.00e-03    1.5     4  accepted       growing         -  ok
+  1.0800 +1.200000000e-04   +0.146000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0700 +1.100000000e-04   +0.149000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0600 +1.000000000e-04   +0.152000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0500 +9.000000000e-05   +0.155000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0400 +8.000000000e-05   +0.158000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0300 +7.000000000e-05   +0.161000000000  0.0e+00  3.00e-03    1.0     4  accepted       growing         -  ok
+  1.0200 +6.000000000e-05   +0.194000000000  0.0e+00  3.30e-02   11.0    25     ratio             -         -  ok
+  1.0250 +6.500000000e-05   +0.177500000000  0.0e+00  1.65e-02    5.5    19  accepted       growing         -  ok
+  1.0200 +6.000000000e-05   +0.194000000000  0.0e+00  1.65e-02    1.0     4  accepted       growing         -  ok
+  1.0100 +5.000000000e-05   +0.227000000000      inf  3.30e-02    2.0     0    window             -         -  ok
+  1.0150 +5.500000000e-05   +0.210500000000  0.0e+00  1.65e-02    1.0     4  accepted       growing         -  ok
+  1.0100 +5.000000000e-05   +0.227000000000      inf  1.65e-02    1.0     0    window             -         -  ok
+  1.0100 +5.000000000e-05   +0.227000000000      inf  1.65e-02    1.0     0    window             -         -  ok
+  1.0125 +5.250000000e-05   +0.218750000000  0.0e+00  8.25e-03    0.5     4  accepted       growing         -  ok
+  1.0100 +5.000000000e-05   +0.227000000000      inf  8.25e-03    1.0     0    window             -         -  ok
+  1.0100 +5.000000000e-05   +0.227000000000      inf  8.25e-03    1.0     0    window             -         -  ok
+lost at 1.01; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) None
+FAIL  F1 P9 recovered, sequence and rejections: accepted [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.025, 1.02, 1.015, 1.0125] (expected [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.025, 1.02, 1.01, 1.0095759485]), max error 0.00e+00 (bar 1e-09), rejected [(1.03, 1.02, 'ratio'), (1.02, 1.01, 'window'), (1.015, 1.01, 'window'), (1.015, 1.01, 'window'), (1.0125, 1.01, 'window'), (1.0125, 1.01, 'window')] (expected [(1.03, 1.02, 'ratio')])
+PASS  F2 P9 bracket: bracket None (expected None)
+PASS  F3 P9 window rule holds on every accepted step: 11 accepted steps
+FAIL  F4 P9 reaches 1.0095759485 (down) or stops after its tail past the bracket: reached 1.0125; lost at 1.01: window
+PASS  P8 P9 predictor starts nearer to the root than the previous root: 11 accepted stars, worst start_err/move 0.909 at 1.0250, max start_err 1.50e-02
+PASS  F5 P9 no star given up at the limit: no star passed the limit
+PASS  F6 P9 star identity at every star: dac max 0.0e+00, dw max 6.3e-10
+PASS  F8 P9 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 18 attempts, all equal
+PASS  F1 P9 simulator equals the declared sequence (1.0095759485 last; rejections [(1.03, 1.02, 'ratio')]; bracket None): simulated [1.1, 1.09, 1.08, 1.07, 1.06, 1.05, 1.04, 1.03, 1.025, 1.02, 1.01, 1.0095759485] [(1.03, 1.02, 'ratio')] None
+7 of 9 checks pass
