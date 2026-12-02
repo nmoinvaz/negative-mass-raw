@@ -467,3 +467,25 @@ Not read yet: `report`, `kmin`, X1, `boxcheck`.  The sign change of Re s is betw
 | CB boxes p_ (7 of 7 plain read), q_ 1.0128 and 1.0125 | counts above; `boxcheck` pending |
 | q_ CB 1.0122, 1.0119 | queued |
 | W boxes p_ | 1.0100 and 1.0118 count 0 (plant PASS); 1.0131 running |
+
+## Part 7 (written 2026-12-02 13:15 PST; results; no check, bar, box or expected count was added or changed here)
+
+The last box run (q_ CB 1.0119) ended 13:13.  `boxcheck` was then read: the frozen script's own B1/B3 checks and expected counts (parts 2 and 5), `scripts/boxcheck_q.py` only selects the four q_ CB jobs
+that parts 5 and 6 declared to run (q_ W, q_ 1.0118 CB and the q_ wrongpair were declared not run).  `scripts/record520.sh` collates every output below from the files into
+`phase2/nonradial/compact_polar_branch520_output.txt` (the output of record).
+
+| item | result |
+|------|--------|
+| planted P12 (12 checks) | PASS 12 of 12 |
+| frozen-D track 1.0175 .. 1.0100 (16 checks) | 14 of 16: FAIL F7 at 1.0131 (6.21e-06, unprojected noise, theta 0.9 variant), FAIL NP-scan (grid edge at 1.0137, 1.0118, 1.0112) |
+| refinement track 1.0131 .. 1.0118, projected D (14 checks) | 13 of 14: FAIL NP-scan at 1.0128 (1.53e-08 against 1e-08) |
+| reroot of the frozen track | PASS 8 of 8 (max 1.84e-13 unprojected, 1.48e-13 projected); `read_shift` mutation fires 8 of 8 |
+| K1, refinement | 2 of 6 (pass 1.0131, 1.0128; reading at Re s < 0: Re(k- e^(-i theta)) = -0.087 .. -0.138); `k_sign` mutation fires at 1.0128 |
+| K1, frozen track | 4 of 8 (same reading at Re s < 0) |
+| X1 (old D at the ray root) | PASS 1.0300, 1.0225, 1.0175, 1.0150, 1.0137, 1.0131, 1.0128; FAIL 1.0118, 1.0112, 1.0100 (old D has no zero); 1.0125 not run (R_s about 4e5); `x1_shift` and `x1_ref` fire |
+| boxes p_ (7 CB, 3 W), plain | PASS 10 of 10; `cb_off` leaves 3 of 10, `w_off` leaves 7 of 10; B2 (wrongpair) reading +3 |
+| boxes q_ CB 1.0128, 1.0125, 1.0122, 1.0119, plain | PASS 4 of 4, counts 1, 0, 0, 0; `cb_off` leaves 0 of 4 |
+
+Failures, kept as results: the F7 and NP-scan fails of the frozen track and the NP-scan fail at 1.0128 are not loosened; the K1 fails at Re s < 0 are readings by part 5's declaration (the root is on the continued
+branch); the noise-probe sub-criteria "Im 0.3200 unchanged to 1e-8" (measured 1.26e-03) and "complex D agreement across nsc 60 and theta 0.3" (a normalization phase) failed as written (part 4).
+Limits: count 0 in a CB box excludes a physical-sheet zero with Re s >= 1e-4 only; the crossing of Re s = 0 is bracketed in alpha_0 in [1.0125, 1.0128] (width 3e-4).
