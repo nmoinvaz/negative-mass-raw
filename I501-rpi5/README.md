@@ -163,6 +163,30 @@ reported as such with both numbers; the thresholds are not changed. Stop conditi
 P1 at L >= 50, S1-S6 must fire) stops the work until the cause is known. Any extension (argument-principle count on the box
 boundary, own re-solve of the T10 background, alpha_0 = 1.10) gets its bars written here first.
 
+### Addendum written after the pilot and A0, before the grid (the pilot value is therefore known)
+
+A0 (`logs/background/t10_*.log`): the T10 snapshot satisfies the own ODEs to 5e-12 (bar 1e-5); `bgq` gives 2.0 and
+`bglam` gives 16.8, so B1 sees both the eps and the Lam terms (control bar 1e-3 met). The `bglam` control of B1 is
+therefore met at T10, as the table said it could be only there.
+
+Pilot (`logs/t10/pilot_L50_N451_rfar2000.log`, code 99f79e6, 14 s): s = 9.926837644e-5 + 1.906807286e-2 i,
+constraint residual 5.2e-9, two Newton steps from s_ref. The reference prints 9.92681e-5 + 0.0190681 i (six digits). The
+Im parts agree within that print (diff 2.7e-8, print resolution 1e-7). The Re parts differ by 2.8e-10, more than the print
+resolution (1e-10 / 2). Not interpreted yet; the grid decides. The pilot is not part of grid G.
+
+Precision: the solver runs in float64 only. The issue's "two precisions (or tolerances)" is met by tolerances:
+two resolutions (N = 9 L and 12 L), two Newton starts, and the noise test below. No extended-precision run exists.
+
+Controls to run at T10 after the grid, at (L = 60, N = 541, rfar 2000), bars fixed now:
+- T1 `qsign`, `omega`, `ell`, `kappa`, `moncrief`: each must move s by >= 1e-7 or give a constraint residual >= 1e-6
+  (the dev criterion above), else it is reported as "T10 cannot see this ingredient". `lead` at rfar = 100 (the
+  mini-BS dev showed it only fires there).
+- T2 noise test: every coefficient matrix entry multiplied by 1 + 1e-10 xi (xi unit normal, 3 seeds). The shift of s per
+  1e-10 gives the sensitivity; the float64 roundoff shift is projected by 1e-6 times that. Bar: projected Re s shift
+  <= 0.01 Re s (1e-6), else the sign of Re s is not resolved by float64. This needs a `--noise` flag, added in a later
+  commit; the planted mini-BS case is rerun with the flag first (unmutated s unchanged at noise 0).
+- T3 `bgq` / `bglam` of B1 at T10: done (A0).
+
 ## Development runs and logs
 
 | what | log |
