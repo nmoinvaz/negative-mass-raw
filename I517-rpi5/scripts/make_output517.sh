@@ -29,7 +29,10 @@ run "$M dilute --root=\$HOME/Source/negative-mass-raw/I512-rpi5 --track=\$R517/r
 if [ -f "$R517/lists/sweep.txt" ]; then
   run "$M sweep --track=\$R517/runs/down_s1.json"
   run "grep -h -E '^(RESULT|PLANTED)' \$R517/logs/sw_*.log | cut -c1-230"
+  for m in sum_off pc_off tile_off; do run "$M sweep --track=\$R517/runs/down_s1.json --mutate=\$m | grep -E '^FAIL|checks pass' | cut -c1-200"; done
 fi
+run "\$PY \$R517/scripts/diag_threshold.py \$R517/runs/down_s1.json"
+run "\$PY compact_polar_restart517_graph.py --commit=$COMMIT --svg=\$R517/dev/graph517_check.svg"
 for X in A B C D E; do run "R517=\$R517/dev/fake_sw_$X $M sweep --track=\$R517/dev/fake_sw_track.json | grep -E '^(PASS|FAIL)|checks pass' | cut -c1-200"; done
 for m in sum_off pc_off tile_off; do run "R517=\$R517/dev/fake_sw_A $M sweep --track=\$R517/dev/fake_sw_track.json --mutate=\$m | grep -E '^FAIL|checks pass' | cut -c1-200"; done
 echo; echo "# exit codes of the queue jobs (done/<name>.rc; a nonzero code of a development or mutation run is the declared outcome, see the README)"
