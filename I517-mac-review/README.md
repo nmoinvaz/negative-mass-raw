@@ -21,4 +21,11 @@ determinant, the stars and the secant with the code under test: a reproduction, 
 
 ## Results
 
-(Filled in after the runs.)
+Runs 2026-12-02 on the Mac (`logs/`). The readers were run once before this README was written, with the same result; the record is the
+run after it (`logs/readers.txt`).
+
+- RD passes: `step1`, `report` (rc 1, F4, F5 and NP-scan fail as the runner reports), `boxcheck`, `dilute`, `sweep` and `diag_threshold.py`
+  equal the output of record line for line, exit codes included.
+- RC1, RC2 and RC3 pass (`logs/recheck.log`): at alpha_0 = 1.0175 the root is +2.314449e-04 + 0.253683779i from both starts, within
+  3.4e-15 of the runner's; at 1.03 +1.984201e-04 + 0.155706884i, within 9.2e-15; 7 or 8 evaluations each, Re s > 1e-4.
+- The mutation `ref_shift` fails RC1 and RC2 at both stars (`logs/recheck_m_ref_shift.log`, rc 1).
