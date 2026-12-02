@@ -48,4 +48,19 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+Runner: negative-mass-win-i523-me2 (claude-me2 account), surface-laptop-4. Launch 2026-12-02 03:04:50 (laptop local time) by
+`launch\launch523.ps1` (copy of #519's launcher, folder renamed): each lane, keepawake and sampler through WMI `Win32_Process.Create`
+of `conhost.exe --headless cmd.exe /c <file>`. Code worktree `C:\Users\nathan\Source\negative-mass-i523`, detached at main 18719ef.
+Python `C:\Users\nathan\Source\negative-mass-venv314\Scripts\python.exe`. Four lanes, one thread each, below-normal priority.
+
+| process | conhost | powershell pid | note |
+|---|---|---|---|
+| lane 0 (`run_lane.ps1 -Lane 0`) | 25060 | 19676 | keepawake 0: powershell 1844 |
+| lane 1 | 19956 | 26140 | keepawake 1: powershell 21072 |
+| lane 2 | 24984 | 23908 | keepawake 2: powershell 13352 |
+| lane 3 | 25024 | 20388 | keepawake 3: powershell 23424 |
+| `memsample.ps1` | 23688 | 19764 | `memlog.csv`, every 10 s |
+
+Launch record: `launch\launch523.log`. At 03:05, `planted` had exited rc 0 (5 s) and all four lanes had a run going.
