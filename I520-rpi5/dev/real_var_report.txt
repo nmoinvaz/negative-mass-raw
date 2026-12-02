@@ -1,0 +1,19 @@
+== s1: alpha_0, w, 1 - w, s, Im s / (1 - w), class
+  1.03  w 0.523303  1-w 0.476697  s = +1.984197e-04 +0.155706884i  Im/(1-w) 0.3266  below the branch point  growing
+  1.0275  w 0.535104  1-w 0.464896  s = +2.036949e-04 +0.168706037i  Im/(1-w) 0.3629  below the branch point  growing
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.000625, 'HMAX': 0.0025, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'ref0': 0.02057126988334524, 'A_START': 1.03, 'A_END': 1.0275, 'TAIL': 3, 'REFINE': False, 'PRED': 'cubic through the last four roots', 'METHOD': 'ray', 'THETA': 0.6, 'NSC': 40.0, 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0300 +1.984197247e-04   +0.155706883651  2.6e-13  6.16e-10    nan     5     start       growing         -  ok
+  1.0275 +2.036949120e-04   +0.168706036910  3.2e-14  1.30e-02    0.6     5  accepted       growing  1.34e-12  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+PASS  F3 s1 window rule holds on every accepted step: 1 accepted steps
+PASS  F4 s1 reaches 1.0275 (down) or stops after its tail past the bracket: reached 1.0275
+PASS  P8 s1 predictor starts nearer to the root than the previous root: 1 accepted stars, worst start_err/move 0.023 at 1.0275, max start_err 3.04e-04
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 2.4e-10
+PASS  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 6.16e-10 (bar 1e-08)
+PASS  F7 s1 1.0275 variants: spread 1.34e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 1 scanned stars, max |s - estimate| 1.29e-10
+PASS  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 4 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 1 excluded
+PASS  F8' s1 window guard |Im s| <= 0.5 at every attempt: 2 attempts, all equal
+10 of 10 checks pass

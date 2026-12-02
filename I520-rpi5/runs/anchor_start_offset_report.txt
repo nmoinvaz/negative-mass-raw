@@ -1,0 +1,15 @@
+== s1: alpha_0, w, 1 - w, s, Im s / (1 - w), class
+  1.0175  w 0.612321  1-w 0.387679  s = +2.314443e-04 +0.253683780i  Im/(1-w) 0.6544  below the branch point  growing
+== s1 down (plant None, mutate start_offset), l = 2, params {'STEP0': 0.01, 'HMIN': 0.000625, 'HMAX': 0.0025, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'ref0': 0.02803578200320231, 'A_START': 1.0175, 'A_END': 1.0175, 'TAIL': 3, 'REFINE': False, 'PRED': 'cubic through the last four roots', 'METHOD': 'ray', 'THETA': 0.6, 'NSC': 40.0, 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0175 +2.314443011e-04   +0.253683779657  2.4e-13  6.10e-10    nan     6     start       growing         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+PASS  F3 s1 window rule holds on every accepted step: 0 accepted steps
+PASS  F4 s1 reaches 1.0175 (down) or stops after its tail past the bracket: reached 1.0175
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 4.5e-11
+FAIL  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 3.06e-08 (bar 1e-08)
+FAIL  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 0 scanned stars, max |s - estimate| nan
+FAIL  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 0 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 0 excluded
+PASS  F8' s1 window guard |Im s| <= 0.5 at every attempt: 1 attempts, all equal
+5 of 8 checks pass
