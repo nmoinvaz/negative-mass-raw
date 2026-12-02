@@ -72,6 +72,7 @@ Lanes ended 2026-12-01: lane 1 21:14:49, lane 2 21:19:13, lane 0 21:25:10, lane 
 Keepawake and the sampler ended with the lanes; nothing of this run is left running. The tables below are copied from
 `queue_lane*.log`, `memlog.csv` and `logs\*.log` by `launch/hist519.py` (output in `launch/hist519_out.md`), not interpreted.
 Peak GiB: the largest peak working set the 10 s sampler saw for the step's python process; `-` where no sample fell inside the step.
+Class, ESC r_min, x_c and b of the 25 runs (each run's last log line, rounded to 5 significant digits): `launch/classes519.md`, from `launch/tab519.py`. The class there is the driver's class of one run, not the final class of `analyze515`.
 
 | lane | step | start | end | rc | wall s | peak GiB | samples |
 |---|---|---|---|---|---|---|---|
