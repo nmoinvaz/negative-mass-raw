@@ -210,3 +210,89 @@ A count differing from #5's, or a count below 1 in a box holding s1, is reported
 1. Freeze the script in a new commit (no amend), push `wip/i512-dilute`; run from that tree only.
 2. Lane 1: `real1.txt` (`down_s1` with its report). Lane 2: `real2.txt` (the eight dilute-box jobs, then `needle_l3`). A star with no root after 2 h is given up and recorded.
 3. CB boxes at the accepted stars of the track (and SB boxes at a bracket if |Re s| >= 1e-5), then `boxcheck`, then `dilute --track`.
+
+**Frozen:** the real runs below use `compact_polar_dilute512.py` at `c5d6ad1` on `wip/i512-dilute` (the worktree has no uncommitted change; the track code is unchanged since the dev runs at 0c7644a, only `needle`, `--cone` and `dilute` were added). Started 2026-12-01T15:12:41-08:00.
+
+## Declaration, part 3 (written after the real track, the dilute boxes and the needle polish were read, before any continuity-box (CB) or loss-box log was read)
+
+Real readings made before this part: `runs/down_s1.json` (s1 followed 1.10 -> 1.0575, lost at 1.055), the four dilute boxes of `lists/real2.txt` (all count 0), `runs/needle_l3.json`.
+Not yet read: any `on_s1_*_CB` log, any `lb_*` log. This part is the only addition; nothing above is changed.
+
+### Amendment 7: B1 has no failing mutation in the code; its control is synthetic logs
+
+`box_swap` swaps only the SBR/SBL expectations (#505's `cmd_boxcheck`), so it cannot fire B1 on a track with no bracket, and none of the 15 CB boxes of this track is an SB box.
+B1 is checked instead against synthetic winding2 logs, `scripts/mk_fake_cb.sh` (names from `lists/real3.txt`; the numbers are written in the script), run through the real `boxcheck`:
+
+| root | content | expected | observed (`dev/fake_cb_<X>.out`) |
+|---|---|---|---|
+| `fake_cb_A` | all 15 count +1, difference +1, rc 0 | 15 of 15 pass | 15 of 15 pass |
+| `fake_cb_B` | A, but 1.0925 counts 0, 1.0850 has difference 0, 1.0775 exits rc 1, 1.0700 has no log | 4 fail, 11 of 15 pass | 4 fail (winding, difference, rc, NOT RUN), 11 of 15 pass |
+| `fake_cb_C` | all 15 count 0 (an empty continuity box), difference +1, rc 0 | 15 fail | 0 of 15 pass |
+
+The real CB reading is `boxcheck --tracks=runs/down_s1.json` against `$R512`. Bars as in #505: count within 0.05 of 1, planted difference within 0.05 of 1, rc 0.
+
+### Loss boxes (LB1, LB2, READING)
+
+The track was lost at 1.055 (NONCONV at h = 0.0025; the secant ended at 6.0e-3 + 0.0926i). A secant failure does not say whether the zero is still there. The loss boxes count the zeros of D in one
+wide upper box, the same box on three stars: the anchor 1.0575 (last accepted), the lost star 1.0550 and one further, 1.0525. Box: Re in [-5e-4, 1.5e-3], Im in [0.065, 0.125] (`--y0=0.065`);
+planted zero at -1e-6 + 0.100i (inside, 0.01 above the extrapolated s1, which is about 1.7e-4 + 0.090i at 1.055: Im s1 steps 0.002965, 0.003214 at the last two steps, Re 1.8e-6).
+Jobs: `python compact_polar_dilute512.py lbjobs --out=lists/real3b.txt`; each box has its `--mutate=misplant` run on the same cache. The box lies inside the window (Im <= 0.88 (1 - w) = 0.47).
+
+| id | check | bar | `--mutate=` |
+|---|---|---|---|
+| LB1 | per box: rc 0, count within 0.05 of an integer, planted difference 1; the misplant run rc 1, difference 0, same count | 0.05 | none in the code; control `fake_lb_B` (the misplant of 1.0550 exits 0) |
+| LB2 | the anchor box counts at least 1 (the tracked s1 at 1.0575 lies inside: Re 1.656e-4, Im 0.08622) | 1 | `anchor_off` (expects at least 2) |
+| READING | counts at 1.0550 and 1.0525 against the anchor's: equal, fallen or risen. Not a pass/fail check | | |
+
+Reading rules, before the counts are seen:
+1. A count is the winding of D on the box edge (non-holomorphic D: it counts zeros with their signs, as in every box of this task). The anchor count N_A may exceed 1 if a second zero (s2 of #502) lies in the wider box; it is then reported, not a failure.
+2. N(1.0550) = N_A: a zero count unchanged in the box. It does not locate s1 and does not show that the 1.055 loss is the secant's; it is consistent with it. N(1.0550) < N_A: a zero left the box or ended between 1.0575 and 1.055.
+   N(1.0550) > N_A: a zero entered. A fall or a rise does not say through which edge.
+3. No sub-box bisection is run in this task (cost); localizing a zero that remains is a recommended task.
+4. A failed LB1 or LB2 is reported as it stands; the box is not moved or resized after the counts are seen.
+
+Controls (`scripts/mk_fake_lb.sh`, run through the real `lossbox`):
+
+| root | content | expected | observed (`dev/fake_lb_<X>*.out`) |
+|---|---|---|---|
+| `fake_lb_A` | counts 1, 1, 1; differences +1; misplants rc 1, difference 0 | 4 of 4 pass, READING equal x 2 | 4 of 4 pass, equal x 2 |
+| `fake_lb_B` | counts 1, 0, 2; the misplant of 1.0550 exits 0 | LB1 fires once, READING 1.0525 risen | LB1 fires (1.0550), 3 of 4 pass, 1.0525 risen by 1 |
+| `fake_lb_C` | counts 0, 0, 0 | LB2 fires | LB2 fires, 3 of 4 pass |
+| `fake_lb_A` with `--mutate=anchor_off` | as A | LB2 fires | LB2 fires, 3 of 4 pass |
+
+### Order of the remaining runs
+
+Frozen: `3b289f9` on `wip/i512-dilute` adds `lbjobs` and `lossbox` to `c5d6ad1`; nothing else changes (`git diff c5d6ad1 3b289f9`). Lists: `real3.txt` (15 CB jobs) and `real3b.txt` (6 loss-box jobs) are run as two lanes, `real3_L1.txt` (loss boxes 1.0575 and 1.0525, then the CB jobs at 1.0975, 1.0925, 1.0900, 1.0850, 1.0825)
+and `real3_L2.txt` (loss box 1.0550, then the other 10 CB jobs), one worker each (a plain job and its misplant run never run at once), nice 10. Then `boxcheck`, `lossbox`, `dilute --track=runs/down_s1.json` (B4 will report that the track does not reach the dilute star), and the output file.
+
+### Amendment 8: two localization boxes on the lost star (supersedes rule 3 above)
+
+Written 2026-12-01 after the logs `lb_a1.0575` and `lb_a1.0550` were read (both: count +1, planted difference +1; misplant rc 1, difference 0, count +1) and before `lb_a1.0525`, any CB log or any `ln*` log was read.
+Rule 3 above ("no sub-box bisection in this task") is superseded for two nested boxes on 1.0550 only. Reason: a wide box that counts +1 at both stars does not say whether the zero is near the extrapolated s1, and a narrow box costs minutes.
+Boxes (chosen from the extrapolation of the track, 1.7e-4 + 0.090i at 1.055, not from any count; ln2 inside ln1 inside the wide box; `--y0` upper boxes as the wide one):
+
+| box | Re range | Im range | planted zero |
+|---|---|---|---|
+| `ln1_a1.0550` | [-3e-4, 7e-4] | [0.085, 0.095] | -1e-6 + 0.087i |
+| `ln2_a1.0550` | [-1e-4, 5e-4] | [0.0885, 0.091] | -1e-6 + 0.089i |
+
+Jobs: `python compact_polar_dilute512.py lbjobs --only=ln --out=lists/real3c.txt` (4 lines, each box with its misplant run). The code change (`LN_BOXES`, `lb_boxes`, `--only`, `--wide-only`) is committed before the jobs run; `lbjobs --only=lb_` reproduces `real3b.txt` exactly.
+Checks: LB1 for each box, bars as above; no LB2. Reading rules, before the counts:
+1. `ln1` = +1: the net +1 of the wide box lies in `ln1`. This is consistent with the zero being the continued s1; a winding count does not exclude a cancelling pair. `ln1` = 0: the net +1 lies in the wide box outside `ln1`, so s1 continued is not where the extrapolation puts it, or it left; reported.
+2. Given `ln1` = +1: `ln2` = +1 localizes the zero to `ln2` (Re width 6e-4, Im width 2.5e-3); `ln2` = 0 puts it in `ln1` minus `ln2`.
+3. No secant restart from a box is run in this task; that is a recommended task. The boxes are not moved after the counts are seen. A non-integer count or a failed planted difference is reported as it stands.
+
+Controls: `scripts/mk_fake_lb.sh` now also writes `fake_lb_D` and `fake_lb_E`; `fake_lb_A`, `B`, `C` are rerun with `--wide-only` and must reproduce their earlier `.out` (regression of the edited code).
+
+| root | content | expected |
+|---|---|---|
+| `fake_lb_D` | A plus `ln1` and `ln2` counts 1, 1, all misplants rc 1 | 6 of 6 pass, READING equal x 2 |
+| `fake_lb_E` | A plus `ln1` count 1 whose misplant exits 0, `ln2` count 0 | LB1 fires once (`ln1_a1.0550`), 5 of 6 pass |
+| `fake_lb_A`, `B`, `C` with `--wide-only` | as before | identical to `dev/fake_lb_{A,B,C}.out` apart from nothing |
+
+Order: the ln jobs run as a third lane (`real3c.txt`) after lane L1 finishes, so at most two processes run at once.
+
+Observed (`dev/fake_lb_D.out`, `dev/fake_lb_E.out`, `dev/fake_lb_{A,B,C}.regr.out`, `dev/fake_lb_A_anchor_off.regr.out`):
+`fake_lb_D` 6 of 6 pass, READING equal x 2. `fake_lb_E` LB1 fires once, on `ln1_a1.0550` (its misplant exits 0), 5 of 6 pass. The third row of the table above was worded too strongly: the edited code prints the check names
+as `lb_a<star>` and prints each box's ranges, so the text of `fake_lb_{A,B,C}.out` is not reproduced byte for byte. After removing those two changes (`sed`, in the command history of this session) the output is identical for A, B, C and A with `--mutate=anchor_off`:
+same PASS and FAIL lines, same counts, same "4 of 4", "3 of 4", "3 of 4". The `.regr.out` files hold the normalized new output.
