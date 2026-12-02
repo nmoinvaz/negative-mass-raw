@@ -358,3 +358,69 @@ rule says at HMIN); `nonconv`, `jump` (0.05), `timeout` and `window` stay. Class
 | X1 at the refinement stars chosen by the rule | pending |
 | CB 1.0131 count 1, CB 1.0118 count 0, B2, the other CB boxes and the W boxes | pending |
 | the end state: the star where s1 leaves the physical sheet, with box counts on both sides | pending (the track's bracket is [1.0118, 1.0131] until the refinement runs) |
+
+## Declaration, part 5 (written 2026-12-02 11:50 PST; after the readings listed here; no q_ box has run)
+
+### Readings since part 4 (from `logs/`, `runs/`)
+
+| item | reading |
+|------|---------|
+| `reroot` control (`RAY2_MUT=noproj`, 8 stars, bar 1e-9) | 8 of 8 PASS, max abs diff 1.84e-13 (`logs/rr_noproj.log`) |
+| `reroot` mutation `--mutate=read_shift` | 0 of 8 pass: fires (`logs/rr_noproj_shift.log`) |
+| `reroot` projected (a reading) | 8 of 8 converge, max abs diff 1.48e-13 at 1.0100, 7.8e-16 at 1.0131 (`logs/rr_proj.log`) |
+| CB boxes with the projected D, plain run | 1.0100 0, 1.0106 0, 1.0112 0, 1.0118 0 (left edge 1e-4), 1.0131 1, 1.0137 1, 1.0150 1; every plant PASS (+1.0000) |
+| B2 (CB 1.0118, `RAY_MUT=wrongpair`, a reading) | count +3 (the correct D: 0), plant PASS |
+| W 1.0100 (plain) | count 0, plant PASS |
+| refinement 1.0128 (accepted, 3520 s) | s = +2.1020344e-04 + 0.31931485i, 1 - w = 0.316796, Im s/(1 - w) = 1.0079 |
+| refinement 1.0125 (accepted) | s = -5.9659027e-05 + 0.32274851i, 1 - w = 0.310845, Im s/(1 - w) = 1.0383 |
+
+1. The part 4 estimate that the stored 1.0131 root was affected by the noise was wrong: the projection moves no stored root by more than 1.5e-13. The noise
+   of the frozen ray D lives at Im s >= 0.320 (box edges), not at the roots of the track. The F7 failure at 1.0131 (theta = 0.9 variant) is read again by
+   the refinement's F7 with the projected D, which has the 1.0131 anchor.
+2. Re s changes sign between alpha_0 = 1.0128 and 1.0125, at Im s above the branch height at both stars: the sign change is on the cut (Re s = 0,
+   Im s >= 1 - w). Linear interpolation of Re s in alpha_0 puts it at 1.01257 (a reading, not a bracket). The refinement continues to 1.0118
+   (class change at 1.0125, tail rule: 1.0122, 1.0119, 1.0118).
+
+### Boxes at the refinement stars (declared before any count)
+
+Part 4 said boxes at the two stars bracketing the sign change would be a further declaration. Here it is.
+
+- **CB boxes** at the accepted refinement stars 1.0128, 1.0125, and 1.0122, 1.0119 when they exist. Not 1.0118: the stored root of the track gives the same box
+  (the `reroot` reading above, 6e-16) and `p_s1_a1.0118_CB` is its count. Command: `BRANCH520_HISTORY=$R520/runs/real_track.json $PY compact_polar_branch520_proj.py boxes
+  --tracks=$R520/runs/refine_track.json --prefix=q_ --out=<list>`; geometry, plant, expected count, the three runs (plain, `--mutate=misplant`, `--mutate=reverse`) by part 2's rule,
+  unchanged. Names `q_s1_a<alpha>_CB[_m_...]`, cache directory `cache_ray2`, `timeout 14400`.
+- The geometry as generated from the track so far (the list lines are kept in `lists/runH2.txt`):
+
+| star | Re s box | Im s box | expected count | plant |
+|------|----------|----------|----------------|-------|
+| 1.0128 | [1.051017e-04, 6.696072e-04] | [0.307511, 0.327184], contains 1 - w = 0.316796 | 1 (root Re 2.102e-4 > x0) | 2.462281e-04 + 0.322266i |
+| 1.0125 | [1.0e-04, 6.306103e-04] | [0.312448, 0.329616], above 1 - w = 0.310845 | 0 (root Re -5.97e-5 < 1e-4) | 1.584026e-04 + 0.325324i |
+
+- **Left edge 1e-4** for the CB boxes of stars with Re s <= 0, as for 1.0118 in part 4 (the generated 1e-6 is infeasible when the box holds the branch height; for 1.0125 it
+  does not, but the same rule is used for 1.0125, 1.0122 and 1.0119). `compact_polar_branch520_proj.py` therefore changed: `BOX_X0_FIX` has the keys 1.0118, 1.0125, 1.0122, 1.0119 (the replace
+  happens only where the generated left edge is 1e-6). New sha256 of `compact_polar_branch520_proj.py`: `2a8e56d267a5ce1df69ad6c10661e0bc4746a0cf6286b7123f0907e8db48e1be` (part 4's value
+  9144c589... covers every box already run: the keys added do not touch any `p_` job). `ray2` and `winding_proj` are unchanged.
+- **What a count 0 at 1.0125 says**: no zero of the physical-sheet D with Re s >= 1e-4 in the box; it does not exclude a zero with 0 < Re s < 1e-4. A zero there would be ab < 1e-4 on the
+  physical sheet at kappa = a + ib with Im s - (1 - w) = (b^2 - a^2) / 2 ~ 0.012: b ~ 0.15, so a < 7e-4. Not excluded by the box, and not excluded by anything else here either; reported as a limit of the box.
+- **No new W boxes** at the refinement stars (the W boxes of part 4 stand: 1.0100, 1.0118, 1.0131). The `boxes` list also prints W jobs for 1.0128 and 1.0125; they are not run.
+- **B2** stays the `p_` job (CB 1.0118, `wrongpair`). The `q_..._wrongpair` job in the list is not run.
+- **Order**: after the `p_s1_a1.0118_W` runs on slot 2 (`lists/runH2.txt`, the q_ jobs inserted after `p_s1_a1.0118_W_m_reverse`, before `p_s1_a1.0131_W`); 1.0122 and 1.0119 boxes after the refinement finishes.
+
+### X1 for the refinement
+
+The old D (theta = 0, real axis) at 1.0128: Re k- principal ~ 3e-3 there (kappa = a + ib with ab = 2.1e-4, b^2 - a^2 = 2 (Im s - (1 - w)) = 4.8e-3: a ~ 3.0e-3, b ~ 0.069),
+so R_s = 40 / 3e-3 ~ 1.3e4, about 4x the cost of the 1.0118 X1 evaluation (515 s each). X1 at 1.0128 (the first star past Im s = 1 - w and the last with Re s > 0: one star) runs under part 3's
+`xcheck` with limit 14400 s after the refinement finishes. Not finished in the limit = "not verified" and a fail of that check, reported as such. X1 at 1.0125 cannot run (Re k- principal ~ 1e-4:
+R_s ~ 4e5); the stored X1 results at 1.0118, 1.0112 and 1.0100 stand as the far side.
+
+### Acceptance table of part 4, state now
+
+| item | state |
+|------|-------|
+| `reroot` control, mutation, projected reading | PASS 8 of 8, fires 8 of 8, read |
+| refinement: F1-F8', K1, T1', 1.0118 against stored | pending (2 of 5 stars accepted) |
+| X1 at 1.0128 | pending |
+| CB boxes p_ (7 of 7 plain read) | counts above; mutation replays and `boxcheck` pending |
+| W boxes p_ | 1.0100 plain read; 1.0118 running; 1.0131 pending |
+| q_ CB 1.0128, 1.0125 | pending |
+| end state | the sign change of Re s is in [1.0125, 1.0128] at Im s above 1 - w; box counts on both sides pending |
