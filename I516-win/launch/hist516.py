@@ -1,9 +1,10 @@
-"""hist519.py: copies I519-win's run history out of queue_lane*.log, memlog.csv and logs\\*.log.
+"""hist516.py: copies I516-win's run history out of queue_lane*.log, memlog.csv and logs\\*.log.
 
-Usage: python -I -X utf8 hist519.py <I519-win folder>   (prints markdown to stdout, no interpretation).
+Usage: python -I -X utf8 hist516.py <I516-win folder>   (prints markdown to stdout, no interpretation).
 Peak memory of a step: the largest PeakWorkingSet64 the sampler (every 10 s) saw for the step's python child
 (parent pid = the pid in queue_lane<L>.log); '-' when no sample fell inside the step.
-Prints: the step table; the PL lines of `planted`; the last line of each `mut_*` log; the last line of each run.
+Prints: the step table; the last line of each run in the order of the table. Code 1's last line should start with
+'  class', code 2's with 'second C'; any other start is flagged.
 """
 import os
 import re
@@ -18,7 +19,6 @@ def ts(s):
     return datetime.strptime(s, T)
 
 
-# memlog rows: (time, free, [(pid, ppid, ws, peak)])
 mem = []
 mp = os.path.join(raw, "memlog.csv")
 if os.path.exists(mp):
@@ -54,7 +54,7 @@ for lane in (0, 1, 2, 3):
         if m and cur and cur["name"] == m.group(2):
             cur["end"], cur["rc"] = ts(m.group(1)), m.group(3)
             continue
-        m = re.match(r"(\S+) (\S+) stopped at 3 h$", line)
+        m = re.match(r"(\S+) (\S+) stopped at 6 h$", line)
         if m and cur and cur["name"] == m.group(2):
             cur["end"], cur["rc"] = ts(m.group(1)), "stopped"
 
@@ -66,7 +66,7 @@ def last_line(path):
     return txt[-1] if txt else ""
 
 
-rows, lasts, muts, pl = [], [], [], []
+rows, lasts = [], []
 for s in sorted(steps, key=lambda s: (s["lane"], s["start"])):
     end = s["end"]
     peak, n = None, 0
@@ -82,31 +82,15 @@ for s in sorted(steps, key=lambda s: (s["lane"], s["start"])):
         s["lane"], s["name"], s["start"].strftime(T), end.strftime(T) if end else "-", s["rc"], wall,
         "%.2f" % peak if peak is not None else "-", n))
     last = last_line(s["log"])
-    if s["name"] == "planted":
-        pl = [l for l in open(s["log"], encoding="utf-8", errors="replace").read().splitlines()
-              if l.strip().startswith(("PL", "planted"))]
-    elif s["name"].startswith("mut_"):
-        muts.append("%s (rc %s): %s" % (s["name"], s["rc"], last or "(no log line)"))
-    else:
-        lasts.append("%s%s" % (last, "" if last else "(%s: no log line)" % s["name"]))
-        if last and not last.startswith("  class"):
-            lasts[-1] += "    <-- does not start with '  class' (%s)" % s["name"]
+    want = "  class" if s["name"].startswith("c1_") else "second C"
+    entry = last if last else "(%s: no log line)" % s["name"]
+    if last and not last.startswith(want):
+        entry += "    <-- does not start with '%s' (%s)" % (want, s["name"])
+    lasts.append(entry)
 
 print("| lane | step | start | end | rc | wall s | peak GiB | samples |")
 print("|---|---|---|---|---|---|---|---|")
 print("\n".join(rows))
-print()
-print("`planted` PL lines (`logs\\planted.log`):")
-print()
-print("```")
-print("\n".join(pl))
-print("```")
-print()
-print("Last line of each `mut_*` log:")
-print()
-print("```")
-print("\n".join(muts))
-print("```")
 print()
 print("Last log line of each run (`logs\\<step>.log`), in the order of the step table:")
 print()
