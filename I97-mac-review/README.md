@@ -35,7 +35,7 @@ and scipy's `eigvalsh` with a subset, syevr), the points between samples, and th
 
 | run | K1 | K2 | K3 | exit |
 |---|---|---|---|---|
-| run 1 | pass | pass, 8 of 8 points (least s(v′) − bound 0.0815) | pass: diff −5.1e-13 (σR 2), −6.9e-14 (σR 4) | 0 |
+| run 1 | pass | pass, 8 of 8 points (least s(v′) − bound 0.0445) | pass: diff −5.1e-13 (σR 2), −6.9e-14 (σR 4) | 0 |
 | `step` | **fail**, the lengthened step at v/v_c 3.2715 | pass | pass | 1 |
 | `lip20` | pass | **fail** at v/v_c 3.6207 and 3.9385 | pass | 1 |
 | `offset` | pass | pass | **fail**, diff −1.0e-8 at both | 1 |
