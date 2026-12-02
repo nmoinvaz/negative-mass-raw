@@ -1,0 +1,4 @@
+rr_noproj|env RAY2_MUT=noproj $PY -u $R520/scripts/reroot.py --out=$R520/runs/reroot_noproj.json
+rr_noproj_shift|env RAY2_MUT=noproj $PY -u $R520/scripts/reroot.py --mutate=read_shift --out=$R520/runs/reroot_noproj_read_shift.json
+rr_proj|$PY -u $R520/scripts/reroot.py --out=$R520/runs/reroot_proj.json
+refine_track|env BRANCH520_HISTORY=$R520/runs/real_track.json $PY -u $NR/compact_polar_branch520_proj.py track --anchor=1.0131 --end=1.0118 --h0=0.0003 --hmax=0.0003 --variants=v8 --limit=7200 --out=$R520/runs/refine_track.json

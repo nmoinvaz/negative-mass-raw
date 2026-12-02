@@ -1,0 +1,5 @@
+**X1 fails at 1.0118, the first accepted star past Im s = 1 - w.** (`logs/x1_1.0118.log`, `runs/xcheck_1.0118.json`)
+- 1.0118: s = -2.8909e-03 +0.32966i, 1 - w = 0.29608, class growing -> decaying, F7 spread 5.2e-10 (bar 1e-8). The old theta = 0 D does not vanish there: |D_0(s0)| / |D_0(s0 + 0.001)| = 1.26 (bar 0.01); its secant stalls at |D_0| 4.9e-03, 2.65e-04 from the ray root (42 evaluations, 2658 s). By the declared rule the root is not a physical mode.
+- X1 passes at 1.0150 (|ray - old| 5.8e-10, ratio 3e-06), 1.0137 (|ray - old| 5.6e-10, ratio 2e-06), 1.0131 (|ray - old| 5.3e-10, ratio 1e-06). At 1.0131, Im s = 0.31538 < 1 - w = 0.32254. 1.0137 and 1.0131 were added after seeing 1.0118, same bars.
+- So s1 is physical up to 1.0131 and not at 1.0118; the departure lies between 1.0131 and 1.0118 (not refined: the declared track rule has no refinement run). Re s: +2.23e-04 at 1.0131, -2.89e-03 at 1.0118, -7.97e-03 at 1.0112.
+- Track: 1.0112 accepted (Im s 0.33501); 1.0106 and 1.0100 NONCONV (predictor error 3e-2). It stops after 2 more stars (declared rule). Next: K1, X1 at a later star and the end state, boxes. ETA moves to 13:00-14:00 PST.
