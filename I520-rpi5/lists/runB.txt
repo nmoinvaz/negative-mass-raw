@@ -1,0 +1,12 @@
+mut_wim_old|$PY -u $NR/compact_polar_branch520.py track --plant=P12 --variants=none --end=1.0175 --mutate=wim_old --out=$R520/runs/plant12_wim_old.json
+mut_timeout|$PY -u $NR/compact_polar_branch520.py track --plant=P12 --variants=none --end=1.0175 --mutate=timeout --out=$R520/runs/plant12_timeout.json
+mut_start_offset|$PY -u $NR/compact_polar_branch520.py track --anchor=1.0175 --end=1.0175 --variants=none --mutate=start_offset --out=$R520/runs/anchor_start_offset.json
+mut_scan_stop|$PY -u $NR/compact_polar_branch520.py track --plant=P12 --variants=none --end=1.015 --mutate=scan_stop --out=$R520/runs/plant12_scan_stop.json
+mut_fit_sign|$PY -u $NR/compact_polar_branch520.py track --plant=P12 --variants=none --end=1.015 --mutate=fit_sign --out=$R520/runs/plant12_fit_sign.json
+mut_predict_sign|$PY -u $NR/compact_polar_branch520.py track --plant=P12 --variants=none --end=1.015 --mutate=predict_sign --out=$R520/runs/plant12_predict_sign.json
+var_real|$PY -u $NR/compact_polar_branch520.py track --anchor=1.03 --end=1.0275 --variants=v8 --out=$R520/runs/real_var.json
+mut_variant_noop|$PY -u $NR/compact_polar_branch520.py track --anchor=1.03 --end=1.0275 --variants=v8 --mutate=variant_noop --out=$R520/runs/real_var_noop.json
+x1_cheap|$PY -u $NR/compact_polar_branch520.py xcheck --stars=1.03,1.0225,1.0175 --limit=3600 --out=$R520/runs/xcheck_cheap.json
+np_A|$PY -u $NR/compact_polar_branch520.py nprepeat --limit=7200 --out=$R520/runs/nprepeat_A.json
+np_A_scan_stop|$PY -u $NR/compact_polar_branch520.py nprepeat --stars=1.03 --limit=7200 --mutate=scan_stop --out=$R520/runs/nprepeat_A_scan_stop.json
+np_A_predict_sign|$PY -u $NR/compact_polar_branch520.py nprepeat --stars=1.03 --limit=7200 --mutate=predict_sign --out=$R520/runs/nprepeat_A_predict_sign.json
