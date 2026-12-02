@@ -53,4 +53,18 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+2026-12-02 10:59:39, surface-laptop-4 (Windows, 4 cores), claude-me2 account. Code: worktree `negative-mass-i97`,
+detached at main 36cbf61; python `negative-mass-venv314`. Four lanes (`run_lane.ps1 -Lane 0` to `-Lane 3`), one keepawake per lane and
+one memsample, each through WMI `Win32_Process.Create` of `conhost.exe --headless cmd.exe /c <file>` (`launch\launch97.ps1`; its record
+is `launch\launch97.log`). One thread per lane, below-normal priority.
+
+| lane | queue powershell pid | keepawake powershell pid | first step pid |
+|---|---|---|---|
+| 0 | 22680 | 2648 | 9320 (`planted`) |
+| 1 | 26004 | 9940 | 25152 |
+| 2 | 8228 | 26152 | 9520 |
+| 3 | 23140 | 20988 | 7444 |
+
+memsample powershell pid 11520. Free memory 21.5 GiB and load 5 % before the launch.
