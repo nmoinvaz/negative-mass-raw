@@ -22,4 +22,11 @@ Runs: second code, w3 = 0.025, C = 0.0716, eps3 = −1, h = 0.00015625, XP = 14,
 
 ## Results
 
-(Filled in after the runs.)
+Runs 2026-12-02 on the Mac (`logs/code_commit.txt`, `runs/`, readings in `logs/check.txt`).
+
+- **IC1 passes**: the second code's escaping rays' least r is 0.006683 at rcut 0.005 and at 0.0025 (by zoom level 0.0696, 0.0250, 0.0098,
+  0.0068, 0.0066, 0.0067, 0.0067), so the final class is S, as the first code's. Its crash times are flat (class E at each cut by the slope
+  alone), which is why the cut test is needed.
+- Reported: the least radius is 27 % above the first code's 0.00526 (h 0.00015625 here, 0.000078125 there), the size of the offset #514 and
+  #515 found for small holes.
+- The mutation (the second radius replaced by the cut) reads E and fails IC1.
