@@ -47,4 +47,19 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+Launch 2026-12-02 12:27:33 on surface-laptop-4 (session negative-mass-win-i526-me2), by `launch/launch526.ps1`: each lane is
+`run_lane.ps1 -Lane N` started through WMI `Win32_Process.Create` of `conhost.exe --headless cmd.exe /c laneN.cmd`, with one
+`keepawake.ps1` per lane (given the lane's powershell pid) and one `memsample.ps1`. Code worktree `negative-mass-i526`, detached at
+main f6d2319. `I526_LIST=1` listed every lane's steps as the table above gives them. The first four steps started at 12:27:34 to
+12:27:35 (`queue_lane<L>.log`).
+
+| lane | conhost | cmd | lane powershell | keepawake conhost | keepawake powershell |
+|---|---|---|---|---|---|
+| 0 | 8392 | 16768 | 172 | 16096 | 20416 |
+| 1 | 21408 | 25456 | 2936 | 10800 | 11288 |
+| 2 | 25468 | 4972 | 16040 | 22204 | 14464 |
+| 3 | 22936 | 13508 | 2400 | 11372 | 8968 |
+
+memsample: conhost 1844, powershell 12220. Launch record: `launch/launch526.log`.
