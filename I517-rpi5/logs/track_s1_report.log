@@ -1,0 +1,37 @@
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'HMAX': 0.005, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_FRAC': 0.88, 'ref0': 0.003214079893053417, 'A_START': 1.0575, 'A_END': 1.0095759485, 'TAIL': 3, 'REFINE': False, 'PRED': 'quadratic through the last three roots', 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0575 +1.655787345e-04   +0.086217093325  1.2e-13  1.47e-15    nan     4     start       growing         -  ok
+  1.0550 +1.675001981e-04   +0.089714521165  1.8e-12  3.50e-03    1.1     5  accepted       growing  6.88e-10  ok
+  1.0500 +1.717548227e-04   +0.097728846285  3.1e-13  8.01e-03    2.3     5  accepted       growing  7.57e-10  ok
+  1.0450 +1.766921149e-04   +0.107478622144  1.6e-12  9.75e-03    1.2     5  accepted       growing  8.37e-10  ok
+  1.0400 +1.825334226e-04   +0.119610980476  5.4e-14  1.21e-02    1.2     5  accepted       growing  9.25e-10  ok
+  1.0350 +1.896079979e-04   +0.135135616158  3.2e-13  1.55e-02    1.3     5  accepted       growing  1.02e-09  ok
+  1.0300 +1.984200809e-04   +0.155706884154  5.7e-13  2.06e-02    1.3    15  accepted       growing  1.13e-09  ok
+  1.0250 +2.096877477e-04   +0.184180807826  3.3e-13  2.85e-02    1.4     9  accepted       growing  1.21e-09  ok
+  1.0200 -1.964428267e-02   +0.295317269933  1.8e-06  1.13e-01    4.0    42   nonconv             -         -  ok
+  1.0225 +2.164765304e-04   +0.202848147792  1.1e-13  1.87e-02    0.7    12  accepted       growing  1.21e-09  ok
+  1.0200 +2.239719829e-04   +0.225647998436  6.6e-14  2.28e-02    1.2    13  accepted       growing  1.16e-09  ok
+  1.0150 -1.850479821e-02   +0.313883174353  4.8e-03  9.02e-02    4.0     3    window             -         -  ok
+  1.0175 +2.314448721e-04   +0.253683779443  8.5e-14  2.80e-02    1.2     5  accepted       growing  1.01e-09  ok
+  1.0125 +2.463229605e-04   +0.325463132547      inf  7.18e-02    2.6     0   timeout             -         -  ok
+lost at None; given up at 1.0125 (timeout); bracket (alpha_lo, alpha_hi, growing side) None
+PASS  F3 s1 window rule holds on every accepted step: 10 accepted steps
+FAIL  F4 s1 reaches 1.0095759485 (down) or stops after its tail past the bracket: reached 1.0175
+PASS  P8 s1 predictor starts nearer to the root than the previous root: 10 accepted stars, worst start_err/move 0.100 at 1.0250, max start_err 2.86e-03
+FAIL  F5 s1 no star given up at the limit: given up at 1.0125: s = +2.463230e-04 +0.325463133i, |D| inf, last step inf (record complete)
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 7.4e-10
+PASS  F8 s1 window guard = min(0.5, 0.88 (1 - w)) at every attempt: 14 attempts, all equal
+PASS  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 1.47e-15 (bar 1e-11)
+PASS  F7 s1 1.0550 variants: spread 6.88e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0500 variants: spread 7.57e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0450 variants: spread 8.37e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0400 variants: spread 9.25e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0350 variants: spread 1.02e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0300 variants: spread 1.13e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0250 variants: spread 1.21e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0225 variants: spread 1.21e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0200 variants: spread 1.16e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0175 variants: spread 1.01e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+FAIL  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 10 scanned stars, failing: 1.0300: |s - estimate| 4.65e-04 (grid edge); 1.0250: |s - estimate| 1.66e-03 (grid edge); 1.0225: |s - estimate| 1.61e-03 (grid edge); 1.0200: |s - estimate| 7.96e-04 (grid edge)
+PASS  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 23 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 11 excluded
+16 of 19 checks pass

@@ -1,0 +1,9 @@
+Plan and first results for #517 (rpi5, code `compact_polar_restart517.py` on `wip/i517-restart` e10afd0; every number below is generated from the logs by a script).
+
+**Step 1.** 4 of 4 checks pass (each box with its `misplant` and `reverse` controls): positive control `PC_a1.0800` (around #512's s1 at 1.08) counts 1; the box Re [-1.2e-2, -6e-3], Im [0.112, 0.124] around the attractor of the failed secants counts 1 at 1.0550 and 1 at 1.0800. So the box holds a net count of +1 zero of D at both stars, with Re s in [-1.2e-2, -6e-3] (a decaying mode, not a growing one). The count is a signed winding: it does not exclude a cancelling pair and does not locate the zero inside the box. Numerical evidence from the single determinant D.
+
+**Step 2, polish at 1.0550.** The scan-and-fit from the quadratic predictor (start error 3.39e-05) gives s1 = +1.675001981e-04 +8.971452116518e-02i, |D| 1.8e-12, 5 secant evaluations, spread over #512's 8 variants 6.88e-10 (bar 1e-8), class growing. It lies inside #512's `ln2` box (Re [-1e-4, 5e-4], Im [0.0885, 0.0910]). The track continues to 1.0095759485 in steps of 0.005 with a CB box at every star.
+
+**Plan.** Track running detached on one lane, CB boxes on the other (2 processes, nice 10). This star took 403 s including its variants, so the 10 remaining stars take 67 min if all cost the same, about twice that with star builds: ETA for the track 20:52 to 21:59 local (rpi5), CB boxes a few minutes to 13 min behind. Then #5's boxes at the end star through `dilute`, and the declared box sweep if s1 is lost or B4 fails.
+
+**One amendment, stated now.** The NP-fit check of the scan (bar 0.5, unchanged) failed in round 1 of the restart control RS on development data; `fb8adce` makes a round count only if its grid point is at least 3 residuals from the root. Made after the development runs of RS and P11 and before the step-1 counts and the track of record; declared in part 2 of the raw README (I517-rpi5).
