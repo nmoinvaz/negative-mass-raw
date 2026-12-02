@@ -61,4 +61,28 @@ Pids are in `launch\launch516.log`:
 | keepawake 0, 1, 2, 3 | 25372, 4824, 23780, 15056 | | 7060, 26248, 15880, 23428 | |
 | memsample | 19164 | | 11276 | |
 
-(The step table, last log lines and peak memory follow when the lanes end.)
+### Result of the run
+
+All four steps ended with rc 0; `lane0_done` to `lane3_done` read `done`; every `logs\*.log.err` is empty; no step was stopped. The
+four keepawake processes ended when their lane's powershell ended (`queue.log`). Outputs: `runs\hE_C0.2_e-1_rc0.02.json`,
+`runs\hE_C0.3_e-1_rc0.02.json` (code 1), `runs2\sc_hD_C0.2_e-1.json`, `runs2\sc_hD_C0.3_e-1.json` (code 2). Copied by
+`launch\hist516.py` (output in `launch\hist516_out.md`); peak GiB is the largest peak working set the sampler (every 10 s) saw
+for the step's python process, and samples counts launcher and python rows.
+
+| lane | step | start | end | rc | wall s | peak GiB | samples |
+|---|---|---|---|---|---|---|---|
+| 0 | c1_hE_C0.2 | 2026-12-01T22:23:26 | 2026-12-02T00:41:26 | 0 | 8280 | 0.28 | 1630 |
+| 1 | c1_hE_C0.3 | 2026-12-01T22:23:26 | 2026-12-02T00:45:26 | 0 | 8520 | 0.28 | 1678 |
+| 2 | c2_hD_C0.2 | 2026-12-01T22:23:26 | 2026-12-02T00:27:13 | 0 | 7427 | 0.26 | 1462 |
+| 3 | c2_hD_C0.3 | 2026-12-01T22:23:27 | 2026-12-02T00:28:27 | 0 | 7500 | 0.25 | 1478 |
+
+Last log line of each run (`logs\<step>.log`), in the order of the step table:
+
+```
+  class H (b = 0.1608 (far 0.1392, near 0.1907) over 64 rays); x_c 2.3173176206870; ESC rmin 0.12351110316231541; T [6.239375, 6.585078125, 7.1678125, 7.4211328125, 7.971640625, 8.678046875, 9.6181640625]; b 0.1608 (n 64, rms 5.12e-02); 8279 s
+  class H (b = 0.0407 (far 0.0356, near 0.0465) over 48 rays); x_c 2.3452757259167; ESC rmin 0.07378540034796681; T [5.670546875, 5.854296875, 6.00421875, 6.100234375, 6.11984375, 6.249375000000001, 6.4023828125]; b 0.0407 (n 48, rms 1.09e-02); 8519 s
+second C 0.2 eps3 -1 h 7.8125e-05: data 215 s, level 0 3736 s, total 7424 s
+second C 0.3 eps3 -1 h 7.8125e-05: data 216 s, level 0 3763 s, total 7498 s
+```
+
+memlog.csv: 839 samples, 2026-12-01T22:23:27 to 2026-12-02T00:45:20, minimum free memory 20.17 GiB.
