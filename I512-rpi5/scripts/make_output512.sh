@@ -26,8 +26,8 @@ run "$D boxcheck --tracks=\$R512/runs/down_s1.json"
 for X in A B C; do run "R512=\$R512/dev/fake_cb_$X $D boxcheck --tracks=\$R512/runs/down_s1.json | $PASSFAIL"; done
 run "grep -h -E '^(RESULT|PLANTED)' \$R512/logs/on_s1_a1.0*_CB.log | cut -c1-230"
 run "$D lossbox"
-for c in "A:" "B:" "C:" "A:--mutate=anchor_off"; do X=${c%%:*}; m=${c#*:}; run "$D lossbox --root=\$R512/dev/fake_lb_$X $m | grep -E '^(PASS|FAIL)|checks pass|^READING' | cut -c1-200"; done
-run "grep -h -E '^(RESULT|PLANTED)' \$R512/logs/lb_a1.0*.log | cut -c1-230"
+for c in "A:--wide-only" "B:--wide-only" "C:--wide-only" "A:--wide-only --mutate=anchor_off" "D:" "E:"; do X=${c%%:*}; m=${c#*:}; run "$D lossbox --root=\$R512/dev/fake_lb_$X $m | grep -E '^(PASS|FAIL)|checks pass|^READING' | cut -c1-200"; done
+run "grep -h -E '^(RESULT|PLANTED)' \$R512/logs/lb_a1.0*.log \$R512/logs/ln*_a1.0550*.log | cut -c1-230"
 run "$D dilute --track=\$R512/runs/down_s1.json"
 run "grep -h -E '^(RESULT|PLANTED)' \$R512/logs/dil5_n1_l2.log \$R512/logs/dil5_n3_l2.log \$R512/logs/dils_n1_l2.log \$R512/logs/dils_n3_l2.log | cut -c1-260"
 run "grep -h -E '^(RESULT|PLANTED)' \$R512/logs/dil5_n1_l2_m_misplant.log \$R512/logs/dil5_n3_l2_m_misplant.log \$R512/logs/dils_n1_l2_m_misplant.log \$R512/logs/dils_n3_l2_m_misplant.log | cut -c1-260"
