@@ -222,6 +222,45 @@ Further controls, bars fixed now (all reads of the real star beyond the fixed gr
   trusted. The 1-thread references are seed 0 of the noise runs and `G_L60_N541`. Run alone, because 2 threads use the
   2-process budget. Tags `T2c_mini_2thr`, `T2c_t10_2thr`.
 
+### Addendum 3, follow-on at alpha_0 = 1.10: protocol, written before any eigenvalue run at that star
+
+Results of Addendum 2's controls (known now): T2 at T10 projected float64 shift Re 1.7e-15, Im 9.7e-16, linearity ratio 0.24,
+PASS; T2c at T10 |ds| = 9e-16 (bar 2e-14) and at the mini |ds| = 1.6e-10 (bar 7e-10), both met; T1b `kappa` at L = 40 shifts s by
+(1.5e-5, 7.5e-4), fires. Logs: `logs/noise/T10_L60_N541.log`, `logs/t10/T2c_*.log`, `logs/t10/T1b_*.log`.
+
+Code change: `load_bg('t10')` reads the snapshot path from `I501_SNAP` (default the 1.30 file), commit 37ccfaa. The 1.30 results
+above ran at 99f79e6 / 4027dd6. Regression bar: `G_L60_N541` rerun at 37ccfaa must reproduce its s to 1e-12 (tag
+`R_L60_N541_37ccfaa`).
+
+Read before this addendum (no eigenvalue evaluation): the profile of the 1.10 snapshot `star_a1.1000.npz` (own `SnapBG`): 1973
+nodes, ends at R = 60.0 (the 1.30 file ends at 72.43), omega = 0.431253, M(R) = -0.950398, m(r) constant to 6 digits from r = 30,
+phi(20) = 1.9e-4, phi(30) = 2.0e-8, phi(40) = 2.2e-12, phi(60) = 2.8e-20; and the unmutated B1 residual (6.4e-13, 5.1e-14, 2.6e-13,
+3.7e-12). Beyond the snapshot there is no background, so L <= 60.
+
+Reference: s_1 = 1.4415e-4 + 0.0528 i at alpha_0 = 1.10, taken from the runner's auto-memory of #505 (rounded: Re 5 digits,
+Im 3 digits; shared knowledge, recorded here). The raw data of I505-rpi5 and the compact_polar scripts are not opened. The print
+resolutions are 5e-9 (Re) and 5e-5 (Im), so the bars of the 1.30 case (1e-6 on |s - s_ref|) cannot be used for Im.
+
+Grid H (own T10 pattern, N = 9 L and 12 L rounded up to odd, tags `H_L<L>_N<N>`): L in {40, 50, 60}, N in {361, 481, 451, 601, 541, 721}.
+Extras at (L = 50, N = 451): rfar 1000 and 4000, drop (3,5,0), five Newton starts. The box for the starts is
+Re s in [0.9e-4, 1.9e-4], Im s in [0.0508, 0.0548] (the reference +- 5e-5 and +- 2e-3), centered at the reference; fixed here.
+
+| id | acceptance | bar |
+|---|---|---|
+| F0 | B1 on the 1.10 snapshot with controls | residual <= 1e-5; `bgq` and `bglam` >= 1e-3 |
+| F1 | every H run converges (last |ds| < 1e-9) to a root with abs(Re s - 1.4415e-4) <= 1e-7 and abs(Im s - 0.0528) <= 1e-4 | else report the roots as a **disagreement** |
+| F2 | all H runs have Re s > 0 and the spread of Re s over H <= 0.1 min Re s | else not resolved |
+| F3 | spread of Im s over H <= 1e-6 | else not converged |
+| F5 | the three extras agree with H at (L = 50, N = 451) within 1e-7 | else report |
+| F6 | constraint residual of every eigenvector <= 1e-6 | else report |
+| F7 | five box starts reach the same root, within 1e-7 of H at (50, 451) | else report |
+
+"Confirmed at 1.10" requires F0 to F3 and F6. Controls at 1.10, same bars as T1 and T2: at (L = 50, N = 451) `qsign`, `omega`,
+`ell`, `moncrief` each move s by >= 1e-7 or give a constraint residual >= 1e-6 (tags `U1_<name>`); the noise test (T2, T2b) at
+(L = 50, N = 451), tag `H_L50_N451` in `logs/noise/`. `kappa` and `lead` are not repeated at 1.10: the scalar tail is below
+1e-8 at r = 30, so only L < 30 could see `kappa` (T1b and the mini BS show it fires where the tail exists). A disagreement
+or a missed bar is reported as it stands; the box and bars are not changed after a count.
+
 ## Development runs and logs
 
 | what | log |
