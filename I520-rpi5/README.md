@@ -249,3 +249,112 @@ Two workers. `lists/runA.txt` is `scripts/chainA.sh`: the plain planted P12 (`lo
 `12 of 12 checks pass`**, the real track (`logs/real_track.log`, `runs/real_track.json`, `--variants=v8`). A failing planted check stops the chain and the real track is not started.
 `lists/runB.txt` runs in parallel on the second worker: the mutation runs of the table above (`mut_*`, `var_real`), X1 at the three cheap stars (`x1_cheap`: 1.03, 1.0225, 1.0175, old D and ray D, from #517's roots) and the
 NP repeat arm A (`np_A` and its two mutations at 1.03). The mutation runs do not read anything the real track reads. After the track: K1, X1 at 1.0150 and the `xstars` stars, boxes, arm B if arm A fails.
+
+## Declaration, part 4 (written 2026-12-02 09:55 PST, after the noise finding below; the projected ray D has been read only at the points of the probes listed here)
+
+### What happened (disclosure)
+
+1. The real track of part 3 reached 1.0100 (class change at 1.0118, tail rule). X1 (old D) passes at 1.0150, 1.0137 and 1.0131 and fails at 1.0118, 1.0112 and 1.0100
+   (`runs/xcheck_*.json`, posted on #520 as comment 7350533206).
+2. The boxes (part 3's `lists/boxes_jobs.txt`, queues `runE`, `runG`) ran with the frozen ray D. Two had started: CB 1.0131 (`logs/b_s1_a1.0131_CB.log`) and W 1.0118
+   (`logs/b_s1_a1.0118_W.log`, partial edge phases -3.6988 and -3.9287 printed; **no count of any box was printed**). Reading the CB 1.0131 cache (`cache/winding2_cache_a1.0131_*.pkl`) showed |D| near 2.4e-2
+   with a random phase at Im s 0.3207 to 0.3209 and 356 evaluations with steps down to 2.6e-7 (a smooth |D| is 7.4e-3 there). I stopped both workers (`systemctl --user stop`), did not start the rest of
+   `runE`/`runG`, and kept both logs and both caches in place as evidence (not results). `scripts/noise_probe.py` (`runs/noise_probe.txt`) confirmed the noise at one point and its variants.
+3. The 1.0131 star of the real track already carries it: F7 FAILs there (spread 6.21e-06, bar 1e-8; the theta = 0.9 variant), the only F7 failure of the track.
+
+### The hypothesis and its test (`scripts/proj_probe.py`, `runs/proj_probe.txt`, the criteria written in the script before it ran)
+
+Hypothesis: the vacuum Jacobian is block diagonal (J[0:2, 2:] = J[2:, 0:2] = 0), so the scalar 2-plane has zero Zerilli rows (0:2) in exact arithmetic. The Householder QR leaks about 1e-16 into them after every
+chunk; along the inward ray the leak grows like exp(rate_Z T) against the scalar column's exp(rate_s T), T = 40 / rate_s, rate_Z ~ Im s sin(theta) ~ 0.18 at Im s = 0.32. For rate_s below about 0.09 to 0.12
+the leak reaches order 1 and D is noise. The cure tested: set rows 0:2 to zero after every QR. Alpha_0 = 1.0131, Re s = 6.924317e-4:
+
+| Im s | scalar rate | T | unprojected vs projected (relative) | projected rtol 1e-12 vs projected | projected |D| |
+|------|-------------|---|-------------------------------------|-----------------------------------|----------------|
+| 0.3100 | 0.1533 | 260.9 | 3.5e-14 | 1.6e-09 | 5.6546e-03 |
+| 0.3200 | 0.0913 | 437.9 | 1.26e-03 | 2.9e-09 | 7.5185e-03 |
+| 0.3205 | 0.0869 | 460.3 | 1.60e-01 | 3.0e-09 | 7.4823e-03 |
+| 0.3208 | 0.0841 | 475.5 | 2.26 | 3.1e-09 | 7.4641e-03 |
+| 0.32085 | 0.0836 | 478.2 | 4.28 | 3.2e-09 | 7.4612e-03 |
+| 0.3215 | 0.0772 | 518.3 | 4.23 | 3.4e-09 | 7.4265e-03 |
+
+Criteria as written before the run, and what happened:
+
+| criterion | result |
+|-----------|--------|
+| the projected |D| is smooth: within 5 percent of 7.4e-3 at Im 0.3200 .. 0.3215 | PASS (7.43e-3 .. 7.52e-3, at most 1.6 percent) |
+| the projected D agrees to 1e-6 relative with its rtol 1e-12 and nsc 60 variants | **FAIL as written**: rtol 1e-12 agrees to 3e-9, nsc 60 differs by 5.4e-2 .. 8.8e-2 (and theta 0.3 by 0.55 .. 0.70) in the complex D |
+| the unprojected class disagrees with the projected by more than 1e-3 at 0.3208 | PASS (2.26) |
+| control: Im 0.3100 and 0.3200 unchanged by the projection to 1e-8 | Im 0.3100 PASS (3.5e-14); **Im 0.3200 FAIL (1.26e-3)** |
+
+Two failed sub-criteria, not loosened. (a) The control failing at 0.3200 means the noise already shows at rate 0.0913, before the point (0.3207) where it first looked large. (b) The complex D carries a
+normalization phase that depends on the start radius (nsc) and on theta, so the agreement bar of the complex D across them was ill-posed; the |D| of the variants agree to the five printed digits at every point
+(7.4641e-3 at 0.3208 for the projected, nsc 60 and theta 0.3 classes). That replacement reading was formed after the data; it is a reading, not a pass. The hypothesis's threshold (rate 0.09 to 0.12) is a statement
+read off these seven points, not a derived number.
+
+### The projected ray D (new files; the three frozen files of part 3 are unchanged, their sha256 as in part 3)
+
+| file | sha256 |
+|------|--------|
+| `compact_polar_branch520_ray2.py` | `f0abd08269d8ae15a0b045febbd4a71ee2461bc6cabc824076be6aec070b62d7` |
+| `compact_polar_branch520_proj.py` | `9144c589b5c82b7fbee8e66f1dcb8c99702c4e59522813ac28805c323737f890` |
+| `compact_polar_branch520_winding_proj.py` | `1b8fbe94084284707c1d8c081e55b9ec48a6f8a23b620e730b3e7bbf193f3a9d` |
+
+- `ray2`: `RayProblem2`, `RayBoxProblem2` subclass the frozen classes and zero rows 0:2 of the scalar plane after every QR of the **first (vacuum) stage** (far point to R_c = R). The second stage (through the star,
+  R to r_m = 22.7) is unchanged. `RAY2_MUT=noproj` switches the projection off.
+- `proj`: imports the frozen script, replaces `RayProblem` by `RayProblem2`, the history of `track --anchor=A` by that of `runs/real_track.json` (env `BRANCH520_HISTORY`; needs four stored roots at alpha_0 >= A, so
+  the anchor is 1.0131 at the lowest), the box commands by `compact_polar_branch520_winding_proj.py` with the cache directory `$R520/cache_ray2` (a winding2 cache tag has no D variant, so a new D needs a new
+  directory), the left edge of the CB box at 1.0118 by 1e-4 (below), and every box command by `timeout 14400`. Same subcommands and arguments otherwise.
+- **Equivalence check** `scripts/ray2_equiv.py` (`runs/ray2_equiv.txt`, `runs/ray2_equiv_noproj.txt`): `RayBoxProblem2`'s D at Im 0.3100, 0.3200, 0.3208, 0.3215 equals the probe's projected values to 1e-9 relative; with
+  `RAY2_MUT=noproj` it must instead disagree with them (1.26e-3 .. 4.2) and agree with the probe's unprojected values to 1e-9. Result: projected 8.5e-11 max; noproj disagrees 1.26e-3, 2.26, 4.23 at
+  0.3200, 0.3208, 0.3215 (0.3100: identical, as it must be) and agrees with the unprojected values to 1.9e-10. The same comparison first ran once from a scratch script (same numbers); the script of record repeats it.
+
+### What the projection touches
+
+Estimated, not measured (hypothesis above, with rate_Z = Im s sin theta): the noise factor 1e-16 exp(40 (rate_Z / rate_s - 1)) is negligible at 1.0150 and 1.0137 (rate_s 0.30, 0.19), of order 1e-3 .. 1 at 1.0131
+(rate_s 0.0996, rate_Z 0.178), and about 1e-10 at 1.0118 (rate_s 0.138) and below. **`scripts/reroot.py`** reads that, replacing the estimate: it re-solves every accepted star of `runs/real_track.json` from its stored root
+(secant, the frozen `attempt`, same bars) with the projected D, reading |new - stored| per star. Control: with `RAY2_MUT=noproj` every star returns to |new - stored| <= 1e-9 with the bars met (it must reproduce the
+stored fixed points of the same D); mutation `--mutate=read_shift` (the stored root read 3e-8 off) must FAIL at every star. Run order: noproj control, its mutation, then the projected reading. The reading has no bar:
+a star that moves by more than 1e-8 is a root of the frozen track that the projected D replaces, and is reported as such. The frozen real track (`runs/real_track.json`) stays as recorded and is labelled "ray D,
+unprojected" wherever it is quoted. X1 compares against the old D (theta = 0, real axis, no ray) and is not affected.
+
+### The refinement of [1.0118, 1.0131] (declared before it runs)
+
+Question: where in [1.0118, 1.0131] does s1 cross Im s = 1 - w (about 1.01287 by linear interpolation) and Re s = 0, and what is the path in the plane of kappa = k- continued from Re s > 0 above the branch point
+(Re s = a b, Im s - (1 - w) = (b^2 - a^2) / 2 for kappa = a + i b near the branch point; kappa = k- principal where Re s > 0, kappa = - k- principal where Re s < 0 and Im s > 1 - w)?
+Command (one slot, nice 10, detached): `BRANCH520_HISTORY=$R520/runs/real_track.json $PY compact_polar_branch520_proj.py track --anchor=1.0131 --end=1.0118 --h0=0.0003 --hmax=0.0003 --variants=v8
+--out=$R520/runs/refine_track.json` (limit 7200 s per star as before; steps of 0.0003 give the stars 1.0128, 1.0125, 1.0122, 1.0119 and the end 1.0118). Every step is at or below HMIN = 0.000625, so the `ratio` rejection is off (as the
+rule says at HMIN); `nonconv`, `jump` (0.05), `timeout` and `window` stay. Class-change rule unchanged (stops after 3 more stars).
+
+- The anchor 1.0131 is re-solved with the projected D from the stored unprojected root. T1' then compares two different functions of the same root: a FAIL (bar 1e-8) is the size of the noise error of the stored
+  1.0131 root, not a defect of the refinement, and it is reported as such (the `reroot` reading is the same number).
+- Checks at every accepted refinement star: `report` F1-F8' as in part 3 (F7: the 11 variants, now with the projected D; spread bar 1e-8), K1 (`kmin`; K1 is a reading at a star with Re s < 0, where the root is on the
+  continued branch and the principal k- has Re(k- e^{-i theta}) < 0 by design, and a check where Re s > 0), and the star at 1.0118 against the stored 1.0118 root (reading, a noise estimate: expected below 1e-8).
+- X1 (old D, `xcheck`, limit 14400 s, not done = fail) at the first refinement star with Im s > 1 - w and at the last star with Re s > 0 (one star if they coincide). The old D costs 40 / Re k- (principal) in radius, so it may
+  not finish where Re s is just above 0; that is reported as "not verified".
+- The answer to "where does s1 leave the physical sheet" is the bracket of the sign change of Re s between two accepted refinement stars (width 0.0003), with the Im s / (1 - w) and kappa (a, b) of each.
+- Mutations: the refinement runs the frozen checks, whose mutation runs are part 3's. The new code has `noproj` (above) and the projected class of the box wrapper has `RAY_MUT=short|wrongpair` (frozen behavior, unchanged).
+
+### The boxes, re-declared with the projected D (nothing counted yet)
+
+- All geometry, planted zeros, the three runs per box (plain, `--mutate=misplant`, `--mutate=reverse`), B1/B2/B3, bars and mutations (`cb_off`, `w_off`) are part 2's. The job names carry the prefix `p_` (`p_s1_a1.0131_CB`,
+  ...), the cache directory is `cache_ray2` (`cache_m_wrongpair_ray2` for B2), the D is `RayBoxProblem2`. `boxcheck --prefix=p_` reads them. The old `b_` jobs are the noisy attempt: kept, not read.
+- **One geometry change, declared before any projected count**: the CB box of 1.0118 has its left edge at Re s = 1e-4 instead of 1e-6. The branch height Im s = 1 - w = 0.2961 lies inside the box, where the ray length is
+  40 / rate ~ 3e4 at Re s = 1e-6 (infeasible) and ~ 3e3 at 1e-4 (65 s per D). The expected count stays 0 (the root has Re s = -2.89e-3, outside both). The CB boxes of 1.0150, 1.0137 and 1.0131 (left edges 1.1e-4 to 1.2e-4)
+  and the W boxes (left edge 1e-4) already contain the branch height and are unchanged.
+- **Limit**: each box command runs under `timeout 14400` (4 h); rc 124 is a box that did not finish: no count, B1/B3 FAIL as "not done", reported as given up. The mutation runs replay the cache of the plain run.
+- **Order (one slot, nice 10, `lists/runH2.txt`)**: CB 1.0100, 1.0106, 1.0112 (cheap, Im s above the branch height), CB 1.0131, CB 1.0118, B2 (CB 1.0118 with `RAY_MUT=wrongpair`), CB 1.0137, CB 1.0150, then the
+  W boxes 1.0100, 1.0118, 1.0131 (each three runs). The other slot runs `reroot` and the refinement track (`lists/runH1.txt`), then X1 of the refinement. Nothing starts a third process.
+- The two sides of the event are the CB boxes of 1.0131 (Re s > 0, expected 1) and 1.0118 (Re s < 0, expected 0), and the W boxes of 1.0131, 1.0118, 1.0100. If the refinement shows the sign change inside
+  [1.0118, 1.0131], boxes at its two bracketing stars are a further declaration (part 5), not part of this one.
+
+### Acceptance, amended (everything not listed here stands from part 2)
+
+| item | state before the runs |
+|------|-----------------------|
+| `proj_probe` | read: 2 of 4 criteria pass, 2 sub-criteria failed as written (above) |
+| `ray2_equiv` and its `noproj` mutation | read: pass and fires |
+| `reroot` control (noproj, 8 stars, bar 1e-9), its `read_shift` mutation, projected reading | pending |
+| refinement track: F1-F8', K1, T1' at the anchor (reading), the 1.0118 star against the stored one | pending |
+| X1 at the refinement stars chosen by the rule | pending |
+| CB 1.0131 count 1, CB 1.0118 count 0, B2, the other CB boxes and the W boxes | pending |
+| the end state: the star where s1 leaves the physical sheet, with box counts on both sides | pending (the track's bracket is [1.0118, 1.0131] until the refinement runs) |
