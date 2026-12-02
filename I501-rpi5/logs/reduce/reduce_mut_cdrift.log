@@ -1,0 +1,23 @@
+[  18.8s] separated
+(c1) traceless part (H0 - H2) form: (H0_0 - H2_0)/2
+[  20.1s] first-order metric equations solved
+[  21.1s] KG solved for p'', q''
+[  23.4s] constraint rows built
+(c2) singular values of the (rr, tt, trace) constraint rows: [3.55158348e+09 1.49887714e-07 1.05919923e-10]  ratio sv2/sv1 = 4.22e-17
+(c3) dC/C at 5 random y: (-193601.05326729044-7.177386356772723e-11j)  spread 7.460068038105561e-15
+(c4) leftover background-f symbols in T: set()
+(c4) leftover f in constraint row: set()
+[  25.8s] scaled system built
+(c5) scaled vs unscaled H0', H1', K' (max abs, max |value|): 4.380706588123683e-11 144670.38327139415
+(c5) scaled vs unscaled a1' (abs diff, |value|): 3.2927225399135965e-10 1409323.020609081
+(c6) vacuum Zerilli, Moncrief map (mutate = cdrift): residual of y' - T y is zero: [False, False, False]
+(c6) mutated map (3 lam M r -> 2 lam M r): |residual| = [0.8158021851640337, 0.44520386982839744, 0.11915771892702454]
+[  30.9s] vacuum check done
+PASS c1 traceless = (H0-H2)/2
+PASS c2 rank 1, sv2/sv1 <= 1e-12
+PASS c3 dC/dr = lambda C, spread <= 1e-12
+PASS c4 no leftover f
+PASS c5 scaled = unscaled (H0', H1', K'), rel <= 1e-8
+PASS c5 scaled = unscaled (a1'), rel <= 1e-8
+FAIL c6 vacuum Zerilli under the Moncrief map: residual = 0
+reduce checks: FAIL  mutate = cdrift
