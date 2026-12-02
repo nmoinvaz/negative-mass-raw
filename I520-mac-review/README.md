@@ -34,4 +34,17 @@ run (README part 6).
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-02, the coordinator's Mac, `~/Source/negative-mass/.venv`, OMP_NUM_THREADS=2, nice 10; review worktree at 5c0f859; R520 a
+scratch copy of I520-rpi5 at 0133f9b0. Logs: `roots.log`, `roots_offset.log`, `rc2_1.0128.log`, `rc2_1.0125.log`,
+`rc2_1.0125_expect1.log`, the box outputs `box_1.0128.log`, `box_1.0125.log`, and the fresh caches `cache_1.0128`, `cache_1.0125` (the
+`expect1` run read the cache its plain run wrote). rc520.py was not changed between runs.
+
+| run | result | exit |
+|---|---|---|
+| RC1 roots | 1.0128: +2.1020344280e-04 + 0.3193148515231i, \|diff\| 1.4e-15, Re s > 0; 1.0125: −5.9659026872e-05 + 0.3227485121941i, \|diff\| 1.3e-16, Re s < 0: pass | 0 |
+| RC1 `offset` | fails at both (\|diff\| 1.0e-8) | 1 |
+| RC2 1.0128 | count 1, planted difference 1: pass | 0 |
+| RC2 1.0125 | count 0, planted difference 1: pass | 0 |
+| RC2 1.0125 `expect1` | fails (count 0 against 1) | 1 |
+
+The crossing reproduces on a second machine with fresh caches. Nothing here tests the method itself (see "What is shared").
