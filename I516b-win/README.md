@@ -51,3 +51,51 @@ Launch 2026-12-02 00:53:34 (local).
 | 3 | 9332 | 8604 |
 
 memsample powershell pid 24780. Steps of each lane as listed by `I516_LIST=1 run_lane.ps1 -Lane N` (the kit's commands, unedited).
+
+End 2026-12-02: lane 3 01:58:38, lane 0 02:17:11, lane 1 02:53:12, lane 2 02:53:55 (their `laneN_done` times); each reads "done". 8 of 8
+steps rc 0, 0 stopped, all eight `logs\*.log.err` empty. The keepawakes and memsample ended on their own (`queue.log`, last `memlog.csv`
+sample 02:53:54).
+
+Step table, copied by `launch\hist516b.py` (output `launch\hist516b_out.md`). Wall = end minus start in `queue_lane*.log`. Peak GiB =
+the largest peak working set the sampler (every 10 s) saw for the step's python child; samples = how many fell inside the step.
+
+| lane | step | start | end | rc | wall s | peak GiB | samples |
+|---|---|---|---|---|---|---|---|
+| 0 | c1_hD_C0.2 | 2026-12-02T00:53:35 | 2026-12-02T01:27:24 | 0 | 2029 | 0.21 | 400 |
+| 0 | c1_hD_C0.3 | 2026-12-02T01:27:24 | 2026-12-02T02:01:41 | 0 | 2057 | 0.18 | 404 |
+| 0 | c1_hC_C0.2 | 2026-12-02T02:01:41 | 2026-12-02T02:09:19 | 0 | 458 | 0.16 | 92 |
+| 0 | c1_hC_C0.3 | 2026-12-02T02:09:19 | 2026-12-02T02:17:11 | 0 | 472 | 0.15 | 92 |
+| 1 | c2_hD_C0.2 | 2026-12-02T00:53:35 | 2026-12-02T02:53:12 | 0 | 7177 | 0.23 | 1414 |
+| 2 | c2_hD_C0.3 | 2026-12-02T00:53:35 | 2026-12-02T02:53:55 | 0 | 7220 | 0.23 | 1424 |
+| 3 | c2_hC_C0.2 | 2026-12-02T00:53:36 | 2026-12-02T01:26:07 | 0 | 1951 | 0.21 | 384 |
+| 3 | c2_hC_C0.3 | 2026-12-02T01:26:07 | 2026-12-02T01:58:38 | 0 | 1951 | 0.17 | 386 |
+
+Last log line of each run (`logs\<step>.log`), in the order of the step table:
+
+```
+  class H (b = 0.1556 (far 0.1332, near 0.1779) over 61 rays); x_c 2.3173176614358; ESC rmin 0.121667591899369; T [6.2409375, 6.581406250000001, 6.9232812500000005, 7.276875, 7.78125, 8.2703125, 8.862187500000001]; b 0.1556 (n 61, rms 4.86e-02); 2028 s
+  class H (b = 0.0329 (far 0.0298, near 0.0368) over 50 rays); x_c 2.3452768668742; ESC rmin 0.07125121317836408; T [5.671953125, 5.765234375, 5.819921875, 5.953671875, 6.04984375, 6.11578125, 6.490546875]; b 0.0329 (n 50, rms 7.61e-03); 2055 s
+  class H (b = 0.1518 (far 0.1319, near 0.1746) over 41 rays); x_c 2.3173175055301; ESC rmin 0.12274241766501937; T [6.239375, 6.4037500000000005, 7.2515625, 7.7748437500000005, 7.6468750000000005, 8.15921875, 8.90421875]; b 0.1518 (n 41, rms 3.25e-02); 457 s
+  class H (b = 0.0323 (far 0.0300, near 0.0348) over 51 rays); x_c 2.3452772435592; ESC rmin 0.07135341534938865; T [5.6746875, 5.7240625000000005, 5.8, 5.93, 5.9934375, 6.229843750000001, 6.19953125]; b 0.0323 (n 51, rms 4.41e-03); 471 s
+second C 0.2 eps3 -1 h 7.8125e-05: data 218 s, level 0 3684 s, total 7175 s
+second C 0.3 eps3 -1 h 7.8125e-05: data 220 s, level 0 3707 s, total 7218 s
+second C 0.2 eps3 -1 h 0.00015625: data 113 s, level 0 928 s, total 1950 s
+second C 0.3 eps3 -1 h 0.00015625: data 102 s, level 0 923 s, total 1950 s
+```
+
+memlog.csv: 712 samples, 2026-12-02T00:53:36 to 2026-12-02T02:53:54, minimum free memory 20.12 GiB.
+
+Dump fields, copied by `launch\dumpsum516b.py` (output `launch\dumpsum516b_out.md`) from each run's json (`runs\`, `runs2\`) and, for
+code 1, the last log line. No threshold applied; D1 and D2 are the coordinator's.
+
+| step | h | n | x+ first | x+ last | least r on dump | index | x+ at least r | run's r_min | difference |
+|---|---|---|---|---|---|---|---|---|---|
+| c1_hD_C0.2 | 7.8125e-05 | 57601 | 4.5000000 | 9.0000000 | 0.121667591899369 | 27258 | 6.6295312 | 0.121667591899369 | 0 |
+| c1_hD_C0.3 | 7.8125e-05 | 57601 | 4.5000000 | 9.0000000 | 0.0712512131783641 | 15830 | 5.7367187 | 0.0712512131783641 | 0 |
+| c1_hC_C0.2 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.122742417665019 | 13303 | 6.5785937 | 0.122742417665019 | 0 |
+| c1_hC_C0.3 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.0713534153493886 | 7855 | 5.7273438 | 0.0713534153493886 | 0 |
+| c2_hD_C0.2 | 7.8125e-05 | 57601 | 4.5000000 | 9.0000000 | 0.139447325234856 | 24814 | 6.4385937 | 0.139447325234856 | 0 |
+| c2_hD_C0.3 | 7.8125e-05 | 57601 | 4.5000000 | 9.0000000 | 0.0837018644754702 | 15234 | 5.6901563 | 0.0837018644754702 | 0 |
+| c2_hC_C0.2 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.139540866387524 | 12216 | 6.4087500 | 0.139540866387524 | 0 |
+| c2_hC_C0.3 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.0784671011897849 | 7723 | 5.7067188 | 0.0784671011897849 | 0 |
+
