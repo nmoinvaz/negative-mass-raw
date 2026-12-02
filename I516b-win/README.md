@@ -37,4 +37,17 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+Runner: negative-mass-win-i516-me2 (claude-me2). Code worktree `C:\Users\nathan\Source\negative-mass-i516b`, detached at main 7c32507.
+Python: `C:\Users\nathan\Source\negative-mass-venv314\Scripts\python.exe`. Launcher `launch\launch516b.ps1` (WMI `Win32_Process.Create` of
+`conhost.exe --headless cmd.exe /c laneN.cmd`), log `launch\launch516b.log`.
+
+Launch 2026-12-02 00:53:34 (local).
+
+| lane | queue powershell pid | keepawake powershell pid |
+|---|---|---|
+| 0 | 656 | 15396 |
+| 1 | 23740 | 592 |
+| 2 | 10836 | 20984 |
+| 3 | 9332 | 8604 |
+
+memsample powershell pid 24780. Steps of each lane as listed by `I516_LIST=1 run_lane.ps1 -Lane N` (the kit's commands, unedited).
