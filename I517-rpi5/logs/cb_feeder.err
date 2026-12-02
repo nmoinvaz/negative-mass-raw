@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_restart517.py", line 669, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_restart517.py", line 664, in main
+    return {"sim": cmd_sim, "track": cmd_track, "restart": cmd_restart, "report": O.cmd_report, "boxes": O.cmd_boxes, "boxcheck": cmd_boxcheck, "step1jobs": cmd_step1jobs,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "step1": cmd_step1, "sweepjobs": cmd_sweepjobs, "sweep": cmd_sweep, "dilute": D.cmd_dilute}[a.cmd](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_onset505.py", line 549, in cmd_boxes
+    txt = "".join(f"{n}|{c}\n" for f in a.tracks.split(",") for n, c in box_jobs(json.load(open(f)), a.sb_all, a.prefix))
+  File "/home/nathan/Source/negative-mass-i517/phase2/nonradial/compact_polar_onset505.py", line 549, in <genexpr>
+    txt = "".join(f"{n}|{c}\n" for f in a.tracks.split(",") for n, c in box_jobs(json.load(open(f)), a.sb_all, a.prefix))
+                                                                                           ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I517-rpi5/runs/down_s1.json'
