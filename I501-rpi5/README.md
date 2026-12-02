@@ -191,6 +191,37 @@ Controls to run at T10 after the grid, at (L = 60, N = 541, rfar 2000), bars fix
   that range the projection is not trusted and A2 stays unresolved by float64. This is the part of T2 that can fail.
 - T3 `bgq` / `bglam` of B1 at T10: done (A0).
 
+### Addendum 2, written after the grid, T1 and the planted-mini noise runs, before the T10 noise run
+
+Known when this was written: the grid G and the extras meet A1-A3, A5-A7 (`logs/t10/eval_t10_grid_v2.log`; the first
+`eval_t10_grid.log` did not check the Newton step |ds| < 1e-9, the v2 script does, same output). T1 at (L = 60, N = 541)
+(`logs/t10/eval_t10_t1.log`): `qsign`, `omega`, `moncrief`, `lead` (rfar 100) fire, `ell` fires with no converged root
+(constraint residual 1.55e-6), `kappa` is **not seen** (shift 1e-14): the scalar tail of the T10 star is below 1e-9 at
+r = 50 (phi(50) = 4.1e-9), so the Robin condition at L = 60 has nothing to act on. By the bar above this is reported as
+"T10 cannot see `kappa` at L = 60".
+
+Planted-mini noise test (`logs/noise/mini_L50_N441.log`, code 82c84fa plus the `epsscale` option, which does not touch the
+unmutated path): projected float64 shift Re 5.5e-11, Im 4.5e-11 (bar 1e-6); float32 rounding moves s by 3.3e-3, the projection
+gives 1.8e-2, ratio 0.18 (inside [0.1, 10], near its lower edge; response at 3e-3 is sublinear); PASS. The mutation
+`--mutate=epsscale` (noise applied at 1e6 times the stated eps, projection unchanged) gives ratio 0.00, T2b FAIL, exit 1
+(`logs/noise/mini_L50_N441_epsscale.log`); T2 itself is not tripped by it (projected Re 6.9e-9), only T2b is.
+Seed 0 of that run (L = 50, N = 441) gives Re s = -5.353505141e-5, while the earlier planted run of the same configuration
+(`logs/planted/planted_summary.txt`) gave -5.353517336e-5: they differ by 1.2e-10 in Re s. The thread count of the earlier run
+is not recorded. Hypothesis, not tested yet: the difference is float64 roundoff (summation order) of the size the noise test
+projects (5.5e-11). T2c below tests it.
+
+Further controls, bars fixed now (all reads of the real star beyond the fixed grid; none enters A1-A7):
+- T1b `kappa` at (L = 40, N = 361, rfar 2000), against the unmutated run at the same (L, N): the same T1 bar (shift >= 1e-7 or
+  constraint residual >= 1e-6), else "T10 cannot see `kappa`" stands. Tags `T1b_base_L40`, `T1b_kappa_L40`.
+- T2 at T10, (L = 60, N = 541, rfar 2000, eps 1e-10, seeds 1-3, float32 run), bars as in the T2 and T2b lines above:
+  projected Re s shift <= 1e-6 and linearity ratio in [0.1, 10], else the sign of Re s is not resolved by float64.
+  Tag `T10_L60_N541` in `logs/noise/`.
+- T2c summation-order check: the unmutated solve with 2 BLAS threads (the grid and the noise runs use 1) at the mini
+  (L = 50, N = 441) and at T10 (L = 60, N = 541). Bar: |s(2 threads) - s(1 thread)| <= 10 x sqrt(pre^2 + pim^2), pre and pim
+  the projected shifts of the T2 run of the same case; else the projection underestimates float64 roundoff and T2 is not
+  trusted. The 1-thread references are seed 0 of the noise runs and `G_L60_N541`. Run alone, because 2 threads use the
+  2-process budget. Tags `T2c_mini_2thr`, `T2c_t10_2thr`.
+
 ## Development runs and logs
 
 | what | log |
