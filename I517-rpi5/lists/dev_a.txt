@@ -1,0 +1,23 @@
+dev_anchor|$PY -u $NR/compact_polar_restart517.py track --start-json=$R517/runs/history_down_s1_I512.json --end=1.0575 --out=$R517/dev/dev_anchor.json
+dev_anchor_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor.json
+dev_anchor_m_start_offset|$PY -u $NR/compact_polar_restart517.py track --start-json=$R517/runs/history_down_s1_I512.json --end=1.0575 --mutate=start_offset --out=$R517/dev/dev_anchor_m_start_offset.json
+dev_anchor_m_start_offset_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_start_offset.json
+dev_anchor_m_wim_const|$PY -u $NR/compact_polar_restart517.py track --start-json=$R517/runs/history_down_s1_I512.json --end=1.0575 --mutate=wim_const --out=$R517/dev/dev_anchor_m_wim_const.json
+dev_anchor_m_wim_const_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_wim_const.json
+dev_anchor_m_star_shift|$PY -u $NR/compact_polar_restart517.py track --start-json=$R517/runs/history_down_s1_I512.json --end=1.0575 --mutate=star_shift --out=$R517/dev/dev_anchor_m_star_shift.json
+dev_anchor_m_star_shift_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_star_shift.json
+dev_anchor_m_timeout|$PY -u $NR/compact_polar_restart517.py track --start-json=$R517/runs/history_down_s1_I512.json --end=1.0575 --mutate=timeout --out=$R517/dev/dev_anchor_m_timeout.json
+dev_anchor_m_timeout_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_timeout.json
+dev_rs|$PY -u $NR/compact_polar_restart517.py restart --track=$R517/runs/history_down_s1_I512.json --out=$R517/dev/dev_rs.json
+dev_rs_m_ref_shift|$PY -u $NR/compact_polar_restart517.py restart --track=$R517/runs/history_down_s1_I512.json --read=$R517/dev/dev_rs.json --mutate=ref_shift
+dev_P11_m_fit_sign|$PY -u $NR/compact_polar_restart517.py track --plant=P11 --end=1.05 --mutate=fit_sign --out=$R517/dev/dev_P11_m_fit_sign.json
+dev_P11_m_fit_sign_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_P11_m_fit_sign.json
+dev_P11_m_scan_stop|$PY -u $NR/compact_polar_restart517.py track --plant=P11 --end=1.05 --mutate=scan_stop --out=$R517/dev/dev_P11_m_scan_stop.json
+dev_P11_m_scan_stop_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_P11_m_scan_stop.json
+dev_P11_m_predict_sign|$PY -u $NR/compact_polar_restart517.py track --plant=P11 --end=1.05 --mutate=predict_sign --out=$R517/dev/dev_P11_m_predict_sign.json
+dev_P11_m_predict_sign_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_P11_m_predict_sign.json
+dev_anchor_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor.json
+dev_anchor_m_start_offset_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_start_offset.json
+dev_anchor_m_wim_const_report|$PY -u $NR/compact_polar_restart517.py report --tracks=$R517/dev/dev_anchor_m_wim_const.json
+dev_rs2|$PY -u $NR/compact_polar_restart517.py restart --track=$R517/runs/history_down_s1_I512.json --read=$R517/dev/dev_rs.json
+dev_rs2_m_ref_shift|$PY -u $NR/compact_polar_restart517.py restart --track=$R517/runs/history_down_s1_I512.json --read=$R517/dev/dev_rs.json --mutate=ref_shift
