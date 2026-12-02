@@ -42,4 +42,17 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+Launched 2026-12-02 07:59:44 (local time) on surface-laptop-4 by `launch\launch524.ps1` (log `launch\launch524.log`): WMI `Win32_Process.Create` of
+`conhost.exe --headless cmd.exe /c <file>`, one `.cmd` per lane, keepawake and sampler. Code worktree `C:\Users\nathan\Source\negative-mass-i524`,
+detached at main 7cf8805. Python `negative-mass-venv314`, one thread per process, below-normal priority. Runner session claude-me2.
+
+| lane | steps | lane powershell pid | keepawake powershell pid |
+|---|---|---|---|
+| 0 | 4 | 18668 | 2556 |
+| 1 | 3 | 22648 | 23404 |
+| 2 | 3 | 11052 | 19820 |
+| 3 | 4 | 25260 | 24476 |
+
+memsample.ps1 powershell pid 22672.
