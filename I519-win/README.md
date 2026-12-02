@@ -50,4 +50,18 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+Launch 2026-12-01 18:20:47 (machine local time), by `launch/launch519.ps1` (WMI `Win32_Process.Create` of `conhost.exe --headless cmd.exe /c <file>`).
+Code worktree `C:\Users\nathan\Source\negative-mass-i519`, detached at main ddae501. Python `negative-mass-venv314`.
+
+| lane | steps | queue powershell pid | keepawake powershell pid |
+|---|---|---|---|
+| 0 | 13 | 14540 | 11276 |
+| 1 | 5 | 25672 | 10688 |
+| 2 | 5 | 14996 | 26408 |
+| 3 | 6 | 7056 | 18076 |
+
+`memsample.ps1`: powershell pid 26456 (conhost 21452). Launch log: `launch/launch519.log`. Step lists: `I519_LIST=1 run_lane.ps1 -Lane N`.
+
+(The step table, the `planted` PL lines, the `mut_*` last lines and each run's last line are added when the lanes end.)
