@@ -1,0 +1,28 @@
+# code 37ccfaa args: --N 451 --L 50 --ref logs/noise/H_L50_N451.log
+logged: r_ref(1e-10) = 3.775, float32 shift 1.196e-09, clean s = 1.441502263494e-04+5.283094642579e-02j
+CLEAN s = 1.441502263494e-04 +5.283094642579e-02i  (logged seed 0 differs by 3.09e-15)
+  NoisyProblem eps=1e-10 amp=1 seed=1: s = 1.441501872523e-04 +5.283094661365e-02i  |ds| 1.919e-10
+  NoisyProblem eps=1e-10 amp=1 seed=2: s = 1.441501603397e-04 +5.283094690200e-02i  |ds| 4.808e-10
+  NoisyProblem eps=1e-10 amp=1 seed=3: s = 1.441498694483e-04 +5.283094660517e-02i  |ds| 3.994e-10
+  NoisyProblem eps=1e-09 amp=1 seed=1: s = 1.441498353711e-04 +5.283094830437e-02i  |ds| 1.919e-09
+  NoisyProblem eps=1e-09 amp=1 seed=2: s = 1.441495662543e-04 +5.283095118789e-02i  |ds| 4.808e-09
+  NoisyProblem eps=1e-09 amp=1 seed=3: s = 1.441466573447e-04 +5.283094821964e-02i  |ds| 3.994e-09
+  NoisyProblem eps=1e-08 amp=1 seed=1: s = 1.441463165584e-04 +5.283096521159e-02i  |ds| 1.919e-08
+  NoisyProblem eps=1e-08 amp=1 seed=2: s = 1.441436253990e-04 +5.283099404684e-02i  |ds| 4.808e-08
+  NoisyProblem eps=1e-08 amp=1 seed=3: s = 1.441145363039e-04 +5.283096436436e-02i  |ds| 3.994e-08
+  NoisyProblem eps=3.4e-08 amp=1 seed=1: s = 1.441369329801e-04 +5.283101029739e-02i  |ds| 6.524e-08
+  NoisyProblem eps=3.4e-08 amp=1 seed=2: s = 1.441277830735e-04 +5.283110833729e-02i  |ds| 1.635e-07
+  NoisyProblem eps=3.4e-08 amp=1 seed=3: s = 1.440288802505e-04 +5.283100741697e-02i  |ds| 1.358e-07
+Q1 table (multiplicative complex noise)
+     eps   rms |ds|        r  r/r_ref
+ 1.0e-10  3.775e-10    3.775    1.000  ok
+ 1.0e-09  3.775e-09    3.775    1.000  ok
+ 1.0e-08  3.775e-08    3.775    1.000  ok
+ 3.4e-08  1.283e-07    3.775    1.000  ok
+Q1: MET
+Q2: rms shift at 3.4e-8 1.283e-07 / float32 shift 1.196e-09 = 107.3  -> structural
+  CompNoisy eps=3.4e-08 amp=1 seed=1: s = 1.441502569241e-04 +5.283101046582e-02i  |ds| 6.404e-08
+  CompNoisy eps=3.4e-08 amp=1 seed=2: s = 1.441510382482e-04 +5.283110797662e-02i  |ds| 1.616e-07
+  CompNoisy eps=3.4e-08 amp=1 seed=3: s = 1.441508133025e-04 +5.283100666830e-02i  |ds| 6.025e-08
+Q3: componentwise rms shift at 3.4e-8 1.062e-07 / float32 shift 1.196e-09 = 88.76  -> not supported
+exit 0

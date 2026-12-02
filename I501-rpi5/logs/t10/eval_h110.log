@@ -1,0 +1,36 @@
+run                                    Re s             Im s      cres  last |ds|
+H_L40_N361                 1.4414601400e-04 5.2830939567e-02  4.59e-07   8.28e-15
+H_L40_N481                 1.4414747011e-04 5.2830942715e-02  1.49e-09   9.97e-15
+H_L50_N451                 1.4415022635e-04 5.2830946426e-02  2.47e-07   1.64e-14
+H_L50_N601                 1.4414743907e-04 5.2830942707e-02  5.30e-09   1.79e-14
+H_L60_N541                 1.4414839715e-04 5.2830943497e-02  6.24e-07   1.35e-13
+H_L60_N721                 1.4414739332e-04 5.2830942712e-02  5.81e-09   2.33e-14
+HX_L50_N451_drop350        1.4414747284e-04 5.2830945114e-02  2.50e-07   1.66e-14
+HX_L50_N451_rfar1000       1.4415022635e-04 5.2830946426e-02  2.47e-07   1.60e-14
+HX_L50_N451_rfar4000       1.4415022635e-04 5.2830946426e-02  2.47e-07   1.71e-14
+HX_L50_N451_start_c1       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.52e-12
+HX_L50_N451_start_c2       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.34e-12
+HX_L50_N451_start_c3       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.72e-12
+HX_L50_N451_start_c4       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.52e-12
+HX_L50_N451_start_ctr      1.4415022635e-04 5.2830946426e-02  2.47e-07   1.70e-14
+H: 6/6 converged; Re s in [1.4414601400e-04, 1.4415022635e-04] spread 4.21e-09 (bar 1.44e-05); Im s spread 6.86e-09 (bar 1e-6); worst |Re - ref| 3.99e-09 (bar 1e-7), worst |Im - ref| 3.09e-05 (bar 1e-4)
+  fixed L = 40: N-difference |ds| = 3.47e-09
+  fixed L = 50: N-difference |ds| = 4.65e-09
+  fixed L = 60: N-difference |ds| = 1.27e-09
+F5: rfar1000 3.00e-16, rfar4000 9.00e-16, drop350 3.05e-09  (bar 1e-7)
+F7: start_c1 1.00e-16, start_c2 7.00e-16, start_c3 9.00e-16, start_c4 3.00e-16, start_ctr 5.00e-16  (bar 1e-7)
+controls U1 (against H_L50_N451; bar: shift >= 1e-7 or cres >= 1e-6; no root counted separately):
+  qsign     dRe -7.255e-03 dIm  8.604e-03 |ds| 1.125e-02 cres 5.80e-03  FIRES, no root (Newton not converged)
+  omega     dRe  3.865e-07 dIm -2.772e-04 |ds| 2.772e-04 cres 6.90e-04  FIRES
+  ell       dRe -9.613e-03 dIm -2.938e-01 |ds| 2.939e-01 cres 1.40e-03  FIRES, no root (Newton not converged)
+  moncrief  dRe -1.077e-06 dIm  1.053e-06 |ds| 1.506e-06 cres 2.47e-07  FIRES
+
+F1: MET
+F2: MET
+F3: MET
+F5: MET
+F6: MET
+F7: MET
+controls: all fire
+confirmed at 1.10 (F1-F3, F6; F0 and the noise test are read from their logs): YES
+eval rc=0

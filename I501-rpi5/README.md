@@ -261,6 +261,49 @@ Re s in [0.9e-4, 1.9e-4], Im s in [0.0508, 0.0548] (the reference +- 5e-5 and +-
 1e-8 at r = 30, so only L < 30 could see `kappa` (T1b and the mini BS show it fires where the tail exists). A disagreement
 or a missed bar is reported as it stands; the box and bars are not changed after a count.
 
+### Addendum 4, written after the 1.10 grid, extras, starts, U1 controls and noise test; before the noise diagnostic below
+
+Known when this was written (`logs/t10/eval_h110.log`, `logs/noise/H_L50_N451.log`, `logs/t10/R_L60_N541_37ccfaa.log`):
+F1, F2, F3, F5, F6, F7 met; the four U1 controls fire; the 1.30 regression at 37ccfaa reproduces `G_L60_N541` to the last
+printed digit (bar 1e-12). The **1.10 noise test fails its linearity check T2b**: projected float64 shift Re 3.6e-16, Im 4.8e-16
+(bar 1e-6, met), but the float32-rounded run moved s by 1.20e-9 against a projected 1.28e-7, ratio 0.01, outside [0.1, 10]
+(the mini gave 0.18, T10 0.24). By the T2b rule above the projection is **not trusted at 1.10** and the sign of Re s at 1.10 is
+not resolved by float64 *by this test*. The bar is not changed. F2 (Re s > 0 at all six grid runs, spread 4.2e-9) is a separate
+check and is met. "Confirmed at 1.10" required F0 to F3 and F6, so it stands; the failed T2b is reported next to it.
+
+Diagnostic of the cause (no bar above is touched; its own bars are fixed here). Script `scripts/noise_eps_scan.py`, same code
+(37ccfaa), (L = 50, N = 451, rfar 2000), seeds 1, 2, 3 (the same xi as the logged runs), tag `H_L50_N451_scan` in `logs/noise/`.
+r(eps) = rms over the seeds of |s_noisy - s_clean| / eps. The reference r(1e-10) is parsed from `logs/noise/H_L50_N451.log`
+(about 3.8). Hypotheses for ratio 0.01: (a) the response of s to the matrix noise is not linear up to 3.4e-8; (b) float32
+rounding is structurally less effective than the multiplicative complex noise of equal rms, because 1 + eps xi perturbs the
+smaller of the real and imaginary parts of an entry at the level eps times the entry's modulus, while float32 rounds each
+part relative to itself.
+- Q1 (linearity in eps), eps in {1e-10, 1e-9, 1e-8, 3.4e-8}: all r(eps) / r_ref within [1/3, 3]. Met means (a) is false.
+  Not met means the response is nonlinear and the linear projection is not valid at the float32 level at this star.
+- Q2 (multiplicative noise at the float32 level): rms |s_noisy - s_clean| at eps = 3.4e-8 divided by the float32 shift 1.20e-9;
+  reported, class "structural" when >= 10, else "not structural".
+- Q3 (componentwise noise): real and imaginary parts of every nonzero entry each multiplied by 1 + 3.4e-8 xi (xi real unit
+  normal, independent per part, seeds 1, 2, 3). rms shift within [0.1, 10] times the float32 shift: hypothesis (b) supported;
+  otherwise (b) is not supported by this test and the cause stays open.
+- Mutation `--mutate=epsscale` (noise x 1e6, stated eps unchanged), eps = 1e-10 only: Q1 must fail (r / r_ref >> 3). Dev run first.
+Whatever Q1 to Q3 give, the answer is reported as it stands; no threshold of F1-F7, T2 or T2b is changed by it.
+
+### Addendum 4b, written after the scan `logs/noise/H_L50_N451_scan.log` (Q1 to Q3 known), before the mask run
+
+Q1 met: r(eps) = 3.775 at all four eps, r/r_ref = 1.000; the response of s to the matrix noise is linear from 1e-10 up to 3.4e-8
+(also at 1e-4: the mutation dev run `H_L50_N451_scan_epsscale_dev.log` gives r/r_ref = 1.0e6, Q1 fails, exit 1, as it must).
+Hypothesis (a) is false. Q2: the multiplicative noise at the float32 level moves s by 1.28e-7, 107 times the float32 shift
+(1.20e-9): class "structural". Q3: componentwise noise at 3.4e-8 moves s by 1.06e-7, 89 times the float32 shift: hypothesis (b)
+is not supported. The cause of the small float32 shift is open. One further hypothesis, with its bar fixed before the run:
+(c) the root is sensitive mostly to entries that float32 represents exactly (0, +-1, small integers and dyadic rationals in the
+outer rows and boundary conditions), which the float32 rounding leaves unchanged and the noise perturbs.
+- Q4: componentwise noise as in Q3 at 3.4e-8, applied only to the real or imaginary parts that the float32 round trip changes
+  (mask recomputed at every assembly); seeds 1, 2, 3. rms shift within [0.1, 10] times the float32 shift (1.20e-9): (c) supported;
+  otherwise (c) is not supported and the cause stays open. The count of masked and unmasked nonzero parts is printed.
+- Mutation `--mutate=allentries` (mask ignored, equal to Q3 in effect): Q4 must fail (expected ratio near 89). Dev run first.
+Script `scripts/noise_exact_mask.py`, tags `H_L50_N451_mask_dev` and `H_L50_N451_mask`. This is the last diagnostic; whatever it gives,
+the 1.10 noise test stays reported as failed (T2b), and no bar is changed.
+
 ## Development runs and logs
 
 | what | log |
@@ -278,4 +321,101 @@ the swap of the mini-BS background for `background.solve_star` failed ("no brack
 
 ## Real star results
 
-(none yet; appended below after the runs)
+Everything here is **numerical evidence**. Code: `indep_polar501*.py` on `wip/i501-indep-polar`; 99f79e6 (solver; the T10 grid, extras
+and T1 ran here), 4027dd6 (noise test; T2, T2b, T2c ran here), 37ccfaa (snapshot path from `I501_SNAP`; the 1.10 runs and the 1.30
+regression ran here). Evaluation scripts: `scripts/eval_t10_grid.py` (v2 used), `eval_t10_t1.py`, `eval_h110.py`, `graph_I501.py`
+(`graph_I501.svg`, `graph_I501_table.txt`). Every number below is in a log named in the table.
+
+### alpha_0 = 1.30 (T10 star), l = 2, phantom eps = -1
+
+Answer: the independent code finds a zero at s = 9.926839e-5 + 0.01906807 i (L = 60, N = 541; `G_L60_N541`), 2.7e-8 from the
+reference 9.92681e-5 + 0.0190681 i (Re 2.7e-10, Im 2.7e-8 away). Re s > 0 at all six grid runs, Re s in
+[9.9268376e-5, 9.9268386e-5], spread 9.8e-12.
+
+| id | acceptance (bar) | result | log |
+|---|---|---|---|
+| A0 | background ODE residual <= 1e-5; `bgq`, `bglam` >= 1e-3 | MET: 4.9e-12; `bgq` 2.0, `bglam` 16.8 (largest component of each) | `logs/background/t10_*.log` |
+| A1 | six grid runs converge (last step < 1e-9), each within 1e-6 of s_ref | MET: 6/6, all within 2.7e-8 | `logs/t10/eval_t10_grid_v2.log` |
+| A2 | Re s > 0 at all six, spread <= 0.1 min Re s (9.9e-6) | MET: spread 9.8e-12 | same |
+| A3 | Im s spread <= 1e-6 | MET: 1.0e-10 | same |
+| A5 | rfar 1000 and 4000, drop (3,5,0) within 1e-7 of the base | MET: 1e-17, 9.9e-16, 7.3e-11 | same |
+| A6 | constraint residual of every eigenvector <= 1e-6 | MET: worst 7.6e-8 | same |
+| A7 | five box starts reach the same root within 1e-7 | MET: all within 1.1e-14 | same |
+| T1 | each solver mutation moves s by >= 1e-7 or cres >= 1e-6 | `qsign` 0.23, `omega` 3.1e-4, `moncrief` 3.3e-5, `lead` (rfar 100) 2.8e-4 fire; `ell` fires with no converged root; **`kappa` NOT SEEN (1e-14)** | `logs/t10/eval_t10_t1.log` (exit 1) |
+| T1b | `kappa` at L = 40 | fires: shift 7.5e-4 (Re 1.5e-5) | `logs/t10/T1b_*.log` |
+| T2 | projected float64 shift of Re s <= 1e-6 | MET: Re 1.7e-15, Im 9.7e-16 | `logs/noise/T10_L60_N541.log` |
+| T2b | float32 / projected shift in [0.1, 10] | MET: 0.24 (float32 shift 1.1e-7) | same |
+| T2c | 2-thread vs 1-thread solve within 10 x projected | MET: 9e-16 (bar 2e-14) | `logs/t10/T2c_t10_2thr.log` |
+
+"Confirmed" (A0-A3, A6): **YES**. The Re s difference to the printed reference (2.7e-10) is larger than the print resolution
+(5e-11); it is reported, not interpreted. T1 `kappa` is a limit of the check: at L = 60 the star's scalar field is 8.8e-13, so the
+Robin condition has nothing to act on (`kappa` fires at L = 40, T1b, where phi is 1.7e-5 at r = 40).
+
+### alpha_0 = 1.10, l = 2 (follow-on, bars of Addendum 3)
+
+Answer: zero at s = 1.441502e-4 + 0.05283095 i (L = 50, N = 451; `H_L50_N451`), the reference s_1 = 1.4415e-4 + 0.0528 i
+(rounded, from the runner's auto-memory of #505) within its print. Re s in [1.4414601e-4, 1.4415023e-4] at all six grid runs,
+spread 4.2e-9 (Im 6.9e-9).
+
+| id | acceptance (bar) | result | log |
+|---|---|---|---|
+| F0 | background ODE residual <= 1e-5; `bgq`, `bglam` >= 1e-3 | MET: 3.7e-12; `bgq` 2.0, `bglam` 11.3 | `logs/background/s110_*.log` |
+| F1 | six grid runs converge; abs(Re s - 1.4415e-4) <= 1e-7, abs(Im s - 0.0528) <= 1e-4 | MET: worst 4.0e-9 and 3.1e-5 | `logs/t10/eval_h110.log` |
+| F2 | Re s > 0 at all six, spread <= 0.1 min Re s | MET: spread 4.2e-9 (bar 1.4e-5) | same |
+| F3 | Im s spread <= 1e-6 | MET: 6.9e-9 | same |
+| F5 | rfar 1000 and 4000, drop (3,5,0) within 1e-7 | MET: 3e-16, 9e-16, 3.1e-9 | same |
+| F6 | constraint residual <= 1e-6 | MET: worst 6.2e-7 (N = 9 L runs 2.5e-7 to 6.2e-7; N = 12 L runs <= 5.8e-9) | same |
+| F7 | five box starts within 1e-7 | MET: all within 9e-16 | same |
+| U1 | `qsign`, `omega`, `ell`, `moncrief` fire | all fire: 1.1e-2 (no root), 2.8e-4, 0.29 (no root), 1.5e-6 | same |
+| T2 | projected float64 shift of Re s <= 1e-6 | MET: Re 3.6e-16, Im 4.8e-16 | `logs/noise/H_L50_N451.log` |
+| T2b | float32 / projected shift in [0.1, 10] | **NOT MET: ratio 0.01** (float32 shift 1.2e-9 vs projected 1.3e-7), exit 1 | same |
+| R | `G_L60_N541` at 37ccfaa reproduces 99f79e6 within 1e-12 | MET: identical to the last printed digit | `logs/t10/R_L60_N541_37ccfaa.log` |
+
+"Confirmed at 1.10" (F0-F3, F6): **YES**. T2b is reported as failed: by the T2b rule the linear projection is not trusted at 1.10,
+so the float64 roundoff bound of Re s is not established by the projection there (F2, the agreement of six runs over resolution and
+radius, is a separate check and is met).
+
+Diagnostic of the T2b failure (Addenda 4 and 4b; bars written first, mutations run first):
+
+| id | question | result |
+|---|---|---|
+| Q1 | is the response of s to matrix noise linear from 1e-10 to 3.4e-8 (r/r_ref in [1/3, 3]) | MET: r = 3.775 at every eps (`H_L50_N451_scan.log`); mutation `epsscale` gives 1.0e6, fails |
+| Q2 | multiplicative noise at 3.4e-8 vs float32 shift | 107 times larger: "structural" |
+| Q3 | componentwise noise at 3.4e-8 within [0.1, 10] of float32 shift | NOT MET (89 times larger); hypothesis (b) not supported |
+| Q4 | noise only on parts that float32 changes within [0.1, 10] | NOT MET (88.8, `H_L50_N451_mask.log`); 361826 of 361828 nonzero real parts are inexact in float32, so (c) could not hold; mutation `allentries` also 88.8 |
+
+The cause of the small float32 shift (100 times below noise of equal rms in any of the three noise models) is **open**. Q1 shows the
+linear response is not the cause. The actual float32 shift is below the projection, so the projection is conservative there; that
+does not rescue T2b. At the mini BS and at T10 the same check passes (0.18, 0.24).
+
+### What "two precisions" is, and what it is not
+
+Solves run in complex128 only. The two precisions of the issue are met as (i) two tolerances: N = 9 L and 12 L at three outer radii
+(L = 50, 60, 70 at 1.30; 40, 50, 60 at 1.10), rfar 1000, 2000, 4000, two drop rules, five Newton starts; and (ii) a solve with every
+matrix entry rounded to float32 (relative 6e-8): at T10 it gives Re s = 9.927027e-5 + 0.01906818 i (Re s > 0, 1.1e-7 from float64) and
+at 1.10 Re s = 1.441503e-4 + 0.05283095 i (Re s > 0). At the planted mini BS the float32-rounded run does not resolve the sign of
+Re s (shift 3.3e-3 against |Re s| = 5e-5). No extended-precision run exists.
+
+### Not found, not done, limits
+
+- No argument-principle winding count on the box: the code finds one zero by Newton from five starts and does not exclude a second
+  zero or a zero outside the box. It reproduces the zero; it does not count zeros.
+- T1 `kappa` is not seen at L = 60 (above); the R3 mutation `cdrift` is caught by c6 only (table above); `bglam` could not fire on the
+  Lam = 0 planted star and is first exercised at T10 and 1.10.
+- The planted mini BS misses its 1e-6 bar at L = 40 (1.44e-6) and meets it at L >= 50 (<= 4e-8); the reference omega is a six-digit
+  print (a 5e-7 rounding of omega moves Im s by 5e-7).
+- The two codes share the model and the background snapshot: an error in the T10 or 1.10 background itself is common to both. Only
+  the ODE check (A0, F0) sees it.
+- Corrections to earlier text: Addendum 2 says the scalar tail "is below 1e-9 at r = 50 (phi(50) = 4.1e-9)"; phi(50) = 4.1e-9 is above
+  1e-9, and the tail at L = 60 is phi(60) = 8.8e-13. The header says "at most 3 processes"; at most 2 ran at once (load rule). The
+  first mini noise run's log header reads `82c84fa+uncommitted` (the `epsscale` edit existed uncommitted, the unmutated path is
+  unchanged; committed as 4027dd6). Seed 0 of the first mini noise run differs by 1.2e-10 from the earlier planted run; T2c (2 BLAS
+  threads against 1) moves the mini by 1.6e-10, the same size, so summation order explains it as far as this test goes.
+- The `launch` header of `H_L50_N451_scan_epsscale_dev.log`, `H_L50_N451_scan.log` and `H_L50_N451_mask_dev.log` does not name the
+  script (the launcher recorded it from the mask run on); the tag names the script.
+
+### What was read, beyond the declarations above
+
+After the declarations: the `star_a1.1000.npz` snapshot (profile and B1 only, before the 1.10 runs); the rounded s_1 of #505 from
+the runner's auto-memory. No file of #366-#520 was opened, and `polar_solver.py`, `compact_polar*.py`, `winding2*.py`, `taylor_*`
+were not opened at any time. The record of what the two codes share is in "Independence record" above and is unchanged.
