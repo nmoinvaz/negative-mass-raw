@@ -99,3 +99,18 @@ code 1, the last log line. No threshold applied; D1 and D2 are the coordinator's
 | c2_hC_C0.2 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.139540866387524 | 12216 | 6.4087500 | 0.139540866387524 | 0 |
 | c2_hC_C0.3 | 0.00015625 | 28801 | 4.5000000 | 9.0000000 | 0.0784671011897849 | 7723 | 5.7067188 | 0.0784671011897849 | 0 |
 
+r_min of each run beside the stored r_min of the same code, h and C in an earlier raw folder, copied by `launch\refcmp516b.py` (output
+`launch\refcmp516b_out.md`). Reference: `I514-win` for code 1 at both h and code 2 at h = 0.00015625, `I516-win` for code 2 at
+h = 0.000078125. No threshold applied; D2 is the coordinator's.
+
+| code | h | C | I516b-win r_min | reference | reference r_min | difference | check |
+|---|---|---|---|---|---|---|---|
+| 1 | hD | 0.2 | 0.121667591899369 | I514-win | 0.121667591899369 | 0 | h, C match |
+| 1 | hD | 0.3 | 0.0712512131783641 | I514-win | 0.0712512131783641 | 0 | h, C match |
+| 1 | hC | 0.2 | 0.122742417665019 | I514-win | 0.122742417665019 | 0 | h, C match |
+| 1 | hC | 0.3 | 0.0713534153493886 | I514-win | 0.0713534153493886 | 0 | h, C match |
+| 2 | hD | 0.2 | 0.139447325234856 | I516-win | 0.139447325234856 | 0 | h, C match |
+| 2 | hD | 0.3 | 0.0837018644754702 | I516-win | 0.0837018644754702 | 0 | h, C match |
+| 2 | hC | 0.2 | 0.139540866387524 | I514-win | 0.139540866387524 | 0 | h, C match |
+| 2 | hC | 0.3 | 0.0784671011897849 | I514-win | 0.0784671011897849 | 0 | h, C match |
+
