@@ -185,6 +185,10 @@ Controls to run at T10 after the grid, at (L = 60, N = 541, rfar 2000), bars fix
   1e-10 gives the sensitivity; the float64 roundoff shift is projected by 1e-6 times that. Bar: projected Re s shift
   <= 0.01 Re s (1e-6), else the sign of Re s is not resolved by float64. This needs a `--noise` flag, added in a later
   commit; the planted mini-BS case is rerun with the flag first (unmutated s unchanged at noise 0).
+  The flag is a separate file, `indep_polar501_noise.py` (the solver file stays frozen at 99f79e6).
+- T2b validity of the linear projection: a solve with every matrix entry rounded to float32 (relative rounding rms
+  3.4e-8) must move s by 0.1 to 10 times the projected rms shift (the shift at eps = 1e-10 times 3.4e-8 / 1e-10). Outside
+  that range the projection is not trusted and A2 stays unresolved by float64. This is the part of T2 that can fail.
 - T3 `bgq` / `bglam` of B1 at T10: done (A0).
 
 ## Development runs and logs
