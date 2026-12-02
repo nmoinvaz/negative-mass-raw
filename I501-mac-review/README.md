@@ -22,4 +22,14 @@ and names #6's files only in comments and in `indep_polar501_compare.py`, which 
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-02, the coordinator's Mac, `~/Source/negative-mass/.venv`, one BLAS thread, nice 10; review worktree at 27738c2.
+`bash rc501.sh ~/Source/negative-mass-i501-review`; logs `rc1.log` to `rc4_qsign.log`. rc501.sh was not changed between runs.
+
+| check | Mac | against | result |
+|---|---|---|---|
+| RC1, α₀ 1.30, N 541, L 60 | 9.926838544138e-05 + 1.906807296607e-02i | Pi: 6.5e-16 | pass, Re s > 0 |
+| RC2, α₀ 1.10, N 451, L 50 | 1.441502263495e-04 + 5.283094642579e-02i | Pi: 1e-16 | pass, Re s > 0 |
+| RC3, α₀ 1.30, N 721, L 70 | 9.926837971869e-05 + 1.906807291995e-02i | RC1: 4.6e-11 | pass, Re s > 0 |
+| RC4, RC1 with `qsign` | 1.511673636495e-04 − 2.092654221096e-01i | RC1: 0.23 | fires |
+
+Each solve took 10 to 36 s.
