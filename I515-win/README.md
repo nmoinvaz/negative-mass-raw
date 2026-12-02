@@ -81,7 +81,7 @@ copies of the `.cmd` files are in `launch\`). One thread per step, below-normal 
 All 104 files in `logs\` are 52 logs and 52 `.err`; every `.err` is empty. `runs\` holds 48 run json files. `lane0_done` reads
 `done; mut_hm_coarse rc 1, mut_row_off rc 1, mut_cls_flip rc 1`; `lane1_done` and `lane2_done` read `done`.
 The peak column is the largest per-process peak working set the 10 s sampler saw for the step's python process; a short step may be
-unsampled in part (samples = number of per-process readings inside the step). Nothing stopped or killed a process.
+unsampled in part (samples = number of per-process readings inside the step). Nothing stopped or killed a process. `launch\classes515.md` (from `launch\tab515.py`) lists class, x_c, ESC r_min and b of each run, copied from the last log line, by width, rcut, pulse sign, C and h.
 
 | lane | step | start | end | rc | wall s | peak GiB | samples |
 |---|---|---|---|---|---|---|---|
