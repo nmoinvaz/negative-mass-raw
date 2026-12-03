@@ -287,6 +287,9 @@ not replace those verdicts.
 Read after the runs finished. Nothing in A to D (bars, boxes, dmax, the guard, resolutions) was changed after a real
 reading. Tables: `logs/ell3/D6_tables.md` (D6a to D6c and D7, made by `scripts/table_d6.py`), `logs/ell3/D8_cond.log`.
 
+* D6b, s_3b, as read after the fact: at N = 641 the s_3b run did not converge (30 iterations, last step 1.2e-8) and at
+  N = 741 it converged after 28 iterations; the five values agree within 1.2e-8 (Im s 0.139604830 to 0.139604835). The
+  statement "no dependence on N" holds at that level, with slow Newton at s_3b.
 * D5b: `--ell 3 --mutate=ell` on B3_mini at (50, 441): count 0, max step 0.003, exit 1. Met (post hoc).
 * D5c: `--ell 3 --mutate=qsign` from 0.1335 i at (50, 441) converges (5 iterations) to 9.506988e-08 + 0.13325522i. The
   unmutated zero is -1.0973187e-07 + 0.13326451177i, so the mutation moves it by 9.3e-6, well inside B3_mini (half-widths
