@@ -140,4 +140,73 @@ A mutated run that exits 0 is a check that cannot fire and is reported as such.
 
 ## Results
 
-Filled in after the runs; see the closing comment on the issue and `phase2/nonradial/indep_star529_output.txt`.
+Suite `nm-i529-suite` (one detached unit, nice 10, one process at a time, load 1.0 to 1.4), 2026-12-03 05:19:37Z to
+05:27:54Z, 47 runs, code commit in `logs/code_commit.txt`. Every number below is in `logs/`; `phase2/nonradial/
+indep_star529_record.sh` prints them (`indep_star529_output.txt` in the code repository). Status word: *numerical
+evidence*.
+
+### Acceptance criteria of the issue
+
+| criterion | verdict | numbers |
+|---|---|---|
+| planted star with Lam != 0 passes first (P1 to P5) | met | eps = +1 and -1 at Lam = 10240: phi_c rel 7.8e-8 and 7.6e-8, M rel 2.9e-6 and 2.3e-7; Komar minus m(R) 1.3e-15; flat-space shooting 9.2e-12; 5 of 5 mutations exit 1 |
+| omega within 1e-8 of the snapshot (C1) | met at both stars | 1.10: -3.7e-10; 1.30: +2.0e-10 |
+| M within 1e-8 of the snapshot (C2) | **NOT MET at both stars** | 1.10: -2.72e-8 (relative -2.9e-8); 1.30: -4.95e-8 (relative -7.6e-9) |
+| bgq and bglam shift omega or M beyond the bar | caught, shift not measurable | no star near the clean one: Newton from the clean seed stops at max abs F 3.5e-2 (bglam), 4.4e-3 (bgq) at 1.10 and 5.9e-2, 3.7e-2 at 1.30; solve_bvp from the snapshot nodes status 2. The 1e-6 relative mutations qeps and lameps shift omega, M by 5.8e-8, 6.8e-7 and -2.7e-6, -4.1e-6 at 1.10, 3.0e-8, 4.2e-6 and -3.3e-6, -3.7e-5 at 1.30 |
+| what the two codes share is recorded | met | below |
+
+### Own values
+
+| alpha_0 | omega (R3) | R3 - R2 | M (R3) | R3 - R2 | snapshot omega | snapshot M | snapshot nodes, R |
+|---|---|---|---|---|---|---|---|
+| 1.10 | 0.4312526775443 | 2.8e-13 | -0.9503982480637 | 1.0e-12 | 0.431252677178 | -0.950398275307 | 1973, 60 |
+| 1.30 | 0.4328271210967 | 5.9e-15 | -6.501539941048 | 1.9e-13 | 0.432827121298 | -6.501539990528 | 4492, 72.43 |
+
+The own values agree with the digits printed in `phase2/nonradial/compact_polar_output.txt` (omega to 9 digits, N to 6, M to
+7 at both stars). R1 to R8 pass at both stars (R2: Komar mass minus m(R) -6.0e-11 and 8.7e-13 relative; R8: `solve_bvp`
+at tol 1e-10 on my equations from my solution, 6.4e-11 and 3.3e-14 in M).
+
+### Cause of the C2 failure (diagnostics D1, D2; not acceptance criteria)
+
+D1 passes at both stars: `solve_bvp` at tol 1e-8 from the snapshot nodes leaves it in place (shifts 4.6e-14 and 0). D2
+passes: `solve_bvp` at tol 1e-10 from the snapshot nodes lands on my values within 1.1e-10 (1.10) and 2.3e-10 (1.30), the
+largest of omega and M. The snapshot is a tol-1e-8 solution of these equations, and its M is off from the converged value by
+2.7e-8 and 4.9e-8, which is the order of the tolerance. This is the same operation as `compact_polar.py`'s "T10" (a re-solve
+at 1e-10 from the snapshot), run on my equations; T10 itself was not run. The omega gap (3.7e-10, 2.0e-10) is 74 and 246 times smaller than the M gap;
+the reason was not tested.
+
+### Prediction against result
+
+| prediction | result |
+|---|---|
+| omega passes C1 at both stars | hit: 3.7e-10, 2.0e-10 |
+| M at 1.10 passes C2 (gap 1e-9 or less) | **missed**: 2.7e-8 |
+| M at 1.30 fails C2, gap about 5e-7 (3e-7 to 1e-6) | fails as predicted; gap 4.9e-8, a factor 6 below the range |
+| D1 and D2 pass | hit at both stars |
+
+The prediction extrapolated the gap of the three development stars, which grows with alpha_0 (3.7e-9, 3.5e-8, 1.3e-7). It does
+not grow monotonically: the stars at 1.10 and 1.30 sit at 2.7e-8 and 4.9e-8. The 1.10 snapshot has 1973 nodes against 4492
+to 5128 at the other four stars; whether the mesh explains the gap was not tested.
+
+### Exit codes
+
+Expected and found for all runs except two: `compare --alpha=1.10` exits 1 (C2; predicted 0), and
+`real --alpha=1.10 --mutate=rich_odd` exits 0 (predicted 1).
+
+| stage | runs | exit 0 | exit 1 | note |
+|---|---|---|---|---|
+| eqs | 5 | clean | 4 mutations | E1 to E4 |
+| planted | 6 | clean | 5 mutations | bgq, bglam, komar_half, shoot_mu, n_coarse |
+| real, 1.10 | 13 | clean, rich_odd | 11 | `rich_odd`: R1 not fired, M spread 1.7e-10 against the 2e-10 bar; R1 is shown able to fire only at 1.30 |
+| real, 1.30 | 13 | clean | 12 | `rich_odd` fires R1 (3.5e-9), R3, R4 |
+| compare | 10 | 0 | 10 | clean C2 FAIL at both stars; all eight solve mutations FAIL C1, C2, D1, D2 |
+
+### What the two codes share
+
+The model and constants (V(z), Lam = 10240, mu = Lam^2/4.8, Q = 8 pi eps), the formulation (first-order system in
+(psi, psi', m, nu), lapse closure, omega as eigenvalue), the left and right boundary conventions (read from the snapshot
+solver's `bcs`), and the snapshot files as the reference. Not shared: the derivation (sympy from the action, E1 to E3
+against a hand form), the code, the discretization (global trapezoid collocation with Richardson to order 6, analytic
+sparse Jacobian, SuperLU), the mesh, the Newton solve and the observables (M from m(R) and from the Komar integral). R8, D1
+and D2 use `solve_bvp`, the snapshot's own method, on my equations. The solver sources named in the independence rules were
+not imported; their equations and constants were read.

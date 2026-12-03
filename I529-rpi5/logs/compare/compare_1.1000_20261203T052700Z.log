@@ -1,0 +1,15 @@
+indep_star529_run --run=compare --alpha=1.10 --log-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare --out-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/data  numpy 2.5.4
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 PASS: alpha 1.1: omega snapshot minus own -3.665e-10 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own -2.724e-08 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 0 1973 nodes: d omega -8.88e-16 d M -4.63e-14
+  tol 1e-10 status 0 4436 nodes: omega minus own 1.48e-11 M minus own -1.05e-10
+CHECK D1 PASS: polish at the snapshot tolerance leaves it in place: d omega -8.9e-16, d M -4.6e-14 (bar 0.1 of the gap or 1e-10)
+CHECK D2 PASS: polish at tol 1e-10 lands on the own value: 1.1e-10 (bar 5e-09)
+
+SUMMARY C1=pass C2=FAIL D1=pass D2=pass
+FAILED: C2
+LOG /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare/compare_1.1000_20261203T052700Z.log
