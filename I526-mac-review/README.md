@@ -22,4 +22,16 @@ v/v_c = 10 and 40, at (h, nth) = (0.1, 24), (0.1, 32), (0.1, 48), (0.05, 32).
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-03, the coordinator's Mac, `~/Source/negative-mass/.venv`, OMP_NUM_THREADS=4, nice 10. Logs `run1.log`, `mut_offset.log`; values in
+`ladder526.json`. Before any run, the `offset` mutation was made to read the plain run's values instead of recomputing them (commit before
+run 1); the criteria did not change.
+
+| (h, nth) | n | 10 v_c | 40 v_c |
+|---|---|---|---|
+| (0.1, 24) | 4784 | 0.221724113 | 0.120112574 |
+| (0.1, 32) | 6256 | 0.221704594 | 0.112414253 |
+| (0.1, 48) | 9200 | 0.221701792 | 0.111029105 |
+| (0.05, 32) | 9316 | 0.221704339 | 0.112411660 |
+
+RC1: 7.7e-13 and 1.9e-12 from the laptop: pass. RC2 (`offset`): fails both, exit 1: fires. Reading: at 40 v_c the θ steps are 7.7e-3 and
+1.4e-3 (converging), the h step −2.6e-6; at 10 v_c 2.0e-5 and 2.8e-6, h −2.6e-7. Lanczos equals dense where both ran (n ≤ 7000) to 1.8e-12.
