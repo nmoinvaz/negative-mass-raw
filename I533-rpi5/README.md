@@ -12,7 +12,10 @@ Code: branch `wip/i533-ownbg` of nmoinvaz/negative-mass.
 |---|---|
 | d23ad09 | `indep_polar501_bg.py`: `SnapBG` hands an npz with key `Y` to the new `Star529BG`; the snapshot path is unchanged |
 | 0d2087e | `indep_ownbg533.py`: `build`, `build-mini`, `zero`, `b1`, `diff` |
-| 40d5a2f | `indep_ownbg533.py`: `cmp` (zero distances, the shift check A4, the box test) |
+| 40d5a2f | `indep_ownbg533.py`: `cmp` (zero distances, the shift check A4, the box test); the code of stages 1 to 3 |
+| dc19374 | `indep_ownbg533_graph.py`, `indep_ownbg533_record.sh`; the code of stage 4 (the driver is unchanged since 40d5a2f) |
+| 7437331, 41918da | the record script prints stage 4; graph tick and callout fixes (the graph in `graph/` is from 41918da) |
+| 199f2ea | the note `indep_ownbg533.md` and the output of record `indep_ownbg533_output.txt` |
 
 The hash each log was made with is on its first line (`# code <hash>`) and in `logs/code_commit.txt`. The stage scripts
 refuse to start on a dirty worktree and never overwrite a log or an npz.
@@ -134,7 +137,8 @@ the planted star is #501's own radius R = 60 and not 40. The snapshots (`I6-mac/
 
 ## Mistakes in the session
 
-* A stray `rm -f /dev/null` in a bash command (permission denied, nothing removed; it breaks the rule against `rm`).
+* A stray `rm -f /dev/null` in a bash command, twice (the second time after the first was noted; permission denied,
+  nothing removed; it breaks the rule against `rm`).
 * A `>` redirect overwrote the dev log `logs/dev/build_1.1000_R60_rich_odd.log` when a rebuild crashed on an existing
   output. The old npz and log went to Trash and the build was redone. The stage scripts refuse to overwrite.
 
@@ -143,15 +147,48 @@ the planted star is #501's own radius R = 60 and not 40. The snapshots (`I6-mac/
 ```
 I533-rpi5/
 ├── README.md
-├── scripts/      lib.sh, stage1_planted.sh, stage2_real.sh, stage3_counts.sh
+├── scripts/      lib.sh, stage1_planted.sh, stage2_real.sh, stage3_counts.sh, stage4_posthoc.sh,
+│                 indep_ownbg533_graph.py, indep_ownbg533_record.sh, data_graphs.py (copies of the repository's)
+├── graph/        indep_ownbg533_shift.svg
 ├── data/
 │   ├── dev/      development stars (not evidence)
 │   ├── stage1/   mini stars
 │   ├── real/     own110, own130, st110, st130, mutated stars, raw16000 profiles
 │   └── zeros/    json of each zero
-└── logs/         dev/ stage1/ stage2/ stage3/ exits.txt code_commit.txt
+└── logs/         dev/ stage1/ stage2/ stage3/ stage4/ exits.txt code_commit.txt
 ```
 
 ## Results
 
-Not yet run.
+Run 2026-12-02. Stage 1 gate PASS, stage 2 and stage 3 as registered above, every line of `logs/exits.txt` has
+exit status equal to the one wanted. Every number is printed by `indep_ownbg533_record.sh` into
+`phase2/nonradial/indep_ownbg533_output.txt` of the code repository.
+
+| id | result |
+|---|---|
+| A1 / B1 | pass at the four settings (1.30 at (60, 541), (50, 451); 1.10 at (50, 451), (60, 541)); `snap2` fires at both stars |
+| A0 | pass: residual at most 8.9e-11 (1.10) and 8.0e-10 (1.30); `bgq`, `bglam` fire at both |
+| X0 to X6 | pass at both stars and at the mini star; X1 at the stored builds 7.9e-14 (1.10), 5.7e-11 (1.30); mutations `qeps`, `lameps`, `rich_odd`, `nonest`, `deg3` fire at both phantom stars |
+| P1, P2 | pass; P2 7.4e-10; `roll` (6.6e-5) and `nonest` (4.9e-6) fire; mini `qeps` (7.4e-10) and `rich_odd` do not fire, as predicted |
+| A2 | pass, abs shift 1.339e-9 (1.30, (60, 541)), 1.423e-9 (1.30, (50, 451)), 8.251e-10 (1.10, (50, 451)), 8.517e-10 (1.10, (60, 541)), Re s > 0 at all four; `lameps` fires (9.308e-6, 3.799e-6); `qeps` passes (5.799e-8, 5.545e-8) |
+| A3 | four phase counts +1.000000 (max step 0.593 and 0.563, `--lucheck 24` within 2.5e-7 rad); traces +1.000000 - 1.83e-8i (1.30) and +1.000000 - 6.33e-11i (1.10); E130 and E110 0; `orient` -1, exit 1; C3 four pass |
+| A4 | pass: `qeps` ratios 42.3 (1.30), 66.2 (1.10); `lameps` 6951 and 4603; identity fails at both |
+
+Predictions: the A2 shifts are inside the registered ranges (1.10 at the low end); Re s > 0, counts and A4 as predicted.
+**T1 missed**: 2.802e-10 (1.30) and 7.925e-10 (1.10), below the registered ranges (1e-8 and above). The basis (the `flat`
+and `nolog` effect) was the wrong size for a radius effect; the cause was not investigated.
+
+Diagnostics: D 3.707e-7 (1.30), 1.120e-7 (1.10); `flat` 1.456e-7, `nolog` 1.397e-7 at 1.10. The own star is 7.9e-8
+(1.10) and 3.5e-8 (1.30) from the snapshot in max |du| / max |u| and 2.7e-8, 4.9e-8 in M.
+
+Post hoc, not registered (stage 4, `scripts/stage4_posthoc.sh`): the raw 16000-cell star is 1.30e-6 (1.10) and 3.27e-6
+(1.30) from the extrapolated one in max |du| / max |u|. Scaling D by the ratio to the snapshot distance predicts shifts
+6.8e-9 and 3.9e-9, 8 and 3 times above those found. A max-norm distance carries no shape, so this is an
+order-of-magnitude consistency only.
+
+Error bars, as defined above: the A2 numbers are shifts between two backgrounds under one solver at one (L, N); D and T1
+are spreads over a choice. Nothing here is an enclosure.
+
+Failures and checks that cannot fire: no registered check failed. A2 cannot fire for `qeps`; the mini `qeps` at P2, mini
+`rich_odd` and mini `lameps` cannot fire; A2 does not test the outer condition (the tail variants move s by 1.4e-7, below
+its bar). The note `indep_ownbg533.md` lists them with the proposed text.
