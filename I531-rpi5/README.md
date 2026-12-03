@@ -93,4 +93,39 @@ L = 70, and 1.2e-4, 3e-5, 8e-6 for s_3b at L = 70, 80, 90. P1 for s_3b can miss 
 --unit=nm-i531-records --property=Nice=10`. Tags: `P1_<zero>_L<L>_N<N>`, `P2_<zero>_L<L>_N<N>`, `E1_<zero>_raw|equil`,
 `E1_mut_<m>`, `B1_<case>`, `B1_mut_equil`, `C1_130_L50_N451`, `C1_130_L60_N541`, `B2_mut_omega`.
 
-(Results are appended below after the runs.)
+Started 19:15, finished before 19:52 (all 30 jobs ran; times in each log). Verdicts from `indep_polar501_ell3_record.py`
+(output of record: `phase2/nonradial/indep_polar501_ell3_output.txt` on the branch; 22 PASS lines, 6 FAIL, 2 REPORT):
+
+| id | verdict |
+|---|---|
+| B1 | met: default path identical on mini l = 2 (40, 161) and t10 l = 2 (50, 451); the `equil` mutation differs, exit 1 |
+| B2 | met: COUNT and LUCHECK lines and csv identical to #528's C1 at (50, 451) and (60, 541); `--mutate omega` differs |
+| E1 | met: equilibrated vs raw at (50, 441): s_3a 1.75e-10 (4 vs 5 its), s_3b 1.18e-9 (9 vs 6 its), bar 1e-8 |
+| E1 mutations | ell 5.9e-3, qsign 9.3e-6, omega 1.2e-3, kappa 4.4e-4, eqcol (no convergence), eqrow (exit 124) fire; moncrief 8.8e-10 and lead 3.6e-10 do not (as in dev) |
+| P1 | **not met**: no equilibrated solve converges at any of the six cells |
+| P2 | met: the raw solve converges at none of the six cells |
+| gate | **not met**: part 3 does not run |
+
+P1 and P2 (30 iterations each; offset = distance of the last iterate from #6's zero; the iterates are not converged, so the
+offsets are positions of a wandering iterate, not zeros):
+
+| zero | L | N | equilibrated: last step, offset | raw: last step, offset |
+|---|---|---|---|---|
+| s_3a | 70 | 631 | 5.4e-8, 1.05e-3 | 4.5e-7, 1.05e-3 |
+| s_3a | 80 | 721 | 1.6e-6, 4.02e-4 | 2.5e-6, 4.02e-4 |
+| s_3a | 90 | 811 | 2.4e-6, 3.78e-5 | 4.0e-6, 3.97e-5 |
+| s_3b | 70 | 631 | 2.5e-6, 4.64e-3 | 2.6e-7, 4.64e-3 |
+| s_3b | 80 | 721 | 7.5e-6, 2.71e-3 | 1.1e-5, 2.71e-3 |
+| s_3b | 90 | 811 | 1.7e-5, 1.01e-3 | 2.5e-5, 1.03e-3 |
+
+The `P1_<zero>_shrink` lines of the output pass numerically (offsets fall with L) and mean nothing: the iterates did not
+converge. The equilibrated and raw iterates end at the same place to two or three digits at L = 70 and 80; equilibration
+changes nothing here. The development scan above is the reason.
+
+## Diagnostic declared after P1 failed, before it ran (not a check; no bar; the exit status of its jobs is not a verdict)
+
+D-ladder: equilibrated Newton, mini l = 3, start 0.1335j, reference #6's s_3a, at L = 62, 64, 66, 68 (N = 559, 577, 595,
+613), to read where convergence stops between #528's L = 60 (Newton noise 1e-8) and L = 70, and the offset from #6 at the
+cells that converge, against 1e-6. Tags `D_3a_L<L>_N<N>` in logs/real, launched by `scripts/launch_ladder.sh`.
+
+(Results of the ladder are appended below.)
