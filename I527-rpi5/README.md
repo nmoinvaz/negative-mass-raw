@@ -289,9 +289,15 @@ The root of 1.0125 (Re s = -5.97e-5) lies outside its strip by sign, as it shoul
 **Localization** (`logs/loccheck527.log`, `logs/biscount527.log`): `locR` 1, `locL` 0 (4 of 4 pass); bisection `locR-A` 0, `locR-B` 1, `locR-BA` 1, `locR-BB` 0; `biscount` passes 7 of 7 and its mutation `sum_off` fires (5 of 7,
 `logs/biscount527_m_sum_off.log`). Level-3 bisection was not run: the polish localized the root.
 
+**X1** (`logs/x1_1.01265.log`, rc 0, 04:39:58 to 05:48:23, the old-D secant took 4068 s; the label prints 1.0127, cosmetic): the old theta = 0 D vanishes at the ray root.
+|ray - old| = 5.19e-10 (bar 1e-8), |old - s0| = 5.19e-10, |D_0(s0)| / |D_0(s0 + 0.001)| = 5.5e-7 (bar 1e-2). PASS. Mutations, run with `--read`: `x1_shift` fires
+(|ray - old| 3.03e-8, rc 1) and `x1_ref` fires (ratio 1.0, rc 1). So the zero is on the physical sheet of k- at 1.01265, as Re s > 0 says.
+
 **Time accounting.** Wall-clock on the 1.01265 star was above the 2 h rule: about 01:29 to 04:34 (the polish result), of which the restart with the scan took 0.7 h without a root. The localization cap (05:05) was set after `locR`
 was read (Part 2), and the polish started before it. Nothing here was moved after a count was seen.
 
 ## Status
 
-2026-12-03 development runs done, every check fires on its mutation. The real restart at 1.01265 failed (Part 2); localization boxes declared. Strips in progress (1.0125 passes S1, count 0).
+2026-12-03 05:49 all declared runs are done. Acceptance A, B, C met (A: S1 planted difference 1 at every strip box; B: spread 1.12e-10, Re s = +1.357e-4, bracket (1.0125, 1.01265);
+C: strips 0, 0, 0). X1 passes, both mutations fire. Failures reported: the real restart with the scan found no root (the root is from the polish); the moment estimate fails M0 on two boxes,
+M2 on two, and D1 on three (cause not established). The optional continued-sheet reading from 1.0100 to alpha_c was not run.

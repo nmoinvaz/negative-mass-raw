@@ -78,9 +78,10 @@ svg = Svg(W)
 x, w = M["l"], W - M["l"] - M["r"]
 y0 = 18
 svg.text(x, y0 + 12, "s1 at alpha_0 = 1.01265: the zero sits at Re s > 0 and the strips below hold none", size=13, fill=INK, weight="bold")
-svg.text(x, y0 + 28, "panel 1: Re s of s1 (circles #520, diamond #527) with the strip 1e-6 <= Re s <= 1e-4; panel 2: argument-principle boxes at 1.01265, labeled with their count", size=10)
+svg.text(x, y0 + 28, "panel 1: Re s of s1 against alpha_0 (circles #520, diamond #527) and the strip 1e-6 <= Re s <= 1e-4 (bars, labeled with their count)", size=10)
+svg.text(x, y0 + 42, "panel 2: argument-principle boxes at 1.01265 in the s plane, labeled with their name and count", size=10)
 alo, ahi = 1.0117, 1.0133
-py, h = y0 + 46, 200
+py, h = y0 + 66, 220
 rv = [s.real * 1e4 for s in stars.values()]
 lo, hi_ = min(rv) * 1.1, max(rv) * 1.5
 xm, ym = axes(svg, x, py, w, h, (alo, ahi), (lo, hi_), "alpha_0", "Re s (x 1e-4)", xfmt=lambda v: f"{v:.4f}", yfmt=lambda v: f"{v:.0f}")
@@ -96,7 +97,7 @@ for al in sorted(stars):
     marker(svg, "diamond" if new else "circle", xm(al), ym(s.real * 1e4), SERIES[0] if new else SERIES[2],
            f"alpha_0 {al:.5f}: s = {s.real:.4e} + {s.imag:.8f}i" + (f" ({root_src})" if new else " (#520)"))
 if root is not None:
-    callout(svg, xm(A0), ym(root.real * 1e4), f"Re s = {root.real * 1e4:+.2f}e-4 at 1.01265", dx=-70, dy=-34)
+    callout(svg, xm(A0), ym(root.real * 1e4), f"Re s = {root.real * 1e4:+.2f}e-4 at 1.01265", dx=-70, dy=40)
 better_hint(svg, x, py, w, h, "axis", label="followed down", reverse=True)
 legend(svg, x + w, py - 6, [("#527 at 1.01265", SERIES[0]), ("#520", SERIES[2]), ("strip box (count)", SERIES[1])])
 
@@ -108,13 +109,14 @@ for b in sorted(tree.values(), key=lambda b: -len(b["name"])):
     col = SERIES[0] if b["count"] == 1 else SERIES[2]
     svg.add(f'<rect x="{xm2(bx0 * 1e4):.1f}" y="{ym2(by1):.1f}" width="{xm2(bx1 * 1e4) - xm2(bx0 * 1e4):.1f}" height="{ym2(by0) - ym2(by1):.1f}" fill="none" stroke="{col}" stroke-width="1.5">'
             f'<title>{b["name"]}: Re [{bx0:.4e}, {bx1:.4e}], Im [{by0:.6f}, {by1:.6f}], count {b["count"]}</title></rect>')
-    svg.text(xm2(bx1 * 1e4) - 4, ym2(by0) - 4, f"{b['count']}", size=10, anchor="end", fill=INK)
+    short = b["name"].split(":", 1)[1] or "locR"
+    svg.text(xm2(bx1 * 1e4) - 4, ym2(0.5 * (by0 + by1)) + 4, f"{short}: {b['count']}", size=10, anchor="end", fill=INK)
 if root is not None:
     marker(svg, "diamond", xm2(root.real * 1e4), ym2(root.imag), SERIES[0], f"{root_src}: {root.real:.4e} + {root.imag:.8f}i")
     callout(svg, xm2(root.real * 1e4), ym2(root.imag), "the zero", dx=50, dy=-36)
 legend(svg, x + w, py2 - 6, [("box, count 1", SERIES[0]), ("box, count 0", SERIES[2])])
 warn = [] if root_src and root_src.startswith("polished root (secant") else ["the root is not a polished root with agreeing variants"]
-height = footnote(svg, ["compact_polar_cross527_winding.py boxes (projected ray D, theta 0.6) and compact_polar_cross527.py moment, polish", "#520 refine_track.json"],
+height = footnote(svg, ["compact_polar_cross527*.py boxes, moment, polish (projected ray D, theta 0.6)", "#520 refine_track.json"],
                   host_specs(), warn, py2 + h2 + 50, repo_url="https://github.com/nmoinvaz/negative-mass-raw")
 open(out, "w").write(svg.finish(height))
 print("wrote", out)

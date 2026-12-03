@@ -41,3 +41,5 @@ print(f"{len(rows)} jobs; {'name':36s} {'rc':>3s} {'wall (min)':>10s}")
 for n, rc_, w in rows:
     print(f"{'':9s}  {n:36s} {rc_:3d} {w / 60:10.1f}")
 PYEOF
+sec "graph table (graph/graph_cross527.py prints the plotted numbers; the svg is not rewritten here)"
+python3 graph/graph_cross527.py --out=/dev/null | grep -v '^wrote' | cut -c1-230
