@@ -104,3 +104,34 @@ Mutation effects are computed in development runs first (`dev/`, `logs/dev_*`), 
 Development runs of the root checks (not part of the acceptance; their roots are reported as development data): `real_dev_a1.0125` (start = stored root + (3e-5, 1e-5): R1; mutations
 `ref_off`, `variant_noop` in `dev/`) and `real_dev_a1.0126` (a star not in the history, cubic start: P4; mutation `start_far`). They run before the real root so that every mutation's effect is
 known before the real reading; the `real` mutations are then not rerun on the real root except where noted in the closing table.
+
+## Results (added after the runs; the declarations above are unchanged)
+
+Output of record: `phase2/nonradial/compact_polar_cross538_output.txt` of branch `wip/i538-crossing`, made by `bash scripts/record538.sh` from this folder
+(every number below is in it; `graph/graph_cross538.py` prints the plotted numbers). The note with proposed text is `compact_polar_cross538.md` beside it.
+29 jobs in `queue.log`, each with a log in `logs/` and an exit status in `done/`; the mutation runs exit 1 by design. `final` (sign, bracket, `stradcheck` of N and W)
+was run in the foreground: `logs/final538.log`, no `done/` file.
+
+| quantity | value |
+|---|---|
+| s1 at α₀ = 1.012575 | +5.470688369409e-05 + 0.321930809859412i, \|D\| 7.6e-16, 6 evaluations, 49 s |
+| spread over the 11 variants | 1.40e-10 (bar 1e-8); class growing |
+| \|s − cubic start\| | 7.31e-7 (bar 2e-4) |
+| development root at 1.0126 | +8.530665262e-05 + 0.321653035791i, spread 1.31e-10 |
+| bracket of the crossing | (1.0125, 1.012575) |
+| box N, Re s ∈ [−2.0e-6, 2.6e-6] | count 0, planted difference +1; root outside |
+| box W, Re s ∈ [−1.5e-4, 2.6e-4] | count 1, planted difference +1; root inside |
+| K1, K2, dev | counts 1, 1, 0 as declared, each difference +1 |
+
+Verdicts: S0, S0b, PN1 to PN4, L0 to L3, L2b, P1, P3, P4, F7, R1 pass on every box and root they cover; every `--mutate=` fires (effects in the output of record).
+Acceptance A, B, C met. No declared check failed.
+
+Reported, not fixed:
+
+- **Stated expectation missed.** The Method section expected a start miss of order 3e-5. It was 7.31e-7 at 1.012575 and 6.35e-7 at 1.0126. It was a hypothesis, not a bar.
+- **The principal-branch factor breaks the straddling box** (dev box: count −1, phase step 2.93 rad, against count 0 and 0.33 rad with k₋ continued).
+- **N does not contain the root** (Re s = +5.47e-5), so its count of 0 says only that no zero is in |Re s| < 1e-6 at this α₀. The zero is in N only near α₀ ≈ 1.012536 to
+  1.012539 (estimators of the graph table: linear 1.0125391, Lagrange 1.0125363; #527's line 1.012546). A star there is not part of this task.
+- **Graph not viewed.** `graph/cross538.svg` parses as XML; no browser renders on rpi5 (headless Firefox: "Couldn't open video device"), so label collisions are unchecked.
+- **Not run:** the continued-sheet zero from 1.0100 to α_c = 1.0095759485 (the issue's optional part).
+- **Logs modified after the first commit:** `logs/real_dev_a1.0125_m_ref_off.log` and `logs/real_dev_a1.0126.log` were still being written when an earlier commit of this folder was made; the later commit holds the finished logs.

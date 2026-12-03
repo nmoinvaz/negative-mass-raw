@@ -45,6 +45,21 @@ if dev1 is not None:
     print(f"{1.0126:9.6f} {dev1.real:14.6e} {dev1.imag:13.9f}  development root (cubic start)")
 if root is not None:
     print(f"{A0:9.6f} {root.real:14.6e} {root.imag:13.9f}  this task (spread over 11 variants {spread})")
+if root is not None:
+    # descriptive only: neither estimate is a check, an enclosure or an error bar; the bracket is the one the signs of Re s leave
+    pr = {a: v for a, v in {**nodes, A0: root, **({1.0126: dev1} if dev1 is not None else {})}.items() if 1.0124 < a < 1.0127}
+    al = sorted(pr)
+    lo_, hi2 = 1.0125, A0
+    lin = lo_ - pr[lo_].real * (hi2 - lo_) / (pr[hi2].real - pr[lo_].real)
+    xs = al[:]
+
+    def lag(a):
+        return sum(pr[xi].real * __import__("math").prod((a - xj) / (xi - xj) for xj in xs if xj != xi) for xi in xs)
+    a, b = lo_, hi2
+    for _ in range(80):
+        m = 0.5 * (a + b)
+        a, b = (m, b) if lag(a) * lag(m) > 0 else (a, m)
+    print(f"alpha_0 where Re s = 0: linear through 1.0125 and 1.012575: {lin:.7f}; Lagrange through {', '.join(f'{x:.6f}' for x in xs)}: {0.5 * (a + b):.7f} (estimators; #527's line through 1.0125 and 1.01265: 1.012546)")
 if fin:
     print("counts:", fin["counts"], "root in N:", fin["in_N"], "root in W:", fin["in_W"], "bracket:", fin["bracket"])
 
