@@ -43,4 +43,19 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+Launched 2026-12-03 09:50:46 (laptop clock) by `launch/launch522.ps1` (WMI `Win32_Process.Create` of
+`conhost.exe --headless cmd.exe /c <file>`, so a session restart cannot end the lanes). Code: worktree
+`negative-mass-i522`, detached at main fe62c6b. Python: the venv314 `python.exe` named in `run_lane.ps1`. Free memory
+at launch 22.98 GiB, nothing else of mine running.
+
+| lane | queue powershell pid | keepawake powershell pid | first step | its launcher pid : python pid |
+|---|---|---|---|---|
+| 0 | 2944 | 17500 | `small` h = 0.000625 | 21712 : 13812 |
+| 1 | 1236 | 24632 | `small` h = 0.0000390625 | 20548 : 24580 |
+| 2 | 3528 | 19780 | `mid` h = 0.000625 | 14276 : 14760 |
+| 3 | 19104 | 25844 | `small` h = 0.0003125, XP = 14 | 17544 : 19140 |
+
+`memsample.ps1` powershell pid 3576. `launch/launch522.log` holds the conhost, cmd and powershell pids.
+`I522_LIST=1` with `run_lane.ps1 -Lane 0` to `-Lane 3` listed the steps in the table above before launch (4, 1, 5, 2).
