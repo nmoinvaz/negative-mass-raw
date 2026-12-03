@@ -16,7 +16,10 @@ for sub, key in (("runs100", (0.1, 24)), ("res_nth", (0.1, 32))):
 fp, vc = profile(2.0)
 rng = np.random.default_rng(526)
 out, ok = [], True
-for h, nth in ((0.1, 24), (0.1, 32), (0.1, 48), (0.05, 32)):
+J = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ladder526.json")
+if MUT and os.path.exists(J):                                # the mutation reads the plain run's values
+    out = json.load(open(J))
+for h, nth in (() if out else ((0.1, 24), (0.1, 32), (0.1, 48), (0.05, 32))):
     br, nth_ = disc({"h": h, "nth": nth}, 2.0)
     t0 = time.time()
     C, Gt = assemble(lambda R, c: -fp(R) * c, 0.5, br, nth_)
@@ -29,7 +32,8 @@ for h, nth in ((0.1, 24), (0.1, 32), (0.1, 48), (0.05, 32)):
         d = float(np.sqrt(max(sla.eigvalsh(Q, subset_by_index=[0, 0])[0], 0.0))) if n <= 7000 else None
         out.append(dict(h=h, nth=nth, n=n, t=t, s=s, dense=d))
         print(f"h {h:g} nth {nth} n {n} v/vc {t:g}: s {s:.9f}" + (f"  dense {d:.9f} (|diff| {abs(s - d):.1e})" if d is not None else "") + f"  ({time.time() - t0:.0f} s)", flush=True)
-json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ladder526.json"), "w"), indent=1)
+if not MUT:
+    json.dump(out, open(J, "w"), indent=1)
 get = {(r["h"], r["nth"], r["t"]): r["s"] for r in out}
 for key, ref in STORED.items():
     ref2 = ref + (1e-8 if MUT == "offset" else 0.0)
