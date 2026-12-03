@@ -128,4 +128,15 @@ D-ladder: equilibrated Newton, mini l = 3, start 0.1335j, reference #6's s_3a, a
 613), to read where convergence stops between #528's L = 60 (Newton noise 1e-8) and L = 70, and the offset from #6 at the
 cells that converge, against 1e-6. Tags `D_3a_L<L>_N<N>` in logs/real, launched by `scripts/launch_ladder.sh`.
 
-(Results of the ladder are appended below.)
+Results (equilibrated, 30 iterations, none converged; offset = distance of the last iterate from #6's s_3a):
+
+| L | N | last step | last iterate | offset from #6 | time |
+|---|---|---|---|---|---|
+| 62 | 559 | 2.1e-7 | -3.99e-4 + 0.13344i | 4.57e-4 | 115 s |
+| 64 | 577 | 1.4e-7 | -1.187e-3 + 0.13369i | 1.28e-3 | 194 s |
+| 66 | 595 | 2.5e-7 | -2.0007e-3 + 0.13377i | 2.08e-3 | 209 s |
+| 68 | 613 | 9.5e-8 | +2.137e-3 + 0.13428i | 2.38e-3 | 219 s |
+
+Every cell exits 1 (no convergence; the exit status is not a verdict). Convergence is already lost at L = 62, two
+units above #528's L = 60 (Newton noise 1e-8, offset 5.85e-6). Steps stay between 1e-8 and 1e-6 after the first six
+iterations and do not shrink. No (L, N) tried has both a converged solve and an offset below 1e-6 at L > 60.
