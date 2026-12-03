@@ -53,7 +53,7 @@ graph/             plotting script and SVG of the data
 |---|---|---|---|---|
 | 1.0125 | [1e-6, 1e-4] | [0.312448, 0.329616] | (5e-6, 0.325324) | 0 |
 | 1.0122 | [1e-6, 1e-4] | [0.316572, 0.332014] | (5e-6, 0.328153) | 0 |
-| 1.0119 | [1e-6, 1e-4] | [0.320059, 0.334505] | (5e-6, 0.330893) | 0 |
+| 1.0119 | [1e-6, 1e-4] | [0.320059, 0.334505] | (5e-6, 0.330894) | 0 |
 
 The Im ranges are those of #520's `q_s1_a<α₀>_CB` boxes, whose left edge was 1e-4: with them the union covers Re s ∈ [1e-6, 6e-4 and more]
 and #520's limit 2 (left edge 1e-4) is removed. The lowest corner is 0.0016 above the branch height 1 − w, so the ray D is affordable there
@@ -135,6 +135,42 @@ S1 on a development box outside the strips (`devbox_a1.0119`: star 1.0119, Re s 
 
 `stripcheck --dev` passes (rc 0); with `--mutate=cb_off` (expects count 1) it fails (rc 1): the check can fail. The plain box took 570 s (the strips are nearer to the branch point, `logs/dev_edge_*.log`).
 
+## Part 2: the restart at 1.01265 did not find a root; localization boxes (declared 2026-12-03 before any box count was read)
+
+The real step 1.0128 → 1.01265 (`runs/real527.json`, `logs/real527.log`; the `.4f` in the tracker's messages prints 1.01265 as "1.0127", cosmetic):
+anchor T1' passed (|s − s_517| 1.1e-16); the scan's round 1 had its least |D| = 9.6e-5 at the predictor (Re 1.0e-4, Im 0.32106), the zero of its
+linear model at Re −3.07e-4 with residual 1.01 (the model does not predict D at its own zero); round 2 stopped on the grid's edge (estimate Re −6.8e-6,
+Im 0.321088); the secant from there ended NONCONV at (−5.62e-4, 0.321789), |D| 2.0e-3, last step 4.6e-5, 42 evaluations, 1487 s (scan 1116 s). This is
+recorded as a failed attempt at the 2 h budget of the star (about 0.7 h used). Cause not established: either no zero lies near the predictor, or D is
+too flat there for the scan-and-secant restart. The root finder cannot tell these apart, an argument-principle count can.
+
+Boxes at 1.01265 (new wrapper `compact_polar_cross527_winding.py`, #520's projected ray D with five-decimal star labels; unpatched, 1.01265 would be filed
+as "1.0127", which has no snapshot, so it fails loudly; the star's w is 0.6861522390 against 0.6861522313 from the cubic, S0 above). One box on each side of
+the cut Re s = 0, because the winding integrand's trivial phase factor (principal square roots) is discontinuous across it; a zero with |Re s| < 1e-6 lies
+in neither box:
+
+| box | Re s | Im s | plant (Re, Im) | cache |
+|---|---|---|---|---|
+| `locR_a1.01265` | [1e-6, 2e-3] | [0.3185, 0.3235] | 5.0075e-4, 0.32225 | `cache_loc` |
+| `locL_a1.01265` | [−2e-3, −1e-6] | [0.3185, 0.3235] | −1.50025e-3, 0.32225 | `cache_loc` |
+
+The Im range holds #520's roots at 1.0128 (0.3193) and 1.0125 (0.3227) with 2.5e-3 to spare, and sits 0.0047 or more above the branch height 1 − w = 0.3138.
+Each box has a plain run and the `_m_misplant` and `_m_reverse` runs on one cache (`lists/loc.txt`, from `compact_polar_cross527.py loc`).
+
+`compact_polar_cross527.py loccheck` (`--dev` reads the development box of 1.0119 instead):
+- **L0** the star is the one labeled: |w in the log's tag − w of the snapshot| ≤ 1e-8 (W_BAR; the run re-solves the snapshot at BVP tolerance 1e-10,
+  development box 9.4e-11; the next star below differs by 6.4e-3). Mutation `wrong_w` compares with the star below: 6.40e-3, FAIL.
+- **L1** each box passes `check3`: plain rc 0, an integer count within 0.05, planted difference 1; misplant rc 1, difference 0; reverse rc 1, difference −1.
+  Mutation `need2` (expects difference 2): FAIL on the development box. Both mutations were run on the development box before any 1.01265 box was run.
+- A box count is quoted only if L0 and L1 pass for it.
+
+Reading, fixed now:
+- locR 1, locL 0: Re s₁ > 1e-6 at 1.01265, crossing bracket (1.0125, 1.01265).
+- locL 1, locR 0: Re s₁ < −1e-6, bracket (1.01265, 1.0128).
+- both 0: no zero in |Re s| ∈ [1e-6, 2e-3] × Im ∈ [0.3185, 0.3235]; reported as it stands (a zero at |Re s| < 1e-6 or outside the box is possible), no box is moved.
+- a count above 1, or 1 in both: reported, and the box is bisected (Im first, then Re) with the same checks, lines written when the count calls for them.
+- a root polished from a box (a restart from its center with the scan off) needs its own planted control, declared here before its real use.
+
 ## Status
 
-2026-12-03 development runs done, every check fires on its mutation. Real star 1.01265 next, then the strips.
+2026-12-03 development runs done, every check fires on its mutation. The real restart at 1.01265 failed (Part 2); localization boxes declared. Strips in progress (1.0125 passes S1, count 0).
