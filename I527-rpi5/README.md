@@ -171,6 +171,127 @@ Reading, fixed now:
 - a count above 1, or 1 in both: reported, and the box is bisected (Im first, then Re) with the same checks, lines written when the count calls for them.
 - a root polished from a box (a restart from its center with the scan off) needs its own planted control, declared here before its real use.
 
+### Bisection (declared 2026-12-03 02:22, after locR and the three strips were read, before any half-box was run)
+
+Read before this was written: the three strips count 0 (S1 passes for each); `locR_a1.01265` counts +1 with L0 and L1 passing (planted difference +1,
+misplant 0, reverse −1); `locL_a1.01265` was still running. So one zero of D lies at 1.01265 in Re s ∈ [1e-6, 2e-3], Im s ∈ [0.3185, 0.3235] and, if locL
+counts 0, Re s₁ > 1e-6 there (crossing bracket (1.0125, 1.01265)), provided the zero is s₁ (the one #520 followed); no other zero of the box has been
+looked for beyond its count of 1.
+
+Halving order, fixed: Im, Im, Im, Re, Re, Re (`BIS_AXES` of `compact_polar_cross527.py`; letter A the lower half, B the upper; box names `locR-<letters>_a1.01265`
+from `compact_polar_cross527.py bis --root=locR --letters=<parent>`). The box of the second Re halving has Re width 5e-4 and Im width 6.25e-4 after the sixth
+level 2.5e-4. Both halves are run (plain, misplant, reverse, one cache) and:
+- **B1** the counts of the two halves add up to the parent's count (`biscount`). Mutation `sum_off` expects the parent's count plus one; it fires whenever B1
+  passes plain, by construction, and is shown on the level-1 data after those counts were stored.
+- L0 and L1 as above for every box. A half-box count is quoted only if they pass.
+- The half with count 1 is halved next; a level with both halves 0, or the sum not equal to the parent, stops the bisection and is reported.
+
+The 2 h budget of the star (brief) is read as the restart attempts: the failed attempt used 0.7 h. The localization has its own cap of 3 h wall-clock from
+02:05 (the first box); the cap was set after locR was read, which is stated here and in the closing report. A root polished from the last box (the secant from the
+box center, scan off) is declared, with its planted control, before its real use.
+
+### Part 3: the moment estimate and the polish (declared 2026-12-03 04:20, before any polish run and before the level-2 counts were read)
+
+Read before this was written: level 1 gave `locR-A` 0 and `locR-B` 1 (B1 passes). Level 2 (`locR-BA`: Im 0.3210–0.32225, `locR-BB`: Im 0.32225–0.3235) was
+running. At about 04:13 a scratch script (not kept, its role is taken by `moment` below) computed the first moment of the cached contour of `locR-B`: the
+zero at Re s = +2.127e-4, Im s = 0.321011 (half-sampled contour: 2.129e-4, 0.321012). That real-data look came before the controls below; the bars below were set
+from the development box, which has no zero, and are not changed after any real box is read. The look also shows a number to report, not to explain: Re s of
+the zero is +2.13e-4 at 1.01265, against +2.10e-4 at 1.0128 and −5.97e-5 at 1.0125 (#520), so Re s₁ is not monotone between 1.0128 and 1.01265 if this
+zero is s₁. Im s fits the line through #520's two values (0.32103 at the midpoint, found 0.32101).
+
+**`moment`** (`compact_polar_cross527.py moment --box=SPEC`, SPEC = `dev`, `strip:ALPHA` or `ROOT:LETTERS`). The argument-principle cache of a box holds D (with
+a holomorphic zero-free factor) at every contour point the winding run used. With the points sorted along the four edges, (1/2πi) ∮ s dlog D is the sum of the
+zeros inside (the factor adds 0), and dlog D on a step is log(D_b / D_a), the principal branch since a step is at most 0.4 rad. The step is weighted with the
+chord midpoint. For a box with count 1 this is the zero; the error bar is the difference to the half-sampled contour, an estimator range, not an enclosure.
+The root itself comes from the secant (`polish`), the moment only gives its start.
+- **M1** the loop's winding is the box's count from `check3` (0.05). Mutation `reverse` (clockwise) fires on a count-1 box.
+- **M0** a count-0 box: |moment| ≤ BAR_M. **M2** a count-1 box: the full and half-sampled moments agree to BAR_M and lie in the box.
+- **M3** planted: moment of D (s − p) = moment of D + p, p at (x0 + w/4, y1 − h/4), to BAR_M. Mutation `misplant` (expected p moved by ten widths) fires.
+- BAR_M = 1e-3 of the box's longer side (set before any real box was read, from the development box below).
+Development box (no zero, star 1.0119, `moment --box=dev`): M1 count 0, M0 1.67e-7 (bar 1.0e-6) PASS, M3 1.82e-7 PASS. With `--mutate=misplant`, M3 1.00e-4 FAIL;
+with `--mutate=reverse`, M3 6.62e-1 FAIL (M1 cannot fire on a count-0 box).
+
+**Planted control of the polish** (`plant --case=pos|neg --noscan`): the planted zero p of the planted restart, the secant alone from p + (3.0e-5, 1.0e-5)
+(at least ten times the half-sampled moment's spread at the level-1 box), scan off, `R.attempt` as the polish uses it. Its "box" is p ± twice the offset.
+- **PN1** root recovered: converged, bars, |s − p| ≤ 1e-9 (BAR_PLANT). **PN2** sign of Re s. **PN3** star identity. **PN4** the root lies inside the box.
+- Mutations: `start_other` starts the secant at the real zero (2.13e-4, 0.3210), which is a zero of the planted function too: PN1 and PN4 must fire. `plant_sign`
+  (PN2) and `box_off` (PN4, box moved by ten widths) are applied to the saved run with `plant --recheck=JSON --noscan`.
+- A planted control tests the code path, not the basin of the real D: a pass here does not say the real start converges, the real run's own bars do.
+
+**`polish`** (`polish --moment=JSON --box=SPEC`): the secant alone from the moment of a count-1 box, then #520's 11 variants at the root.
+- **P1** converged with the bars (|D| ≤ 1e-8, last step ≤ 1e-10). **P2** the root lies inside the box that supplied the start (count 1). **P3** star identity.
+- **F7** (inherited) the 11 variants agree to 1e-8, no variant misses the root bars, the liveness checks of #520 pass, class unchanged.
+- Mutation `box_off` on P2 (box moved by ten widths, `polish --recheck=JSON --mutate=box_off`, fires by construction on any saved run).
+- A polish that does not converge is reported as it is: the root of 1.01265 is then localized (box count, sign of Re s) and not polished, and acceptance B is not met.
+- The box is the smallest with count 1 at the time the planted controls have passed. The localization cap is 05:05; a polish started by then runs to its own bars.
+- X1 (`xcheck`, only because Re s > 0) and `bracket` on the polish json follow.
+
+### Part 4: the planted noscan control, the moment failures and their diagnostic (declared 2026-12-03 04:30, before the polish result was read)
+
+**Planted noscan control (read 04:28).** `plantn_pos` and `plantn_neg` pass PN1-PN4 (root recovered to 0.0e+00 from an offset of 3.16e-5, 9 evaluations each).
+`plantn_pos_m_start_other` fails PN1 and PN4 as declared (rc 1). The rechecks `plant_sign` (PN2) and `box_off` (PN4) fail as declared (rc 1 each). The mutation run
+started the secant at (2.13e-4, 0.3210) and converged to s = +1.3568958792e-4 + 0.32108882572i with |D| 3.3e-18 (15 evaluations): a zero of the real D that sits
+8e-5 in Re s and 8e-5 in Im s from the moment estimate of `locR-B`. It is a by-product of a mutation, so it is a hint for the start and not a reading; the real
+polish below is the reading.
+
+**Moment checks on the real boxes (read 04:24, `runs/moment527.json`).** 11 of 15 pass. M1 and M3 pass on all five boxes. M0 fails on `locR-A` (|M| 4.02e-4,
+bar 2.5e-6) and on `locR-BB` (|M| 2.89e-5, bar 2.0e-6). M2 fails on `locR` (half-sampled differs by 5.69e-6, bar 5.0e-6) and on `locR-BA` (moment lies outside the box,
+at Im 0.3209965 below its lower edge Im 0.3210). The bars are not changed. These are results: the moment is not a zero location to better than about 1e-4 on these boxes.
+Before this section was written, a scratch script (not kept) ran the same `moment` code on the cached points of A, B, BA and BB with a synthetic function s - z0
+(z0 = the moment of B, or of BA) in place of D: the winding is right everywhere and |moment - z0| is at most 3.0e-6 (A, z0 1e-5 above its edge) and at most 7.4e-8
+on BB, against 4.0e-4 and 2.9e-5 for the real D. So the quadrature of a lone nearby zero on these points is not what fails.
+
+**`momentdiag`** (`compact_polar_cross527.py momentdiag --polish=JSON --box=SPEC ...`; cached values only, no D evaluation). With z0 the polished root of `polish`:
+- **D3** (planted, the control of D1): on the points of a box, the moment of (s - z0) is z0 to BAR_M when z0 is inside the box and 0 to BAR_M when it is outside.
+- **D1** on a box that holds z0: the winding of D / (s - z0) is 0 to 0.05 and its |moment| is at most BAR_M, i.e. z0 is the only zero and the moment of the rest is zero.
+- **D2** (descriptive, no bar): |moment(D) - z0| per box and the largest phase step and the largest |dlog D| step per edge, so that the estimator's actual error is
+  reported next to the half-sampled spread (M2's error bar), which is an estimator range and not an error.
+- Mutation `z0_off` (z0 moved by 1e-3 in Re s): D3 and D1 must fire. A failure of D1 on a box with count 1 is reported, not repaired.
+Nothing here replaces M0-M3: they stay as read.
+
+**Results of Part 4 (read 04:34).** `polish` (secant alone from the moment of `locR-BA`, scan off) converged in 125 s and 14 evaluations to s = +1.356895879201e-4 +
+0.3210888257195i (|D| 1.6e-15, last step 5.9e-16), the root `plantn_pos_m_start_other` had reached from (2.13e-4, 0.3210): two starts 2.5e-5 apart agree to the printed digits.
+The root lies inside `locR-BA` (Re 1e-6..2e-3, Im 0.3210..0.32225) and 8.9e-5 above its lower edge; P2 and the variants are read below.
+`momentdiag` (`logs/momentdiag527.log`, root parsed from the log into `runs/z0_secant527.json` because `runs/polish527.json` is written only after the variants): D3 passes on
+all five boxes (planted s - z0: error at most 2.1e-6 against bars 2.0e-6..5.0e-6; the largest is `locR`'s, 2.09e-6 against 5.0e-6). **D1 fails on the three boxes that hold z0**:
+D / (s - z0) has winding 0 but a moment of 4.90e-4 (`locR`, bar 5.0e-6), 1.09e-4 (`locR-B`, bar 2.5e-6) and 1.06e-4 (`locR-BA`, bar 2.0e-6). The mutation `z0_off`
+(`logs/momentdiag527_m_z0_off.log`) fires D3 and D1 on those three boxes (D3 1.00e-3 each) and not on A and BB.
+Cache-only readings made with a scratch script (not kept; its numbers are the ones quoted here): the remainder moment of `locR-B` is +7.70e-5 - 7.76e-5i at stride 1, 7.70e-5 - 7.75e-5i at
+stride 2 and 7.67e-5 - 7.74e-5i at stride 4, and that of `locR-BA` is +5.19e-5 - 9.21e-5i, +5.19e-5 - 9.21e-5i and +5.19e-5 - 9.20e-5i. It does not depend on the step. The moments add over
+sub-boxes (B = BA + BB to 2e-7 in D). The count-0 boxes carry the same kind of moment: `locR-A` -4.0e-4i and `locR-BB` 2.5e-5 + 1.5e-5i (M0 FAIL). The 21 to 60 points that two
+box caches share hold identical D values, so the caches carry no run-to-run evaluation noise, and they say nothing about it either.
+Reading: the first moment is exact for an analytic function on these points (D3) but the cached D times its factor gives a nonzero moment on boxes of winding 0, of size 3e-5 to 4e-4 and
+independent of the step. So the moment locates the zero only to about 1e-4 (it was 1.06e-4 from the polished root at `locR-BA` and 1.09e-4 at `locR-B`), and the half-sampled spread (1e-6) is not an error bar of
+it. The cause is not established. Untested hypothesis: a relative error of D times its factor of order 1e-7 that varies on the scale of the box and is not analytic in s. The winding counts need only integers and
+are not touched by an error that size unless a zero sits within about that relative distance of a contour; this is not shown here either.
+
+### Part 5: results of the polish, the bracket and the accounting (read 2026-12-03 04:34 to 04:43)
+
+**Polish** (`logs/polish527.log`, `runs/polish527.json`, rc in `done/polish527.rc`): the secant alone from the moment of `locR-BA` (+1.878531e-4 +0.320996517i, scan off)
+converged in 14 evaluations to **s = +1.356895879201e-4 + 0.3210888257195i** (|D| 1.6e-15, last step 5.9e-16). P1, P2 (the root is inside `locR-BA`, count 1) and P3 pass.
+**F7 passes**: the 11 variants and the base agree to a spread of 1.12e-10 (bar 1e-8), no variant misses the root bars, the liveness checks pass, class growing. The variant roots differ at
+most in the tenth digit (`phi_cut` 1e-12 gives Re 1.3568965861e-4). This spread is a spread over restart variants, not an enclosure and not the moment's error.
+The same root came from a second start 2.5e-5 away (`plantn_pos_m_start_other`). The moment estimate (+2.13e-4 +0.321011i) was 1.06e-4 from it: Part 4's reading stands, the moment is
+a starting value and nothing more.
+
+**Mutation of P2**: `polish --recheck=runs/polish527.json --mutate=box_off` (P2 box moved by ten widths) fires P2 (rc 1, `logs/polish527_m_box_off.log`); the plain recheck passes 4 of 4
+(`logs/polish527_recheck.log`). The first `box_off` run crashed with `KeyError: 's'` because the saved json wraps the record in `stars` while the loader read it flat; the crash log is kept
+as `logs/polish527_m_box_off_keyerror.log` and the loader (a two-line edit of `cmd_polish`) now accepts both. No other check or number changed.
+
+**Bracket** (`logs/bracket527.log`): Re s at 1.01265 = +1.356896e-4 > 0, so s₁ is still on the physical sheet there and the crossing of Re s = 0 lies in alpha_0 in (1.0125, 1.01265). Acceptance B is met.
+Re s is monotone in alpha_0 over #520's stars and this root (see `graph/cross527.svg` and its table): the non-monotone reading of Part 3 came from the biased moment estimate and is retracted.
+Descriptive only, none of it a check, an error bar or an enclosure (printed by `graph/graph_cross527.py`): the quadratic through #520's 1.0125, 1.0128, 1.0131 predicts Re 1.0738e-4, Im 0.3210943 at 1.01265 and the root is
++2.83e-5 and -5.50e-6 from it; the line through #520's 1.0125 and the root has Re s = 0 at alpha_0 = 1.012546.
+
+**Strips** (acceptance C): `strip_a1.0125`, `strip_a1.0122`, `strip_a1.0119` count 0, 0, 0 with S1 passing on each (`logs/stripcheck527.log`; planted difference 1, both mutations fire).
+The root of 1.0125 (Re s = -5.97e-5) lies outside its strip by sign, as it should. The strips hold no zero; no zero was polished.
+
+**Localization** (`logs/loccheck527.log`, `logs/biscount527.log`): `locR` 1, `locL` 0 (4 of 4 pass); bisection `locR-A` 0, `locR-B` 1, `locR-BA` 1, `locR-BB` 0; `biscount` passes 7 of 7 and its mutation `sum_off` fires (5 of 7,
+`logs/biscount527_m_sum_off.log`). Level-3 bisection was not run: the polish localized the root.
+
+**Time accounting.** Wall-clock on the 1.01265 star was above the 2 h rule: about 01:29 to 04:34 (the polish result), of which the restart with the scan took 0.7 h without a root. The localization cap (05:05) was set after `locR`
+was read (Part 2), and the polish started before it. Nothing here was moved after a count was seen.
+
 ## Status
 
 2026-12-03 development runs done, every check fires on its mutation. The real restart at 1.01265 failed (Part 2); localization boxes declared. Strips in progress (1.0125 passes S1, count 0).
