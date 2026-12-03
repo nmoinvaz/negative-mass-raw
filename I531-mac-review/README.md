@@ -14,4 +14,12 @@ e48a635, review worktree, unchanged. Data: `I6-mac/stars/snap` (read only). Scri
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-03, the coordinator's Mac, `~/Source/negative-mass/.venv`, one BLAS thread per process, two at a time, nice 10; review worktree
+at e48a635. `bash rc531.sh ~/Source/negative-mass-i531-review`; logs `rc1.log` to `rc4.log`.
+
+| check | result |
+|---|---|
+| RC1, default path, α₀ 1.30, (60, 541) | 9.926838544138e-05 + 1.906807296607e-02i: equal to `I501-mac-review/rc1.log` in every digit: pass |
+| RC2, `--equil` | 9.926838544158e-05 + 1.906807296608e-02i, 2e-16 from RC1: pass |
+| RC3, `--equil --mutate=eqcol` | 9.926814362744e-05 + 1.906809586804e-02i, 2.3e-8 from RC1: fires |
+| RC4, mini ℓ = 3, (70, 631), `--equil` from #6's s_3a | 30 iterations, last step 1.2e-7 against tol 1e-9, iterate −8.411e-5 + 0.1321746i (1.05e-3 from #6's): not converged, as on the Pi: pass |
