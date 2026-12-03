@@ -230,18 +230,137 @@ the logs, with the references of Addendum 2.
 * D5 (supplementary, declared above) is run after D6a, with a development run of the `qsign` mutation first
   (`logs/dev/dev_ell3_qsign_B3.log`).
 
+## Addendum 5: D5 and D6 as read, and the post-hoc runs D5b, D5c, D7 (declared here before they run)
+
+Results (tables: `logs/ell3/D6_tables_v1.md`, made by `scripts/table_d6.py`):
+
+* D5, counter at l = 3, (50, 441): B3_mini count +1 (max step 0.569); B3_empty count 0 (max step 0.008); LU checks
+  below 7.6e-4 and 5.3e-3 rad. `--mutate=qsign` on B3_mini (`logs/dev/dev_ell3_qsign_B3.log`, then of record
+  `logs/ell3/D5_B3_mini_qsign_L50_N441.log`, same result): count +1, exit 0. The declared expectation (count differs from
+  1) is NOT met: at l = 3 the `qsign` mutation does not move the zero out of B3_mini.
+* D6a, Newton noise: the largest distance between the converged zeros of four starts is 4.7e-10 at (50, 441) and
+  1.0e-8 at (60, 541) (one start of four did not converge there, last step 3.7e-8). The first is below the declared 1e-8;
+  the second sits at that limit, 100 times below the bar and 585 times below the 5.85e-6 offset. Newton noise does not
+  explain the offsets of D1.
+* D6b, N scan at L = 50, N = 341 to 841: Im s of s_3a stays 0.13326451 (successive differences 1e-9 to 2e-9), 4.71e-5
+  from the reference at every N; s_3b stays 0.1396048, 1.46e-3 from the reference. No dependence on N.
+* D6c, L scan at N = 541, s_3a: Im s = 0.1335139 (L = 40), 0.1332645 (50), 0.1332232 (60); distance to the reference
+  2.96e-4, 4.71e-5, 5.85e-6. L = 70 and 80 did not converge from either start (30 iterations, last steps 1.7e-7 to
+  1.3e-5, the iterates end 2e-3 to 1e-2 from the start). s_3b: Im s = 0.142008 (40), 0.139605 (50), 0.138643 (60,
+  unconverged).
+* Verdict under the D6 rule: the reference is not reached below 1e-6 at any cell and L = 70, 80 are unconverged, so the
+  L scan is unsettled. What the data do show: the offset does not depend on N and depends strongly on L, falling by 6.3 and
+  8.1 times per step in L at s_3a. The declared cells (L = 50, 60) of D1 and D1b are therefore not converged in L at
+  the 1e-6 level. No extrapolation in L is made (it has no planted check).
+* The L scan used N = 541 at every L, i.e. 7.7 and 6.8 points per unit length at L = 70, 80 against 9.0 at L = 60.
+  D6b shows no N dependence down to 6.8 per unit at L = 50, but D7 removes the doubt.
+
+Post-hoc runs. D5b, D5c and D7 are added after the D5 `qsign` expectation failed and the D6 rule gave "unsettled". They do
+not replace those verdicts.
+
+* D5b: `--ell 3 --mutate=ell` count on B3_mini at (50, 441), expect 1. D2 predicts the zero leaves the box (Im 0.13913
+  against the box top 0.1342), so a count that is not 1. Development run `logs/dev/dev_ell3_ell_B3.log`, then of record
+  `logs/ell3/D5b_B3_mini_ell_L50_N441.log`.
+* D5c: Newton at l = 3 with `--mutate=qsign` from 0.1335 i at (50, 441), no reference. Quantity: its distance to the
+  unmutated zero 0.13326451 (box half-widths: 5e-5 in Re, 1e-3 in Im). It says why the count did not move.
+* D7: L ladder at N = 9L + 1: L = 70, 80, 90 (N = 631, 721, 811), starts 0.1335 i, 0.1385 i, 0.133223 i and
+  0.1386 i, one Problem per cell. Quantities: converged or not (last step < 1e-9 within 30 iterations), distance to
+  s_3a and s_3b, step to the zero of the previous L (L = 60 values of D6a and D1b). Rules: if s_3a converges at L = 70,
+  80, 90 with shrinking steps and its distance to the reference falls below 1e-6, the L truncation explains the D1
+  failure. If the steps fall below 1e-6 while the distance stays at or above 5e-6, the two solvers disagree at l = 3.
+  A cell where no start converges is reported "not found" and the ladder is unsettled beyond it. The D1 and D1b
+  verdicts do not change in any case, and D3 does not run on the strength of D7.
+
+* D8 (post hoc, declared before it runs; after the D7 results in `logs/ell3/D7_*.log` were read): why does Newton not converge at L >= 70?
+  `scripts/diag_cond.py` at s = 0.1332 i (near s_3a, not on it) for (L, N = 9L + 1), L = 40, 50, 60, 70, 80, 90, l = 3
+  mini boson star. Quantities, per cell: the raw M and the equilibrated M (`equilibrate` of the counter): sigma_n / sigma_1
+  and sigma_(n-1) / sigma_1; and rd = |Mp(h) z - Mp(100 h) z| / |Mp(100 h) z|, where Mp is the central difference
+  Newton uses (h = 1e-6 max(|s|, 1e-3)) and z the smallest right singular vector of the raw M. Reading rules, fixed
+  now: the bordered system of `solve` is as conditioned as sigma_1 / sigma_(n-1) of M, so "conditioning stalls Newton
+  at L >= 70" is supported if raw sigma_(n-1) / sigma_1 < 1e-12 at L = 70, 80, 90 and >= 1e-12 at L = 50 and 60. A
+  derivative error below 100 % only slows Newton, so "finite-difference noise stalls Newton" is supported if
+  rd >= 0.3 at L = 70, 80, 90 and rd < 0.01 at L = 50. If neither holds the cause is reported as not established. The
+  run does not change D1, D1b or D7 verdicts.
+
+## Addendum 6: results read after Addendum 5, and the verdicts
+
+Read after the runs finished. Nothing in A to D (bars, boxes, dmax, the guard, resolutions) was changed after a real
+reading. Tables: `logs/ell3/D6_tables.md` (D6a to D6c and D7, made by `scripts/table_d6.py`), `logs/ell3/D8_cond.log`.
+
+* D5b: `--ell 3 --mutate=ell` on B3_mini at (50, 441): count 0, max step 0.003, exit 1. Met (post hoc).
+* D5c: `--ell 3 --mutate=qsign` from 0.1335 i at (50, 441) converges (5 iterations) to 9.506988e-08 + 0.13325522i. The
+  unmutated zero is -1.0973187e-07 + 0.13326451177i, so the mutation moves it by 9.3e-6, well inside B3_mini (half-widths
+  5e-5 in Re, 1e-3 in Im). This is why the D5 `qsign` count stays +1: the term `qsign` flips has little weight at
+  l = 3 for this mode. A stronger l = 3 check of the sign would need a mutation that moves the zero by more than the
+  box.
+* D7, L ladder at N = 9L + 1, four starts per cell: no start converged at L = 70, 80, 90 (30 iterations each). Last
+  iterates for s_3a: 1.05e-3 (L = 70), 4.0e-4 (80), 4.0e-5 (90) from the reference; for s_3b 4.6e-3, 2.7e-3, 1.0e-3.
+  These are last iterates of unconverged Newton runs, not zeros. The two starts of one reference ended within 5.1e-7 to
+  2.9e-6 of each other for s_3a and 9.6e-7 to 2.8e-5 for s_3b, at least 14 times below their distance to the reference
+  in every cell, so the stall is reproducible, not random. Under the declared rules: "not found" at L >=
+  70, ladder unsettled. No D1 or D1b verdict changes and D3 does not run on D7's strength.
+* D8, `logs/ell3/D8_cond.log`, s = 0.1332 i:
+
+  | L | N | raw sigma_(n-1)/sigma_1 | equilibrated sigma_(n-1)/sigma_1 | rd |
+  |---|---|---|---|---|
+  | 40 | 361 | 7.17e-11 | 6.45e-6 | 1.2e-7 |
+  | 50 | 451 | 1.82e-11 | 3.79e-6 | 1.2e-7 |
+  | 60 | 541 | 5.54e-12 | 2.49e-6 | 1.2e-7 |
+  | 70 | 631 | 1.91e-13 | 4.51e-7 | 1.2e-7 |
+  | 80 | 721 | 9.62e-15 | 1.79e-7 | 1.2e-7 |
+  | 90 | 811 | 1.58e-15 | 3.17e-8 | 1.2e-7 |
+
+  The conditioning rule (raw ratio below 1e-12 at L = 70, 80, 90 and at or above 1e-12 at L = 50, 60) is met, so
+  "conditioning stalls Newton at L >= 70" is supported. The finite-difference rule is not (rd = 1.2e-7 at every L, far
+  below 0.3). The threshold 1e-12 was fixed after D7 was read, so the support is consistent with D7, not a blind
+  prediction. The equilibrated ratio is 4.5e-7 to 3.2e-8 at L >= 70: a Newton step on the equilibrated bordered system
+  is the untested remedy.
+
+Verdicts (what ran, what each bar said, what was read):
+
+| id | bar | result | verdict |
+|---|---|---|---|
+| A | suite A lines as declared | all lines as declared (`logs/synth_r2`) | met |
+| B1 | mini-star mode counts +1 in B_mini at (50, 441), (60, 541) | +1.000000 at both | met |
+| B2 | boxes without a zero count 0 | 0 and 0 | met |
+| B3 | `qsign` moves or removes the count | count 0, exit 1 | met |
+| B4 | `ell` moves or removes the count | count 0, exit 1 | met |
+| B5 | trace count +1 within 0.02 | +1.000237 - 3.23e-4 i | met |
+| C1 | B_130 count 1 at both resolutions | +1 at (50, 451) and (60, 541) | met |
+| C2 | B_110 count 1 at both resolutions | +1 at (50, 451) and (60, 541) | met |
+| C3 | #501's Newton zero inside the box, 4 cells | inside at all four | met |
+| C4 | trace count 1 within 0.02 | B_130: +1.000000 - 1.3e-9 i (2430 s); B_110: +1.000000 + 2.1e-11 i (2195 s) | met |
+| D1 | l = 3 mode of #6 within 1e-6 at (50, 441), (60, 541) | 4.71e-5 and 5.85e-6 | NOT met |
+| D1b | same for the second mode | 1.46e-3, and 4.97e-4 unconverged | NOT met |
+| D2 | `ell` mutation does not reach the reference | 5.9e-3 off | met |
+| D3, D4 | real l = 3 at T10 | not run (D1 failed, as declared) | not run |
+| D5 | B3_mini +1, B3_empty 0, `qsign` differs from 1 | +1, 0, +1 | `qsign` NOT met |
+| D5b | `ell` count differs from 1 (post hoc) | 0, exit 1 | met |
+| D6 | L scan settles the offset | reference not reached at any L, L >= 70 unconverged | unsettled |
+| D7 | L ladder at N = 9L + 1 | not found at L = 70, 80, 90 | unsettled |
+| D8 | conditioning rule / finite-difference rule | supported / not supported | as stated |
+
+What is established at l = 2: the box counts at both stars are +1 at two resolutions with a step bar both half steps
+below 0.6, so each box holds one zero of #501's determinant, and #501's Newton zero is that zero. What is not
+established: that the l = 3 reading of #501's solver agrees with #6's. At the declared cells it differs by 5.9e-6 to
+1.5e-3, the offset depends on L and not on N, and the solver does not converge at L >= 70 because of the conditioning
+of the raw matrix. The real l = 3 zeros at alpha_0 = 1.30 are not reported found or not found: D3 did not run.
+
 ## Layout
 
 ```
 I528-rpi5/
   README.md
   scripts/   run_synth.sh (suite A), run_planted.sh (suite B), run_count.sh (one count, log never overwritten),
-             diag_lucheck.py (LU-phase noise diagnostic)
+             run_c3.sh (C3), run_ell3.sh, run_ell3_planted.sh (D1, D1b, D2), run_ell3_diag.sh (D5, D6, D7),
+             diag_lucheck.py (LU-phase noise diagnostic), diag_cond.py (D8), table_d6.py (D6 and D7 tables),
+             graph_l3_offset.py + data_graphs.py (graph)
+  graph/         l3_offset_vs_L.svg: l = 3 offset from #6's value against L, and the conditioning against L
   logs/dev/      development runs (planted and synthetic)
   logs/synth/    suite A run with ec70e0f;  logs/synth_r2/  suite A of record (cb62618)
   logs/planted/  suite B run with ec70e0f;  logs/planted_r2/  suite B of record (cb62618)
   logs/real/     suite C of record
-  logs/ell3/     suite D of record
+  logs/ell3/     suite D of record (D1, D1b, D2, D5, D5b, D5c, D6, D7, D8) and the D6/D7 tables
 ```
 
 ## Development runs (before this file was final; none read a real-star count)

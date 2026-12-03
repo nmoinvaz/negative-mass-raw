@@ -61,4 +61,9 @@ for title, prefix, key, extra in (("D6b: N scan at L = 50", "D6b", "N", "D1_"), 
         for r in g:
             print(fmt(r) + (f"  step {abs(r['s'] - prev['s']):.2e}" if prev else ""))
             prev = r
+
+print("\n## D7: L ladder at N = 9 L + 1 (four starts per cell; 3a and 3b by start)")
+print(head)
+for r in rows("D7"):
+    print(fmt(r))
 sys.exit(0)

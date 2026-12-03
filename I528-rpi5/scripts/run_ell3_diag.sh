@@ -20,3 +20,15 @@ B)
     $RE $LOG D6c_L${L}_N541 $M --N 541 --L $L --starts "$S2"
   done ;;
 esac
+# Post-hoc runs of README Addendum 5 (chains C and D); the case block above is unchanged.
+S4="0.1335j;0.1385j;0.133223j;0.1386j"
+case "$1" in
+C)
+  $RC $HERE/logs/dev dev_ell3_ell_B3 $M --N 441 --L 50 --box=-5e-5,5e-5,0.1322,0.1342 --expect 1 --mutate ell --lucheck 12
+  $RC $LOG D5b_B3_mini_ell_L50_N441 $M --N 441 --L 50 --box=-5e-5,5e-5,0.1322,0.1342 --expect 1 --mutate ell --lucheck 12
+  $RE $LOG D5c_qsign_L50_N441 $M --N 441 --L 50 --starts "0.1335j" --mutate qsign
+  $RE $LOG D7_L70_N631 $M --N 631 --L 70 --starts "$S4"
+  $RE $LOG D7_L80_N721 $M --N 721 --L 80 --starts "$S4" ;;
+D)
+  $RE $LOG D7_L90_N811 $M --N 811 --L 90 --starts "$S4" ;;
+esac
