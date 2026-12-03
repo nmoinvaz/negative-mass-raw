@@ -1,0 +1,8 @@
+# code 23003cb cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_tail535.py sym --mutate sym_eq
+sympy: c1 = -M*k - 1
+       c2 = (-3*M**2*k**2 - M*k - ell**2 - ell)/(2*k)   [2.9s]
+CHECK C1 FAIL: 12 points of (M, k, l): max relative |c1 - sympy| 9.4e+00, |c2 - sympy| 3.0e+01 (polar form), 3.9e+00, 3.0e+01 (star form, l = 0 points); bar 1e-13
+CHECK C1b FAIL: sympy c1 equals -(2 M k^2 - M + k)/k (the form of #535): residual M*k - M/k
+SUMMARY C1=FAIL C1b=FAIL
+MUTATION sym_eq: FIRED on C1,C1b
+exit 1
