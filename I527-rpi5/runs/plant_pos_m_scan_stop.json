@@ -1,0 +1,95 @@
+{
+ "alpha": 1.01265,
+ "spec": "a1.01265",
+ "ident": {
+  "ac": 1.01265,
+  "dac": 0.0,
+  "w": 0.6861522389431643,
+  "dw": 9.834566494504315e-11,
+  "row_alpha": 1.01265,
+  "ok": true
+ },
+ "status": "converged",
+ "s": [
+  2.999999999999997e-05,
+  0.32721001523616894
+ ],
+ "absD": 0.0,
+ "last": 7.185529325046675e-15,
+ "nD": 9,
+ "r_m": 22.819760638031905,
+ "prev": [
+  0.0002400000000000001,
+  0.3271600152361691
+ ],
+ "sec": 321.26123452186584,
+ "move": 0.0002158703314491893,
+ "wim": 0.5,
+ "scan": {
+  "rounds": [
+   {
+    "round": 1,
+    "h": 0.0001,
+    "best": [
+     4.000000000000008e-05,
+     0.3271600152361691
+    ],
+    "absD_best": 3.0854973062745476e-07,
+    "zhat": [
+     8.147443348063748e-05,
+     0.3271676616114533
+    ],
+    "move": 4.217340023671443e-05,
+    "resid": 0.7634788261213754,
+    "edge": false
+   }
+  ],
+  "estimate": [
+   8.147443348063748e-05,
+   0.3271676616114533
+  ],
+  "evals": 35,
+  "sec": 258.4044277667999,
+  "edge": false
+ },
+ "p": [
+  2.999999999999997e-05,
+  0.32721001523616894
+ ],
+ "err": 0.0,
+ "bars": true,
+ "guess": [
+  0.0002400000000000001,
+  0.3271600152361691
+ ],
+ "start_err": 0.0002158703314491893,
+ "case": "pos",
+ "checks": [
+  [
+   "PR1 the planted root is recovered",
+   true,
+   "|s - p| 0.00e+00 (bar 1e-09), status converged, bars True"
+  ],
+  [
+   "PR2 the sign of Re s is right",
+   true,
+   "Re s +3.000e-05, Re p +3.000e-05, expected sign +"
+  ],
+  [
+   "PR3 the secant moves the scan's estimate by at most 1e-8",
+   false,
+   "|root - estimate| 6.67e-05 (bar 1e-08), edge False"
+  ],
+  [
+   "PR4 the scan's linear fit",
+   false,
+   "ratios [] (bar 0.5)"
+  ],
+  [
+   "PR5 the star is the one labeled",
+   true,
+   "dac 0.0e+00, dw 9.8e-11"
+  ]
+ ],
+ "mutate": "scan_stop"
+}

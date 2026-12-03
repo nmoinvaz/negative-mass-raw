@@ -1,0 +1,5 @@
+dev_anchor|$PY -u $NR/compact_polar_cross527.py track --anchor=1.0128 --end=1.0128 --variants=none --method=ray --out=$R527/dev/anchor_only.json
+dev_anchor_m_start_offset|$PY -u $NR/compact_polar_cross527.py track --anchor=1.0128 --end=1.0128 --variants=none --method=ray --mutate=start_offset --out=$R527/dev/anchor_only_start_offset.json
+devbox_a1.0119|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.100000e-04 0.331000 --y0=0.330000 --star=a1.0119 --plant=1.025000e-04,0.330750 --cachedir=$R527/cache_dev
+devbox_a1.0119_m_misplant|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.100000e-04 0.331000 --y0=0.330000 --star=a1.0119 --plant=1.025000e-04,0.330750 --cachedir=$R527/cache_dev --mutate=misplant
+devbox_a1.0119_m_reverse|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.100000e-04 0.331000 --y0=0.330000 --star=a1.0119 --plant=1.025000e-04,0.330750 --cachedir=$R527/cache_dev --mutate=reverse
