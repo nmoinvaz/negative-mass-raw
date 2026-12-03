@@ -68,3 +68,22 @@ wandering iterate and not a zero. Truncation offsets: at (60, 541) the converged
 converged (70, 631) zero is expected below 5.85e-6 and close to 7e-7 if the offset keeps falling by 8 per 10 in L; the
 bar 1e-6 (the coordinator's gate) is therefore marginal at L = 70 and s_3b is expected to fail it by truncation alone
 (its offsets are 3.9e-3 at L = 40 and 1.46e-3 at L = 50). Both are reported as met or not met, with the bar unchanged.
+
+### Stage 1 results (runs of record in logs/real; table by `indep_moment532_record.py --stage 1`, saved in record_stage1.txt)
+
+| id | result | status |
+|---|---|---|
+| S1 | mu0 = 1.000000, planted zero recovered to 4.06e-16 (bar 1e-9) | met |
+| S1 mutations | orient, ds, dsign, nocenter, kcoarse: each exit 1 | all fire |
+| X1 | X1a 0 (bit for bit), X1b 0.0 (the same expression as the code), X1c raw u(70) = -2.9473 against -0.5361, X1d m = 0.633001 = Problem.M | met |
+| X1 mutations | extk, extlog, extm: each exit 1 | all fire |
+| C0a | none raw: 30 its, last step 4.5e-07, offset 1.05e-03; none eq: 30 its, 5.4e-08, 1.05e-03 | met (both do not converge) |
+| C0b | yukawa raw: 30 its, last step 1.3e-05, offset 2.21e-02; yukawa eq: 30 its, 1.4e-02, 1.33e-02 | not converged (no rescue) |
+| C0 reference | yukawa raw (60, 541): 7 its, last step 9.9e-10, offset 5.85e-06 | converged |
+| C0m | ell moves the zero by 5.47e-03; qsign by 8.95e-06 (30 its, last step 7.9e-09) | both fire |
+
+X1b compares ExtBG with the formula that defines it, so its value 0 is a transcription check; the content is X1a (the
+exterior joins the stored spline: u(60) = -0.5384 on both sides) and X1d. The offsets of the unconverged C0 cells are
+positions of a wandering iterate, not zeros. The two `none` cells end 1.9e-07 apart at 1.05e-03 from #6's zero, with
+steps 1e-07 to 1e-06; the `yukawa` cells wander with steps 1e-05 to 3e-02. The exterior fix makes the double iteration
+noisier, not quieter; the cause is not known.
