@@ -1,0 +1,11 @@
+# code 9169212 cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_tail535.py scan --dir /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/rscan --tags yukawa,true1msign --x 30,35,40,45,50,55,60 --var R --id C7 --mode ratio --ratio 0.15 --res 1e-7 --floor 1e-8 --factor 10
+  yukawa: |s - s6| R=30: 1.77e-03 R=35: 4.32e-03 R=40: 1.16e-02 R=45: 4.29e-02 R=50: 3.91e-08 R=55: 3.91e-08 R=60: 3.91e-08
+  yukawa: |s - s(last)| 1.77e-03 4.32e-03 1.16e-02 4.29e-02 3.77e-10 5.01e-10
+  true1msign: |s - s6| R=30: 2.57e-03 R=35: 1.06e-02 R=40: 1.15e-02 R=45: 4.47e-02 R=50: 6.60e-08 R=55: 6.60e-08 R=60: 6.60e-08
+  true1msign: |s - s(last)| 2.57e-03 1.06e-02 1.15e-02 4.47e-02 3.27e-10 2.23e-10
+CHECK C7a[true1msign] FAIL: |s_true1msign - s6| over |s_yukawa - s6| at the 4 values of R where the latter exceeds 1e-07: 1.453 2.450 0.990 1.042 (bar 0.15)
+CHECK C7b[true1msign] FAIL: |s_true1msign - s6| at R = 60: 6.60e-08 (bar 1e-08)
+CHECK C7c[true1msign] FAIL: spread over R of true1msign 4.47e-02 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1msign]=FAIL C7b[true1msign]=FAIL C7c[true1msign]=FAIL
+FAILED: C7a[true1msign],C7b[true1msign],C7c[true1msign]
+exit 1

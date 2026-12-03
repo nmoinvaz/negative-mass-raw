@@ -1,0 +1,16 @@
+# code 9169212 cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_tail535.py scan --dir /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/rscan --tags yukawa,true1,true2 --x 30,35,40,45,50,55,60 --var R --id C7 --mode ratio --ratio 0.15 --res 1e-7 --floor 1e-8 --factor 10 --mutate scan_flip
+  yukawa: |s - s6| R=30: 1.79e-03 R=35: 4.40e-03 R=40: 1.16e-02 R=45: 4.29e-02 R=50: 1.00e-04 R=55: 1.00e-04 R=60: 1.00e-04
+  yukawa: |s - s(last)| 1.77e-03 4.32e-03 1.16e-02 4.29e-02 3.77e-10 5.01e-10
+  true1: |s - s6| R=30: 1.83e-04 R=35: 4.50e-04 R=40: 6.19e-04 R=45: 1.79e-03 R=50: 1.00e-04 R=55: 1.00e-04 R=60: 1.00e-04
+  true1: |s - s(last)| 1.56e-04 4.25e-04 5.92e-04 1.75e-03 6.86e-11 3.72e-10
+  true2: |s - s6| R=30: 9.99e-05 R=35: 1.03e-04 R=40: 1.04e-04 R=45: 1.31e-04 R=50: 1.00e-04 R=55: 1.00e-04 R=60: 1.00e-04
+  true2: |s - s(last)| 9.26e-06 2.10e-05 2.56e-05 8.74e-05 6.10e-10 2.34e-10
+CHECK C7a[true1] FAIL: |s_true1 - s6| over |s_yukawa - s6| at the 7 values of R where the latter exceeds 1e-07: 0.102 0.102 0.054 0.042 1.000 1.000 1.000 (bar 0.15)
+CHECK C7b[true1] FAIL: |s_true1 - s6| at R = 60: 1.00e-04 (bar 1e-08)
+CHECK C7c[true1] PASS: spread over R of true1 1.75e-03 times 10 <= that of yukawa 4.29e-02
+CHECK C7a[true2] FAIL: |s_true2 - s6| over |s_yukawa - s6| at the 7 values of R where the latter exceeds 1e-07: 0.056 0.023 0.009 0.003 1.000 1.000 1.000 (bar 0.15)
+CHECK C7b[true2] FAIL: |s_true2 - s6| at R = 60: 1.00e-04 (bar 1e-08)
+CHECK C7c[true2] PASS: spread over R of true2 8.74e-05 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1]=FAIL C7b[true1]=FAIL C7c[true1]=pass C7a[true2]=FAIL C7b[true2]=FAIL C7c[true2]=pass
+MUTATION scan_flip: FIRED on C7a[true1],C7b[true1],C7a[true2],C7b[true2]
+exit 1
