@@ -106,8 +106,35 @@ Acceptance (the issue's, each can fail):
 
 ## Development (no strip count and no real root of 1.01265 is read in these)
 
-(filled in below as the runs finish)
+Run before any real reading (2026-12-03, job lists `lists/dev1.txt`, `lists/dev2.txt`, logs in `logs/`, exit codes in `done/`).
+
+Planted restart, star 1.01265, p(1.01265) = ±3e-5 + 0.32721 i, predictor misses by 2.159e-4 (`runs/plant_pos.json`, `runs/plant_neg.json`):
+
+| job | rc | result | checks that fail |
+|---|---|---|---|
+| `plant_neg` | 0 | root recovered exactly (error 0), 1112 s, 5 of 5 pass, |root − estimate| 1.05e-9, fit ratios 0.083, 0.050, 0.061 | none |
+| `plant_pos` | 0 | root recovered exactly, 1108 s, 5 of 5 pass, |root − estimate| 1.04e-9, fit ratios 0.082, 0.050, 0.061 | none |
+| `plant_pos_m_predict_sign` | 1 | wrong root at Re −2.06e-3 (1320 s, scan on its grid edge, no fit round), 1 of 5 pass | PR1, PR2, PR3, PR4 |
+| `plant_pos_m_scan_stop` | 1 | root found by the secant alone (322 s), |root − estimate| 6.7e-5, 3 of 5 pass | PR3, PR4 |
+| `plant_pos_m_fit_sign` | 1 | root found (1631 s), fit ratios 1.91, 2.00, 2.00, |root − estimate| 3.2e-7, 3 of 5 pass | PR3, PR4 |
+| `plant_pos_m_plant_sign` | 1 | the plain restart with the expected sign flipped (1103 s), 4 of 5 pass | PR2 |
+
+Every planted-restart mutation fires on the check it targets (PR1 for `predict_sign`, PR3 for `scan_stop`, PR4 for `fit_sign`, PR2 for `plant_sign`); `predict_sign`,
+`scan_stop` and `fit_sign` break the neighbouring checks as well, which is stated here and not counted as a miss. The mutation runs used `--limit=2400`.
+
+T1' (`dev_anchor`, `dev_anchor_m_start_offset`, anchor 1.0128 only, `--end=1.0128`, `report`): plain |s − s_517| = 1.12e-16 PASS; with `start_offset` 3.00e-8 FAIL (bar 1e-8).
+The other `report` lines of these one-star tracks fail by construction (no steps) and are not read.
+
+S1 on a development box outside the strips (`devbox_a1.0119`: star 1.0119, Re s ∈ [1e-4, 1.1e-4], Im s ∈ [0.3300, 0.3310], plant (1.025e-4, 0.33075), no zero expected; `stripcheck --dev`):
+
+| job | rc | count | planted difference |
+|---|---|---|---|
+| plain | 0 | 0 | +1 (PASS) |
+| `_m_misplant` | 1 | 0 | 0 |
+| `_m_reverse` | 1 | −0 | −1 |
+
+`stripcheck --dev` passes (rc 0); with `--mutate=cb_off` (expects count 1) it fails (rc 1): the check can fail. The plain box took 570 s (the strips are nearer to the branch point, `logs/dev_edge_*.log`).
 
 ## Status
 
-2026-12-02 started. Stars and planted controls next.
+2026-12-03 development runs done, every check fires on its mutation. Real star 1.01265 next, then the strips.
