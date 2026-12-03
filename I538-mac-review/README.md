@@ -11,4 +11,10 @@ review worktree, unchanged. Data: a scratch copy of `I538-rpi5` at 924798de. Sha
 
 ## Run record
 
-(Filled in after the run.)
+2026-12-03, the coordinator's Mac, OMP_NUM_THREADS=2, nice 10; review worktree at c4b5b5c; scratch copy of I538-rpi5 at 924798de. Log
+`real_mac.log` (4 of 4 root checks pass, exit 0), root `real_mac.json`.
+
+| check | result |
+|---|---|
+| RC1 | +5.470688369411e-05 + 0.321930809859i, 8.3e-16 from the Pi's, Re s > 0: pass |
+| RC2 (stored + 1e-8) | fails, as it must |
