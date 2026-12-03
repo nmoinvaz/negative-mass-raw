@@ -26,4 +26,12 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+- Launch 2026-12-03 01:00:34 (surface-laptop-4 local time), through WMI `Win32_Process.Create` of `conhost.exe --headless cmd.exe /c <file>`;
+  helper `launch/launch537.ps1` (log `launch/launch537.log`).
+- Lane 0: conhost 19164, cmd 24112, powershell 14948 (the queue pid `keepawake.ps1` waits on).
+- `keepawake.ps1`: conhost 22196, powershell 26104. `memsample.ps1`: conhost 15096, powershell 5520.
+- Worktree `C:\Users\nathan\Source\negative-mass-i537`, detached at main 268c87a. Kit commit 5cb70ca1.
+- `I537_LIST=1 run_lane.ps1 -Lane 0` listed the 3 steps of the What runs section.
+
