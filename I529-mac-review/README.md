@@ -14,4 +14,15 @@ Script: `rc529.sh`.
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-03, the coordinator's Mac, `~/Source/negative-mass/.venv`, one BLAS thread, nice 10; review worktree at e9d9287. Logs: `rc1.out`,
+`rc2.out`, `rc3_qeps.out` and the driver's own `logs/`, `data/`.
+
+| check | result |
+|---|---|
+| RC1, `--run=real --alpha=1.30` | R1 to R8 pass, exit 0; R3 ω 0.4328271210967 and M −6.501539941048, equal to the Pi's printed digits: pass |
+| RC2, `--run=compare --alpha=1.30` | snapshot minus own: ω 2.012e-10, M −4.948e-08, equal to the Pi's log line; C2 fails, exit 1, as on the Pi: pass |
+| RC3, `--mutate=qeps` | "FIRED on M1", exit 1: pass |
+
+Amendment A1 (my sequencing error, not the code's): rc529.sh first ran RC3 in parallel with RC1, and the mutated run needs RC1's
+`data/real_1.3000.json`, so it crashed with FileNotFoundError before any check (`rc3_qeps_attempt0_crash.out`, kept). RC3 was rerun alone
+after RC1, with the same command; that run is the record.
