@@ -181,4 +181,11 @@ Continuation (declared rule): for any P1 cell whose declared start does not conv
 the located zero of the same zero's cell at L - 10 (when that converged) with the same recipe. P1c is reported next to P1
 and does not replace it in the gate.
 
+Declared after the P1 logs were read (the gate result was already fixed by them: 1 of 6 cells within 1e-6): the rule
+applies to the three cells that did not converge. `P1c_3a_L90_N811` starts from P1's 3a zero at L = 80;
+`P1c_3b_L80_N721` from P1's 3b zero at L = 70. `P1c_3b_L90_N811` is a chained extra: it starts from P1c_3b_L80's zero,
+only if that converged, which the strict rule above does not cover; it is reported as a reading, not as a rule
+application. Recipe as P1 (`--nref 4`, `--bar 1e-6`), `--ref` #6's zero of the same zero. None of the three enters the
+gate or P1s, and no P1 line is changed.
+
 The record table is `indep_moment532_record.py --stage 2`, saved in `record_stage2.txt`; it applies exactly the bars above.
