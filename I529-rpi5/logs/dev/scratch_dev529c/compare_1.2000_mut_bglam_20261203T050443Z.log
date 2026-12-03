@@ -1,0 +1,15 @@
+indep_star529_run --run=compare --alpha=1.20 --mutate=bglam --log-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529c/logs --out-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529c/data  numpy 2.5.4
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.2000.npz: R 64.322587 x 0.001..64.322587 nodes 4983
+snapshot omega 0.422998999632 M -3.192547272617
+own      omega 0.422998999422 M -3.192547237268
+snapshot minus own: omega 2.096e-10 (relative 4.954e-10), M -3.535e-08 (relative -1.107e-08)
+CHECK C1 PASS: alpha 1.2: omega snapshot minus own 2.096e-10 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.2: M snapshot minus own -3.535e-08 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.200000, R 64.3226): tol 1e-8 status 2 14947 nodes: d omega 5.78e-01 d M 1.48e+00
+  tol 1e-10 status 2 14947 nodes: omega minus own 5.78e-01 M minus own 1.48e+00
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.8e-01, d M 1.5e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 1.5e+00 (bar 5e-09)
+
+SUMMARY C1=pass C2=FAIL D1=FAIL D2=FAIL
+MUTATION bglam: FIRED on C2,D1,D2
+LOG /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529c/logs/compare_1.2000_mut_bglam_20261203T050443Z.log

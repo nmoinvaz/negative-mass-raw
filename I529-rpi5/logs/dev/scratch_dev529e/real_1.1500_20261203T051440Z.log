@@ -1,0 +1,33 @@
+indep_star529_run --run=real --alpha=1.15 --log-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/logs --out-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/data  numpy 2.5.4
+cold start: planted phantom star ok=True omega 0.760300000 M -0.014580632 alpha_c 1.009576
+  alpha 1.0346 ok=True |F| 1.6e-13 omega 0.505912314 M -0.142031091 R 40.0
+  alpha 1.0596 ok=True |F| 3.5e-13 omega 0.457008085 M -0.379845841 R 40.0
+  alpha 1.0846 ok=True |F| 1.2e-14 omega 0.437671371 M -0.707628469 R 42.9
+  alpha 1.1096 ok=True |F| 3.4e-15 omega 0.428497504 M -1.115754330 R 45.9
+  alpha 1.1346 ok=True |F| 2.0e-14 omega 0.424126176 M -1.598569766 R 48.6
+  alpha 1.1500 ok=True |F| 8.8e-14 omega 0.422845770 M -1.932086894 R 51.1
+mesh {'R': np.float64(52.49874502841028), 'rw': np.float64(20.49874502841028), 'sig': 3.074811754261542, 'hw': 0.25}
+  omega    raw 0.422851663424 0.42284165746 0.422839155791 0.422838530363  R3 0.4228383218863 |R3-R2| 4.4e-16
+  M        raw -1.93202024247 -1.93212616924 -1.93215265399 -1.93215927537  R3 -1.932161482514 |R3-R2| 3.6e-15
+  M_komar  raw -1.93216931768 -1.93216344368 -1.93216197295 -1.93216160513  R3 -1.932161482514 |R3-R2| 1.3e-15
+  N        raw 4.34311849545 4.34336928559 4.34343198943 4.34344766579  R3 4.343452891275 |R3-R2| 8.9e-15
+  alpha_c  raw 1.15 1.15 1.15 1.15  R3 1.15 |R3-R2| 0.0e+00
+  phi_c    raw 0.0189276771231 0.0189276456682 0.018927637804 0.0189276358379  R3 0.01892763518258 |R3-R2| 0.0e+00
+CHECK R1 PASS: |R3-R2| omega 4.4e-16, M 3.6e-15 (bar 2e-10)
+CHECK R2 PASS: Komar mass -1.932161482514 minus m(R) -1.932161482514 = 1.09e-14 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -3.2e-15, M -3.3e-14 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -9.4e-16, M -9.3e-15 (bar 5e-10)
+  seed psi+0.02: converged, |d omega, d M| 1.6e-15
+  seed psi-0.02: converged, |d omega, d M| 4.4e-11
+  seed nu+0.02: converged, |d omega, d M| 1.3e-15
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 4.4e-11 (bar 1e-10, at least 2 converge)
+  first law delta 0.0025: dM/dalpha -22.484798779  eps*omega*dN/dalpha -22.484658600  rel -6.23e-06
+  first law delta 0.00125: dM/dalpha -22.484914073  eps*omega*dN/dalpha -22.484879039  rel -1.56e-06
+CHECK R6 PASS: dM = eps omega dN: rel residual -1.56e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 6.66e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 5.7e-12 M 4.9e-11 alpha_c 0.0e+00 lnphi 9.5e-13 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4350 nodes, status 0): d omega 5.8e-14, d M 9.6e-14 (bar 2e-09)
+
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+ALL PASS
+LOG /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/logs/real_1.1500_20261203T051440Z.log

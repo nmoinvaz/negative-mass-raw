@@ -1,0 +1,37 @@
+indep_star529_run --run=real --alpha=1.25 --log-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/dev --out-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/data/dev  numpy 2.5.4
+cold start: planted phantom star ok=True omega 0.760300000 M -0.014580632 alpha_c 1.009576
+  alpha 1.0346 ok=True |F| 1.6e-13 omega 0.505912314 M -0.142031091 R 40.0
+  alpha 1.0596 ok=True |F| 3.5e-13 omega 0.457008085 M -0.379845841 R 40.0
+  alpha 1.0846 ok=True |F| 1.2e-14 omega 0.437671371 M -0.707628469 R 42.9
+  alpha 1.1096 ok=True |F| 3.4e-15 omega 0.428497504 M -1.115754330 R 45.9
+  alpha 1.1346 ok=True |F| 2.0e-14 omega 0.424126176 M -1.598569766 R 48.6
+  alpha 1.1596 ok=True |F| 3.4e-15 omega 0.422442634 M -2.152437742 R 51.1
+  alpha 1.1846 ok=True |F| 3.3e-15 omega 0.422431785 M -2.774903880 R 53.4
+  alpha 1.2096 ok=True |F| 4.5e-13 omega 0.423541413 M -3.464264356 R 55.5
+  alpha 1.2346 ok=True |F| 4.4e-13 omega 0.425442697 M -4.219335932 R 57.5
+  alpha 1.2500 ok=True |F| 3.4e-15 omega 0.426915404 M -4.717615083 R 59.5
+mesh {'R': np.float64(60.61017783448623), 'rw': np.float64(28.61017783448623), 'sig': 4.291526675172935, 'hw': 0.25}
+  omega    raw 0.426924757336 0.426911534296 0.426908228312 0.426907401802  R3 0.4269071262977 |R3-R2| 2.8e-15
+  M        raw -4.71735833735 -4.71771569971 -4.71780505276 -4.71782739181  R3 -4.717834838225 |R3-R2| 6.6e-14
+  M_komar  raw -4.71790992264 -4.71785361933 -4.71783953413 -4.71783601224  R3 -4.717834838225 |R3-R2| 2.2e-14
+  N        raw 10.9162768282 10.9171158845 10.9173256741 10.9173781231  R3 10.91739560622 |R3-R2| 1.6e-13
+  alpha_c  raw 1.25 1.25 1.25 1.25  R3 1.25 |R3-R2| 0.0e+00
+  phi_c    raw 0.0188355385455 0.0188355018103 0.0188354926259 0.0188354903298  R3 0.01883548956445 |R3-R2| 1.0e-17
+CHECK R1 PASS: |R3-R2| omega 2.8e-15, M 6.6e-14 (bar 2e-10)
+CHECK R2 PASS: Komar mass -4.717834838225 minus m(R) -4.717834838225 = 2.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R + 20: shift of omega 0.0e+00, M 0.0e+00 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.5e-14, M -3.4e-13 (bar 5e-10)
+  seed psi+0.02: converged, |d omega, d M| 2.6e-14
+  seed psi-0.02: converged, |d omega, d M| 6.0e-12
+  seed nu+0.02: converged, |d omega, d M| 3.1e-14
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 6.0e-12 (bar 1e-10, at least 2 converge)
+  first law delta 0.0025: dM/dalpha -33.103640064  eps*omega*dN/dalpha -33.103529824  rel -3.33e-06
+  first law delta 0.00125: dM/dalpha -33.103665229  eps*omega*dN/dalpha -33.103637669  rel -8.33e-07
+CHECK R6 PASS: dM = eps omega dN: rel residual -8.33e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 3.30e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.4e-13 M 5.4e-12 alpha_c 0.0e+00 lnphi 3.5e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4913 nodes, status 0): d omega 5.8e-14, d M 1.2e-13 (bar 2e-09)
+
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+ALL PASS
+LOG /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/dev/real_1.2500_20261203T050553Z.log
