@@ -11,4 +11,10 @@ Machine: the coordinator's Mac. Issue: https://github.com/nmoinvaz/negative-mass
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-03, the coordinator's Mac, `~/Source/negative-mass/.venv`, OMP_NUM_THREADS=4. Logs `rc1.log` to `rc3.log`, values `rc1.json` to `rc3.json`.
+
+| check | Mac | laptop | result |
+|---|---|---|---|
+| RC1, σR 2, nth 64, 70 v_c | 0.083563150232 | 0.083563150223 | 9.0e-12: pass |
+| RC2, σR 4, nth 48, 20 v_c | 0.187110672772 | 0.187110672772 | 1.4e-13: pass |
+| RC3, RC1 with `offset` | 0.083563160232 | 0.083563150223 | 1.0e-8: fires |
