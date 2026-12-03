@@ -27,3 +27,4 @@ run syn2close_orient_$SUF --zeros "9.9e-5,0.0191;9.93e-5,0.01912" --expect 2 --m
 run syn2close_coarse_$SUF --zeros "9.9e-5,0.0191;9.93e-5,0.01912" --expect 2 --mutate coarse
 run syn_out1e-9_coarse_$SUF --zeros "4.9999e-5,0.019;9.9e-5,0.0191" --expect 1 --mutate coarse
 run syn3_nosign_$SUF      --zeros "6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195" --expect 3 --lucheck 20 --mutate nosign
+run syn3_eqrot_$SUF       --zeros "6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195" --expect 3 --lucheck 20 --mutate eqrot

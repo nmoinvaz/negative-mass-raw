@@ -90,7 +90,7 @@ The planted mode is #501's -5.35369e-5 + 0.1195191194 i (bar 1e-6 met for L >= 5
 | B2 | phase count in B_mini_up and B_mini_dn at (50, 441) | count 0 both, exit 0 | 0, 0 (max step 0.014, 0.006) |
 | B3 | `--mutate=qsign` on B_mini at (50, 441) | count differs from 1, exit 1 | count 0, exit 1 |
 | B4 | `--mutate=ell` on B_mini at (50, 441) | count differs from 1, exit 1 | count 0, exit 1 |
-| B5 | `--trace` on B_mini at (50, 441) | count 1 within 0.02, exit 0 | run in progress (unit `nm-i528-dev-trace`) |
+| B5 | `--trace` on B_mini at (50, 441) | count 1 within 0.02, exit 0 | met: +1.000237 - 3.23e-4 i (2382 s), `logs/dev/dev_mini_trace.log` |
 | B6 | `--lucheck 12` on B_mini at (50, 441) | <= 3e-2 rad | 7.44e-3 rad |
 
 `omega` (shifts the mode by about -1.07e-3 in Im s, at the box edge) and `moncrief` (shifts it by about 2e-7) are not
@@ -125,15 +125,121 @@ recorded here with its guess, its two rtol values and the #6 commit, before the 
 If D1 fails, D3 is not run and D1's result is reported. A count of an l = 3 box (a box about a found zero) is optional
 and is not an acceptance item.
 
+## Addendum 1: written after suite B ran with script ec70e0f, before any real-star reading
+
+* **Result that failed a declared bar.** B6 at (L, N) = (60, 541), `logs/planted/B1_L60_N541.log`: count +1 as declared,
+  but the LU check was 9.72e-2 rad > 3e-2. The other suite-B lines of `logs/planted/` came out as declared: B1 at
+  (50, 441) +1 (LU check 7.44e-3), B2 up and down 0 and 0, B3 `qsign` and B4 `ell` count 0 with exit 1.
+* **Cause**, from `scripts/diag_lucheck.py` (`logs/dev/diag_lucheck_N441.log`, `_N541.log`, six contour points, six
+  random permutations each): the raw matrix has a row and a column max-norm ratio of 4.5e4 (N = 441) and 7.5e4 (N = 541).
+  The LU of a randomly permuted raw M has a phase that deviates from the identity-order LU by up to 9.0e-3 rad (441) and
+  2.8 rad (541). The identity-order raw LU itself is within 1.1e-3 rad (441) and 7.3e-3 rad (541) of the equilibrated
+  one. After positive real row and column scalings (the phase of the determinant is unchanged) the permuted deviation is
+  at most 2.0e-3 rad (441) and 3.1e-3 rad (541).
+* **Fix, in the instrument and not in a bar.** `det_phasor` equilibrates before the LU (script commit cb62618). The
+  bars, dmax, the guard, the boxes and the resolutions are unchanged. The LU check now reports two numbers, each with
+  bar 3e-2 rad: the used phase against (i) the permuted-LU phase and (ii) the unequilibrated-LU phase. (ii) checks the
+  equilibration step and is coarse, because the raw LU carries about 1e-2 rad of its own noise at N = 541 (development:
+  1.21e-2 rad at 12 planted points). If (ii) alone fails with (i) and the trace count met, it is reported as it stands,
+  not loosened.
+* **New mutation** `eqrot` (row k rotated by 0.3 k / n rad before the LU, a constant phase): the count is unchanged and
+  both LU checks must fire. Development: synthetic `syn3`, count 3, LU checks 2.98 rad, exit 1.
+* **Development effect with the fix**, `logs/dev/dev2_mini_L60_N541_lucheck.log`: count +1, (i) 2.16e-3 rad, (ii)
+  1.21e-2 rad. Synthetic `syn3`: (i) 4.0e-9 rad, (ii) 3.2e-9 rad; `nosign` fires (i) at 3.14 rad.
+* **Reruns.** Suites A and B are rerun with cb62618 into `logs/synth_r2/` (tag suffix `r2`, plus `syn3_eqrot` as an
+  added mutation line that must exit 1) and `logs/planted_r2/` (same lines, `LOGSUB=planted_r2`). The `ec70e0f` logs
+  stay as they are. Counts must reproduce; a difference is reported. Suite C uses `--lucheck 24` with both bars.
+
+## Addendum 2: the l = 3 reference and the l = 3 checks, written before any l = 3 solve
+
+Reference (from the coordinator's hc message; #6's solver at main deafeb8; the data files named there,
+`phase2/nonradial/polish_zero_mini_l3_output.txt` and `scan_mini_axis_l3_output.txt`, were not opened here). Mini BS I
+(eps +1, omega 0.853087, Lambda = mu = 0), polar l = 3 zeros:
+
+* s_3a = -1.062289865e-07 + 0.133217383804 i (|D| 1e-16), polished by complex secant from the guess 0.0 + 0.1335 i at
+  rtol 1e-8 and 1e-10; Re s differs between the two rtol values by 1.5e-17.
+* s_3b = -8.968263267e-08 + 0.138146034155 i, from the guess 0.0 + 0.1385 i.
+* s_3a is the lowest zero near the axis: an arg D scan along Re s = -1e-6 from Im s = 0.08 finds no phase step above
+  0.3 rad below 0.133, and near-pi steps at 0.1335, 0.1385, 0.1405, 0.1425, 0.1435, 0.1455.
+
+The two rtol values agree to 1.5e-17, so D1's bar of 1e-6 stands. That bar is larger than |Re s_3a| = 1.06e-7, so
+agreement within 1e-6 does not fix the sign of Re s of the planted mode; the actual difference is reported with its
+Re and Im parts.
+
+Declarations (the starts are the coordinator's guesses; "converged" means |ds| < 1e-9 within 30 Newton iterations,
+reported by `indep_polar501_count_ell3.py`, which lets one collocation set serve several starts):
+
+| id | what | bar |
+|---|---|---|
+| D1 | `--ell 3 --case mini` from s0 = 0.1335 i, (L, N) = (50, 441) and (60, 541) | converges within 1e-6 of s_3a at both |
+| D1b | the same from s0 = 0.1385 i | converges within 1e-6 of s_3b at both |
+| D2 | `--mutate=ell` from s0 = 0.1335 i at (50, 441) | does not converge to within 1e-6 of s_3a. Development effect: converged to s = 5.16e-11 + 0.139131 i in 7 iterations, 5.91e-3 from s_3a (dRe +1.06e-07, dIm +5.91e-03), `logs/dev/dev_ell3_mut_ell.log` |
+| D5 (supplementary) | phase count with `--ell 3` at (50, 441): B3_mini = Re [-5e-5, 5e-5] x Im [0.1322, 0.1342]; B3_empty = Re [-5e-5, 5e-5] x Im [0.1352, 0.1372] | count 1 and 0; `--mutate=qsign` on B3_mini: count differs from 1, exit 1 |
+
+D3 and D4 stand as declared above. The starts are s0, s0 + 5e-4 i and s0 - 5e-4 i. The grid spread is taken over the
+six cells for the base start s0; the other two starts are reported against it (agreement bar 1e-8). D3 runs only if
+D1, D1b and D2 are met. Every cell of D3 is run, including the ones after a "not found".
+
+## Addendum 3: results read after the declarations above
+
+* B5 (planted trace count), `logs/dev/dev_mini_trace.log`: +1.000237 - 3.23e-04 i (bar 0.02), 528 evaluations,
+  2382 s. This is the B5 record (same command line as declared). A trace count of one box costs about 40 minutes at
+  N = 441.
+* Suite B of record is `logs/planted_r2/` (script cb62618): B1 +1 at (50, 441) and (60, 541), B2 0 and 0, B3 and B4
+  count 0 with exit 1. The two LU numbers of B1 are 6.2e-4 and 1.9e-3 rad at (50, 441), 2.2e-3 and 1.2e-2 rad at
+  (60, 541).
+* C1 at (50, 451): count +1, max step 0.593, max guard 0, LU checks 3.0e-9 and 4.6e-7 rad.
+
+## Addendum 4: planted l = 3 results of record (`logs/ell3/`, script `scripts/run_ell3_planted.sh`), and the diagnostic D6
+
+D1 and D1b fail at the declared bar of 1e-6. D2 is met. Written before any D6 or D5 run.
+
+| id | cell (L, N) | start | converged | iterations | s | dist to ref | dRe | dIm | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| D1 | (50, 441) | 0.1335 i | yes | 5 | -1.0973187e-07 + 0.13326451177 i | 4.71e-5 | -3.50e-9 | +4.71e-5 | not met |
+| D1 | (60, 541) | 0.1335 i | yes | 7 | +2.6085271e-08 + 0.13322323687 i | 5.85e-6 | +1.32e-7 | +5.85e-6 | not met |
+| D1b | (50, 441) | 0.1385 i | yes | 6 | -1.9604918e-07 + 0.13960482990 i | 1.46e-3 | -1.06e-7 | +1.46e-3 | not met |
+| D1b | (60, 541) | 0.1385 i | no (30, last step 5.7e-7) | 30 | -5.971094e-07 + 0.13864327955 i | 4.97e-4 | -5.07e-7 | +4.97e-4 | not met |
+| D2 | (50, 441) | 0.1335 i | yes | 7 | +5.164846e-11 + 0.13913091166 i | 5.91e-3 | +1.06e-7 | +5.91e-3 | met (left the reference) |
+
+Reading, as the data show it:
+
+* The planted l = 3 zeros are not reproduced to 1e-6 at the declared cells. The first mode (s_3a) is 4.7e-5 away in
+  Im s at (50, 441) and 5.9e-6 at (60, 541). The second (s_3b) is 1.5e-3 away at (50, 441) and its Newton did not
+  converge at (60, 541).
+* The sign of Re s of s_3a is -1.1e-7 at (50, 441) and +2.6e-8 at (60, 541); the reference has -1.06e-7. The sign
+  changes between the two cells, so this solver does not fix the sign of Re s at the 1e-7 level at these cells.
+* D3 and D4 do not run (rule above). The bar 1e-6 and the cells are not changed. The real l = 3 zeros of #512 are
+  not read.
+
+Diagnostic D6 (supplementary; declared here before it runs; it cannot change the D1 and D1b verdicts). Its question: is
+the offset a discretization error of #501's solver, Newton noise, or a difference of formulation from #6's solver at
+l = 3? One Problem serves the starts of a cell; there is no `--ref`; the table is made by `scripts/table_d6.py` from
+the logs, with the references of Addendum 2.
+
+* D6a, Newton noise: at (50, 441) and (60, 541), starts 0.1333 i, 0.1335 i, 0.1337 i and 1e-6 + 0.1334 i (all within
+  near = 5e-3 of s_3a). Quantity: the largest distance between the converged zeros of the starts. Rule: below 1e-8,
+  Newton noise is not the cause of the offsets; at or above 1e-7, the solver's floor is comparable to the bar.
+* D6b, N scan at L = 50: N = 341, 541, 641, 741, 841, starts 0.1335 i and 0.1385 i, plus the (50, 441) cell above.
+  D6c, L scan at N = 541: L = 40, 50, 70, 80, same starts, plus the (60, 541) cell above.
+* Quantities: dist to s_3a and s_3b, and the distance between successive cells of a scan. Rule: if the distance to
+  the reference falls with N (or L) to below 1e-6 at some cell and the successive-cell differences shrink, the offset
+  is discretization error. If the successive-cell differences shrink below 1e-6 while the distance to the reference
+  stays at or above 5e-6, it is a difference of formulation between the two solvers, reported as a disagreement.
+  Anything else (non-monotone, unconverged) is reported as unsettled.
+* D5 (supplementary, declared above) is run after D6a, with a development run of the `qsign` mutation first
+  (`logs/dev/dev_ell3_qsign_B3.log`).
+
 ## Layout
 
 ```
 I528-rpi5/
   README.md
-  scripts/   run_synth.sh (suite A), run_count.sh (one count, log never overwritten)
+  scripts/   run_synth.sh (suite A), run_planted.sh (suite B), run_count.sh (one count, log never overwritten),
+             diag_lucheck.py (LU-phase noise diagnostic)
   logs/dev/      development runs (planted and synthetic)
-  logs/synth/    suite A of record
-  logs/planted/  suite B of record
+  logs/synth/    suite A run with ec70e0f;  logs/synth_r2/  suite A of record (cb62618)
+  logs/planted/  suite B run with ec70e0f;  logs/planted_r2/  suite B of record (cb62618)
   logs/real/     suite C of record
   logs/ell3/     suite D of record
 ```

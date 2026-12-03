@@ -2,7 +2,7 @@
 # Suite B of record (planted mini boson star, l = 2). usage: run_planted.sh <chain 1|2>   logs in logs/planted/
 # chain 1: B1 at (50, 441), B2 up and dn, B3 qsign, B4 ell.  chain 2: B1 at (60, 541).
 # Expected exit 0 except B3 and B4, which must exit 1.
-HERE=$(cd "$(dirname "$0")/.." && pwd); LOG=$HERE/logs/planted
+HERE=$(cd "$(dirname "$0")/.." && pwd); LOG=$HERE/logs/${LOGSUB:-planted}   # LOGSUB=planted_r2 for the rerun with the equilibrated phase
 RC=$HERE/scripts/run_count.sh
 BM="--box=-1.035e-4,-3.5e-6,0.1185,0.1205"
 BU="--box=-1.035e-4,-3.5e-6,0.1285,0.1305"
