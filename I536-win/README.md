@@ -43,4 +43,18 @@ The runner reports numbers only.
 
 ## Run history
 
-(The runner fills this in.)
+### Launch
+
+- Launch 2026-12-03 00:12:54 (laptop local time), through WMI `Win32_Process.Create` of `conhost.exe --headless cmd.exe /c <file>`; helper `launch/launch536.ps1`, record `launch/launch536.log`.
+- Code: worktree `negative-mass-i536`, detached at main 9464806. Kit: this folder at bb9017fe. Runner: negative-mass-win-i536-me2 (claude-me2).
+- Step lists checked with `I536_LIST=1` before the launch: lane 0 two steps, lane 1 four, lane 2 three, as in the table above.
+
+| process | conhost | cmd | powershell |
+|---|---|---|---|
+| lane 0 | 22208 | 22068 | 25308 |
+| lane 1 | 14896 | 25412 | 23240 |
+| lane 2 | 12084 | 14480 | 24672 |
+| keepawake 0 (queue pid 25308) | 2092 | | 25736 |
+| keepawake 1 (queue pid 23240) | 24732 | | 668 |
+| keepawake 2 (queue pid 24672) | 17012 | | 11420 |
+| memsample | 9484 | | 6424 |
