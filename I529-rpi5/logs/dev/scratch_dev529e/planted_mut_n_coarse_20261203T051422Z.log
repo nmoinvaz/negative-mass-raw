@@ -1,0 +1,25 @@
+indep_star529_run --run=planted --mutate=n_coarse --log-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/logs --out-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/data  numpy 2.5.4
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+  phi_c    raw 0.0199523437741 0.0197795504784 0.019735261317 0.0197241003394
+  M        raw 0.0152009415543 0.014776186999 0.0146637690198 0.0146354272452
+  M_komar  raw 0.0149850677731 0.0147226754181 0.0146504755026 0.0146321100187
+  N        raw 0.0165535577261 0.0160917559252 0.0159695170144 0.015938695002
+  phi_c R3 0.0197203716672 (|R3-R2| 4.6e-10)  M R3 0.0146259623281 (|R3-R2| 3.4e-09)  Komar 0.0146259623380
+CHECK P1 PASS: eps=+1: phi_c rel -6.76e-08 (bar 1e-05), M rel -2.58e-06 (bar 0.0001)
+CHECK P4 PASS: eps=+1: Komar mass minus m(R) = 9.90e-12 (bar 1e-09)
+CHECK P5 FAIL: eps=+1: |R3-R2| relative phi_c 2.3e-08, M 2.3e-07 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+  phi_c    raw 0.0198941305457 0.0197228695544 0.0196789910145 0.0196679365386
+  M        raw -0.0151543837938 -0.0147301301639 -0.0146181413372 -0.0145899233036
+  M_komar  raw -0.0149318559218 -0.0146749820882 -0.0146044264781 -0.0145864999411
+  N        raw 0.0163585334706 0.0159041258667 0.0157841541964 0.015753924271
+  phi_c R3 0.0196642437568 (|R3-R2| 4.2e-10)  M R3 -0.0145805010386 (|R3-R2| 3.4e-09)  Komar -0.0145805013092
+CHECK P2 PASS: eps=-1: phi_c rel -6.32e-08 (bar 1e-05), M rel 7.12e-08 (bar 0.0001)
+CHECK P4 PASS: eps=-1: Komar mass minus m(R) = -2.71e-10 (bar 1e-09)
+CHECK P5 FAIL: eps=-1: |R3-R2| relative phi_c 2.1e-08, M 2.3e-07 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+
+SUMMARY P1=pass P4=pass P5=FAIL P2=pass P4=pass P5=FAIL P3=pass
+MUTATION n_coarse: FIRED on P5,P5
+LOG /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529e/logs/planted_mut_n_coarse_20261203T051422Z.log

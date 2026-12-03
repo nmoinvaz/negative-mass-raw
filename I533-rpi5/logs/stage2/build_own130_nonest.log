@@ -1,0 +1,14 @@
+# code 40d5a2f cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_ownbg533.py build --alpha 1.30 --R 72.43074006878437 --out-dir /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real --name own130_nonest --mutate nonest
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [1s]
+CHECK X2 FAIL: node radius of the finer levels at their stride against level 0: max relative 3.4e-02 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.4e-06 5.0e-06 1.5e-06 3.5e-07 (bar 1e-10); omega 1.0e-13
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130_nonest.npz
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130_nonest_raw16000.npz
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.2e-04 4.8e-04 1.3e-04 3.0e-05 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 4.28e-04 3.44e-05 8.65e-05 4.60e-04 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210900, m(R) -6.501539941258 against #529's stored extrapolated values: |d omega| 6.7e-12, |d M| 2.1e-10 (bar 1e-09)
+omega 0.4328271210900  M -6.501539941258  R 72.36563  nodes 2000
+SUMMARY X0=pass X2=FAIL X4=FAIL X5=FAIL X6=FAIL X3=pass
+MUTATION nonest: FIRED on X2,X4,X5,X6
+exit 1

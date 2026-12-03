@@ -1,0 +1,15 @@
+# code 40d5a2f cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_ownbg533.py build --alpha 1.30 --out-dir /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real --name st130
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['3.4e-15', '3.4e-15', '3.4e-15', '2.4e-13'] [1s]
+CHECK X1 PASS: omega, M, M_komar, N of the regenerated levels N = [2000, 4000, 8000] against #529's stored values: max |diff| 5.7e-11 (bar 1e-09)
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10); omega 8.0e-14
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/st130.npz
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/st130_raw16000.npz
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.97e-11 4.77e-10 2.77e-10 6.14e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210916, m(R) -6.501539941209 against #529's stored extrapolated values: |d omega| 5.1e-12, |d M| 1.6e-10 (bar 1e-09)
+omega 0.4328271210916  M -6.501539941209  R 64.18385  nodes 2001
+SUMMARY X0=pass X1=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+ALL PASS
+exit 0

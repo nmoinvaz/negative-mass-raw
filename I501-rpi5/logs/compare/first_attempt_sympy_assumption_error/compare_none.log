@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i501/phase2/nonradial/indep_polar501_compare.py", line 142, in <module>
+    b = [evaluate(th[tn_], st) for st in states]
+         ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i501/phase2/nonradial/indep_polar501_compare.py", line 123, in evaluate
+    return complex(expr.xreplace({k: sp.Float(v.real) + sp.I * sp.Float(v.imag) if isinstance(v, complex) else sp.Float(v)
+                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  for k, v in vals.items()}).evalf(30))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/sympy/core/basic.py", line 1361, in xreplace
+    value, _ = self._xreplace(rule)
+               ~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/sympy/core/basic.py", line 1376, in _xreplace
+    a_xr = _xreplace(rule)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/sympy/core/basic.py", line 1376, in _xreplace
+    a_xr = _xreplace(rule)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/sympy/core/basic.py", line 1383, in _xreplace
+    return self.func(*args), True
+           ~~~~~~~~~^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/sympy/core/function.py", line 1364, in __new__
+    raise ValueError(filldedent('''
+        Can't calculate derivative wrt %s.%s''' % (v,
+        __)))
+ValueError: 
+Can't calculate derivative wrt 0.995711466369159.

@@ -1,0 +1,16 @@
+indep_star529_run --run=compare --alpha=1.30 --mutate=lameps --log-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare --out-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/data  numpy 2.5.4
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own 3.279e-06 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own 3.674e-05 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 0 4492 nodes: d omega -3.28e-06 d M -3.68e-05
+  tol 1e-10 status 0 7274 nodes: omega minus own -3.28e-06 M minus own -3.68e-05
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -3.3e-06, d M -3.7e-05 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 3.7e-05 (bar 5e-09)
+mutated lameps: omega 0.432823842097 M -6.501576733190; versus the snapshot -3.28e-06, -3.67e-05
+
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+MUTATION lameps: FIRED on C1,C2,D1,D2
+LOG /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare/compare_1.3000_mut_lameps_20261203T052738Z.log

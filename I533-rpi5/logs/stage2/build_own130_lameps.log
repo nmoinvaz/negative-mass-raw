@@ -1,0 +1,13 @@
+# code 40d5a2f cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_ownbg533.py build --alpha 1.30 --R 72.43074006878437 --out-dir /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real --name own130_lameps --mutate lameps
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '6.9e-15', '7.0e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130_lameps.npz
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130_lameps_raw16000.npz
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.07e-11 1.06e-05 4.19e-06 1.68e-05 (bar 1e-07)
+omega 0.4328238420904  M -6.501576733400  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=FAIL
+MUTATION lameps: FIRED on X6
+exit 1

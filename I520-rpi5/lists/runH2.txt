@@ -35,3 +35,11 @@ q_s1_a1.0125_CB_m_reverse|timeout 14400 $PY -u $NR/compact_polar_branch520_windi
 p_s1_a1.0131_W|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 5.000000e-02 0.500000 --y0=0.010000 --star=a1.0131 --plant=1.856300e-02,0.210900 --cachedir=$R520/cache_ray2
 p_s1_a1.0131_W_m_misplant|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 5.000000e-02 0.500000 --y0=0.010000 --star=a1.0131 --plant=1.856300e-02,0.210900 --cachedir=$R520/cache_ray2 --mutate=misplant
 p_s1_a1.0131_W_m_reverse|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 5.000000e-02 0.500000 --y0=0.010000 --star=a1.0131 --plant=1.856300e-02,0.210900 --cachedir=$R520/cache_ray2 --mutate=reverse
+refine_report|$PY -u $NR/compact_polar_branch520_proj.py report --tracks=$R520/runs/refine_track.json
+refine_kmin|$PY -u $NR/compact_polar_branch520_proj.py kmin --tracks=$R520/runs/refine_track.json --out=$R520/runs/kmin_refine.json
+q_s1_a1.0122_CB|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.751270e-03 0.332014 --y0=0.316572 --star=a1.0122 --plant=4.385674e-04,0.328153 --cachedir=$R520/cache_ray2
+q_s1_a1.0122_CB_m_misplant|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.751270e-03 0.332014 --y0=0.316572 --star=a1.0122 --plant=4.385674e-04,0.328153 --cachedir=$R520/cache_ray2 --mutate=misplant
+q_s1_a1.0122_CB_m_reverse|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 1.751270e-03 0.332014 --y0=0.316572 --star=a1.0122 --plant=4.385674e-04,0.328153 --cachedir=$R520/cache_ray2 --mutate=reverse
+q_s1_a1.0119_CB|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 4.572779e-03 0.334505 --y0=0.320059 --star=a1.0119 --plant=1.143945e-03,0.330893 --cachedir=$R520/cache_ray2
+q_s1_a1.0119_CB_m_misplant|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 4.572779e-03 0.334505 --y0=0.320059 --star=a1.0119 --plant=1.143945e-03,0.330893 --cachedir=$R520/cache_ray2 --mutate=misplant
+q_s1_a1.0119_CB_m_reverse|timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py 2 1.000000e-04 4.572779e-03 0.334505 --y0=0.320059 --star=a1.0119 --plant=1.143945e-03,0.330893 --cachedir=$R520/cache_ray2 --mutate=reverse

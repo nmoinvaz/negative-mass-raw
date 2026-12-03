@@ -1,0 +1,25 @@
+indep_star529_run --run=planted --mutate=komar_half --log-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529a/logs --out-dir /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529a/data  numpy 2.5.4
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+  phi_c    raw 0.0197205863633 0.0197204251884 0.0197203848935 0.0197203748196
+  M        raw 0.0146265036343 0.0146260943347 0.0146259920066 0.0146259664243
+  M_komar  raw 0.0146263126773 0.0146260465968 0.0146259800722 0.0146259634407
+  N        raw 0.01592898954 0.015928544367 0.0159284330701 0.0159284052456
+  phi_c R3 0.0197203714617 (|R3-R2| 0.0e+00)  M R3 0.0146259578969 (|R3-R2| 1.7e-18)  Komar 0.0146259578969
+CHECK P1 PASS: eps=+1: phi_c rel -7.80e-08 (bar 1e-05), M rel -2.88e-06 (bar 0.0001)
+CHECK P4 FAIL: eps=+1: Komar mass minus m(R) = -7.31e-03 (bar 1e-09)
+CHECK P5 PASS: eps=+1: |R3-R2| relative phi_c 0.0e+00, M 1.2e-16 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+  phi_c    raw 0.0196644563474 0.0196642967251 0.0196642568183 0.0196642468415
+  M        raw -0.0145810399002 -0.0145806324591 -0.0145805305957 -0.0145805051297
+  M_komar  raw -0.0145808428152 -0.014580583189 -0.0145805182783 -0.0145805020503
+  N        raw 0.0157444068998 0.0157439703731 0.015743861238 0.015743833954
+  phi_c R3 0.0196642435159 (|R3-R2| 0.0e+00)  M R3 -0.0145804966410 (|R3-R2| 0.0e+00)  Komar -0.0145804966410
+CHECK P2 PASS: eps=-1: phi_c rel -7.55e-08 (bar 1e-05), M rel -2.30e-07 (bar 0.0001)
+CHECK P4 FAIL: eps=-1: Komar mass minus m(R) = 7.29e-03 (bar 1e-09)
+CHECK P5 PASS: eps=-1: |R3-R2| relative phi_c 0.0e+00, M 0.0e+00 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+
+SUMMARY P1=pass P4=FAIL P5=pass P2=pass P4=FAIL P5=pass P3=pass
+MUTATION komar_half: FIRED on P4,P4
+LOG /tmp/claude-1000/-home-nathan-Source-negative-mass-i375/9997420b-6523-4e76-8866-82e1efa262db/scratchpad/dev529a/logs/planted_mut_komar_half_20261203T045626Z.log

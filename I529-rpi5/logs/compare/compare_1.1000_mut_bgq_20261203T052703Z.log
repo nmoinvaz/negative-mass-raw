@@ -1,0 +1,15 @@
+indep_star529_run --run=compare --alpha=1.10 --mutate=bgq --log-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare --out-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/data  numpy 2.5.4
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 2 159733 nodes: d omega -5.30e+00 d M -3.76e-01
+  tol 1e-10 status 2 159733 nodes: omega minus own -5.30e+00 M minus own -3.76e-01
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -5.3e+00, d M -3.8e-01 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 5.3e+00 (bar 5e-09)
+
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+MUTATION bgq: FIRED on C1,C2,D1,D2
+LOG /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/compare/compare_1.1000_mut_bgq_20261203T052703Z.log

@@ -1,0 +1,31 @@
+indep_star529_run --run=real --alpha=1.10 --mutate=fl_sign --log-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/real --out-dir /home/nathan/Source/negative-mass-raw/I529-rpi5/data  numpy 2.5.4
+cold start: planted phantom star ok=True omega 0.760300000 M -0.014580632 alpha_c 1.009576
+  alpha 1.0346 ok=True |F| 1.6e-13 omega 0.505912314 M -0.142031091 R 40.0
+  alpha 1.0596 ok=True |F| 3.5e-13 omega 0.457008085 M -0.379845841 R 40.0
+  alpha 1.0846 ok=True |F| 1.2e-14 omega 0.437671371 M -0.707628469 R 42.9
+  alpha 1.1000 ok=True |F| 3.0e-13 omega 0.431260294 M -0.950363606 R 45.9
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+  M_komar  raw -0.950395437321 -0.950397546143 -0.950398072586 -0.950398204235  R3 -0.9503982481237 |R3-R2| 1.9e-12
+  N        raw 2.03719117079 2.03730032908 2.03732762097 2.0373344443  R3 2.03733671878 |R3-R2| 4.8e-12
+  alpha_c  raw 1.1 1.1 1.1 1.1  R3 1.1 |R3-R2| 0.0e+00
+  phi_c    raw 0.0190166790965 0.0190166471847 0.0190166392063 0.0190166372117  R3 0.01901663654679 |R3-R2| 9.5e-16
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+  seed psi+0.02: converged, |d omega, d M| 3.4e-11
+  seed psi-0.02: converged, |d omega, d M| 1.8e-15
+  seed nu+0.02: converged, |d omega, d M| 2.2e-16
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+  first law delta 0.0025: dM/dalpha -16.693236054  eps*omega*dN/dalpha 16.693070943  rel -2.00e+00
+  first law delta 0.00125: dM/dalpha -16.693494260  eps*omega*dN/dalpha 16.693452982  rel -2.00e+00
+CHECK R6 FAIL: dM = eps omega dN: rel residual -2.00e+00 at delta 0.00125 (bar 1e-05), delta^2 ratio 1.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=FAIL R7a=pass R7b=pass R8=pass
+MUTATION fl_sign: FIRED on R6
+LOG /home/nathan/Source/negative-mass-raw/I529-rpi5/logs/real/real_1.1000_mut_fl_sign_20261203T052303Z.log
