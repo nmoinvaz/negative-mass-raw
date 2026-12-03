@@ -1,0 +1,7 @@
+star_S0|$PY -u $NR/compact_polar_cross538.py star
+star_S0_m_star_label|$PY -u $NR/compact_polar_cross538.py star --mutate=star_label
+plantn_pos|$PY -u $NR/compact_polar_cross538.py plant --case=pos --noscan --limit=2400 --out=$R538/runs/plantn_pos.json
+plantn_neg|$PY -u $NR/compact_polar_cross538.py plant --case=neg --noscan --limit=2400 --out=$R538/runs/plantn_neg.json
+plantn_pos_m_start_other|$PY -u $NR/compact_polar_cross538.py plant --case=pos --noscan --mutate=start_other --limit=2400 --out=$R538/runs/plantn_pos_m_start_other.json
+plantn_pos_m_plant_sign|$PY -u $NR/compact_polar_cross538.py plant --case=pos --noscan --mutate=plant_sign --recheck=$R538/runs/plantn_pos.json
+plantn_pos_m_box_off|$PY -u $NR/compact_polar_cross538.py plant --case=pos --noscan --mutate=box_off --recheck=$R538/runs/plantn_pos.json

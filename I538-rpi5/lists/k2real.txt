@@ -1,0 +1,6 @@
+strad_K2_a1.0125|timeout 14400 $PY -u $NR/compact_polar_cross538_winding.py 2 -1.500000e-04 2.600000e-04 0.323500 --y0=0.318500 --star=a1.0125 --plant=-4.750000000e-05,0.322250 --cachedir=$R538/cache_strad
+strad_K2_a1.0125_m_misplant|timeout 14400 $PY -u $NR/compact_polar_cross538_winding.py 2 -1.500000e-04 2.600000e-04 0.323500 --y0=0.318500 --star=a1.0125 --plant=-4.750000000e-05,0.322250 --cachedir=$R538/cache_strad --mutate=misplant
+strad_K2_a1.0125_m_reverse|timeout 14400 $PY -u $NR/compact_polar_cross538_winding.py 2 -1.500000e-04 2.600000e-04 0.323500 --y0=0.318500 --star=a1.0125 --plant=-4.750000000e-05,0.322250 --cachedir=$R538/cache_strad --mutate=reverse
+real_dev_a1.0125|$PY -u $NR/compact_polar_cross538.py real --alpha=1.0125 --offset=3e-5,1e-5 --limit=7200 --out=$R538/runs/dev_real_a1.0125.json
+real_dev_a1.0125_m_ref_off|$PY -u $NR/compact_polar_cross538.py real --alpha=1.0125 --offset=3e-5,1e-5 --limit=7200 --mutate=ref_off --out=$R538/dev/dev_real_a1.0125_ref_off.json
+real_dev_a1.0125_m_variant_noop|$PY -u $NR/compact_polar_cross538.py real --alpha=1.0125 --offset=3e-5,1e-5 --limit=7200 --mutate=variant_noop --out=$R538/dev/dev_real_a1.0125_variant_noop.json
