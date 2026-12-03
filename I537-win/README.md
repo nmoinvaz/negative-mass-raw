@@ -43,7 +43,7 @@ The runner reports numbers only.
 ### Steps
 
 Copied by `launch/hist537.py` (output `launch/hist537_out.md`). Peak GiB is the largest PeakWorkingSet64 the sampler (every 10 s)
-saw for the step's python process; wall s is the queue log's start to end.
+saw for the step's python process; wall s is the queue log's start to end. samples counts memlog entries (the launcher and its python child, one each per 10 s), not scan samples.
 
 | lane | step | start | end | rc | wall s | peak GiB | samples |
 |---|---|---|---|---|---|---|---|
