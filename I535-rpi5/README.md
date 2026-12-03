@@ -233,8 +233,10 @@ fires.
 Mistakes this segment: the lane scripts were not executable and the scratch test of them first failed with permission
 denied; the A2p box control had been written `--box -1,0,-1,1`, which the argument parser reads as options, found by testing
 it on stored zeros before stage 2 and changed to `--box=-1,0,-1,1`; the progress post on the issue gave 1.45 to 2.45 for the
-star-radius ratios of the wrong sign of M, where the log has 0.99 to 2.45, corrected in place with a note. I could not view the
-graph (no renderer on this machine; a headless Firefox timed out), so it has not been looked at in a browser.
+star-radius ratios of the wrong sign of M, where the log has 0.99 to 2.45, corrected in place with a note. The graph was first rendered
+only after the results were written (an earlier headless Firefox run timed out; the snap Firefox needs its profile and the
+file under `~`). In light mode a callout overlapped two series, so it was moved and the footnote gained the machine; dark
+mode was not viewed.
 
 Files: `graph/indep_tail535_planted.svg` (distance of the planted mini zero from #6's against the star's outer radius, five
 tails), `scripts/stage2_extra.sh`, `data/zeros/z110_st_msign.json`, `data/real/st110_ms.npz`.
