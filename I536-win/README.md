@@ -58,3 +58,81 @@ The runner reports numbers only.
 | keepawake 1 (queue pid 23240) | 24732 | | 668 |
 | keepawake 2 (queue pid 24672) | 17012 | | 11420 |
 | memsample | 9484 | | 6424 |
+
+### End
+
+- Lane 0 ended 2026-12-03 00:42:24, lane 1 00:30:04, lane 2 00:28:49 (last step's `rc=` line in `queue_lane<L>.log`); `lane0_done` to `lane2_done` each hold `done`.
+- 9 of 9 steps rc 0, none stopped at 14 h, every `logs\*.err` empty. All three `keepawake.ps1` ended with their lane (`queue.log`); `memsample.ps1` ended on the three `_done` files. Nothing of the run is left running.
+- The README's estimate was 2 to 5 h (lane 0 the long one); the whole run took 30 min.
+
+### Steps
+
+Copied by `launch/hist536.py` from `queue_lane<L>.log`, `memlog.csv` (10 s samples; peak = the largest PeakWorkingSet64 seen for the step's python child) and `logs\<step>.log`; saved as `launch/hist536_out.md`.
+
+| lane | step | start | end | rc | wall s | peak GiB | samples |
+|---|---|---|---|---|---|---|---|
+| 0 | p_s2_m0.5_e-1_nth64 | 2026-12-03T00:12:54 | 2026-12-03T00:28:56 | 0 | 962 | 9.43 | 190 |
+| 0 | p_s4_m0.5_e-1_nth48 | 2026-12-03T00:28:56 | 2026-12-03T00:42:24 | 0 | 808 | 11.90 | 158 |
+| 1 | p_s2_m0.5_e-1_nth24 | 2026-12-03T00:12:55 | 2026-12-03T00:15:38 | 0 | 163 | 1.65 | 32 |
+| 1 | p_s2_m0.5_e-1_nth32 | 2026-12-03T00:15:38 | 2026-12-03T00:21:07 | 0 | 329 | 2.69 | 66 |
+| 1 | p_s2_m0.5_e-1_nth48 | 2026-12-03T00:21:07 | 2026-12-03T00:29:21 | 0 | 494 | 5.55 | 96 |
+| 1 | p_s2_m0.5_e-1_nth24_offset | 2026-12-03T00:29:21 | 2026-12-03T00:30:04 | 0 | 43 | 1.65 | 10 |
+| 2 | p_s4_m0.5_e-1_nth24 | 2026-12-03T00:12:55 | 2026-12-03T00:16:53 | 0 | 238 | 3.42 | 48 |
+| 2 | p_s4_m0.5_e-1_nth32 | 2026-12-03T00:16:53 | 2026-12-03T00:24:30 | 0 | 457 | 5.68 | 90 |
+| 2 | p_s2_m1.5_e-1_nth48 | 2026-12-03T00:24:30 | 2026-12-03T00:28:49 | 0 | 259 | 5.35 | 50 |
+
+Last log line of each run (`logs\<step>.log`), in the order of the step table:
+
+```
+points sigma 2 m 0.5 sign -1 nth 64 h 0.1: n 12144, 4 speeds; 960 s    [peak 9.43 GiB]
+points sigma 4 m 0.5 sign -1 nth 48 h 0.05: n 13700, 4 speeds; 807 s    [peak 11.90 GiB]
+points sigma 2 m 0.5 sign -1 nth 24 h 0.1: n 4784, 4 speeds; 162 s    [peak 1.65 GiB]
+points sigma 2 m 0.5 sign -1 nth 32 h 0.1: n 6256, 4 speeds; 328 s    [peak 2.69 GiB]
+points sigma 2 m 0.5 sign -1 nth 48 h 0.1: n 9200, 4 speeds; 493 s    [peak 5.55 GiB]
+points sigma 2 m 0.5 sign -1 nth 24 h 0.1: n 4784, 1 speeds; 42 s    [peak 1.65 GiB]
+points sigma 4 m 0.5 sign -1 nth 24 h 0.05: n 7124, 4 speeds; 237 s    [peak 3.42 GiB]
+points sigma 4 m 0.5 sign -1 nth 32 h 0.05: n 9316, 4 speeds; 456 s    [peak 5.68 GiB]
+points sigma 2 m 1.5 sign -1 nth 48 h 0.1: n 9016, 2 speeds; 258 s    [peak 5.35 GiB]
+```
+
+memlog.csv: 174 samples, 2026-12-03T00:12:56 to 2026-12-03T00:42:14, minimum free memory 9.61 GiB, largest sampler gap 11 s.
+
+### Values
+
+Copied by `launch/tab536.py` from `points\*.json` (no differences, no verdicts; `report536` is the coordinator's); saved as `launch/tab536_out.md`.
+
+| sigma R | m | sign | nth | n | mutation | v/vc | s (Lanczos) | s (dense) |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 0.5 | -1 | 24 | 4784 | - | 20 | 0.157816798524 | 0.157816798524 |
+| 2 | 0.5 | -1 | 24 | 4784 | - | 40 | 0.120112573982 | 0.120112573980 |
+| 2 | 0.5 | -1 | 24 | 4784 | - | 70 | 0.097660381515 | 0.097660381520 |
+| 2 | 0.5 | -1 | 24 | 4784 | - | 100 | 0.124143180099 | 0.124143180099 |
+| 2 | 0.5 | -1 | 24 | 4784 | offset | 40 | 0.120112583981 | 0.120112573980 |
+| 2 | 0.5 | -1 | 32 | 6256 | - | 20 | 0.157313575378 | 0.157313575378 |
+| 2 | 0.5 | -1 | 32 | 6256 | - | 40 | 0.112414253230 | 0.112414253230 |
+| 2 | 0.5 | -1 | 32 | 6256 | - | 70 | 0.095381571435 | 0.095381571433 |
+| 2 | 0.5 | -1 | 32 | 6256 | - | 100 | 0.087381419448 | 0.087381419448 |
+| 2 | 0.5 | -1 | 48 | 9200 | - | 20 | 0.157257160438 | - |
+| 2 | 0.5 | -1 | 48 | 9200 | - | 40 | 0.111029105116 | - |
+| 2 | 0.5 | -1 | 48 | 9200 | - | 70 | 0.084225345504 | - |
+| 2 | 0.5 | -1 | 48 | 9200 | - | 100 | 0.073302839293 | - |
+| 2 | 0.5 | -1 | 64 | 12144 | - | 20 | 0.157254191317 | - |
+| 2 | 0.5 | -1 | 64 | 12144 | - | 40 | 0.110974955671 | - |
+| 2 | 0.5 | -1 | 64 | 12144 | - | 70 | 0.083563150223 | - |
+| 2 | 0.5 | -1 | 64 | 12144 | - | 100 | 0.069959354220 | - |
+| 2 | 1.5 | -1 | 48 | 9016 | - | 40 | 0.274994604882 | - |
+| 2 | 1.5 | -1 | 48 | 9016 | - | 100 | 0.180575035925 | - |
+| 4 | 0.5 | -1 | 24 | 7124 | - | 20 | 0.187774016668 | - |
+| 4 | 0.5 | -1 | 24 | 7124 | - | 40 | 0.145838090355 | - |
+| 4 | 0.5 | -1 | 24 | 7124 | - | 70 | 0.126345573541 | - |
+| 4 | 0.5 | -1 | 24 | 7124 | - | 100 | 0.200136040734 | - |
+| 4 | 0.5 | -1 | 32 | 9316 | - | 20 | 0.187174541893 | - |
+| 4 | 0.5 | -1 | 32 | 9316 | - | 40 | 0.139063236173 | - |
+| 4 | 0.5 | -1 | 32 | 9316 | - | 70 | 0.117352723117 | - |
+| 4 | 0.5 | -1 | 32 | 9316 | - | 100 | 0.102158663947 | - |
+| 4 | 0.5 | -1 | 48 | 13700 | - | 20 | 0.187110672772 | - |
+| 4 | 0.5 | -1 | 48 | 13700 | - | 40 | 0.137168356514 | - |
+| 4 | 0.5 | -1 | 48 | 13700 | - | 70 | 0.106728965075 | - |
+| 4 | 0.5 | -1 | 48 | 13700 | - | 100 | 0.094506184406 | - |
+
+Files: p_s2_m0.5_e-1_nth24.json, p_s2_m0.5_e-1_nth24_offset.json, p_s2_m0.5_e-1_nth32.json, p_s2_m0.5_e-1_nth48.json, p_s2_m0.5_e-1_nth64.json, p_s2_m1.5_e-1_nth48.json, p_s4_m0.5_e-1_nth24.json, p_s4_m0.5_e-1_nth32.json, p_s4_m0.5_e-1_nth48.json
