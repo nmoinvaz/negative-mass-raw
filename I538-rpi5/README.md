@@ -100,3 +100,7 @@ and W's, each against the root (L3). The old θ = 0 D is not used (X1 of #527 is
 declaration.
 
 Mutation effects are computed in development runs first (`dev/`, `logs/dev_*`), before the real boxes are read.
+
+Development runs of the root checks (not part of the acceptance; their roots are reported as development data): `real_dev_a1.0125` (start = stored root + (3e-5, 1e-5): R1; mutations
+`ref_off`, `variant_noop` in `dev/`) and `real_dev_a1.0126` (a star not in the history, cubic start: P4; mutation `start_far`). They run before the real root so that every mutation's effect is
+known before the real reading; the `real` mutations are then not rerun on the real root except where noted in the closing table.
