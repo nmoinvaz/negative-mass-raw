@@ -13,4 +13,12 @@ review worktree, unchanged. Data: `I6-mac/stars/snap` (R only).
 
 ## Run record
 
-(Filled in after the runs.)
+2026-12-03, the coordinator's Mac, `~/Source/negative-mass/.venv`, OMP_NUM_THREADS=2, nice 10; review worktree at beebf8e. Logs `build.log`,
+`rc1.log`; star and zero in `data/`.
+
+| check | result |
+|---|---|
+| build own130_t1 (true1 tail) | exit 0 |
+| RC1 | 9.926840804520e-05 + 1.906807430485e-02i, 4.5e-16 from the Pi's, Re s > 0: pass |
+| RC2 | 5.2e-16 from #533's default-tail zero on this Mac: pass |
+| RC3 (Pi's value + 1e-8) | 1.0e-8: fails, as it must |
