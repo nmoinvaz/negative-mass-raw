@@ -87,3 +87,98 @@ exterior joins the stored spline: u(60) = -0.5384 on both sides) and X1d. The of
 positions of a wandering iterate, not zeros. The two `none` cells end 1.9e-07 apart at 1.05e-03 from #6's zero, with
 steps 1e-07 to 1e-06; the `yukawa` cells wander with steps 1e-05 to 3e-02. The exterior fix makes the double iteration
 noisier, not quieter; the cause is not known.
+
+## Stage 2 (written before any run of record of stage 2; stage 1 above stands except for the erratum)
+
+### Erratum to stage 1
+
+Two statements of stage 1 (and the C0 post on #532) are superseded; the post of 2026-12-03 on #532 corrects the issue.
+(a) "the exterior fix makes the double iteration noisier, not quieter; the cause is not known" and the "Finding" paragraph
+that presented `ExtBG` as the faithful background. `ExtBG` is not accurate enough (zero dissolves for rcut = 59, 57, 55,
+50 at L = 60: `logs/dev/dev_rcut*`). (b) The stored mini star `own_star(0.853087, 8 pi, 0, 0, R = 60)` carries a
+boundary-layer error that decays inward as exp(-2 k (R - r)), k = 0.5217686944, and has no background beyond r = 60. The
+stage 1 cells with a stored background (C0 and the L = 70 .. 90 cells of #528, #531) are therefore not tests of the
+double-precision floor. #531's F187 is not cleared at L > 60.
+
+### Faithful background (data/)
+
+`indep_moment532_minibs.py R out.npz` solves the same `own_star` to R = 130 and R = 150 (`data/minibs_R130.npz`:
+M = 0.6330008426773865, 2597 nodes, rms 9.98e-11; `data/minibs_R150.npz`: M = 0.6330008426774066, 2597 nodes).
+`bg_minibs_R130_tol12` (tolerance 1e-12) failed (mesh nodes), kept in logs/dev. Everything below uses `--bgfile
+data/minibs_R130.npz --bgext none` unless a replicate says R150.
+
+### Development runs of stage 2 (logs/dev, not evidence; summary table printed from the logs)
+
+| log | N | L | converged | its | last step | offset from #6 |
+|---|---|---|---|---|---|---|
+| dev_dbl_bgR130_3a_L60_N541 (double) | 541 | 60 | no | 30 | 2.7e-08 | 5.92e-06 |
+| dev_dbl_bgR130_3a_L70_N631_raw (double) | 631 | 70 | no | 30 | 2.9e-06 | 1.04e-06 |
+| dev_dbl_bgR130_3a_L70_N631_eq (double) | 631 | 70 | no | 30 | 1.6e-06 | 5.60e-07 |
+| dev_qnewton_bgR130_3a_L60_N541 (binary128) | 541 | 60 | yes | 6 | 5.3e-20 | 5.91e-06 |
+| dev_qnewton_bgR130_3a_L70_N631_s0.1335 | 631 | 70 | yes | 9 | 4.2e-21 | 9.20e-07 |
+| dev_qnewton_bgR130_3a_L70_N691 | 691 | 70 | yes | 9 | 3.6e-21 | 4.85e-07 |
+| dev_qnewton_bgR150_3a_L70_N631 | 631 | 70 | yes | 8 | 4.5e-19 | 4.20e-07 |
+| dev_qnewton_bgR130_3a_L80_N661 | 661 | 80 | yes | 12 | 9.2e-20 | 1.76e-06 |
+| dev_qnewton_bgR130_3a_L80_N721 | 721 | 80 | yes | 14 | 7.9e-20 | 1.88e-06 |
+| dev_qnewton_bgR130_3a_L80_N721_nref4 | 721 | 80 | yes | 7 | 1.4e-23 | 1.88e-06 |
+| dev_qnewton_bgR150_3a_L80_N721 | 721 | 80 | yes | 14 | 2.0e-19 | 5.89e-06 |
+| dev_qnewton_bgR130_3a_L80_N801 | 801 | 80 | yes | 22 | 9.7e-19 | 5.18e-06 |
+| dev_qnewton_bgR130_3a_L90_N811 (also _fromL80, _nref8) | 811 | 90 | no | 60 | 3.9e-06 / 1.3e-05 / 1.2e-07 | 2.1e-04 / 6.4e-05 / 7.8e-05 |
+| dev_qnewton_bgR130_3b_L70_N631 | 631 | 70 | yes | 13 | 9.7e-20 | 1.46e-04 |
+| dev_qnewton_bgR130_3b_L80_N721 (also _nref4) | 721 | 80 | no | 51 / 60 | 6.5e-11 / 3.9e-05 | 3.86e-05 / 3.58e-03 |
+| dev_qnewton_bgR130_3a_L60_N541_qsign | 541 | 60 | yes | 6 | 2.9e-27 | 3.07e-06 (8.97e-06 from the unmutated zero) |
+| dev_qnewton_bgR130_3a_L60_N541_ell | 541 | 60 | yes | 8 | 2.4e-19 | 5.47e-03 |
+
+Dead ends, kept in logs/dev: a residual backtracking line search of the Newton step (`--backtrack`, removed from the code)
+diverged on s_3b at (80, 721) (|ds| 5e2; the residual norm is a poor merit function near this zero), and `--rscale`
+(rescaling the exterior row) did nothing at (80, 721) (`..._rs1e-10`: the same zero). The double contour moment
+(`dev_mom_bgR130_3a_L{70,80,90}_N*_c0`, K = 16, rho 1e-3, centered on #6) fails there: mu0 = 0.199 + 0.700i, -0.012 + 0.015i,
+0.004 + 0.004i (the L = 60 moment of stage 1 counted the zero, mu0 = 1.0019).
+
+Singular structure at the zeros (`indep_moment532_diag.py --sens` and `--scan`, double SVD of the equilibrated M(s0) at the
+binary128 zeros of R130): the smallest singular value is 8.6e-17 sigma_1 (the rounding floor) with the next at 2.4e-06,
+1.7e-06, 1.2e-06 sigma_1 for L = 60, 70, 80. The slope |u^H Rs M' z| of sigma_min is 6.6e-12, 9.0e-14, 7.9e-16
+(|Rs M' z| = 0.95). At (60, 541), sigma_min at distances 1e-6, 1e-5 from the zero is 4e-17 .. 2.4e-16 (noise) and at 1e-4 it
+is 6.4e-16 .. 7.5e-16 in all four directions, which is the slope 6.6e-12 times 1e-4. A perturbation of M by eps moves the
+zero by about eps over a slope this small. The readings below (R1, R2) repeat these in logs/real.
+
+### What an error bar is in this stage
+
+A *spread over replicates*: the same zero located on two background builds (R130, R150) and on grids differing by about
+10 % in N. It is not a rigorous enclosure and not a fit uncertainty. The distance to #6's zero mixes three things: the
+truncation offset of the box (L), the spread of the discretization (N, background), and the unknown error of #6's own
+reference (computed with its own background and discretization; no error bar is stated for it in #6).
+
+### Declared checks, bars and mutations, stage 2
+
+"Converged" (binary128 Newton, `mixed_newton`): last step |ds| < 1e-15 within 60 iterations. Recipe of record for every
+binary128 solve: `--nref 4 --bgfile data/minibs_R130.npz --bgext none` (residual and column M'z in binary128, central
+difference h = 1e-12; double LU with equilibration as preconditioner; `--nref 4` refinement passes of each step).
+Each tag is a log in logs/real. #6's references: s_3a = -1.062289865e-07 + 0.133217383804i,
+s_3b = -8.968263267e-08 + 0.138146034155i. Starts: s_3a 0.1335j, s_3b 0.1385j. N = 9 L + 1.
+
+| id | check (tags) | bar (pass) | mutation, expected effect (dev result) |
+|---|---|---|---|
+| B0 | `indep_moment532_bg2.py --bg minibs_R130.npz --other minibs_R150.npz`: B0a ode_residual <= 1e-10 per component; B0b (u + k - c1/r - c2/r^2) r^3 in [1.4, 1.9] at r = 30, 50, 70, 90 and |t(90) - t(70)| < 0.1; B0c R130 vs R150 differ <= 1e-8 in A, B, u, F2 on [0.01, 90]; B0d u_60 - u at r = 55 over r = 59 is exp(-8 k) within 20 % | exit 0 | `B0_mut_{bgq,bgw,tailk,tailm,swap60,layerk}`: each exit 1 (dev: all six FAIL on their check) |
+| Q1 | `--check` at (50, 451), (62, 559), (70, 631), `--s 0.1332j`, R130: double matrix vs round(quad matrix) <= 1e-12, structured apply vs dense quad <= 1e-30, FD(1e-12) vs FD(1e-9) <= 1e-15 | exit 0 at each | `Q1_mut_{qpw,qd,qhalf}_L70_N631`: matrix mismatch 1.62e-04, 1.70e-04, 4.2e-07 (dev): each exit 1 |
+| S2 | `--synthq 9,10 --bar 1e-15 --nref 4`, cseed 1, 2, 3 (planted zero 0.00025 + 0.13335i, eigenvalue condition about 1e8): converged, planted distance <= 1e-15, binary128 residual <= 1e-20 | exit 0 at each (dev: distance 3e-20 .. 1e-19, residual 4e-27 .. 1e-26) | `S2_double` (`--double`, no `--nref`, cseed 1): must fail (dev: singular LU, nan, exit 1); `S2_mut_dres` (`--mutate dres`, binary128 residual of the column perturbed): residual bar fails (dev: 3.2e-09, exit 1) |
+| P0 | (60, 541), s_3a, recipe of record: a reading, no bar (the offset from #6 is the truncation offset of the box) | converged | `P0_mut_qsign`, `P0_mut_ell`: each moves the located zero by > 1e-6 from P0's, converged or not (dev: 8.97e-06, 5.47e-03) |
+| P1 | s_3a and s_3b at (70, 631), (80, 721), (90, 811): `P1_{3a,3b}_L{70,80,90}`: converged and offset from #6 <= 1e-6 (the coordinator's gate, unchanged) | all six cells; and offsets decrease with L for each zero (P1s) | none (the cells are the planted truth) |
+| P1t | declared extra, reported separately: truncation-aware. s_3a: offset <= S(L) + off_t(L), S(L) the largest pairwise distance among the converged 3a zeros at L (P1, P2; S(90) = S(80), no replicates at L = 90), off_t(L) = 5.91e-06 x 8^(-(L - 60)/10) (P0's offset, #6's L-rate of stage 1); s_3b: offset <= 2 x 1.46e-03 x 0.374^((L - 50)/10) = 4.0e-04, 1.5e-04, 5.7e-05 at L = 70, 80, 90 (#6's own offsets at L = 40 and 50, 3.9e-03 and 1.46e-03, extended) | all six cells | none |
+| P2 | replicates of s_3a, `P2_R150_3a_L{70_N631,80_N721}` (R150), `P2_N_3a_L70_N691`, `P2_N_3a_L80_N661`, `P2_N_3a_L80_N801`: converged | reported as S(L); not a pass/fail | none |
+| D1 | double bordered Newton (`indep_moment532.py --newton`, 30 its, converged = last step < 1e-9) at (70, 631), R130, raw and `--equil`: `D1_{raw,eq}_3a_L70_N631` | both do not converge (the non-convergence of #531 reproduced on the faithful background; dev: both do not) | none; a converged cell fails this check |
+| M1 | double contour first moment, rho 1e-3, K = 16, centered on #6's zero (control: on #6's s_3a, reference P0's zero): `M1_ctrl_3a_L60_N541`; planted cells `M1_{3a,3b}_L{70,80,90}`, R130, `--ref` #6, `--bar 1e-6` | mu0 within 0.02 of 1 and \|z - ref\| <= 1e-6 (control: ref = P0's zero) | none; dev says L = 70, 80, 90 do not pass for 3a; no dev for 3b |
+| R1 | reading, no bar: `indep_moment532_diag.py --sens` at the dev binary128 zeros of R130 for (60, 541), (70, 631), (80, 721): sigma_min, next, slope | printed | none |
+| R2 | reading, no bar: `--scan 1e-3,1e-2,1e-1` at (60, 541): sigma_min and sigma_2 of the double M at 8 points around the zero. A constant slope predicts sigma_min = 6.6e-12 d | printed | none |
+
+The planted check (P1) is a pass only if every one of its six cells meets the literal bar. From dev, 3a at L = 70 and 80
+are expected to converge near 1e-6 and 2e-6 (the first inside the gate, the second outside), L = 90 and 3b at L = 80
+and 90 not to converge. If P1 does not pass, the report states it, part 3 (the real l = 3 zeros at alpha_0 = 1.30)
+does not run, and the closing comment carries the recommended tasks. Truncation: #6's own offsets are a property of the
+box and are not removed from the bar; P1t is the separate, declared reading of that.
+
+Continuation (declared rule): for any P1 cell whose declared start does not converge, one extra run `P1c_...` starts from
+the located zero of the same zero's cell at L - 10 (when that converged) with the same recipe. P1c is reported next to P1
+and does not replace it in the gate.
+
+The record table is `indep_moment532_record.py --stage 2`, saved in `record_stage2.txt`; it applies exactly the bars above.

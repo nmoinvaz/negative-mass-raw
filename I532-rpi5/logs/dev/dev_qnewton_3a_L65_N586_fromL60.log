@@ -1,0 +1,15 @@
+# 2026-12-03T21:15:31Z 5d34dd3 indep_moment532_quad.py --case mini --ell 3 --N 586 --L 65 --newton 2.446944376516e-08+0.133223236384883j --ref -1.062289865e-07,0.133217383804 --bar 1e-6 --tag dev_qnewton_3a_L65_N586_fromL60
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 443, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 398, in main
+    P = ip.Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=smut, drop=tuple(int(v) for v in a.drop.split(',')))
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_polar501.py", line 140, in __init__
+    x, self.D = cheb_half(N)
+                ~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_polar501.py", line 56, in cheb_half
+    assert N % 2 == 1
+           ^^^^^^^^^^
+AssertionError
+exit 1

@@ -1,0 +1,32 @@
+# 2026-12-03T22:41:14Z 5d34dd3 indep_moment532_quad.py --synthq 9,10 --bar 1e-15 --nref 4 --cseed 1 --double --tag dev_synthq_nref4_double
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/_lib/_util.py:1138: LinAlgWarning: Diagonal number 10 is exactly zero. Singular matrix.
+  return f(*arrays, *other_args, **kwargs)
+/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py:314: RuntimeWarning: invalid value encountered in divide
+  dzq = dzq + (cs * sla.lu_solve(lu, rs * (rq / LD(fr)).astype(complex))).astype(CLD) * LD(fr)
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 456, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 395, in main
+    s, conv, hist, res = newton_line(a, label, view, st, ref, fail)
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 340, in newton_line
+    s, zq, hist = mixed_newton(prob, st, cseed=a.cseed, maxit=a.maxit, refac=a.refac, mutate=a.mutate if a.mutate == 'dres' else None,
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                               verbose=True, maxstep=a.maxstep, nref=a.nref)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i532/phase2/nonradial/indep_moment532_quad.py", line 314, in mixed_newton
+    dzq = dzq + (cs * sla.lu_solve(lu, rs * (rq / LD(fr)).astype(complex))).astype(CLD) * LD(fr)
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py", line 189, in lu_solve
+    return _lu_solve(lu, piv, b, trans=trans, overwrite_b=overwrite_b,
+                     check_finite=check_finite)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/_lib/_util.py", line 1138, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/linalg/_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+        "array must not contain infs or NaNs")
+ValueError: array must not contain infs or NaNs
+exit 1
