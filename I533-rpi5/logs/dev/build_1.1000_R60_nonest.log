@@ -1,0 +1,12 @@
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [1s]
+CHECK X2 FAIL: node radius of the finer levels at their stride against level 0: max relative 2.6e-02 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 8.9e-07 3.9e-06 1.7e-06 1.8e-07 (bar 1e-09); omega 3.0e-14
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/dev/star_1.1000_R60_nonest.npz
+wrote /home/nathan/Source/negative-mass-raw/I533-rpi5/data/dev/star_1.1000_R60_nonest_raw16000.npz
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 7.8e-05 3.4e-04 1.5e-04 1.5e-05 (bar 1e-09)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.60e-04 5.55e-05 1.21e-04 4.82e-04 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775601, m(R) -0.950398248007 against #529's stored extrapolated values: |d omega| 1.6e-11, |d M| 5.7e-11 (bar 1e-09)
+omega 0.4312526775601  M -0.950398248007  R 59.95029  nodes 2000
+SUMMARY X0=pass X2=FAIL X4=FAIL X5=FAIL X6=FAIL X3=pass
+MUTATION nonest: FIRED on X2,X4,X5,X6
