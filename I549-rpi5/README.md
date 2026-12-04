@@ -132,6 +132,10 @@ written as plain floats). Their logs and files are kept in `logs/failed1/` and `
 from `scripts/chain_B2.sh` (jobs_B2a.txt, jobs_B2b.txt; it stops if the stage chain leaves no zG). Stages W and N of the first run
 stand, and so does the l = 4 mutation chain (it ran stages W and N before the fix; its F and G ran after it).
 
+2026-12-04, after the runs, no criterion: the note (`indep_ell3_549.md`), the output of record (`indep_ell3_549_output.txt`, 13 checks, 12 PASS,
+1 FAIL = VA) and the graph are on wip/i549-c03 822065a (scripts at 6aa476f); `graph/indep_ell3_549.svg` is that graph. VC was not run (VB passed V);
+C4V ran. Logged compute 4818 s of the 14400 s cap.
+
 ## Design runs (`dev/`, before this README)
 
 `dev/` holds JSONL of #6's D at 17 points around C04 (centre and +-{1e-12, 1e-11, 1e-10, 1e-9} along Re and Im) at rtol 1e-12 and 1e-10,
