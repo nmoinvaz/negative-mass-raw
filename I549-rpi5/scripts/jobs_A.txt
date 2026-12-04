@@ -1,0 +1,19 @@
+c|C1_planted|indep_ell3_549_noise.py|--planted
+c|C1_nolin|indep_ell3_549_noise.py|--planted --mutate nolin
+c|C1_double|indep_ell3_549_noise.py|--planted --mutate double
+c|C2_planted|indep_ell3_549_profile.py|planted
+c|C2_shift|indep_ell3_549_profile.py|planted --mutate shift
+c|C2_inject|indep_ell3_549_profile.py|planted --mutate inject
+d|R|indep_ell3_549_repro.py|
+m|R_ell|indep_ell3_549_repro.py|--mutate ell
+m|R_shift|indep_ell3_549_repro.py|--mutate shift
+d|N_r10|indep_ell3_549_eval.py|--tag N_r10 --pts /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/pts_seg.txt --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r10.jsonl --rtol 1e-10
+d|N_r12|indep_ell3_549_eval.py|--tag N_r12 --pts /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/pts_seg.txt --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r12.jsonl --rtol 1e-12
+d|N_r13|indep_ell3_549_eval.py|--tag N_r13 --pts /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/pts_seg.txt --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r13.jsonl --rtol 1e-13
+d|N_an_r10|indep_ell3_549_noise.py|--jsonl /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r10.jsonl --rtol 1e-10 --n1
+d|N_an_r12|indep_ell3_549_noise.py|--jsonl /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r12.jsonl --rtol 1e-12 --n1
+d|N_an_r13|indep_ell3_549_noise.py|--jsonl /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r13.jsonl --rtol 1e-13 --n1
+m|N1_nolin|indep_ell3_549_noise.py|--jsonl /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/N_r12.jsonl --rtol 1e-12 --n1 --mutate nolin
+m|V_ell|indep_ell3_549_vcell.py|--cell Vmut --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/Vmut.json --rtol 1e-10 --nmax 6 --only v:base --mutate ell
+v|VA|indep_ell3_549_vcell.py|--cell VA --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/VA.json --rtol 1e-10 --tol 1e-16 --nmax 20
+v|VB|indep_ell3_549_vcell.py|--cell VB --out /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c03/VB.json --rtol 1e-12 --tol 1e-14 --nmax 20

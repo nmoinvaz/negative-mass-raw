@@ -33,6 +33,10 @@ takes its default); the variant `v:rtol 1e-12` keeps its own.
 | `indep_ell3_549_vcell.py` | the 8 variants' secant roots at one cell and the V bars |
 | `indep_ell3_549_repro.py` | check R |
 
+The job files are `scripts/jobs_A.txt` (c03 and the controls) and `scripts/jobs_B.txt` (c04), run by `scripts/run_stage.sh` as two detached
+units. `profile.py analyze` writes `result.json` (zG = zfit(G)), which Z reads (`vcell.py --start-json`); N4's segment is centred on
+Z's root (`noise.py --pts --centre-vcell`).
+
 ## Definitions
 
 * **#512's bars** (`compact_polar_track502`): BAR_D = 1e-8 for |D| at an accepted root, BAR_STEP = 1e-10 for its last secant step.
