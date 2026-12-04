@@ -67,3 +67,5 @@ Each runs at h = 0.000078125 and 0.0000390625 (#523's h).
 - B2 (the decision, as the issue put it): #523's ruling-out stands if the `a` bias at the finest h is below +30 % at all three widths. It is
   withdrawn if the bias is at or above +30 % at all three. Otherwise it is undecided, with the width at which the bias crosses 30 %.
   Mutation `shift`: the `a` cases read against 2 (M1 + 0.0004) must fail B2's "stands".
+- Amendment (2026-12-04, before any tiny-case run, no data seen): the `shift` mutation as first written (target 2 (M1 + 0.0004)) lowers
+  the bias and could never fail "stands". It reads instead against 2 M1 - 0.0004, which raises the `a` bias by about 60 %.
