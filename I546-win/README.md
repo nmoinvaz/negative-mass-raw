@@ -58,3 +58,62 @@ only.)
 
 memsample powershell pid 24192. Another project's job was already running (`highm_check.py scaled`, pids 15372 and 16500, about 2
 cores); it is not touched. The four lanes run at below-normal priority.
+
+### End (runner, surface-laptop-4)
+
+All four `lane*_done` files read `done`. Lane 3 ended 02:11:32, lane 0 02:47:16, lane 2 02:49:30, lane 1 02:49:39; the keepawake
+processes ended with their queues (`queue.log`). 12 of 12 steps rc 0, none stopped at 14 h, every `logs\*.err` empty. Launch to last
+step: 3 h 01 min. The other project's job seen at launch was no longer running at 01:51.
+
+Steps (`launch\hist546.py`, output in `launch\hist546_out.md`; wall from `queue_lane*.log`, peak memory from `memlog.csv`):
+
+| lane | step | start | end | rc | wall s | peak GiB | memlog rows |
+|---|---|---|---|---|---|---|---|
+| 0 | runs_B_0.00107_0.0056_h0.0000390625 | 2026-12-03T23:48:39 | 2026-12-04T01:20:47 | 0 | 5528 | 0.21 | 1088 |
+| 0 | runs_B_0.00182_0.0224_h0.0000390625 | 2026-12-04T01:20:47 | 2026-12-04T02:47:16 | 0 | 5189 | 0.19 | 1022 |
+| 1 | runs_B_0.00107_0.0028_h0.0000390625 | 2026-12-03T23:48:40 | 2026-12-04T01:22:40 | 0 | 5640 | 0.19 | 1110 |
+| 1 | runs_B_0.00182_0.0056_h0.0000390625 | 2026-12-04T01:22:40 | 2026-12-04T02:49:39 | 0 | 5219 | 0.18 | 1028 |
+| 2 | runs_B_0.00107_0.0112_h0.0000390625 | 2026-12-03T23:48:41 | 2026-12-04T01:23:12 | 0 | 5671 | 0.19 | 1116 |
+| 2 | runs_B_0.00182_0.0112_h0.0000390625 | 2026-12-04T01:23:12 | 2026-12-04T02:49:30 | 0 | 5178 | 0.18 | 1020 |
+| 3 | runs_B_0.00107_0.0028_h0.000078125 | 2026-12-03T23:48:42 | 2026-12-04T00:14:42 | 0 | 1560 | 0.17 | 306 |
+| 3 | runs_B_0.00107_0.0056_h0.000078125 | 2026-12-04T00:14:42 | 2026-12-04T00:38:28 | 0 | 1426 | 0.16 | 282 |
+| 3 | runs_B_0.00107_0.0112_h0.000078125 | 2026-12-04T00:38:28 | 2026-12-04T01:01:35 | 0 | 1387 | 0.15 | 272 |
+| 3 | runs_B_0.00182_0.0056_h0.000078125 | 2026-12-04T01:01:35 | 2026-12-04T01:24:28 | 0 | 1373 | 0.16 | 272 |
+| 3 | runs_B_0.00182_0.0112_h0.000078125 | 2026-12-04T01:24:28 | 2026-12-04T01:48:03 | 0 | 1415 | 0.16 | 278 |
+| 3 | runs_B_0.00182_0.0224_h0.000078125 | 2026-12-04T01:48:03 | 2026-12-04T02:11:32 | 0 | 1409 | 0.16 | 278 |
+
+Last log line of each run (`logs\<step>.log`), in the order of the step table, with the step's peak:
+
+```
+runB B_0.00107_0.0056 h 3.90625e-05: 2 M1 0.0010700000, rmin 0.0013342776 (rel +2.470e-01) at x+ 3.00488, x_c 2.5298587992682586, depth 6; 5524 s    (peak 0.21 GiB)
+runB B_0.00182_0.0224 h 3.90625e-05: 2 M1 0.0018200000, rmin 0.0021927137 (rel +2.048e-01) at x+ 3.01984, x_c 2.5306364029750696, depth 6; 5188 s    (peak 0.19 GiB)
+runB B_0.00107_0.0028 h 3.90625e-05: 2 M1 0.0010700000, rmin 0.0012472080 (rel +1.656e-01) at x+ 3.00246, x_c 2.5297856158891223, depth 6; 5637 s    (peak 0.19 GiB)
+runB B_0.00182_0.0056 h 3.90625e-05: 2 M1 0.0018200000, rmin 0.0020830064 (rel +1.445e-01) at x+ 3.00488, x_c 2.5298533082625365, depth 6; 5218 s    (peak 0.18 GiB)
+runB B_0.00107_0.0112 h 3.90625e-05: 2 M1 0.0010700000, rmin 0.0013065989 (rel +2.211e-01) at x+ 3.00984, x_c 2.5300663817359608, depth 6; 5669 s    (peak 0.19 GiB)
+runB B_0.00182_0.0112 h 3.90625e-05: 2 M1 0.0018200000, rmin 0.0020272593 (rel +1.139e-01) at x+ 3.00988, x_c 2.530057040842949, depth 6; 5177 s    (peak 0.18 GiB)
+runB B_0.00107_0.0028 h 7.8125e-05: 2 M1 0.0010700000, rmin 0.0013898343 (rel +2.989e-01) at x+ 3.00250, x_c 2.5297879207902585, depth 6; 1558 s    (peak 0.17 GiB)
+runB B_0.00107_0.0056 h 7.8125e-05: 2 M1 0.0010700000, rmin 0.0015111488 (rel +4.123e-01) at x+ 3.00492, x_c 2.5298607901739887, depth 6; 1425 s    (peak 0.16 GiB)
+runB B_0.00107_0.0112 h 7.8125e-05: 2 M1 0.0010700000, rmin 0.0012133704 (rel +1.340e-01) at x+ 3.01023, x_c 2.5300670217885637, depth 6; 1386 s    (peak 0.15 GiB)
+runB B_0.00182_0.0056 h 7.8125e-05: 2 M1 0.0018200000, rmin 0.0024353921 (rel +3.381e-01) at x+ 3.00469, x_c 2.5298551333951766, depth 6; 1372 s    (peak 0.16 GiB)
+runB B_0.00182_0.0112 h 7.8125e-05: 2 M1 0.0018200000, rmin 0.0019634858 (rel +7.884e-02) at x+ 3.01016, x_c 2.530057657931465, depth 6; 1414 s    (peak 0.16 GiB)
+runB B_0.00182_0.0224 h 7.8125e-05: 2 M1 0.0018200000, rmin 0.0026843685 (rel +4.749e-01) at x+ 3.01914, x_c 2.5306374362693176, depth 6; 1408 s    (peak 0.16 GiB)
+```
+
+memlog.csv: 1069 samples, 2026-12-03T23:48:42 to 2026-12-04T02:49:34, minimum free memory 17.95 GiB, largest sampler gap 11 s.
+
+Standby: the sampler's largest gap is 11 s, none over 60 s (`launch\gaps546.py`, `launch\gaps546_out.txt`), so the laptop did not
+sleep; the wall times are awake times. Minimum free memory 17.95 GiB. On AC power throughout.
+
+r_min and bias per case and h, from the last log lines and checked against `runs\*.json` (`launch\tab546.py`, output in
+`launch\tab546_out.md`; bias = r_min / (2 M1) - 1; no reading, the analysis is `checkB`):
+
+| 2 M1 | wd | h | r_min | bias | x+ at r_min | h | r_min | bias | x+ at r_min | fine - coarse (pp) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.00107 | 0.0028 | 0.000078125 | 0.0013898343 | +29.89 % | 3.00250 | 0.0000390625 | 0.0012472080 | +16.56 % | 3.00246 | -13.33 |
+| 0.00107 | 0.0056 | 0.000078125 | 0.0015111488 | +41.23 % | 3.00492 | 0.0000390625 | 0.0013342776 | +24.70 % | 3.00488 | -16.53 |
+| 0.00107 | 0.0112 | 0.000078125 | 0.0012133704 | +13.40 % | 3.01023 | 0.0000390625 | 0.0013065989 | +22.11 % | 3.00984 | +8.71 |
+| 0.00182 | 0.0056 | 0.000078125 | 0.0024353921 | +33.81 % | 3.00469 | 0.0000390625 | 0.0020830064 | +14.45 % | 3.00488 | -19.36 |
+| 0.00182 | 0.0112 | 0.000078125 | 0.0019634858 | +7.88 % | 3.01016 | 0.0000390625 | 0.0020272593 | +11.39 % | 3.00988 | +3.50 |
+| 0.00182 | 0.0224 | 0.000078125 | 0.0026843685 | +47.49 % | 3.01914 | 0.0000390625 | 0.0021927137 | +20.48 % | 3.01984 | -27.01 |
+
+Log lines and JSON agree on target, r_min and bias for all 12 runs.
