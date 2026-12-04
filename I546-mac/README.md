@@ -69,3 +69,18 @@ Each runs at h = 0.000078125 and 0.0000390625 (#523's h).
   Mutation `shift`: the `a` cases read against 2 (M1 + 0.0004) must fail B2's "stands".
 - Amendment (2026-12-04, before any tiny-case run, no data seen): the `shift` mutation as first written (target 2 (M1 + 0.0004)) lowers
   the bias and could never fail "stands". It reads instead against 2 M1 - 0.0004, which raises the `a` bias by about 60 %.
+
+## Part 2 before the kit (2026-12-04; code 7a55ec8)
+
+- The first B0 attempt (`B0_0.00107_0.0028.log` passed; `B0_0.00107_0.0056.log` stopped by me) took about 10 min a case. The
+  reference ray's own M carries roundoff near 1e-12 after the dust, and at 2 M1 ~ 1e-3 the stiff backward horizon march crawled
+  through it (9e6 evaluations). Outside the dust m(v) is constant in Vaidya, so `ray_fields` now uses lam0/2 before and the
+  ray's mean M1 after. Part 1 rerun with it: X and V0 unchanged (`v3_*`), and the carry gives the same ratios (2.235 and 0.999).
+  X is now exact after the dust by construction. Its monotonicity and the `sign` mutation (`v3_exact_small_mut_sign`, exit 1)
+  still test it.
+- Control added before the tiny runs: `int2`, the piecewise reference integrator against #522's on `small`, 3.0e-15 (bar 1e-11);
+  mutation `q` (Q x (1 + 1e-9)) gives 5.5e-10 and fails.
+- B0 (`v3_B0_*`): all six cases pass, RF to 2.7e-14 and X to 5.1e-11; `sign` fails.
+- Development (not of record): `a` at wd = 0.0056, h = 0.0003125 reads +47.8 % (`dev/`). The exact amplification A at offset
+  1e-9 is 215, 776, 4883 for `a` (wd 0.0028, 0.0056, 0.0112), 254, 1180, 10620 for `b`, and 7.7e4 and 54 for #522's small and
+  mid (`logs/dev_amplification.log`).
