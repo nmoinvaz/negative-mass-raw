@@ -1,0 +1,125 @@
+{
+ "mutate": null,
+ "checks": [
+  {
+   "name": "P1 analytic: winding 1 and moment = the planted zero",
+   "ok": false,
+   "msg": "winding +1.000000, |moment - z0| 2.01e-06 (bar 2e-06), 34 nodes"
+  },
+  {
+   "name": "P2 exp(Re h), h linear: moment = z0 - conj(h') A / 2 pi",
+   "ok": false,
+   "msg": "|Delta| 1.112e-04, |moment - prediction| 2.01e-06 (bar 2e-06), measured shift 1.114e-04"
+  },
+  {
+   "name": "P2b the contour and the closed form of the predictor agree",
+   "ok": true,
+   "msg": "|GL - closed form| / |Delta| 1.4e-16"
+  },
+  {
+   "name": "P3 exp(q), q real and not harmonic: moment = z0 - (1/pi) area integral of d_sbar q",
+   "ok": false,
+   "msg": "|Delta| 4.772e-02, |moment - prediction| 3.46e-05 (bar 2e-06), measured shift 4.769e-02"
+  },
+  {
+   "name": "P3b the area and the contour predictors agree",
+   "ok": true,
+   "msg": "|area - contour| / |Delta| 8.2e-17"
+  },
+  {
+   "name": "P4 the factor removed (times exp(-q)): moment = z0",
+   "ok": false,
+   "msg": "|moment - z0| 2.01e-06 (bar 2e-06)"
+  },
+  {
+   "name": "P4b the factor removed (times exp(-Re h)): moment = z0",
+   "ok": false,
+   "msg": "|moment - z0| 2.01e-06 (bar 2e-06)"
+  },
+  {
+   "name": "P5 count-0 box (zero outside): winding 0 and moment = the bias alone",
+   "ok": true,
+   "msg": "winding +0.000000, |moment - Delta| 1.06e-06 (bar 2e-06), |Delta| 1.112e-04"
+  },
+  {
+   "name": "P6 half-sampled nodes give the same moment (the bias is not a step artifact)",
+   "ok": false,
+   "msg": "|stride 1 - stride 2| 5.56e-06 (bar 2e-06)"
+  }
+ ],
+ "rec": {
+  "P1": {
+   "w": 1.0000000000000002,
+   "m": [
+    0.00013641161616571125,
+    0.3210881243739876
+   ],
+   "n": 34,
+   "err": 2.0096524149666945e-06,
+   "maxstep": 0.38393858405451203
+  },
+  "P2": {
+   "w": 1.0000000000000002,
+   "m": [
+    3.6989512652984274e-05,
+    0.32103841332223126
+   ],
+   "pred": [
+    3.626789648728374e-05,
+    0.3210402889482436
+   ],
+   "delta": [
+    -9.942210351271626e-05,
+    -4.971105175635813e-05
+   ],
+   "err": 2.0096524149110385e-06,
+   "n": 34,
+   "maxstep": 0.38393858405451203
+  },
+  "P3": {
+   "w": 1.0,
+   "m": [
+    -0.04755233171530303,
+    0.32108812437398765
+   ],
+   "delta_area": [
+    -0.047722609686103805,
+    3.8235877416253795e-20
+   ],
+   "delta_contour": [
+    -0.047722609686103805,
+    -3.865257425389691e-18
+   ],
+   "err": 3.463878890858439e-05,
+   "n": 34
+  },
+  "P4q": {
+   "w": 1.0000000000000002,
+   "m": [
+    0.00013641161616564056,
+    0.32108812437398765
+   ],
+   "err": 2.0096524148895027e-06
+  },
+  "P4h": {
+   "w": 1.0000000000000002,
+   "m": [
+    0.00013641161616576426,
+    0.32108812437398765
+   ],
+   "err": 2.009652414933923e-06
+  },
+  "P5": {
+   "w": 1.766974823035287e-17,
+   "m": [
+    -9.951368408772892e-05,
+    -5.076446346642336e-05
+   ],
+   "err": 1.0573850919235618e-06,
+   "n": 30
+  },
+  "P6": {
+   "diff": 5.555338394517834e-06
+  }
+ }
+}
