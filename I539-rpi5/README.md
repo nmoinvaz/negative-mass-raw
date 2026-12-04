@@ -138,3 +138,36 @@ logs/ done/ lists/ one log and one exit status per job (a log is never overwritt
 dev/               development logs (planted dev3, dev4)
 trash_dev1/ trash_dev2/   superseded development logs (kept, not used)
 ```
+
+## Addendum 1 (written after the development box ran and before any real box was read)
+
+Status at this point: official planted run done (`logs/planted539_*.log`, `done/planted539_*.rc`: unmutated 10 of 10, rc 0; each of the seven mutations
+fails at least one check, rc 1; same numbers as the development logs). The wrapper's pilot is running on locR-BA (hardest case: the one #527 polished
+from) and the development box. The development box finished with rc 0 and the stop condition (new value more than 1e-6 from #527's at a common node) did not fire.
+
+`real --dev` on the development box (`dev/real539_dev_*.log`; a box with no zero inside and area 1e-9, so it is not acceptance data):
+
+| mutation | result |
+|---|---|
+| none | R0 0.0, R3a 1.4e-14 (100 of 108 nodes in common), R5b 7.4e-13 (floor 7.4e-13): 3 of 3 |
+| `rate_off` | R0 fires (6.7e-1, bar 1e-9) |
+| `g_const` | R0 fires (1.25e-2) |
+| `old_off` | R3a fires (1.0e-6, bar 1e-8) |
+| `reverse` | R5b fires (4.7e-7) |
+| `stride_off` | R5b fires (1.0e-7) |
+| `corr_off` | R5b fires (4.7e-7) |
+| `lg_off`, `lg_90` | no R0/R3a/R5b effect by design; the P-N correction error rises from 7.1e-8 to 8.0e-6 and 7.4e-7 (bar_M there 1.7e-8) |
+| `z0_off` | no effect on this box (z0 is outside it); its effect is on the boxes holding z0 and is by construction |
+
+A bug found in development and fixed before the log above (not after real data): R5b first removed the planted factor from a function that did not carry it.
+The first log is kept in `dev/trash_real_dev0/`.
+
+The development box also shows (quoted before the real boxes are read, so it is a prediction for them): Re G = 289 to 291 and lg = 325 to 328 on its contour, so lg
+differs from Re G by a constant of about 36 and q_N = Re G − lg varies by 0.037 along it (Re G itself by 2). P-B overshoots the observed bias there 47 times.
+P-N's Δ_N is 1.42 times the observed bias, 4.4° off in direction, and the corrected moment keeps 7.1e-8 of the observed 1.67e-7. P-N would pass R3 on this box and
+fail R3c (bar_M 1.7e-8). Expected on the real boxes before reading them: R1 and R2 fail, R3 passes, R3c fails by a factor of the same order (the remainder
+is then something outside P-N, read against the residual list above); R4 then reports not named. These expectations are hypotheses, not bars.
+
+How the counts are quoted: every box has its plain run (`--plant`), and S2 (a new contour) also its `misplant` and `reverse` runs, on one cache. The old
+boxes' counts are #527's and are reproduced by the same nodes (R3a). Order of the real runs: pilot pair (dev, locR-BA), then two queue workers (`lists/rA.txt`,
+`lists/rB.txt`). `real` is run on a box only after its log shows rc 0 and `RESULT`/`PLANTED` lines.
