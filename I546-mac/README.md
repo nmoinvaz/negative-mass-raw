@@ -84,3 +84,18 @@ Each runs at h = 0.000078125 and 0.0000390625 (#523's h).
 - Development (not of record): `a` at wd = 0.0056, h = 0.0003125 reads +47.8 % (`dev/`). The exact amplification A at offset
   1e-9 is 215, 776, 4883 for `a` (wd 0.0028, 0.0056, 0.0112), 254, 1180, 10620 for `b`, and 7.7e4 and 54 for #522's small and
   mid (`logs/dev_amplification.log`).
+
+## Results, part 2 (2026-12-04; laptop data `I546-win` aafd467f; `logs/checkB*.log`)
+
+| 2 M1 | wd | bias, h 7.8125e-5 | bias, h 3.90625e-5 | exact A |
+|---|---|---|---|---|
+| 0.00107 | 0.0028 | +29.9 % | +16.6 % | 215 |
+| 0.00107 | 0.0056 | +41.2 % | +24.7 % | 776 |
+| 0.00107 | 0.0112 | +13.4 % | +22.1 % | 4883 |
+| 0.00182 | 0.0056 | +33.8 % | +14.5 % | 254 |
+| 0.00182 | 0.0112 | +7.9 % | +11.4 % | 1180 |
+| 0.00182 | 0.0224 | +47.5 % | +20.5 % | 10620 |
+
+B2: **#523's ruling-out stands** under the declared rule (the `a` biases at the finest h are 16.6, 24.7 and 22.1 %, all below 30 %).
+`shift`: withdrawn (86 to 99 %), exit 2, so the mutation fires. The margin is thin and the bias is not converged: it changes by up to 27
+points between the two h, in both directions. The bias does not follow A, so the amplification estimate does not predict it.
