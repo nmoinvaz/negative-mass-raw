@@ -158,3 +158,27 @@ Layout: `data/bg/` (new80, new100, star6), `data/bgmut/` (mutated builds), `data
   check. It found two parser bugs (a DIFF pattern without `re.M`; the #529 reference read from the alpha 1.1 block) and one coupling (A4 read
   the mutated new80 values), all fixed before any run of record.
 * Sensitivity found in development: Q (1 + 1e-6) moves Re s of c03 by 2e-12; alpha_c (1 + 1e-6) by 3.8e-13.
+
+## Added after the runs of record (not pre-registered; written 2026-12-04 before the added jobs ran)
+
+The registered FL mutation (`v:base` on new80 at rtol 1e-10) MISSED: its floor is 1.79e-10, below the bar 3.33e-9. The runs of record are
+unchanged and the MISSED row stays in the record. To see whether FL can fire on new80 at all, two added jobs: the same 21 points
+(`data/fl/pts_mut_new.txt`) evaluated at rtol 1e-8 and 1e-9, then fitted. They set no bar and change none; the record prints their floors
+as "added control" next to the registered row and does not count them in the mutation rows. If neither exceeds 3.33e-9, FL has no
+mutation that fires on new80 in this task, and the closing comment says so.
+Jobs: `scripts/jobs_FLadd_e.txt`, `scripts/jobs_FLadd_n.txt`, launched by `scripts/chain_add.sh`; logs in `logs/fl/FL{e,n}_add_new_r{8,9}.log`.
+
+Second added control (same section, written before the job ran): the registered FL mutation on S6 instead of new80. `v:base` of S6 at rtol 1e-10,
+21 points centred on #549's `VB.json` v:base root (`data/fl/pts_snap_base.txt`), evaluated through this task's runner (`--bg snap`) and fitted.
+#549 measured 1.07e-8 on its own points (`N_r10`); a floor above 3.33e-9 here shows FL can fail through this code path. Jobs
+`FLe_add_snap_r10`, `FLn_add_snap_r10` (`scripts/jobs_FLadd2_{e,n}.txt`, `scripts/chain_add2.sh`). Result of the first control, read before this one:
+new80 floors 6.6e-10 at rtol 1e-8 and 3.6e-10 at 1e-9, both below the bar (no firing mutation on new80).
+
+## Outcome (written 2026-12-04, after the runs of record; the record is `record/record_final.txt`)
+
+B, S3, S4 pass. c03 Re s +3.0539e-8 on snap, own130 and new80 (spread 4.8e-14 and 7.8e-14 per grid, bar 1.02e-8); c04 Re s positive on 8 of 8
+values (+2.4245e-9 to +2.4248e-9). 21 of 23 checks pass and 30 of 31 mutation rows fire. Failed: VR B on both stars (7 of 8 roots: `v:phi_cut`
+cycles at |D| 5.8e-3 to 6.3e-3 from offset B, cause open). Missed: the registered FL mutation (new80's floor is 1.8e-10 at rtol 1e-10, 3.6e-10 at
+1e-9, 6.6e-10 at 1e-8; S6's is 1.04e-8). The prediction of the `v:base` floor on new80 (1.9e-9) missed (2.4e-10). The Re s spread prediction for c04
+was first scored over backgrounds and both grids and missed; it is scored per grid in the record and both numbers are printed. Compute 13104 s of
+21600 s (5904 s from logs, 7200 s the unlogged estimate).
