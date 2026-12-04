@@ -1,0 +1,11 @@
+# code 9169212 cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_tail535.py scan --dir /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/lscan --tags yukawa,true1nok --x 20,25,30,35,40,45,50 --var L --id C6 --floor 1e-8 --factor 30
+  yukawa: |s - s6| L=20: 9.15e-04 L=25: 2.17e-04 L=30: 4.53e-05 L=35: 8.45e-06 L=40: 1.44e-06 L=45: 2.33e-07 L=50: 3.91e-08
+  yukawa: |s - s(last)| 9.15e-04 2.17e-04 4.52e-05 8.41e-06 1.40e-06 1.94e-07
+  true1nok: |s - s6| L=20: 7.54e-04 L=25: 1.77e-04 L=30: 3.66e-05 L=35: 6.78e-06 L=40: 1.15e-06 L=45: 1.86e-07 L=50: 3.19e-08
+  true1nok: |s - s(last)| 7.54e-04 1.77e-04 3.66e-05 6.75e-06 1.12e-06 1.54e-07
+CHECK C6a[true1nok] PASS: |s_true1nok - s6| does not rise with L beyond 1e-08: 7.54e-04 1.77e-04 3.66e-05 6.78e-06 1.15e-06 1.86e-07 3.19e-08
+CHECK C6b[true1nok] FAIL: |s_true1nok - s6| at L = 50: 3.19e-08 (bar 1e-08)
+CHECK C6c[true1nok] FAIL: spread over L of true1nok 7.54e-04 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1nok]=pass C6b[true1nok]=FAIL C6c[true1nok]=FAIL
+FAILED: C6b[true1nok],C6c[true1nok]
+exit 1

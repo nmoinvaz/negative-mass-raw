@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-raw/I541-mac-review/k12.py", line 45, in <module>
+    sys.exit(0 if {"K1": k1, "K2": k2}[sys.argv[1]]() else 1)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass-raw/I541-mac-review/k12.py", line 26, in k1
+    sol = solve_ivp(lambda r, yy: B.odes(r, yy, w, +1), (x[ia], x[ib]), y[:, ia], method="DOP853", rtol=1e-13, atol=1e-16)
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/ivp.py", line 660, in solve_ivp
+    message = solver.step()
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/base.py", line 201, in step
+    success, message = self._step_impl()
+                       ~~~~~~~~~~~~~~~^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py", line 144, in _step_impl
+    y_new, f_new = rk_step(self.fun, t, y, self.f, h, self.A,
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           self.B, self.C, self.K)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py", line 61, in rk_step
+    K[0] = f
+    ~^^^
+ValueError: could not broadcast input array from shape (4,1) into shape (4,)
+exit 1

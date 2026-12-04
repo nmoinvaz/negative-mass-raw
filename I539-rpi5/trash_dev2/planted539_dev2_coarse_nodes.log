@@ -1,0 +1,11 @@
+PASS  P1 analytic: winding 1 and moment = the planted zero: winding +1.000000, |moment - z0| 5.62e-07 (bar 2e-06), 383 nodes
+PASS  P2 exp(Re h), h linear: moment = z0 - conj(h') A / 2 pi: |Delta| 1.112e-04, |moment - prediction| 5.62e-07 (bar 2e-06), measured shift 1.107e-04
+PASS  P2b the contour and the closed form of the predictor agree: |GL - closed form| / |Delta| 1.4e-16
+PASS  P3 exp(q), q real and not harmonic: moment = z0 - (1/pi) area integral of d_sbar q: |Delta| 1.034e-04, |moment - prediction| 5.65e-07 (bar 2e-06), measured shift 1.028e-04
+PASS  P3b the area and the contour predictors agree: |area - contour| / |Delta| 1.2e-15
+PASS  P4 the factor removed (times exp(-q)): moment = z0: |moment - z0| 5.62e-07 (bar 2e-06)
+PASS  P4b the factor removed (times exp(-Re h)): moment = z0: |moment - z0| 5.62e-07 (bar 2e-06)
+PASS  P5 count-0 box (zero outside): winding 0 and moment = the bias alone: winding -0.000000, |moment - Delta| 1.76e-09 (bar 2e-06), |Delta| 1.112e-04
+PASS  P6 half-sampled nodes give the same moment (the bias is not a step artifact): |stride 1 - stride 2| 1.90e-06 (bar 2e-06)
+PASS  P7 the rule's floor on analytic data at 0.4 rad per step is below 0.2 |Delta|: floor 1.30e-05 (19 nodes), 1.33e-05 (30 nodes), 1.21e-05 (46 nodes) (bar 2.22e-05)
+10 of 10 planted checks pass (mutation coarse_nodes)

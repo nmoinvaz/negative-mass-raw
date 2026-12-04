@@ -169,7 +169,9 @@ reference, not run.
 ```
 I535-rpi5/
 ├── README.md
-├── scripts/   lib.sh, dev_effects.sh, stage1_planted.sh, stage1_gate.sh, stage2_real.sh, stage2_post.sh, data_graphs.py
+├── scripts/   lib.sh, dev_effects.sh, stage1_planted.sh, stage1_gate.sh, stage2_real.sh, stage2_post.sh,
+│              stage2_extra.sh (post hoc), data_graphs.py
+├── graph/     indep_tail535_planted.svg
 ├── data/
 │   ├── dev/      development zero files (not evidence): lscan, rscan, rscan_mut, zero_*
 │   ├── stage1/   mini stars, lscan/ and rscan/ zero files
@@ -180,4 +182,61 @@ I535-rpi5/
 
 ## Results
 
-Not yet run.
+Run 2026-12-03. Code commit 9169212 for every stage line (`logs/code_commit.txt`). Status word: *numerical evidence*, and
+*checked symbolically* for the tail form. The record script `phase2/nonradial/indep_tail535_record.sh` (code branch
+`wip/i535-tail`) prints every number below into `indep_tail535_output.txt`.
+
+Stage 1 gate: PASS, 144 lines, every one with its expected status. Stage 2: 123 lines (110 from `stage2_real.sh`, 9 from
+`stage2_post.sh`, 4 from the post hoc `stage2_extra.sh`); the only lines that differ from the expected status are three of
+the four A5 lines.
+
+| acceptance | result |
+|---|---|
+| tail form checked symbolically | met: C1 4.8e-16 over 12 points (bar 1e-13), C1b residual 0; the numerical Riccati integration agrees (C2, c1 within 2.3e-7); all mutations fire |
+| planted mini zero moves toward #6's as R grows, and moves less with the true tail | met: C7 true1/yukawa 0.088, 0.098, 0.051, 0.041 (bar 0.15); at R = 60 4.97e-9 (bar 1e-8); spread over R 1.75e-3 against 4.29e-2 |
+| the real zeros move by at most 1e-6 with Re s > 0 | met: A2t 9.2e-16, 3.5e-13, 1.8e-13, 4.0e-15; A2s 8.3e-10 to 1.4e-9; Re s > 0 at all four (1.4415e-4 at 1.10, 9.927e-5 at 1.30) |
+| `flat` and `nolog` still fire | met: F1 flat 1.449e-7, nolog 4.755e-8 against the bar 1e-8 (old tail: 1.456e-7, 1.397e-7) |
+| registered A5 (wrong sign of M moves the zero further than the true tail) | NOT MET at three of four settings: ratios 0.63, 0.59, 0.00 where both shifts are at most 3.5e-13; met at 1.30 (50, 451), ratio 1.90 |
+
+The true tail does not move the real zeros at the snapshot radii: abs(s_tt - s_yy) is 9.2e-16 and 3.5e-13 at 1.10, 1.8e-13
+and 4.0e-15 at 1.30 (prediction 1e-7 and 3e-7, range floor 1e-8 and 3e-8: missed by five to six orders). The last Newton step
+is 7e-16 at 1.10 (50, 451). At those settings the star ends at R = 60
+(1.10) and 72.43 (1.30), at or beyond L (50 and 60), so the analytic exterior is not used (the star-side change `ty` is 0 to 3.5e-13, the largest at 1.10 (60, 541), R = L) and the tail
+enters only through the Robin row of the perturbation; the wrong sign of M moves the zero by 5e-16 to 3.3e-13. Which shifts are
+real and which rounding was not separated, except that `ty` or `yt` reproduces `tt` where one side is the whole effect
+(1.30 (50, 451), 1.10 (60, 541)). The prediction scaled #533's `nolog` shift, which is a star-exterior effect (L > R), as if it were a Robin-row
+effect. That is why A5 cannot fire there: its premise, a true-tail shift in the row above the resolution, does not hold, and at 1.10 (60, 541)
+abs(tt - yy) = 3.49e-13 is a star-side change (`ty` equals it, R = L) while the row's own shifts are `yt` 4.7e-16 and
+`msign` 1.3e-15 (ratio 2.8, at a size where rounding may dominate). The criterion was not changed.
+
+Where the star's exterior acts (the stored-radius 1.10 star, R = 47.62 < L = 50) the true tail moves the zero by 8.690e-10
+(d Re -7.852e-10, so Re s stays 1.4415e-4), within the predicted 1e-9 (1e-11 to 1e-8). T1: the stored-radius star against
+the snapshot-radius star with the true tail on both is 2.476e-10 (1.10) and 2.802e-10 (1.30), within 1e-11 to 1e-8; with the
+old tail the 1.10 figure is 7.925e-10. Post hoc (`stage2_extra.sh`, added after A5 failed, no bar, not part of the
+acceptance): on that stored-radius star the wrong sign of M moves the zero by 1.739e-9 from the true-tail zero and by
+8.695e-10 from the old-tail zero, so the ratio to the true tail's 8.690e-10 is 2.00, the registered linear estimate. The shift is
+linear in c1: yukawa c1 = -1, true -0.338, msign -1.66 (1.10), the last two at equal distance from yukawa on opposite sides.
+
+F1: the true baseline moves `flat` by 1.449e-7 (predicted 1.5e-7, range 5e-8 to 5e-7) and `nolog` by 4.755e-8 (predicted
+5e-8, range 1e-8 to 3e-7). The nolog shift is 0.34 of the old tail's 1.397e-7, consistent with a shift linear in the dropped
+c1 term (true -0.338 against yukawa -1); that reading was not tested.
+
+Other predictions: abs(s_ty - s_yy) 0 to 3.5e-13 against 1e-10 (range floor 1e-12): below the range at all four, exactly 0
+at 1.30 (50, 451). abs(s_yt - s_yy) within 10 % of abs(s_tt - s_yy): at two of four settings (1.30 (50, 451) equal; 1.10
+(50, 451) 7 %), not at the other two, where both are at the resolution.
+
+Controls: B3r bit for bit at three stars, four zeros and three stored-radius zeros, each with its one-ulp control firing;
+A0 residual at most 8.9e-11 (1.10) and 8.0e-10 (1.30) with `bgq` and `bglam` firing; A2t and A2s controls (#533's `lameps`
+zero, 3.8e-6 at 1.10 and 9.3e-6 at 1.30) fire; the A2p box control fires at all four settings; the A5 identity control
+fires.
+
+Mistakes this segment: the lane scripts were not executable and the scratch test of them first failed with permission
+denied; the A2p box control had been written `--box -1,0,-1,1`, which the argument parser reads as options, found by testing
+it on stored zeros before stage 2 and changed to `--box=-1,0,-1,1`; the progress post on the issue gave 1.45 to 2.45 for the
+star-radius ratios of the wrong sign of M, where the log has 0.99 to 2.45, corrected in place with a note. The graph was first rendered
+only after the results were written (an earlier headless Firefox run timed out; the snap Firefox needs its profile and the
+file under `~`). In light mode a callout overlapped two series, so it was moved and the footnote gained the machine; dark
+mode was not viewed.
+
+Files: `graph/indep_tail535_planted.svg` (distance of the planted mini zero from #6's against the star's outer radius, five
+tails), `scripts/stage2_extra.sh`, `data/zeros/z110_st_msign.json`, `data/real/st110_ms.npz`.

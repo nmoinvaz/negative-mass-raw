@@ -1,0 +1,11 @@
+# code 9169212 cmd: /home/nathan/Source/negative-mass-venv314/bin/python indep_tail535.py scan --dir /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/lscan --tags yukawa,true1msign --x 20,25,30,35,40,45,50 --var L --id C6 --floor 1e-8 --factor 30
+  yukawa: |s - s6| L=20: 9.15e-04 L=25: 2.17e-04 L=30: 4.53e-05 L=35: 8.45e-06 L=40: 1.44e-06 L=45: 2.33e-07 L=50: 3.91e-08
+  yukawa: |s - s(last)| 9.15e-04 2.17e-04 4.52e-05 8.41e-06 1.40e-06 1.94e-07
+  true1msign: |s - s6| L=20: 1.42e-03 L=25: 3.44e-04 L=30: 7.43e-05 L=35: 1.43e-05 L=40: 2.49e-06 L=45: 4.07e-07 L=50: 6.60e-08
+  true1msign: |s - s(last)| 1.42e-03 3.44e-04 7.42e-05 1.42e-05 2.43e-06 3.41e-07
+CHECK C6a[true1msign] PASS: |s_true1msign - s6| does not rise with L beyond 1e-08: 1.42e-03 3.44e-04 7.43e-05 1.43e-05 2.49e-06 4.07e-07 6.60e-08
+CHECK C6b[true1msign] FAIL: |s_true1msign - s6| at L = 50: 6.60e-08 (bar 1e-08)
+CHECK C6c[true1msign] FAIL: spread over L of true1msign 1.42e-03 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1msign]=pass C6b[true1msign]=FAIL C6c[true1msign]=FAIL
+FAILED: C6b[true1msign],C6c[true1msign]
+exit 1

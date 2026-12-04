@@ -1,0 +1,71 @@
+# 2026-12-04T04:31:46Z 1b19ac0 scripts/dev_convergence.sh
+== build R=120 p=16 hp=0.25
+  solved in 0.9 s
+wrote /tmp/claude-1000/s/504391056271/scratchpad/dev541-run2/dev_R120_p16_h0.25.npz: nodes 75001, M = 0.6330008426771394, Hermite midpoint error (psi, u, m, nu) = [1.42108547e-14 2.22044605e-16 2.22044605e-16 2.22044605e-16]
+== build R=150 p=16 hp=0.25
+  solved in 1.7 s
+wrote /tmp/claude-1000/s/504391056271/scratchpad/dev541-run2/dev_R150_p16_h0.25.npz: nodes 90001, M = 0.6330008426771394, Hermite midpoint error (psi, u, m, nu) = [1.42108547e-14 2.22044605e-16 2.22044605e-16 2.22044605e-16]
+== build R=120 p=20 hp=0.25
+  solved in 1.2 s
+wrote /tmp/claude-1000/s/504391056271/scratchpad/dev541-run2/dev_R120_p20_h0.25.npz: nodes 75001, M = 0.6330008426771394, Hermite midpoint error (psi, u, m, nu) = [1.42108547e-14 2.22044605e-16 2.22044605e-16 2.22044605e-16]
+== build R=150 p=20 hp=0.2
+  solved in 2.9 s
+wrote /tmp/claude-1000/s/504391056271/scratchpad/dev541-run2/dev_R150_p20_h0.2.npz: nodes 90001, M = 0.6330008426771394, Hermite midpoint error (psi, u, m, nu) = [1.42108547e-14 2.22044605e-16 2.22044605e-16 2.22044605e-16]
+== build R=120 p=16 hp=0.2
+  solved in 1.1 s
+wrote /tmp/claude-1000/s/504391056271/scratchpad/dev541-run2/dev_R120_p16_h0.2.npz: nodes 75001, M = 0.6330008426771394, Hermite midpoint error (psi, u, m, nu) = [1.42108547e-14 2.22044605e-16 2.22044605e-16 2.22044605e-16]
+=== dev_R120_p16_h0.25 vs dev_R120_p20_h0.25
+  A: max |Delta| = 0.000e+00 at r = 0.0100
+  B: max |Delta| = 0.000e+00 at r = 0.0100
+  u: max |Delta| = 0.000e+00 at r = 0.0100
+  F2: max |Delta| = 0.000e+00 at r = 0.0100
+B13: max |Delta| over (A, B, u, F2) = 0.000e+00 (bar 1e-13)  ok
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 0.000e+00 (bar 1e-12)  ok
+M: 0.6330008426771394 vs 0.6330008426771394, Delta = 0.000e+00; R 120.0 vs 120.0
+info (not an acceptance check)
+=== dev_R120_p16_h0.25 vs dev_R120_p16_h0.2
+  A: max |Delta| = 0.000e+00 at r = 0.0100
+  B: max |Delta| = 0.000e+00 at r = 0.0100
+  u: max |Delta| = 0.000e+00 at r = 0.0100
+  F2: max |Delta| = 0.000e+00 at r = 0.0100
+B13: max |Delta| over (A, B, u, F2) = 0.000e+00 (bar 1e-13)  ok
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 0.000e+00 (bar 1e-12)  ok
+M: 0.6330008426771394 vs 0.6330008426771394, Delta = 0.000e+00; R 120.0 vs 120.0
+info (not an acceptance check)
+=== dev_R120_p16_h0.25 vs dev_R150_p16_h0.25
+  A: max |Delta| = 2.220e-16 at r = 1.7738
+  B: max |Delta| = 2.220e-16 at r = 0.4712
+  u: max |Delta| = 3.331e-16 at r = 34.9734
+  F2: max |Delta| = 1.214e-17 at r = 1.2136
+B13: max |Delta| over (A, B, u, F2) = 3.331e-16 (bar 1e-13)  ok
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 2.864e-14 (bar 1e-12)  ok
+M: 0.6330008426771394 vs 0.6330008426771394, Delta = 0.000e+00; R 120.0 vs 150.0
+info (not an acceptance check)
+=== dev_R120_p16_h0.25 vs dev_R150_p20_h0.2
+  A: max |Delta| = 2.220e-16 at r = 1.7738
+  B: max |Delta| = 2.220e-16 at r = 0.4712
+  u: max |Delta| = 3.331e-16 at r = 34.9734
+  F2: max |Delta| = 1.214e-17 at r = 1.2136
+B13: max |Delta| over (A, B, u, F2) = 3.331e-16 (bar 1e-13)  ok
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 2.864e-14 (bar 1e-12)  ok
+M: 0.6330008426771394 vs 0.6330008426771394, Delta = 0.000e+00; R 120.0 vs 150.0
+info (not an acceptance check)
+=== dev_R120_p16_h0.25 vs old minibs_R130
+  A: max |Delta| = 5.919e-12 at r = 57.1334
+  B: max |Delta| = 6.479e-12 at r = 2.6265
+  u: max |Delta| = 7.773e-12 at r = 2.8694
+  F2: max |Delta| = 1.719e-13 at r = 0.0122
+B13: max |Delta| over (A, B, u, F2) = 7.773e-12 (bar 1e-13)  FAIL
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 1.655e-10 (bar 1e-12)  FAIL
+M: 0.6330008426771394 vs 0.6330008426773865, Delta = -2.471e-13; R 120.0 vs 130.0
+info (not an acceptance check)
+=== dev_R120_p16_h0.25 vs old minibs_R150
+  A: max |Delta| = 5.955e-12 at r = 64.5711
+  B: max |Delta| = 7.179e-12 at r = 2.6265
+  u: max |Delta| = 8.622e-12 at r = 2.8694
+  F2: max |Delta| = 1.907e-13 at r = 0.0122
+B13: max |Delta| over (A, B, u, F2) = 8.622e-12 (bar 1e-13)  FAIL
+B13r: max relative |F2_a / F2_b - 1| on [0.01, 60] = 1.938e-10 (bar 1e-12)  FAIL
+M: 0.6330008426771394 vs 0.6330008426774066, Delta = -2.672e-13; R 120.0 vs 150.0
+info (not an acceptance check)
+exit 0
