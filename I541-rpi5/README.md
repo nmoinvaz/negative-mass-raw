@@ -226,3 +226,95 @@ printed digits): #6's own star R = 50 at the default rm: 4.1e-13 from #6's s_3a;
 identical; `bg541_R120`: 3a 2.5e-13, 3b 2.3e-14 from #6's values; rungs 40, 50, 60 of `bg541_R120`, rungs 40, 48 of the
 R = 50 star and rungs default, 60 of the R = 120 star: 1.3e-12 to 4.3e-12 from #6's s_3a, all converged. The ladder's
 largest distance is thus expected near 4e-12. The 3b ladder was not run in development.
+
+## Part 2 results of record
+
+Produced by `scripts/run_part2e.sh` (logs `p2_r_*`, final `indep_bg541_s.py`) from the primary cells `p2_c_*`, the extension
+cells `p2_x_*` and the box-length cells `p2_xl_*`. Every Newton log exits 0 except the two box-length cells, whose exit 1 is
+the script's own offset bar (L = 60: 5.9e-6 from #6's s_3a; L = 90: not converged). Status of every number below:
+numerical evidence; S(L) is a spread over replicates (outer radius A or B, N), not an enclosure.
+
+| L | primary cells | S(L) | S_ext(L) (6 cells) | range Re s | range Im s | offset from #6's s_3a | G-a (1e-6) | G-b (spread_REF + S) |
+|---|---|---|---|---|---|---|---|---|
+| 70 | A 631, B 631, A 691 | 9.599e-10 | 1.201e-9 | 1.8e-10 | 9.4e-10 | 6.083e-7 to 6.095e-7 | 6 of 6 ok | **6 of 6 FAIL** (bar 9.6e-10 + 4.6e-12) |
+| 80 | A 721, B 721, A 661, A 801 | **1.508e-7** | 1.508e-7 | 1.5e-7 | 5.7e-9 | 5.4e-8 to 1.164e-7 | 6 of 6 ok | 6 of 6 ok (bar 1.508e-7 + 4.6e-12) |
+
+- **S80 passes**: S(80) = 1.508e-7 < 1e-6 (`p2_r_prim_Ga`, exit 0). S(70) = 9.6e-10 < 1e-6 (`p2_r_prim_S70`, exit 0). #532's
+  values on its old backgrounds were 5.1e-7 and 4.13e-6; the S1 control `p2_s2_old80` reproduces 4.129e-6 and exits 1.
+- Substitution test (same recipe, same (L, N), only the background changed, `p2_r_prim_Gb` last column): at L = 80 the new
+  zero minus #532's old-background zero is +1.9e-6 to +5.8e-6 in Re s and +7e-8 to +2.4e-7 in Im s, so the old backgrounds
+  (7.8e-12 to 8.6e-12 from the new ones in A, B, u, F2) account for #532's L = 80 offsets of 1.8e-6 to 5.9e-6. A smooth
+  1e-11 shift of u or psi does not move the zero that much (see the development note in part 2's declaration), so what in
+  the old backgrounds does it is not isolated here.
+- **G-b fails at L = 70 for all six cells, and it is not loosened.** The cells agree to 1e-9 (S = 9.6e-10) and all lie 6.09e-7
+  from REF: a common offset, which S(L) and spread_REF cannot see. It is the box truncation seen by #532 (its L = 60 cell
+  P0, offset 5.91e-6). Evidence for the attribution: the same cell on the new background gives 5.913e-6 at L = 60
+  (`p2_r_box`); the offset is the same for every N and for both outer radii; it falls with L (Im s offsets 6.1e-7 at
+  L = 70, 5.2e-8 to 5.8e-8 at L = 80, ratio 11 where P1t has 8). G-c, #532's P1t, S(L) + 5.91e-6 x 8^(-(L-60)/10), is a
+  reading only: it holds for all 12 cells (bars 7.40e-7 and 2.43e-7). It is an upper envelope with one number A set at L = 60,
+  so it does not isolate the truncation from another common offset. L = 90 (N = 811) did not converge in 60 steps (|ds|
+  1.2e-8, residual 2.5e-10, the last iterate 5.2e-7 from s_3a); it gives no zero.
+- **The Re s scatter at L = 80 is the size of Re s.** The six zeros have Re s from -5.2e-9 to -1.56e-7 (REF: -1.06e-7), and
+  S(80) is that range; Im s agrees to 5.7e-9. A and B at the same N differ in Re s by 9.8e-8 (N = 661), 6.9e-8 (721) and
+  2.7e-8 (801), although the two backgrounds agree to 3.3e-16 (B13). At L = 70 the six Re s span 2.3e-10. The cause of the
+  jump with L is not found here. The pass of S80 is a statement about |s|, and the sign and size of Re s at L = 80 are not
+  reproduced by these cells.
+
+Raw cells: the zeros are in `logs/p2_r_ext_Gb.log` (all twelve, with G-a, G-b, G-c), the box-length cells in
+`logs/p2_r_box.log`.
+
+## Part 3 results of record
+
+Produced by `scripts/run_part3.sh` (ladders `p3_l_*`, probe, `p3_spread_*`, controls `p3_c_*`) and `scripts/run_part3b.sh`
+(post hoc, `p3_spread_*_hop`). `indep_bg541_ref6.py` repeats `polish_zero.py`'s secant on a chosen star; `polar_solver.py` is
+unchanged. The ladder is over the star (#6's own R = 50 and R = 120, the part-1 R120 and R150), the matching radius rm and
+rtol (1e-8, 1e-10): 30 cells per zero.
+
+| zero | REF (`bg541_R120`, default rm 35.1085, rtol 1e-10) | distance to #6's value | converged cells | spread_REF (declared) | post hoc |
+|---|---|---|---|---|---|
+| s_3a | -1.062289866282198e-07 + 0.133217383804247 i | 2.5e-13 | 30 of 30 | **4.594e-12** (range Re s 1.78e-12, Im s 8.10e-12) | the same (30 of 30 stay) |
+| s_3b | -8.968263233567586e-08 + 0.138146034155023 i | 2.3e-14 | 24 of 30 | 2.710e-3 (see below) | **2.925e-12** over 22 of 24 (Re s 1.39e-12, Im s 4.04e-12) |
+
+REF is the reading of record for each zero, and spread_REF its spread over fit choices (star, matching radius, integrator
+tolerance) of one method. It holds no estimate of #6's method error (vacuum exterior beyond rm, Riccati, DOP853); part 2's
+collocation is the independent test of that. What part 2 and part 3 share is the physics statement (mini star, omega =
+0.853087, Q = 8 pi, l = 3) and, in the A and B cells, the part-1 background file. The cells on #6's own stars use #6's star
+builder and solver only; for 3a they lie within 4.6e-12 of the cells on the part-1 backgrounds.
+
+- **Controls**: C1 passes (3a 4.145e-13, 3b 1.862e-13 from #6's values; `c_mut_ref`, the reference moved by 1e-10: 9.995e-11, exit 1).
+  C2 passes (the wrapper reproduces #6's star to the last printed digit; `c_mut_wal` 9.108e-4, `c_mut_wu` 6.541e-6, `c_mut_wm`
+  2.329e-10, each exit 1). C3: `spread_3a_planted` sees all three faults beyond spread_REF (exit 0); `spread_3a_planted_wide`, the
+  spread x 1e3 = 4.594e-9, does not see `wm` (2.3e-10) and exits 1, as declared.
+- **Declared 3b spread is not an error bar of the zero.** Two converged cells (#6's R = 50 star, rm = 48, both rtols) landed
+  on a neighbouring zero at Im s = 0.140856, 2.71e-3 away, and the declared rule takes the largest distance. Six more cells
+  (rm = 50 on the R = 120 star, `bg541_R120`, `bg541_R150`, both rtols) did not converge in 40 steps and are listed in
+  `p3_spread_3b` and left out. The post hoc reading (`--hop 1e-6`, added after the ladder logs were read, never in an exit
+  code of a declared job) drops the two hopped cells: 22 cells, spread 2.925e-12.
+- **The missing cells are the starting pair, not the zero.** From the converged zero as the start (development runs in
+  `dev/`, one rtol): #6's R = 50 star at rm = 48, 3b: converged in 2 steps, 3.56e-12 from REF (`dev8`); #6's R = 120 star at
+  rm = 50, 3b: 2.18e-12 from REF (`dev7`); `bg541_R120` at rm = 80, 3a, the probe that did not converge: 2.99e-12 from REF
+  (`dev9`). The 3a value is inside the 3a spread (4.6e-12); the 3b values are of the size of the 3b post hoc spread
+  (2.9e-12), 3.56e-12 a little above it. Why the secant from 0.1335j and 0.1385j leaves the zero at rm = 48, 50 and 80 but
+  not at 40 and 60 was not tested.
+- **Probe** `p3_probe_rm80_A_3a`: not converged (|D| 9.1e-5 after 40 steps), exit 1, as declared; never in the spread.
+
+### The restated gate
+
+G-a, the coordinator's literal gate against #6's s_3a: 12 of 12 part-2 cells ok (offsets 5.4e-8 to 6.1e-7). G-b, the zero
+against REF within spread_REF(3a) + S(L): L = 80 passes 6 of 6 and L = 70 fails 6 of 6 (above). spread_REF is 3e-5 of S(80), so the
+gate at L = 80 is the replicate spread; #6's reference adds nothing to it at that level. The gate does not see the common
+offset of L = 70, which is why G-c is kept as a reading and not as a gate.
+
+## Disclosures and discrepancies
+
+- The first version of `indep_bg541_s.py` read the tag from the QNEWTON line and found no zero in logs written without
+  `--tag`. It was rewritten (tag from the log's file name); its S1 runs `p2_s_old*` are kept and the final script's are
+  `p2_s2_*`.
+- G-c and `--hop` were added to scripts after the logs they read had been read; both are readings and neither is in the exit
+  code of a declared job. The declared `p3_spread_*` logs ran under 8283fbb, the hop jobs under cb50e9e.
+- The part 3 declaration says the 3b ladder was not run in development; it is where the hop appeared.
+- The old #532 R130 and R150 backgrounds do not meet 1e-13 (7.8e-12 to 8.6e-12 from the new ones); the new R120 and R150
+  agree to 3.3e-16.
+- The Re s scatter at L = 80 and the L = 90 non-convergence are open (above).
+- The graph `graph/indep_bg541_offset.svg` (offset of each converged cell from #6's s_3a against L, old and new backgrounds)
+  was drawn by `indep_bg541_graph.py` at e4bbae3 and checked rendered in a browser (headless Chrome) in light and dark mode.
