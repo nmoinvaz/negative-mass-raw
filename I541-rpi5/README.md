@@ -86,6 +86,39 @@ Cardoso and Crispino 2013, as quoted in `mini_bs.py`) agrees to its five digits:
 An error bar in this part is the difference of two builds (radius and discretization) and of independent solvers; it is
 not a rigorous enclosure.
 
+### Part 1 results of record
+
+Produced by `scripts/p1_table.py` from `logs/p1_*.log` (each log's last line is its exit code). Backgrounds of record:
+`data/bg541_R120.npz` (R = 120, p = 16, hp = 0.25, 75001 nodes) and `data/bg541_R150.npz` (R = 150, p = 20, hp = 0.2,
+90001 nodes), both M = 0.6330008426771394. Every check of record exits 0 and every mutation exits 1, as declared.
+B13 = 3.3e-16 against the bar 1e-13 (acceptance B13 met). Planted truth: the MMS run (nodes 5.2e-17, Hermite midpoints
+7.1e-15) passes, each of its six mutations fails. Two points from the table, not changes to any bar: the psi shift of
+1e-12 is seen by B13r (2.0e-12) and not by B13 (1.2e-14), since F2 = e^(2 psi) is at most 6e-3; and `b13_shiftF2`'s B13r
+of 1.0 is a 1e-12 absolute shift of an F2 that is below 1e-12 near r = 60.
+
+| id | log | value of record | bar | exit | mutations: value, exit |
+|---|---|---|---|---|---|
+| B13 | `b13` | 3.331e-16 | <= 1e-13 | 0 | `b13_shiftA`: 1.000e-12, exit 1; `b13_shiftB`: 1.000e-12, exit 1; `b13_shiftu`: 1.000e-12, exit 1; `b13_shiftF2`: 1.000e-12, exit 1 |
+| B13r | `b13` | 2.864e-14 | <= 1e-12 | 0 | `b13_shiftpsi`: 2.032e-12, exit 1; `b13_shiftF2`: 1.000e+00, exit 1 |
+| E1 | `e_R120` | 6.234e-14 | <= 1e-12 | 0 | `e_R120_q`: 2.548e+00, exit 1 |
+| E1 | `e_R150` | 6.012e-14 | <= 1e-12 | 0 |  |
+| E2 | `e_R120` | 1.495e-16 | <= 1e-14 | 0 | `e_R120_thin`: 7.301e-13, exit 1 |
+| E2 | `e_R150` | 1.495e-16 | <= 1e-14 | 0 |  |
+| E3 | `e_R120` | 8.349e-14 | <= 1e-10 | 0 | `e_R120_w`: 6.287e-08, exit 1 |
+| E3 | `e_R150` | 8.393e-14 | <= 1e-10 | 0 |  |
+| E4 | `e_R120` | 1.110e-16 | <= 1e-13 | 0 | `e_R120_rho`: 2.722e-01, exit 1 |
+| E4 | `e_R150` | 1.110e-16 | <= 1e-13 | 0 |  |
+| E5 | `e_R120` | 4.636e-12 | <= 1e-10 | 0 | `e_R120_w5`: 9.379e-10, exit 1 |
+| MMS | `mms` | nodes 5.184e-17, Hermite midpoints 7.105e-15 | <= 1e-14 | 0 | `mms_coarse`: 8.298e-13, exit 1; `mms_nosrc`: 1.070e+00, exit 1; `mms_hscale`: 1.237e-07, exit 1; `mms_bcl`: 1.259e-09, exit 1; `mms_qrel`: 5.000e-13, exit 1; `mms_double`: 1.205e-13, exit 1 |
+| R1 | `rhs` | 1.129e-29 | <= 1e-24 | 0 | `rhs_q`: 7.643e+02, exit 1; `rhs_w`: 2.201e-01, exit 1 |
+
+- `info_old130` (exit 0): B13: max |Delta| over (A, B, u, F2) = 7.773e-12 ; M: 0.6330008426771394 vs 0.6330008426773865, Delta = -2.471e-13; R 120.0 vs 130.0
+- `info_old150` (exit 0): B13: max |Delta| over (A, B, u, F2) = 8.622e-12 ; M: 0.6330008426771394 vs 0.6330008426774066, Delta = -2.672e-13; R 120.0 vs 150.0
+- `info_old150_new150` (exit 0): B13: max |Delta| over (A, B, u, F2) = 8.622e-12 ; M: 0.6330008426771394 vs 0.6330008426774066, Delta = -2.672e-13; R 150.0 vs 150.0
+
+`info_*` lines (no bar, exit 0): the old #532 backgrounds differ from the new ones by 7.8e-12 to 8.6e-12 in A, B, u,
+and by 2.5e-13 to 2.7e-13 in M. B13 against them would be 78 to 86 times its bar, so the old backgrounds do not meet 1e-13.
+
 ## Part 2. Binary128 replicates of s_3a on the new background
 
 ### Declared before any part 2 log of record
