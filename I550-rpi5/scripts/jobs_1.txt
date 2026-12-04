@@ -1,0 +1,59 @@
+p|P1|indep_ell3_550_bg.py|--mode mms|
+p|P1_nosrc|indep_ell3_550_bg.py|--mode mms --mutate nosrc|
+p|P1_hscale|indep_ell3_550_bg.py|--mode mms --mutate hscale|
+p|P1_bcl|indep_ell3_550_bg.py|--mode mms --mutate bcl|
+p|P1_double|indep_ell3_550_bg.py|--mode mms --mutate double|
+p|P1_qrel|indep_ell3_550_bg.py|--mode mms --mutate qrel|
+p|P1_lam|indep_ell3_550_bg.py|--mode mms --mutate lam|
+p|P2|indep_ell3_550_bg.py|--mode rhs|
+p|P2_q|indep_ell3_550_bg.py|--mode rhs --mutate q|
+p|P2_w|indep_ell3_550_bg.py|--mode rhs --mutate w|
+p|P2_lam|indep_ell3_550_bg.py|--mode rhs --mutate lam|
+p|P2_mu|indep_ell3_550_bg.py|--mode rhs --mutate mu|
+p|C12|indep_ell3_550_bg.py|--mode conv|
+p|C12_tail|indep_ell3_550_bg.py|--mode conv --mutate tail|
+p|C12_coarse|indep_ell3_550_bg.py|--mode conv --mutate coarse|
+p|E2|indep_ell3_550_bg.py|--mode herm --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz|
+p|E2_dx|indep_ell3_550_bg.py|--mode herm --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_dx.npz|
+p|B0|indep_polar501_bgcheck.py|--case=t10|I501_SNAP=/home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz
+p|B0_bgq|indep_polar501_bgcheck.py|--case=t10 --mutate=bgq|I501_SNAP=/home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz
+p|B0_bglam|indep_polar501_bgcheck.py|--case=t10 --mutate=bglam|I501_SNAP=/home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz
+d|B1_L60|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 541 --L 60|
+d|B1own_L60|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --bg2 /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --N 541 --L 60|
+d|B1_alpha_L60|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_alpha.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 541 --L 60|
+d|B1_qeps_L60|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_qeps.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 541 --L 60|
+d|B1_L50|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 451 --L 50|
+d|B1own_L50|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --bg2 /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --N 451 --L 50|
+d|B1_alpha_L50|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_alpha.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 451 --L 50|
+d|B1_qeps_L50|indep_ownbg533.py|diff --bg /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_qeps.npz --bg2 /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --N 451 --L 50|
+q|Q1|indep_ell3_549_noise.py|--planted|
+q|Q1_nolin|indep_ell3_549_noise.py|--planted --mutate nolin|
+q|Q1_double|indep_ell3_549_noise.py|--planted --mutate double|
+c|snap_c03_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --tag snap|
+c|snap_c03_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --tag snap|
+c|snap_c04_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --tag snap|
+c|snap_c04_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz --tag snap|
+c|own130_c03_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --tag own130|
+c|own130_c03_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --tag own130|
+c|own130_c04_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --tag own130|
+c|own130_c04_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz --tag own130|
+c|new80_c03_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --tag new80|
+c|new80_c03_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --tag new80|
+c|new80_c04_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --tag new80|
+c|new80_c04_L60|indep_ell3_544.py|--ell 3 --L 60 --N 541 --tail true1 --starts 2.424469434673e-09+5.126371315003e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/new80.npz --tag new80|
+c|qeps_c03_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_qeps.npz --tag qeps|
+c|alpha_c03_L50|indep_ell3_544.py|--ell 3 --L 50 --N 451 --tail true1 --starts 3.053872822979e-08+3.877696002731e-01j --bgfile /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/new80_alpha.npz --tag alpha|
+v|R1|indep_ell3_550_run.py|vcell --bg snap --cell R1 --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/R1.json --only v:base --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|R1c|indep_ell3_550_run.py|vcell --bg snap --cell R1c --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/R1c.json --only v:base --start 2.4244850154455852e-09+0.5126371321042369j --rtol 1e-12 --tol 1e-14 --nmax 15 --step0 1e-11|
+v|VN|indep_ell3_550_run.py|vcell --bg new --cell VN --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/VN.json --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|C4VN|indep_ell3_550_run.py|vcell --bg new --cell C4VN --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/C4VN.json --start 2.4244850154455852e-09+0.5126371321042369j --rtol 1e-12 --tol 1e-14 --nmax 15 --step0 1e-11|
+v|VR_A_snap|indep_ell3_550_run.py|vcell --bg snap --cell VR_A_snap --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/VR_A_snap.json --start 3.053868421787564e-08+0.3877696108367554j --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|VR_A_new|indep_ell3_550_run.py|vcell --bg new --cell VR_A_new --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/VR_A_new.json --start 3.053868421787564e-08+0.3877696108367554j --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|VR_B_snap|indep_ell3_550_run.py|vcell --bg snap --cell VR_B_snap --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/VR_B_snap.json --start 2.053868421787564e-08+0.3877695908367554j --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|VR_B_new|indep_ell3_550_run.py|vcell --bg new --cell VR_B_new --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/VR_B_new.json --start 2.053868421787564e-08+0.3877695908367554j --rtol 1e-12 --tol 1e-14 --nmax 20|
+v|Vmut|indep_ell3_550_run.py|vcell --bg new --cell Vmut --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/Vmut.json --rtol 1e-12 --nmax 6 --only v:base --mutate ell|
+v|C4Vmut|indep_ell3_550_run.py|vcell --bg new --cell C4Vmut --out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/v/C4Vmut.json --start 2.4244850154455852e-09+0.5126371321042369j --rtol 1e-12 --nmax 6 --step0 1e-11 --only v:base --mutate ell|
+v|W|indep_ell3_550_wrap.py|--out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bg/star6.npz|
+v|W_wal|indep_ell3_550_wrap.py|--out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/star6_wal.npz --mutate wal|
+v|W_wu|indep_ell3_550_wrap.py|--out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/star6_wu.npz --mutate wu|
+v|W_wm|indep_ell3_550_wrap.py|--out /home/nathan/Source/negative-mass-raw/I550-rpi5/data/bgmut/star6_wm.npz --mutate wm|
