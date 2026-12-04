@@ -85,3 +85,55 @@ shares the physical statement (mini star, omega = 0.853087) only. The published 
 Cardoso and Crispino 2013, as quoted in `mini_bs.py`) agrees to its five digits: M = 0.633000843.
 An error bar in this part is the difference of two builds (radius and discretization) and of independent solvers; it is
 not a rigorous enclosure.
+
+## Part 2. Binary128 replicates of s_3a on the new background
+
+### Declared before any part 2 log of record
+
+Code: `indep_moment532_quad.py` of #532, unchanged (copy at the issue's base commit 215b91f), binary128 `mixed_newton` with
+#532's recipe of record: `--case mini --ell 3 --bgext none --nref 4 --newton 0.1335j --ref -1.062289865e-07,0.133217383804
+--bar 1e-6`, N = 9 L + 1 as the base grid, a cell converged when the last Newton step is below 1e-15 within 60
+iterations. A cell exits 1 when it did not converge or its zero is more than 1e-6 from #6's s_3a: that exit is a result
+(gate G-a below), not a failed run. A cell not finished after 2 h is given up and recorded. New here: `--bgfile`
+`data/bg541_R120.npz` (A) or `data/bg541_R150.npz` (B), and `indep_bg541_s.py` (S(L) and the gate readings, copy in
+`scripts/`). `scripts/run_part2.sh` is the list of runs; tags `p2_...`.
+
+Cells (L, N, background; "outer radius" = A or B, N changed by about 10 %):
+
+| set | L = 70 | L = 80 |
+|---|---|---|
+| primary (enter S(L)) | A 631, B 631, A 691 | A 721, B 721, A 661, A 801 |
+| extension (reported as S_ext(L), not S(L)) | A 571, B 571, B 691 | B 661, B 801 |
+
+The primary design is #532's (its P1 and P2 cells, with the old R130 -> A and R150 -> B), so S(70) and S(80) compare with
+#532's 5.1e-7 and 4.13e-6. The extension cells make the design a full {A, B} x {N} product.
+
+Reported, in this order:
+
+- S(L) = the largest pairwise distance among the converged primary zeros at L, S_ext(L) the same with the extension cells
+  added. These are spreads over replicates (outer radius of the background, N); they are not an enclosure and carry none
+  of the box truncation offset (a shift common to every replicate at L).
+- **S80 passes if S(80) < 1e-6** (the coordinator's bar). S(70) is read against the same bar for information.
+- Gate readings, unchanged for the cells: G-a is |z - s_3a(#6)| <= 1e-6 per cell (the coordinator's literal gate). G-b is
+  |z - REF| <= spread_REF + S(L) per cell, REF and spread_REF being part 3's values, fixed in part 3's section before any
+  part 2 zero is compared with them. The box truncation offset is not removed from either reading.
+- For each (L, N) that #532 also ran: the new zero minus #532's old-background zero (A against its R130, B against its
+  R150), in Re s and Im s.
+
+Checks, each able to fail, with the expected exit (1 = the check fires):
+
+| id | run (tags `p2_...`) | bar (pass) | mutation or planted fault, and what it must do |
+|---|---|---|---|
+| Q1b | `q1_L70_N631`: `--check` at s = 0.1332j on A: the double M against the rounded binary128 M, the structured apply against the dense binary128 matrix, a binary128 probe by finite differences | <= 1e-12, <= 1e-30, <= 1e-15 (#532's Q1 bars; on its R130: 3.8e-16, 4.7e-37, 8.3e-17) | `q1_mut_qd`, `q1_mut_qpw`, `q1_mut_qhalf`: matrix mismatch FAIL, on #532's R130 1.7e-4, 1.6e-4, 4.2e-7 (exit 1) |
+| S1 | `s_old70`: `indep_bg541_s.py` on #532's three L = 70 logs (old backgrounds), bar 70:1e-6; `s_old80`: its four L = 80 logs, bar 80:1e-6 | S(70) = 5.099e-7 (#532 reported 5.1e-7), exit 0; S(80) = 4.129e-6 (#532: 4.13e-6), exit 1: the bar fires on the old backgrounds, which differ from A and B by about 8e-12 | `s_old70_shift`: one zero moved by 2e-6 in Re s: S(70) 2.16e-6, exit 1 (dev) |
+
+The S1 `s_old80` line is the planted fault for S80: the same recipe on backgrounds with a 1e-11 error must not pass
+S80. It ran in development before this text was written and gave the numbers above.
+
+What development runs showed before this text (logs `dev/dev_A_L80_N721.log`, `dev/dev_shift_u_L80_N721.log`,
+`dev/dev_shift_psi_L80_N721.log`, same recipe, A at (80, 721)): s = -8.6881126e-08 + 0.13321743865i, 5.82e-8 from #6's
+s_3a. Adding the constant 1e-11 to the stored u (or psi) of A moves that zero by 4.5e-12 (or 9e-14): a smooth 1e-11
+shift of one stored component is not seen by the zero at the level of S80's bar, so it is not used as a planted fault.
+The old backgrounds' effect on the zero (the four old L = 80 zeros spread over 4.1e-6; the old R130 zero of this very
+cell is 1.9e-6 from the new one) is therefore not a smooth shift of that size, and the planted fault S1 uses is the old
+backgrounds themselves.
