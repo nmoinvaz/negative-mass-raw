@@ -137,3 +137,59 @@ shift of one stored component is not seen by the zero at the level of S80's bar,
 The old backgrounds' effect on the zero (the four old L = 80 zeros spread over 4.1e-6; the old R130 zero of this very
 cell is 1.9e-6 from the new one) is therefore not a smooth shift of that size, and the planted fault S1 uses is the old
 backgrounds themselves.
+
+### Part 2 addendum: box-length cells (declared before they ran; the primary and extension logs were already read)
+
+`p2_xl_A_3a_L60_N541` and `p2_xl_A_3a_L90_N811`: the same recipe on A at the two neighbouring box lengths (N = 9 L + 1).
+Reported as readings only: the zero, its offset from #6's s_3a (G-a at 1e-6, G-c below), its difference from the L = 70
+and L = 80 zeros. They enter neither S(70) nor S(80). G-c is #532's declared truncation-aware reading P1t, |z - ref| <=
+S(L) + 5.91e-6 x 8^(-(L - 60)/10), kept as a reading only and never in an exit code; it was added to `indep_bg541_s.py`
+after the primary logs were read, and changes neither G-a nor G-b. `scripts/run_part2c.sh` runs them, and then the
+readings of record (`p2_s_*` below with the final script, `p2_s2_*`).
+
+## Part 3. #6's own solver on the faithful background
+
+### Declared before any part 3 log of record
+
+What is run. `indep_bg541_ref6.py` (committed with this README's stage) drives `polar_solver.PolarProblem` and repeats
+`polish_zero.py`'s complex secant (two starting points s0 and s0 + 1e-4, at most 40 steps, a zero converged when the last
+step is below 1e-10, `--tol 1e-12`) with a chosen star, because `polish_zero.py` builds its own star and cannot take
+another. Both are used unchanged. `PolarProblem` needs `star.w .eps .r0 .R .bg(r) -> (alpha, a, phi, u)`: `FileStar`
+supplies that from an `OwnBG` file (alpha = exp(nu/2), a = 1/sqrt(1 - 2m/r), phi = exp(psi), u), so #6's code takes the
+part-1 background unchanged. #6's own star (`mini_bs.star_from_shoot(0.08, R)` then three `background.solve_star` passes
+at omega = 0.853087) is taken to R = 120 too (`--s6 120`; `polish_zero.py` uses R = 50).
+
+What the solver's truncation parameter is. #6's solver has no box length. It integrates the interior from r0 to the
+matching radius rm with `bg(r)`, and uses the vacuum exterior beyond rm (decaying Zerilli, free scalar), rm defaulting
+to the first r where phi < 1e-9 (35.11 for every star here). The ladder is therefore over rm (the analogue of L), over
+the background, and over the integrator tolerance rtol; R only needs to be at least rm.
+
+Ladder, per zero (3a from 0.1335j, 3b from 0.1385j): backgrounds #6's star R = 50 (rungs default, 40, 48), #6's star
+R = 120, `bg541_R120`, `bg541_R150` (rungs default, 40, 50, 60), each at rtol 1e-8 and 1e-10 (the two values
+`polish_zero.py` reports). A cell is one (background, rung, rtol); a cell that does not converge is listed, left out of
+the spread, and reported. Probe, never in the spread: `probe_rm80_A_3a` (A, rm = 80, rtol 1e-8); the dev run did not
+converge (|D| 9e-5 after 40 steps), so exit 1 is the expected result.
+
+REF and its spread (per zero, by `indep_bg541_ref6_spread.py`): REF = the converged cell of `bg541_R120` at the default rm
+and rtol 1e-10. spread_REF = the largest |z - REF| over all converged ladder cells; the ranges of Re s and Im s over the
+cells are printed beside it. This is a spread over fit choices (background, matching radius, integrator tolerance) of one
+method. It is not a rigorous enclosure, and it holds no estimate of #6's method error (the vacuum exterior beyond rm,
+the Zerilli integration), which only an independent method can test: part 2's collocation is that method.
+
+The restated planted gate, applied to part 2's zeros (`indep_bg541_s.py --ref REF --spread spread_REF`): G-a, the
+coordinator's literal gate |z - s_3a(#6)| <= 1e-6, reported unchanged; G-b, |z - REF| <= spread_REF + S(L), in which the
+spread of REF and the replicate spread S(L) are the two error bars and the box truncation offset is not removed.
+
+Checks, each able to fail (tags `p3_...`, expected exit in brackets):
+
+| id | run | bar (pass) | mutation, expected effect (dev) |
+|---|---|---|---|
+| C1 | `c_s6_3a`, `c_s6_3b`: the driver on #6's own star R = 50 at the default rm, rtol 1e-8 and 1e-10, distance to #6's s_3a = -1.062289865e-07 + 0.133217383804i and s_3b = -8.968263267e-08 + 0.138146034155i [0] | <= 1e-11 (dev, 3a: 4.1e-13) | `c_mut_ref`: the reference moved by 1e-10 in Im s [1] |
+| C2 | `c_write6` writes #6's star as a file, `c_s6file_3a` reads it back through the wrapper [0] | <= 1e-11 of #6's s_3a (dev: the same digits as `--s6 50`) | `c_mut_wal` lapse exp(nu) for exp(nu/2): 9.1e-4; `c_mut_wu` u -> -u: 6.5e-6; `c_mut_wm` m x (1 + 1e-6): 2.3e-10 [1 each] |
+| C3 | `spread_3a_planted`: each planted fault's zero (`c_mut_wal`, `_wu`, `_wm`) lies farther than spread_REF from REF [0] | seen | `spread_3a_planted_wide`: spread_REF x 1e3 (dev ladder spread about 4e-12, so 4e-9 exceeds `wm`'s 2.3e-10) [1] |
+
+What was seen in development before this text (`dev/dev6_driver.log`, `dev/dev6c_driver.log`, `dev/dev6d_ladder.log`, 12
+printed digits): #6's own star R = 50 at the default rm: 4.1e-13 from #6's s_3a; the same star through the wrapper:
+identical; `bg541_R120`: 3a 2.5e-13, 3b 2.3e-14 from #6's values; rungs 40, 50, 60 of `bg541_R120`, rungs 40, 48 of the
+R = 50 star and rungs default, 60 of the R = 120 star: 1.3e-12 to 4.3e-12 from #6's s_3a, all converged. The ladder's
+largest distance is thus expected near 4e-12. The 3b ladder was not run in development.
