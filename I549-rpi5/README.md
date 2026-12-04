@@ -112,9 +112,10 @@ VA 15 min, VB 25 min, VC up to 35 min, C4V up to 20 min.
 ## Layout
 
 ```
-scripts/        run_job.sh, run_stage.sh, job files
+scripts/        run_job.sh, run_stage.sh, job files (jobs_A, jobs_B, jobs_B2a/b + chain_B2.sh for the rerun, jobs_C for C4V)
+logs/failed1/   the logs of the jobs of the first c04 chain that failed (see Changes)
 logs/<group>/   one log per job, `exit N` last; groups d (data), c (controls), m (mutations), v (variant cells), p (profile)
-data/           JSONL of D, cell JSON, point files
+data/           JSONL of D, cell JSON, point files; c03/ (N segments, VA, VB, Vmut), c04p/ (profile stages, Z, N4, C4V), c04p_ell4/ (mutation chain), failed1/
 graph/          figures and their data
 dev/            design runs
 needle/stars/   the star copy
@@ -122,7 +123,14 @@ needle/stars/   the star copy
 
 ## Changes
 
-(none; a bar changed after a run of record gets a dated entry here with the reason)
+(no bar or criterion has changed; a bar changed after a run of record gets a dated entry here with the reason)
+
+2026-12-04, script error, no criterion: the first run of the c04 chain (jobs_B.txt) failed at stage F. `profile.py pts` wrote a stage's
+points with the numpy repr (`np.float64(...)`) once the centre came from `pick()`, which `eval.py` cannot read; stages W and N were
+unaffected, F, G, the analysis, Z, Z_ell and N4 failed or ran on empty files and the chain went on. Fixed in wip/i549-c03 bd2a457 (points
+written as plain floats). Their logs and files are kept in `logs/failed1/` and `data/failed1/`. The c04 chain from stage F on is rerun
+from `scripts/chain_B2.sh` (jobs_B2a.txt, jobs_B2b.txt; it stops if the stage chain leaves no zG). Stages W and N of the first run
+stand, and so does the l = 4 mutation chain (it ran stages W and N before the fix; its F and G ran after it).
 
 ## Design runs (`dev/`, before this README)
 

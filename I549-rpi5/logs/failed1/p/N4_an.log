@@ -1,0 +1,18 @@
+# 2026-12-04T19:53:16Z b79592a indep_ell3_549_noise.py --jsonl /home/nathan/Source/negative-mass-raw/I549-rpi5/data/c04p/N4.jsonl --rtol 1e-12
+/home/nathan/Source/negative-mass-i549/phase2/nonradial/indep_ell3_549_noise.py:37: RuntimeWarning: Mean of empty slice
+  x = s - s.mean()
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i549/phase2/nonradial/indep_ell3_549_noise.py", line 140, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i549/phase2/nonradial/indep_ell3_549_noise.py", line 124, in main
+    r = fit(s, D, a.mutate != 'nolin')
+  File "/home/nathan/Source/negative-mass-i549/phase2/nonradial/indep_ell3_549_noise.py", line 46, in fit
+    floor=float(np.hypot(sre, sim)), maxres=float(np.abs(res).max()), res=res)
+                                                  ~~~~~~~~~~~~~~~^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/_core/_methods.py", line 41, in _amax
+    return umr_maximum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation maximum which has no identity
+exit 1
