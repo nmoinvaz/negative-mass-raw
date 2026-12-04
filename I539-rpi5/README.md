@@ -352,4 +352,4 @@ All declared checks of step 4 hold as declared. Logs `logs/fb539_*.log`, records
 `scripts/repro539.py` (not declared in the addenda; written after run 2): the nine boxes common to run 0 and run 2 hold identical M, obs_c, dN and wind (difference 0, bar 0); `--mutate=perturb` fires.
 `scripts/record539.sh` collates every log into the output of record; `graph/graph_ratios539.py` draws the ratios |Delta| / obs of P-B, P-N and P-X (`graph/ratios539.svg`, parsed as XML, not viewed).
 `scripts/run_fb.sh` and `scripts/fb_dev.sh` are the launchers of step 4; `scripts/launch_I539.sh`, `real_*.sh`, `planted_all.sh` those of the earlier steps.
-Elapsed 16:11 to about 20:10 PST on 2026-12-03, at most two processes, nice 10; no contour past 23 min.
+Elapsed 16:11 to 20:03 PST on 2026-12-03, at most two processes, nice 10; no contour past 23 min.
