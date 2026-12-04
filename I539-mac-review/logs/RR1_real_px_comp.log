@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar_moment539.py", line 663, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar_moment539.py", line 659, in main
+    return a.fn(a)
+           ~~~~^^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar_moment539.py", line 310, in cmd_real
+    gf[al] = Gfac(al, a.mutate if a.mutate in ("rate_off", "g_const") else None)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar_moment539.py", line 45, in __init__
+    st = X.CP.make_star(f"a{X.tag(alpha)}", 1e-10)[0]
+         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar.py", line 118, in make_star
+    st8, ac = load_star(SNAP, a0)
+              ~~~~~~~~~^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/compact_polar.py", line 101, in load_star
+    guess, ac = PF.load_checkpoint(snap_path(snapdir, alpha0))
+                ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/negative-mass-rv539/phase2/nonradial/../radial/phantom_follow.py", line 80, in load_checkpoint
+    z = np.load(path)
+  File "/Users/nathan/Source/negative-mass/.venv/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/negative-mass-raw/I527-rpi5/stars520/snap/star_a1.0125.npz'
+exit 1

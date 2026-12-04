@@ -20,3 +20,23 @@ another star, chosen here and not seen by the runner.
 
 O1 shares with #539 the reader (`mom`, `delta_nodes`, `Gfac`, `Itil`), the winding wrapper and #6/#520's D. It is independent
 in its data only: another star and box, fixed here before the contour was evaluated. It tests the prediction, not the code.
+
+## Results (2026-12-04; logs in `logs/`)
+
+| id | result | verdict |
+|---|---|---|
+| RR2 | `RR2_planted`: 10 of 10; `RR2_planted_mut_drop_factor`: 5 of 10, exit 1 | PASS, mutation fires |
+| RR1 | `RR1c_real_px_comp`: R0, R3a, R5b, X0b, X5, X1, X2 PASS, 7 of 7; `RR1_compare.txt`: all 11 boxes' P-X ratio, error and bar equal to the record's printed digits | PASS |
+| O1a | `O1_winding_B575`: 86 evaluations (195 s), winding +1.0000, planted difference +1.0000 | PASS |
+| O1b | R_s rebuilt by Gfac equals the recorded one (difference 0) | PASS |
+| O1c | obs = 1.204e-04, floor 2.37e-07 (ratio 509) | PASS (the test has power) |
+| O1d | P-X ratio 0.9988, angle 0.00 deg, corrected error 1.40e-07 against bar_M 1.20e-05 (P-B ratio 90.9; P-N 1.205 at -24 deg, error 6.1e-05) | PASS |
+| O1d mutations | `x_off`: corrected error 6.1e-05 > 1.2e-05, exit 1; `z0_off`: 5.0e-05 > 1.2e-05, exit 1 | both fire |
+
+Attempts kept, with their cause:
+- `RR1_real_px_comp.log` stopped on a missing star: `I527-rpi5/stars520/snap` holds only a1.01265 in git. On the rpi5 the strip stars sit there
+  untracked, as byte-identical copies of `I520-rpi5/stars520/snap` (sha256 checked); `snap_rr1/` holds those copies.
+- `RR1b_real_px_comp.log`: 6 of 6, because my env set R527 to this folder and R3a found no #527 cache. `rr1c.sh` sets R527 to `I539-rpi5`
+  (read only).
+- `O1_px*.log`: `rv539.py` read an unexported `RV`. It now uses its own folder; `O1v2_px*.log` are the runs of the checks. No bar,
+  box or z0 changed between attempts.
