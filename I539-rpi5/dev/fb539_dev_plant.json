@@ -1,0 +1,123 @@
+{
+ "first": {
+  "alpha": 1.01265,
+  "spec": "a1.01265",
+  "ident": {
+   "ac": 1.01265,
+   "dac": 0.0,
+   "w": 0.6861522389431643,
+   "dw": 9.834566494504315e-11,
+   "row_alpha": 1.01265,
+   "ok": true
+  },
+  "status": "converged",
+  "s": [
+   2.9999999999999977e-05,
+   0.32721001523616894
+  ],
+  "absD": 4.122367125964513e-23,
+  "last": 5.166426292953081e-15,
+  "nD": 32,
+  "r_m": 22.819760638031905,
+  "prev": [
+   0.00253,
+   0.32721001523616894
+  ],
+  "sec": 950.8980765342712,
+  "move": 0.0025,
+  "wim": 0.5,
+  "scan": {
+   "rounds": [
+    {
+     "round": 1,
+     "h": 0.0001,
+     "edge": true
+    }
+   ],
+   "estimate": [
+    0.0013299999999999996,
+    0.32701001523616896
+   ],
+   "evals": 105,
+   "sec": 730.0289068222046,
+   "edge": true
+  },
+  "p": [
+   2.999999999999997e-05,
+   0.32721001523616894
+  ],
+  "err": 6.776263578034403e-21,
+  "bars": true
+ },
+ "fallback": {
+  "alpha": 1.01265,
+  "spec": "a1.01265",
+  "ident": {
+   "ac": 1.01265,
+   "dac": 0.0,
+   "w": 0.6861522389431643,
+   "dw": 9.834566494504315e-11,
+   "row_alpha": 1.01265,
+   "ok": true
+  },
+  "status": "converged",
+  "s": [
+   2.999999999999997e-05,
+   0.32721001523616894
+  ],
+  "absD": 0.0,
+  "last": 1.1292333874410382e-16,
+  "nD": 6,
+  "r_m": 22.819760638031905,
+  "prev": [
+   3.054288453856343e-05,
+   0.32720976331932333
+  ],
+  "sec": 42.974146604537964,
+  "move": 5.984861897415741e-07,
+  "wim": 0.5,
+  "scan": null,
+  "p": [
+   2.999999999999997e-05,
+   0.32721001523616894
+  ],
+  "err": 0.0,
+  "bars": true,
+  "fallback": true
+ },
+ "p": [
+  2.999999999999997e-05,
+  0.32721001523616894
+ ],
+ "scan_start": [
+  0.00253,
+  0.32721001523616894
+ ],
+ "fb_start": [
+  3.054288453856343e-05,
+  0.32720976331932333
+ ],
+ "mutate": null,
+ "checks": [
+  [
+   "F2a the scan misses the planted zero: the attempt fails the track's acceptance",
+   true,
+   "status converged, bars True, edge True, |s - estimate| 1.32e-03"
+  ],
+  [
+   "F2b the accepted root is the planted zero (the fallback's)",
+   true,
+   "|s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True"
+  ],
+  [
+   "F2c the fallback secant needs at most 14 evaluations",
+   true,
+   "6 evaluations"
+  ],
+  [
+   "F2d the star is the one labeled",
+   true,
+   "dac 0.0e+00, dw 9.8e-11"
+  ]
+ ]
+}

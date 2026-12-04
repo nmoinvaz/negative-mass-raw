@@ -283,3 +283,53 @@ X0b, run 2 passing is a pass of the same check with a different integrator, decl
    because a₂ = r(λ₂ + k₋) is 0.2 + 29/r · i).
 2. On the development box (star 1.0119, never used for the form of Ĩ) P-X predicts the bias to 0.1 % (ratio 1.001) and corrects the moment to 2.4e-10 against obs 1.7e-7 and floor 7.4e-13.
 3. Corrected errors sit at 1e-7 to 7.5e-7, about the box floors (floor locR 2.1e-6, BA 3.3e-7, S2 1.1e-7): P-X removes the bias to the level the quadrature can measure.
+
+## Addendum 4 (written after run 2 of addendum 3 passed and after the development runs below; before any official run of the fallback)
+
+### Run 2 (addendum 3), as read
+
+All 7 real checks pass (X0b 3.5e-13, X5, X1 6 of 6 with errors 0.08e-6 to 0.75e-6, X2 2 of 2 with N1 1.9e-7 and N2 6.4e-7); `planted_x --quad comp` passes (1.7e-16), `x_sign` fails (2.0); `x_off`, `x_sign`
+and `x_c80` fail X1 (0 of 6) and X2 (0 of 2), `corr_off` fails X5, `quad_coarse` fails X0b (1.4e-5). Logs `logs/real539y_*.log`, `logs/planted539y_*.log`, exit statuses `done/*539y_*.rc`.
+Run 1 of addendum 2 failed X0b (addendum 3). **The named cause is P-X, accepted on run 2 (same checks as run 1 with the integrator of addendum 3).**
+
+### Step 4: what is declared
+
+Code: `compact_polar_moment539_fallback.py` (branch commit named in the notes), importing #527's script, hence #517's `attempt`, unchanged. The track is not edited.
+
+- **Wrapper** `with_fallback`: run `R.attempt(2, A0, g_scan, plant, None, limit, False, scan=True)`. The attempt *fails* (the track's own acceptance of a scanned star: #517's bars and NP-scan and NP-fit) if its status is not
+  converged, its bars fail, the scan stopped on the grid's edge, the secant moved the scan's estimate by more than 1e-8, or a qualifying round's fit ratio exceeds 0.5. A failed attempt has no accepted root; the
+  fallback replaces it by `R.attempt(2, A0, g, plant, None, limit, False, scan=False)`, the secant alone, from `g` = the corrected moment MX of the count-1 box locR-BA (`runs/real539y_none.json`, from D exp(-q_X) alone; z0 does not enter).
+- **F1 (real zero, 1.01265)**: the secant alone from MX of locR-BA. F1a the root equals #527's polished root 1.3568958792009093e-4 + 0.3210888257195005i within 1e-8, converged, bars; F1b at most 14 evaluations; F1c the star is the one labeled.
+  Not independent of #527's root in the track and the D (same secant, same D); independent in its start: #527's polish started from the uncorrected moment. Mutation `start_other` (start 6e-3 i above the corrected moment): must fail F1a and F1b.
+- **F2 (planted zero the scan misses)**: #527's `make_plant(+)` at 1.01265 (p = +3e-5 + 0.32721001524i), the scan started 2.5e-3 *i* below p (miss `0,-2.5e-3`; the scan reaches 1.2e-3 by six recentrings) and, as a second geometry, 2.5e-3 *i* above (`0,+2.5e-3`).
+  F2a the first attempt fails the acceptance above; F2b the accepted root is the fallback's and equals p within 1e-9 (converged, bars); F2c the fallback secant needs at most 14 evaluations; F2d the star is the one labeled.
+  The fallback's start is p + eps, eps = MX(locR-BA) - polished root = 5.98e-7: the planted analog of the corrected moment's error, **not a moment of the planted function** (no contour of it is run); the moment correction itself is X1 and X2.
+  Mutations (run on the `-` miss, reusing its first attempt through `--first`, since a mutation of the fallback does not change the attempt before it): `fb_off` (no fallback: no accepted root) must fail F2b, F2c;
+  `start_other` (fallback start 6e-3 i from p + eps) must fail F2b, F2c.
+- **F3 (comparison, real and planted `-`)**: the secant from the corrected start needs fewer evaluations than from the uncorrected moment (`start_raw`, 1.06e-4 from the root); both arms converged within the bars. Mutation `same` (the corrected arm replaced by the raw one) must fail.
+
+### Development runs of step 4 (before this declaration; dev/fb539_dev_*.log, scripts/fb_dev.sh; none is an acceptance run)
+
+| run | result |
+|---|---|
+| real, corrected start (5.98e-7 from the root) | s = z0 to 6.1e-16, 6 evaluations, 54 s |
+| real, `start_raw` (1.06e-4) | s = z0 to 5.0e-16, 14 evaluations |
+| real, `start_other` (6e-3) | 42 evaluations, not converged within the bars, 7.7e-3 from z0: F1a, F1b fail |
+| planted, scan miss `2.5e-3, 0` | the scan stops on the edge (105 evaluations, 730 s), the secant from the scan's end reaches p (42 evaluations before its end, error 7e-21): the attempt fails the acceptance but recovers p: **not used** |
+| planted, miss `0, -2.5e-3` | edge, 98 scan evaluations, 783 s; secant ends 1.52e-3 from p, bars False; fallback p to 0, 6 evaluations |
+| planted, miss `0, +2.5e-3` | edge, 114 scan evaluations, 818 s; secant ends 3.66e-3 from p, bars False; fallback p to 0, 6 evaluations |
+| planted `-`, `fb_off` | F2b, F2c fail |
+| planted `-`, `start_other` | 42 evaluations, 8.9e-3 from p: F2b, F2c fail |
+| planted `-`, `start_raw` | p to 0, 10 evaluations: passes F2b, F2c (14), F3 compares 6 against 10 |
+| `compare`, plain and `same` | plain 2 of 2 (6 against 14, 6 against 10); `same` 0 of 2 |
+
+The two misses used are the ones whose first attempt ends far from p, as #527's real scan restart did (edge, 42 evaluations, not converged). `start_raw` does not fail F1b or F2c (it reaches the root in 14 and 10 evaluations): it is the comparison arm of F3, not a mutation of F1 or F2.
+
+### Acceptance of step 4
+
+F1a to F1c; F2a to F2d on both misses; F3 on both zeros; each named mutation fails the checks written above. Official runs: `scripts/run_fb.sh A` and `B` (logs `logs/fb539_*.log`, records `runs/fb539_*.json`, `done/fb539_*.rc`),
+then `compare` on the plain and `same` records (logs `logs/fb539_compare.log`, `logs/fb539_compare_same.log`).
+
+### Proposed change to the track (a diff for the note; not applied)
+
+At the step that today ends in `GIVEN UP/LOST ... nonconv`, call `with_fallback` and treat its accepted root as the star's root; the wrapper is the only new code.
