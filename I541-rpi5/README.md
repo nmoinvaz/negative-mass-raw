@@ -1,0 +1,87 @@
+# I541-rpi5: mini-star background good to 1e-13, binary128 l = 3 replicates on it, #6's l = 3 reference with a spread
+
+Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB, shared with choptuik-large-d). Issue:
+https://github.com/nmoinvaz/negative-mass/issues/541 (continues #532). Code: branch `wip/i541-background` of
+nmoinvaz/negative-mass, `phase2/nonradial/indep_bg541.py` (star solver), `indep_bg541_check.py` (acceptance checks);
+#532's `indep_moment532_quad.py` and #6's `polish_zero.py` / `polar_solver.py` are used unchanged. Copies of the scripts
+run are in `scripts/`. Every run is a log in `logs/<tag>.log` (first line: UTC time, commit, command; last line: exit code);
+no log is overwritten. Background files of record are in `data/`. Prose is wrapped at about 120 characters.
+
+Stages: part 1 (the background), part 2 (binary128 replicates of s_3a at L = 70, 80), part 3 (#6's own solver on the
+faithful background, an L ladder, REF with its spread). This file declares each stage's checks before its runs of record;
+the stage 2 and 3 sections are added, and committed, before their first run of record.
+
+## Part 1. The background
+
+### What was built
+
+The mini boson star (omega = 0.853087, Q = 8 pi, Lambda = mu = 0, the variables (psi = ln phi, u = psi', m, nu) of
+`indep_star529_gen.py`'s ODEs) solved on [r0 = 1e-3, R] by multi-domain Chebyshev-Lobatto collocation: P equal panels
+of width hp, order p, ODE rows at every node but the first of a panel, continuity rows at the interfaces. The residual
+is evaluated in binary128 (numpy longdouble on aarch64) and the Newton step uses a double-precision sparse LU, so the
+converged answer is the exact solution of the discrete system and the remaining error is truncation, which is spectral
+in p. The left rows are the fourth-order central series in (psi_c, nu_c) (two unknowns, error O(r0^6)); the right rows
+are u(R) = -k + c1/R + c2/R^2 (`indep_polar501_bg.tail_coef`, 'true2', M = m(R)) and nu(R) = ln(1 - 2 m(R) / R). The
+dense output is the collocation polynomial and the exact ODE derivative at 75001 (R = 120) or 90001 (R = 150) nodes
+(spacing 5e-4 for r < 10, 2e-3 beyond, rounded to double), written as an `OwnBG` file (keys x, y, yp, par, and an extra
+key `meta` that `OwnBG.load` ignores), so `--bgfile` of #532's script loads it.
+
+What the old backgrounds were: #532's `minibs_R130.npz`, `minibs_R150.npz` are `scipy.solve_bvp` solutions at tolerance
+about 1e-10; they differ from each other by 7.8e-12 (A) and 4.7e-12 (u).
+
+### Findings during development (reported, not fixed quietly)
+
+- The generated ODE file writes its rationals as Python quotients (`1/24`), which are rounded doubles: a relative error
+  5.6e-17 in m' when the file is evaluated in binary128. `indep_bg541.ld_module()` re-executes the unchanged source with
+  each `n/m` replaced by `(_ONE*n/m)`, `_ONE` = binary128 1 (`GQ`). The file itself is not changed.
+- The first rhs check compared the generated ODEs with `indep_polar501_bg.rhs_psi` in double and found 1.4e-11 in nu. The
+  cause is rounding of (B - 1)/r at small r in `rhs_psi`; both agree in binary128 to 1.1e-29. The double comparison is
+  kept as information; the bar is on the binary128 comparison (R1 below).
+- The planted check at panel width 0.5 fails its bar (nu 8.3e-13): the 2 m / r^2 term amplifies the truncation error of
+  the first panel. Width 0.25 gives 5e-17. The bar was not changed; width 0.5 is the mutation `coarse` of MMS.
+- The Hermite midpoint error of the dense output at spacing 1e-3 was 7.4e-14 (marginal); the graded spacing above gives
+  7.1e-15 in the planted check, and the stricter bar 1e-14 was set on that.
+- p and hp variation of the physical solution: see the table below. The discretization error is below the double
+  rounding of the dense output.
+
+Development convergence study (`dev/dev_convergence.log`, produced by `scripts/dev_convergence.sh`; numbers quoted
+from the first, identical, run): all builds converge in 3 to 5 Newton steps from #532's R130 profile, in 1 to 3 s.
+
+| pair | max abs difference in A, B, u, F2 on [0.01, 90] |
+|---|---|
+| R120 p16 hp0.25 vs R120 p20 hp0.25 | 0 (bit for bit; M differs at 4e-29 in binary128) |
+| R120 p16 hp0.25 vs R120 p16 hp0.20 | 0 (bit for bit) |
+| R120 p16 hp0.25 vs R150 p16 hp0.25 | 3.3e-16 (u at r = 35), A 2.2e-16, B 2.2e-16, F2 1.2e-17; F2 relative 2.9e-14 |
+| R120 p16 hp0.25 vs R150 p20 hp0.20 | the same as the line above |
+| R120 p16 hp0.25 vs old R130 (#532) | 7.8e-12 (u), A 5.9e-12, B 6.5e-12, F2 1.7e-13; F2 relative 1.7e-10; M differs by 2.5e-13 |
+| R120 p16 hp0.25 vs old R150 (#532) | 8.6e-12 (u), A 6.0e-12, B 7.2e-12, F2 1.9e-13; F2 relative 1.9e-10; M differs by 2.7e-13 |
+
+The records use R = 120 (p = 16, hp = 0.25) and R = 150 (p = 20, hp = 0.20), so B13 compares two radii and two
+discretizations at once.
+
+### Declared checks, bars and mutations, part 1
+
+All bars were written before the logs of record. "dev" is the effect found in a development run of the same code.
+A mutation run must exit 1 (its check prints FAIL); a check run must exit 0. `indep_bg541.py` modes: build, mms, rhs;
+`indep_bg541_check.py` options: `--b13 A B`, `--e FILE [--e5]`, `--mutate=NAME`, `--info`.
+
+| id | check (tags `p1_...`) | bar (pass) | mutation, expected effect (dev result) |
+|---|---|---|---|
+| B13 | `b13`: max abs difference of A, B, u, F2 of `bg541_R120` and `bg541_R150` on `np.linspace(0.01, 90, 40001)` | <= 1e-13 | `b13_shiftA`, `_shiftB`, `_shiftu`, `_shiftF2`: 1e-12 added to that output of the second background: each B13 = 1.0e-12, FAIL (dev) |
+| B13r | same call: max relative |F2_a / F2_b - 1| on [0.01, 60] | <= 1e-12 | `b13_shiftpsi`: 1e-12 added to the stored psi of the second background: B13 1.2e-14 (not caught: F2 is 6e-3 at most), B13r 2.0e-12 FAIL (dev); `b13_shiftF2` also fails it |
+| E1 | `e_R120`, `e_R150`: stored y and yp against `indep_polar501_bg.rhs_psi` in binary128 (the ODEs written independently of the solver's generated file), relative with floor 1e-3, per component | <= 1e-12 | `e_R120_q`: Q -> -Q, E1 2.5 FAIL (dev) |
+| E2 | same: Hermite error bound h^4 / 384 \|y''''\| (y'''' from the third divided difference of the stored yp) for psi, u, m, nu and B = 1/(1 - 2m/r) at r >= 0.01 | <= 1e-14 | `e_R120_thin`: every 8th node kept: 7.3e-13 FAIL (dev) |
+| E3 | same: an independent IVP (scipy DOP853, rtol 1e-13, atol 1e-16) from the stored state at r0 against the stored y at every 50th node on r0 <= r <= 6 | <= 1e-10 | `e_R120_w`: omega x (1 + 1e-9) in the IVP: 6.3e-8 FAIL (dev) |
+| E4 | same: m(R) - m(r0) against the integral of 0.5 Q r^2 rho (composite 4-point Gauss-Legendre on the stored intervals, the Hermite spline for A, B, u, F2) | <= 1e-13 | `e_R120_rho`: the potential term dropped from rho: 2.7e-1 FAIL (dev) |
+| E5 | `e_R120` with `--e5`: M against #6's own star (`mini_bs.star_from_shoot(0.08, R = 120)` then three `background.solve_star` passes at 0.853087; its BVP tolerance is 1e-9) | <= 1e-10 | `e_R120_w5`: #6's star at 0.853088: 9.4e-10 FAIL (dev); the unmutated difference is 4.6e-12 (dev) |
+| MMS | `mms`: planted truth, the solver on Y' = f(Y) + s with an analytic Y* (psi = -2 - k sqrt(1 + r^2), u, m, nu closed forms) and s = Y*' - f(Y*), Dirichlet rows from Y*, R = 60, p = 16, hp = 0.25: max error at the nodes, at the dense nodes, and of the Hermite spline at the midpoints | <= 1e-14 (nodes 5.2e-17, Hermite midpoints 7.1e-15 in dev) | `mms_nosrc` (source dropped) 1.07; `mms_hscale` (one panel's derivative x (1 + 1e-6)) 1.2e-7; `mms_bcl` (left m row shifted by 1e-12) 1.3e-9; `mms_qrel` (Q x (1 + 1e-12) in the equations, not in the source) 5.0e-13; `mms_double` (residual in double) 1.2e-13; `mms_coarse` (`--hp 0.5`) 8.3e-13: each FAIL (dev) |
+| R1 | `rhs`: the generated ODEs (binary128 rationals) against `rhs_psi` at random points of the star, binary128 | relative <= 1e-24 (dev 1.1e-29; double comparison 1.4e-11, information) | `rhs_q` (Q -> -Q on the generated side) 7.6e2, `rhs_w` (omega x 1.0001) 2.2e-1: FAIL (dev) |
+| I1 | `info_old130`, `info_old150`: B13 numbers of the new R120 against #532's R130 and R150 (information, exit 0) and `info_old150_new150` (new R150 against old R150) | printed, no bar | none |
+
+What the checks share. E1 and R1 use `rhs_psi` of `indep_polar501_bg.py`, which shares no code with the solver's
+generated ODE file; both state the same model (the equations, Q = 8 pi, omega). E3 shares the stored initial state of
+the star at r0. E4 shares the model through rho and the stored m. E5 uses #6's own code with its own BVP solver and
+shares the physical statement (mini star, omega = 0.853087) only. The published value M = 0.63300 / m (Macedo, Pani,
+Cardoso and Crispino 2013, as quoted in `mini_bs.py`) agrees to its five digits: M = 0.633000843.
+An error bar in this part is the difference of two builds (radius and discretization) and of independent solvers; it is
+not a rigorous enclosure.
