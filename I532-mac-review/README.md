@@ -28,5 +28,5 @@ are reruns of #532's own code, not independent checks.
 | K2 | `K2.txt`: #6's mini star (R 50, 1364 nodes) M = 0.6330008426818 against R130's 0.6330008426773865, dM +4.4e-12; `M` exit 1 | PASS, mutation fires |
 | K3 | `K3.txt`, logs in `rpi5/` (`rpi5/k3.sh`): both cells bit for bit (\|s - s_record\| 0), its 6 and 7, offsets 9.20e-07 and 1.88e-06; `shift` exit 1 | PASS, mutation fires |
 
-Script fix before K2 first ran to completion: the R130 file keeps M as `par["Mext"]` (a JSON string); the first draft read a
-key `M` and stopped with a type error before printing a verdict.
+Script fix before K2 first ran: the R130 file keeps M as `par["Mext"]` (a JSON string). The draft's key was corrected after
+reading the file's keys, before any K2 run.
