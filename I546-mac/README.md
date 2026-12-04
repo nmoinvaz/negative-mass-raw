@@ -22,3 +22,23 @@ x- = 0), that is the planted data.
   the first x+ where |r_1 - r_EH| / r_EH exceeds 1e-3 and 1e-2, and r_1 - r_EH at code 1's least radius. Pass if a named departure
   accounts for the bias rmin - 2 M1 to within a factor of 2; otherwise "not found". The same at `mid` as a control (its bias is 2e-4).
 - B (the issue's, a later laptop kit): written in this README before that kit goes out.
+
+## Results, part 1 (2026-12-04; logs in `logs/`, rays in `D_*.json`)
+
+| id | result | verdict |
+|---|---|---|
+| V0 | max \|dv/dx+ - 2.4\| = 5.4e-14 (bar 1e-10); `vfac` 1.2, exit 1 | PASS, mutation fires |
+| X | small: r_EH(3.5) = 2 M1 to 1.7e-13, nonincreasing (mid 1.9e-14); `sign` exit 1 | PASS, mutation fires |
+| D, small | first x+ with \|r_1 - r_EH\| / r_EH > 1e-3 at 3.135, 3.187, 3.202 and > 1e-2 at 3.236, 3.303, 3.311 (h 0.000625, 0.0003125, 0.00015625) | reading |
+| D2, mid | code 1's offset from the exact horizon at x+ = 2.5, 2.8 or 3.0, carried by the exact outgoing-ray equation, gives its bias to ratio 0.999 to 1.006 | within 2 |
+| D2, small | the same carry gives 2.11 to 2.40 times code 1's bias at the three h, from any of the three starts | outside 2: **D not met** |
+| D2 mutation | `nocarry`: started on the exact horizon, the carry gives a bias of 1e-10 | fires |
+
+The exact horizon of `small` is 0.06076 at x+ = 3.36 and 0.06013 at 3.40. Code 1's ray lies 2.95e-7 to 1.27e-6 above it at x+ = 2.5
+(1e-6 to 3e-6 relative), and the gap grows roughly exponentially as the hole shrinks. Rays outside a horizon move away from it at a rate
+of about (dv/dx+) / (4 m). That rate grows as m falls, so an early offset δ of the numerical horizon reaches the least radius amplified:
+bias / δ is about 40 for the hole that halves and about 1e4 for the one that shrinks tenfold. For mid this accounts for the bias to 1 %.
+For small the exact amplification is 2.1 to 2.4 times larger than code 1's own, so code 1 also errs in the strong-field phase. Its sign
+there opposes the offset's.
+
+Disclosure: the carry (D2) was chosen after the first D readings; D's bar (a named departure within a factor of 2) was declared before.
