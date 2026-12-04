@@ -148,7 +148,7 @@ a converged root) on the same a1.3000 snapshot as step 3 (a copy in `needle/star
 | XB | per candidate: the needle run ends `converged` (|D| <= 1e-8, last step <= 1e-10, #512's bars) within 1e-8 of #501's s(60, 631) | 1e-8 | `xb_ell` (the l = 4 run at c04 read in place of c04's) |
 | XBK | positive control: the needle run from #544's (60, 541) cell of the upper zero (`kn_up`) ends within 1e-8 of #6's upper zero | 1e-8 | `xbk_ell` (the l = 4 run read in place of `kn_up`) |
 | XBP | planted, no star: #512's saturating D (`--cone`) at c03 and at c04 is recovered | 1e-9 (#512's BAR_PLANT) | `xbp_shift` (the zero moved 1e-6 after the expectation is fixed, `plant_c04_shift`, read in place of `plant_c04`) |
-| XBW | the window is what lets the secant reach c04: the planted cone at c04 with `--wim 0.5` does **not** converge | not converged | `xbw_on` (the 0.55 run `plant_c04` read in place of `plant_c04_wim05`) |
+| XBW | the window is what lets the secant reach c04: the planted cone at c04 with `--wim 0.5` does **not** converge, its status is `window` | status `window` | `xbw_on` (the 0.55 run `plant_c04` read in place of `plant_c04_wim05`) |
 | XBS | information: the verdict of the 9 values (root and 8 variants), growing or damped only if |Re s| > 10 x the spread of Re s over them, and its agreement with SIGN (opposite resolved signs are a disagreement) | report | none |
 
 The gates `NP` (XBP, XBW and the shifted plant behave) and `NK` (XBK) run in `scripts/chain5.sh` before the candidates; a failed gate
@@ -163,3 +163,18 @@ c04 and the `ell` run.
 | XB, c03 | the needle ends converged within 1e-8 of c03 | 40 % |
 | XB, c04 | the needle ends converged within 1e-8 of c04 | 30 % |
 | XBS, if XB holds for both | c03 resolved growing, c04 not resolved | 55 % |
+
+### After route B's result (gates passed, runs of record read; no bar changed)
+
+Gates NP and NK passed as declared (`logs` of `ref6/logs/n/`). Read: XBK, XBP, XBW pass; XB passes for c03 (the needle ends 5.6e-10 from
+#501's s(60, 631), `|D|` 8.0e-10, last step 9.9e-15) and fails for c04 (no root: the secant ends at `|D|` 3.2e-3, last step 4.9e-7, on the
+plateau, 4.2e-7 from the start). Of the two predictions c03 (40 %) came true and c04 (30 %) did not.
+
+One mutation was added after the result, `xb_ell3` (the l = 4 run `x_ell_c04` read in place of c03's run): `xb_ell` targets c04, where XB
+fails without it on the real data, so it shows nothing there; it is still shown on the planted logs. `xb_ell3` fires on a check that
+passes on the real data. No bar, no check text and no declared mutation was changed.
+
+Three of #512's own checks in the `cmd_needle` list are printed and not part of XB: `L3-box` (above), `NP-fit` (every round's linear model
+nearer than its grid point: it fails whenever the start is already within a grid step of the root, as it does for `kn_up`, ratio 200 in
+round 1, and for c03, 388) and `L3-variants` (each variant root meets `|D|` 1e-8 and last step 1e-10: at c03 4 of 8 variant roots miss the
+`|D|` bar, at 1.3e-8 to 2.1e-8, while all 8 agree in s to 2.2e-14). XBS reads the 9 values as declared and says how many variants miss.

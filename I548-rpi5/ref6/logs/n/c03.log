@@ -1,0 +1,23 @@
+# 2026-12-04T18:05:14Z e308ce1 indep_ell3_548_needle.py --tag c03 --start 3.053872822979e-08,3.877696002731e-01 --out /home/nathan/Source/negative-mass-raw/I548-rpi5/needle/out/c03.json
+  round 1: h 4.0e-07, least |D| 8.845e-05 at +3.053872823e-08 +3.877696002731e-01i, zero of the linear model +3.9647713585e-08 +3.8776938217723e-01i (move 2.18e-07, model residual 6.32e-01), 49 evaluations
+  round 2: h 1.0e-07, least |D| 3.136e-03 at +3.964771359e-08 +3.877695821772e-01i, zero of the linear model +3.1516201735e-08 +3.8776958779525e-01i (move 9.88e-09, model residual 1.41e-01), 84 evaluations
+  round 3: h 2.5e-08, least |D| 1.932e-03 at +3.151620174e-08 +3.877696127952e-01i, zero of the linear model +3.0634981737e-08 +3.8776960011460e-01i (move 1.24e-08, model residual 3.52e-02), 112 evaluations
+  round 4: h 6.2e-09, least |D| 1.143e-04 at +3.063498174e-08 +3.877696001146e-01i, zero of the linear model +3.0542064003e-08 +3.8776960078336e-01i (move 6.75e-10, model residual 9.74e-03), 137 evaluations
+  round 5: h 1.6e-09, least |D| 8.421e-06 at +3.054206400e-08 +3.877696007834e-01i, zero of the linear model +3.0538901342e-08 +3.8776960083335e-01i (move 5.01e-11, model residual 2.48e-03), 162 evaluations
+scan: 5 rounds, estimate +3.0538901342e-08 +3.8776960083335e-01i, 162 evaluations, 594 s
+l = 3, alpha_0 = 1.3: scan estimate -> s = +3.053868421788e-08 +3.87769600836755e-01i  |D| 8.0e-10  last 9.9e-15  evals 11  status converged  (38 s)
+    v:base          : s = +3.0538684048e-08 +3.877696008367e-01i  |D| 1.7e-08  last 7.7e-15  r_m 51.69 R 72.4 r0 0.001  (15 s)
+    v:rtol 1e-12    : s = +3.0538683891e-08 +3.877696008366e-01i  |D| 2.7e-09  last 5.4e-15  r_m 51.69 R 72.4 r0 0.001  (41 s)
+    v:phi_cut 1e-12 : s = +3.0538700022e-08 +3.877696008367e-01i  |D| 1.5e-08  last 5.1e-15  r_m 59.85 R 72.4 r0 0.001  (52 s)
+    v:R x1.25       : s = +3.0538683592e-08 +3.877696008369e-01i  |D| 1.7e-09  last 4.3e-15  r_m 51.69 R 90.5 r0 0.001  (40 s)
+    v:r0 = 3e-3     : s = +3.0538682160e-08 +3.877696008367e-01i  |D| 1.3e-08  last 6.9e-15  r_m 51.68 R 72.4 r0 0.003  (76 s)
+    zerilli x2      : s = +3.0538700164e-08 +3.877696008368e-01i  |D| 7.2e-09  last 9.6e-15  r_m 51.69 R 72.4 r0 0.001  (16 s)
+    zerilli x4      : s = +3.0538704137e-08 +3.877696008368e-01i  |D| 2.1e-08  last 8.7e-15  r_m 51.69 R 72.4 r0 0.001  (16 s)
+    zerilli x8      : s = +3.0538703196e-08 +3.877696008368e-01i  |D| 4.6e-09  last 9.6e-15  r_m 51.69 R 72.4 r0 0.001  (16 s)
+PASS  NP-scan the secant moves the scan's estimate by at most the scan bar: |s - estimate| = 3.41e-12 (bar 1e-08)
+FAIL  NP-fit every round's linear model lands nearer the root than its grid point: ratios |zhat - s|/|s_k - s| by round [(1, 388.268), (2, 0.63), (3, 0.061), (4, 0.073), (5, 0.064)] (rounds with |s_k - s| >= 1e-11; bar 0.5, at least one round)
+PASS  L3-root converges to the root bars: |D| 8.0e-10 (bar 1e-08), last step 9.9e-15 (bar 1e-10), status converged
+FAIL  L3-box the root lies in the counted box: s = +3.053868e-08 +0.387770i, box Re [-0.001, 0.001], Im [0.005, 0.3]
+FAIL  L3-variants the 8 variants agree, each meets the root bars, each changed its parameter: spread 1.38e-13 (bar 1e-08), 4 variant roots miss the bars, liveness failures [], class growing
+NEEDLE548 c03 wim=0.55 ell=3 start=3.053873e-08+3.877696e-01i status=converged converged=yes s = 3.053868421788e-08 3.877696008368e-01i |D|=8.0e-10 last=9.9e-15 dist_start=5.64e-10 class=growing spread=1.3816867445970586e-13 checks=NP-scan=P,NP-fit=F,L3-root=P,L3-box=F,L3-variants=F [903s]
+exit 0
