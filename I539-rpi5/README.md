@@ -239,3 +239,47 @@ If it holds, step 4 is declared in an addendum 3 before it runs; if X1 or X2 fai
 of Ĩ suggested by the data read before this addendum, no parameter fitted, N1 and N2 not read when it was declared.
 
 Mutation effects are computed on the development box (X0, X5; X1 arithmetic) before the held-out boxes are read; the effects quoted for X1 above are from the numbers of the official run.
+
+## Addendum 3 (written after run 1 of addendum 2 was read; before any run with the changed integrator)
+
+### Run 1 as declared (logs/real539x_*.log, runs/real539x_*.json, logs/planted539x_*.log; code `compact_polar_moment539.py` at the commit named in the notes)
+
+N1 and N2 were evaluated first (rc 0 each, 18 and 15 min, count 0 and 0, planted difference +1 each; `logs/N1_a1.01265.log`, `logs/N2_a1.01265.log`), then read together.
+
+| check | run 1 | note |
+|---|---|---|
+| X0 (`planted_x`, 5 complex R_s) | PASS, worst 6.7e-15 (bar 1e-10) | `x_sign`: FAIL, 2.0, as declared |
+| X0b (32 against 48 points) | **FAIL**, max 2.36e-06 (bar 1e-9) on strip 1.0125 | the next box is 8.8e-12 (N2); the six boxes of 1.01265 and N1 are at most 1.5e-13 |
+| X5 | PASS | `corr_off`: FAIL (max 9.8e-4 against floors of at most 6e-5) |
+| X1, six boxes of 1.01265 | PASS 6 of 6, error 0.08e-6 to 0.75e-6 against bars 2.9e-6 to 4.9e-5; ratio \|Δ_X\|/obs 0.995 to 1.000, angle ≤ 0.2° | `x_off` 0 of 6, `x_sign` 0 of 6, `x_c80` 0 of 6 |
+| X2, held out N1, N2 (count 0) | PASS 2 of 2: N1 error 1.9e-7 (obs 2.17e-5, bar 2.2e-6, ratio 1.003, 0.5°), N2 error 6.4e-7 (obs 2.16e-4, bar 2.2e-5, ratio 1.000, −0.2°) | `x_off`, `x_sign`, `x_c80` 0 of 2 each; P-N alone on N1: ratio 2.76, angle 71° |
+| X4, strips (not acceptance) | errors 2.8e-6, 1.4e-6, 4.9e-8 against floors 6.1e-5, 6.1e-5, 3.3e-5 | ratios 0.987, 0.981, 0.999 |
+
+**By the acceptance declared in addendum 2, P-X is not named: X0b fails.** The failure is the integrator, not the physics (below), and it is reported as a failure.
+
+### Why X0b failed (scripts/x0b_diag539.py, logs/x0b_diag539.log)
+
+On strip 1.0125 the start R_s of the scalar plane runs to |R_s| = 1553 while R_c = 60. At the worst node the 48-point rule differs from a 96-point rule by 2.75e-8 (relative),
+so 48 points are not converged to 1e-9 there; the 32-against-48 difference 2.36e-6 is the 32-point rule's error. f·R varies on the scale of R_c at the start of the path
+(−2.05 + 2.04i at R_c, −2.12 + 0.63i at u = 0.125) and a straight-path Gauss–Legendre rule of fixed order resolves that slowly when |R_s − R_c| / R_c is 25.
+The eigenvalue order is not at fault: along the path the two decaying Re(e λ) stay at −0.77 and −0.03, the third eigenvalue crosses zero but is not selected.
+
+### Change, declared now (an integrator, not a bar)
+
+Ĩ is integrated by Gauss–Legendre on dyadic panels in u (breakpoints 0, 2^-8, 2^-7, …, 1/2, 1: nine panels) of the same straight path, 16 points per panel; X0b compares it
+with 12 points per panel. **The bar stays 1e-9, on every node of every real box (strips included); no box, bar or other check changes.** Development numbers
+(scripts/comp_dev539.py, dev/comp_dev539.log, six strip-1.0125 nodes with the largest run-1 differences): 12 against 16 points differ by 1.1e-13 (error against a 40-point,
+12-breakpoint reference 1.1e-13). Development run on the development box and strip 1.0125 (dev/real539y_dev_*.log): X0b 3.5e-13, X5 PASS, errors of P-X unchanged
+(strip 1.0125: 2.839e-06 as in run 1); mutation `quad_coarse` (3 against 4 points per panel) fires X0b, 1.4e-5. The `--quad gl` default reproduces run 1 line for line.
+
+Run 2 = `scripts/real_px2.sh`: `real --px --quad comp` plain, `x_off`, `x_sign`, `x_c80`, `corr_off`, `quad_coarse` (logs/real539y_*.log) and `planted_x --quad comp` plain and `x_sign`
+(logs/planted539y_*.log). Acceptance of run 2 is the acceptance of addendum 2 unchanged (X0, X0b, X5, X1 on the six, X2 on the count-0 held-out boxes). Both runs are reported: run 1 failed
+X0b, run 2 passing is a pass of the same check with a different integrator, declared after run 1's failure. If run 2 passes, step 4 is declared in an addendum 4 before it runs.
+
+### Observations after reading run 1 (post hoc; not checks)
+
+1. c_fit = (obs − Δ_N)/Δ(ln R_s) is +2.028 − 0.244i, +2.040 − 0.260i, +2.035 − 0.227i, +2.039 − 0.241i, +2.031 − 0.217i, +2.022 − 0.239i on the six boxes, +2.030 − 0.208i on N1 and
+   +2.058 − 0.304i on N2: the exact integral gives −R_s f(R_s) at the local R_s, not c_asym = 1.984 − 0.195i (exact Ĩ / ln(R_s/R_c) at z0 is 2.044 − 0.383i; the effective c at |R_s| ≈ 580 is ≈ 2.0 − 0.24i
+   because a₂ = r(λ₂ + k₋) is 0.2 + 29/r · i).
+2. On the development box (star 1.0119, never used for the form of Ĩ) P-X predicts the bias to 0.1 % (ratio 1.001) and corrects the moment to 2.4e-10 against obs 1.7e-7 and floor 7.4e-13.
+3. Corrected errors sit at 1e-7 to 7.5e-7, about the box floors (floor locR 2.1e-6, BA 3.3e-7, S2 1.1e-7): P-X removes the bias to the level the quadrature can measure.

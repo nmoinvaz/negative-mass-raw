@@ -1,0 +1,16 @@
+real boxes, mutation quad_coarse
+devbox_a1.0119         n  101 count -0.0000 inside 0 maxstep 0.02  floor 7.37e-13  R0 0.0e+00  R3a 1.4e-14 (100 of 108)
+                       obs 1.6674e-07 (-1.644e-07-2.806e-08i)  P-B: |dB_G| 7.841e-06 ratio 47.0, correction error 7.992e-06
+                       P-N: dN (-2.291e-07-5.732e-08i) ratio 1.416 angle 4.4 deg, correction error 7.102e-08 (bar 1.667e-08); q_N range -1.45e-03..+3.60e-02 (Re G 289..291, lg 325..328)
+strip_a1.0125          n  137 count +0.0000 inside 0 maxstep 0.34  floor 6.10e-05  R0 0.0e+00  R3a 1.1e-13 (136 of 140)
+                       obs 7.9119e-05 (-1.863e-05-7.689e-05i)  P-B: |dB_G| 2.402e-02 ratio 303.6, correction error 2.508e-02
+                       P-N: dN (-8.923e-05-1.055e-04i) ratio 1.747 angle -26.6 deg, correction error 7.618e-05 (bar 1.221e-04); q_N range -2.29e-01..+6.59e+00 (Re G 349..1253, lg 386..1297)
+devbox_a1.0119         P-X: dX (-1.646e-07-2.800e-08i) ratio 1.001 angle -0.0 deg, correction error 2.358e-10 (bar 1.667e-08); Itil Re 3.2228..3.2471 Im -1.3216..-1.3124, max |f R| 2.076, 3 vs 4 points (comp) 3.5e-06; c_fit +2.021-0.129i
+strip_a1.0125          P-X: dX (-1.582e-05-7.649e-05i) ratio 0.987 angle 1.9 deg, correction error 2.839e-06 (bar 1.221e-04); Itil Re 3.6489..6.2604 Im -3.6268..-1.5109, max |f R| 2.972, 3 vs 4 points (comp) 1.4e-05; c_fit +1.937-0.266i
+X4 (reported, not acceptance) strip_a1.0125: errX 2.84e-06 vs bar 1.22e-04, floor 6.10e-05, obs 7.91e-05
+PASS  R0 G from the star equals the recorded start points: max 0.00e+00 (bar 1e-09)
+PASS  R3a the re-evaluation reproduces #527's cached values: max 1.14e-13 (bar 1e-08), common nodes 100/108, 136/140
+PASS  R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0: max |M - (ref + dN)| 6.10e-05, max |corrected - ref| 6.10e-05, vs floor 7.4e-13, 6.1e-05
+FAIL  X0b Itil: 3 against 4 Gauss-Legendre points (comp) on every node: max 1.42e-05 (bar 1e-09)
+PASS  X5 planted on the real nodes: M = z0 + Delta_X, corrected M = z0: max |M - (ref + dX)| 6.10e-05, max |corrected - ref| 6.10e-05
+4 of 5 real checks pass (mutation quad_coarse)
