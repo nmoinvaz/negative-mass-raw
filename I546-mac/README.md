@@ -42,3 +42,28 @@ For small the exact amplification is 2.1 to 2.4 times larger than code 1's own, 
 there opposes the offset's.
 
 Disclosure: the carry (D2) was chosen after the first D readings; D's bar (a named departure within a factor of 2) was declared before.
+
+## Criteria, part 2 (B; declared 2026-12-04 before any run of the tiny cases, development runs included)
+
+The bias found in part 1 is an early offset of the horizon amplified while rays sit near the shrinking hole. So it depends on how long
+the shrink lasts relative to the final hole, not only on the final size. #523's spacetime is not Vaidya: on its initial ray the pulse
+takes the Misner-Sharp mass from 0.525 to -0.672, while a horizon survives. Two ratios are matched (coordinator's estimate, computed from
+code 1's initial ray at h = 0.000078125 with `pulse523.py`, kept in this folder):
+
+- the shrink: #523's floors 0.00176 (w3 = 0.00625) and 0.00300 (w3 = 0.0125) against the C = 0 hole 0.99, applied to lam0 = 0.6, give
+  2 M1 = 0.00107 and 0.00182;
+- the duration: (dv/dx+) x (RMS width of the energy density) / r_min. For #523 dv/dx+ = 1.23 at x+ = 5.5. The phantom pulse's energy
+  density (d phi)^2 has RMS width 0.866 w3; the dust bump (1 - u^2)^4 has 0.3015 wd; the planted ray has dv/dx+ = 2.4. Matching gives
+  wd = 0.0056 (2 M1 = 0.00107) and wd = 0.0112 (2 M1 = 0.00182).
+
+Cases (dust at xd = 3.0; XP 10, YM 2.9, R 16, 6 levels as #522; rcut 0.0003; Q solved to the target M1): `a` 2 M1 = 0.00107 at
+wd = 0.0028, 0.0056, 0.0112, and `b` 2 M1 = 0.00182 at wd = 0.0056, 0.0112, 0.0224. That is the matched width and a factor of 2 either side.
+Each runs at h = 0.000078125 and 0.0000390625 (#523's h).
+
+- B0 (control, each case, before the kit): `ref` as RF1 (M before lam0/2 to 1e-12, after constant to 1e-11, M1 = target to 1e-10), and the
+  exact horizon reaches 2 M1 at the dust's end to 1e-6 (X). Mutation: `sign` fails both.
+- B1 (reported per case and h): the bias (rmin - 2 M1) / 2 M1, its change between the two h, and the exact amplification A = d(least r) /
+  d(offset at xd - wd) from the exact ray equation (offset 1e-9).
+- B2 (the decision, as the issue put it): #523's ruling-out stands if the `a` bias at the finest h is below +30 % at all three widths. It is
+  withdrawn if the bias is at or above +30 % at all three. Otherwise it is undecided, with the width at which the bias crosses 30 %.
+  Mutation `shift`: the `a` cases read against 2 (M1 + 0.0004) must fail B2's "stands".
