@@ -17,3 +17,16 @@ longdouble is double). Issue: https://github.com/nmoinvaz/negative-mass/issues/5
 K2 shares with #532 only the star equations (both solve psi, u, m, nu with u(R) = -k - 1/R); the solvers, shooting
 start and outer radius (50 against 130) differ. K1 shares #501's loader, which is the object under test. RR1, RR2 and K3
 are reruns of #532's own code, not independent checks.
+
+## Results (2026-12-04; files in this folder)
+
+| id | result | verdict |
+|---|---|---|
+| RR1 | `RR1_output.txt` equal to the committed `indep_moment532_output.txt` (exit 1, as the record: "not met" is a result) | PASS |
+| RR2 | `RR2_B0.txt` exit 0 (B0c R130 vs R150 7.8e-12 in A, 4.7e-12 in u; B0d du(55)/du(59) 0.01664 against exp(-8k) 0.01539); `tailk` exit 1 | PASS, mutation fires |
+| K1 | `K1.txt`: u(55) = -0.529636 (\|u + k\| 7.9e-3), u(70) = -2.947329 (\|u + k\| 2.43); `r59` exit 1 (u(59) = -0.532456) | PASS, mutation fires |
+| K2 | `K2.txt`: #6's mini star (R 50, 1364 nodes) M = 0.6330008426818 against R130's 0.6330008426773865, dM +4.4e-12; `M` exit 1 | PASS, mutation fires |
+| K3 | `K3.txt`, logs in `rpi5/` (`rpi5/k3.sh`): both cells bit for bit (\|s - s_record\| 0), its 6 and 7, offsets 9.20e-07 and 1.88e-06; `shift` exit 1 | PASS, mutation fires |
+
+Script fix before K2 first ran to completion: the R130 file keeps M as `par["Mext"]` (a JSON string); the first draft read a
+key `M` and stopped with a type error before printing a verdict.
