@@ -131,3 +131,45 @@ I547-rpi5/
   data/      clusters_p.json, clusters.json
   graph/     the search map (SVG) and its script
 ```
+
+## After the runs (written 2026-12-04; everything above is unchanged)
+
+Code: branch `wip/i547-ell3-search`, commit 257ec69 (the scripts here are copies of it). Every number below is printed by
+`./indep_ell3_547_record.sh` (run from `phase2/nonradial`), whose output is `indep_ell3_547_output.txt` on that branch.
+Jobs: 123 of 123 exit 0 (`logs/exits.txt`); 29 row jobs (`a/g_row103` to `a/g_row131`) were not started (compute cap).
+
+| id | result |
+|---|---|
+| P | PASS: the planted l = 2 zero 9.9268e-05 + 0.0190681 i is found from 8 of 8 planted starts and passes the N rule |
+| GRID | **FAIL**: 206 of 264 starts run, 58 missing (rows Im 0.78625 to 0.99625) |
+| K | PASS: lower zero 14 hits, nearest hit start 0.0042 away; upper zero 11 hits, nearest 0.0036 away |
+| SZ | PASS: 14 and 11 hits, each at least 2 |
+| NK | PASS: both known zeros are stable (6.4e-11, 5.3e-12 against B_STAB 9.768e-09) and move under `ell` |
+| N | report, below |
+| mutations | `k_shift`, `k_ell`, `k_qsign`, `p_shift`, `p_ell`, `n_L40`, `n_noell`, `grid_drop` each fail the check named in the table above |
+
+N, the 5 distinct converged zeros other than #6's (Re s as found at (50, 451)):
+
+| id | Re s | Im s | starts | \|s60 - s\| | moves under `ell` | counts as a zero |
+|---|---|---|---|---|---|---|
+| c03 | +3.053873e-08 | 0.387769600 | 23 | 6.6e-13 | yes (no convergence) | yes |
+| c04 | +2.424469e-09 | 0.512637132 | 15 | 1.4e-10 | yes (no convergence) | yes |
+| c05 | -7.158970e-08 | 0.635817561 | 15 | 1.8e-07 | yes (no convergence) | no: unstable, Re s < 0 |
+| c06 | +9.070978e-08 | 0.635817561 | 9 | 1.8e-07 | yes (no convergence) | no: unstable |
+| c07 | -2.255948e-08 | 0.715132304 | 4 | (60, 541) run did not converge | yes (no convergence) | no: unstable, Re s < 0 |
+
+Deviations and observations (reported, not corrected):
+
+* Stage A cost 95 s per start (19634 s for 206 starts) against the 70 s predicted. The 6.5 h cap ended it after row 102
+  (Im 0.77875). The cap was not raised and the rows were not run, so GRID fails. Total compute 25103 s (6.97 h) of 28800 s.
+* c05 and c06 are 1.6e-07 apart at (50, 451), just beyond CLUSTER, and their (60, 541) runs end 1.1e-10 apart in Re s
+  (9.4007e-09 and 9.5138e-09) at Im s 0.6358177. They are probably one zero that scatters at (50, 451). Both are 1.8e-07
+  from their (50, 451) value, 18 times B_STAB, so neither counts. CLUSTER and B_STAB are unchanged.
+* "Moves under `ell`" holds for c03 to c07 by non-convergence in 30 steps (the rule's first clause), not by displacement:
+  c05, c06 and c07 end 8.4e-05, 8.4e-05 and 1.8e-06 from their start, c03 and c04 end 1.1e-02 and 0.17 away. Only c01 converges
+  elsewhere (2.3e-02 away). The N rule is unchanged.
+* The graph in `graph/` was checked to be well-formed XML with no NaN and no negative sizes; it was not looked at in a
+  renderer (no rasterizer on rpi5), and it was not opened (rpi5 is not the coordinator machine).
+
+Layout additions: `scripts/chain.sh`, `scripts/jobs_*.txt`, copies of the `indep_ell3_547*` scripts in `scripts/`, the
+graph script and its SVG in `graph/`.
