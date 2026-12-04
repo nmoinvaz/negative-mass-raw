@@ -127,3 +127,39 @@ comparison that carries the N rule, and I say so. Neither bar is changed.
   from #6's upper zero), traced to see the iterates. The second point (+1e-4) lands on the plateau around the zero, the iterates wander
   (|D| about 7.8e-3 for 30 evaluations), and it still converges: 36 evaluations, 74 s, to 1.360884926695e-06 + 0.2587111372968 i, 5e-12 from #6's value.
   So route A is not hopeless at a needle zero. Written after this run: route B above is contingent on it failing.
+
+## Route B: declared after route A's result, before the first route B run
+
+Route A (the ladder of `indep_ell3_548_ref6.py`) is read: the known-zero controls pass (kn_lo and kn_up, 6 of 6 cells each converged,
+primary cell 5.1e-14 and 1.8e-12 from #6's value, gate KN ok), and the secant from each candidate does not converge in any of its 6
+cells (40 steps, ends 8.5e-05 to 8.8e-05 from c03 and 1.0e-04 to 2.3e-04 from c04, |D| 4.7e-03 to 7.7e-02 and 2.4e-03 to 9.0e-03).
+X as registered (the ladder cell, 1e-8) therefore **fails for both candidates** and stays failed; the `RESULT` line's verdict
+(c03 *growing*, c04 *sign not resolved*) is computed from cells that did not converge and is not read as a sign. The README's
+contingency applies: route B runs, and its result is reported next to X with the route named, under new ids.
+The secant steps from each start by 1e-4, a hundred times the width of the needle (1e-6, #512), which is not a statement that
+#6's D has no zero near a candidate.
+
+Code: `indep_ell3_548_needle.py` (commit c0988f2) runs #512's `cmd_needle` unchanged (scan and fit, #366's secant, and the 8 variants on
+a converged root) on the same a1.3000 snapshot as step 3 (a copy in `needle/stars/snap`, sha256 compared on start), with
+`F.WIN_IM` = 0.55 in place of #512's 0.499 on this star. Jobs `jobs_B.txt`, logs `ref6/logs/n/`, JSON `needle/out/`.
+
+| id | claim | bar | `--mutate=` (fails the check) |
+|---|---|---|---|
+| XB | per candidate: the needle run ends `converged` (|D| <= 1e-8, last step <= 1e-10, #512's bars) within 1e-8 of #501's s(60, 631) | 1e-8 | `xb_ell` (the l = 4 run at c04 read in place of c04's) |
+| XBK | positive control: the needle run from #544's (60, 541) cell of the upper zero (`kn_up`) ends within 1e-8 of #6's upper zero | 1e-8 | `xbk_ell` (the l = 4 run read in place of `kn_up`) |
+| XBP | planted, no star: #512's saturating D (`--cone`) at c03 and at c04 is recovered | 1e-9 (#512's BAR_PLANT) | `xbp_shift` (the zero moved 1e-6 after the expectation is fixed, `plant_c04_shift`, read in place of `plant_c04`) |
+| XBW | the window is what lets the secant reach c04: the planted cone at c04 with `--wim 0.5` does **not** converge | not converged | `xbw_on` (the 0.55 run `plant_c04` read in place of `plant_c04_wim05`) |
+| XBS | information: the verdict of the 9 values (root and 8 variants), growing or damped only if |Re s| > 10 x the spread of Re s over them, and its agreement with SIGN (opposite resolved signs are a disagreement) | report | none |
+
+The gates `NP` (XBP, XBW and the shifted plant behave) and `NK` (XBK) run in `scripts/chain5.sh` before the candidates; a failed gate
+stops route B and is reported. The real-star `ell` run is made at c04 only (cost). `L3-box` of `cmd_needle` (Im s in (0.005, 0.3)) is
+for the upper zero, fails at c03 (Im s 0.388) and c04 by construction, and is not used. The 8 variants are #512's own and run
+unchanged. Compute: a needle run on the real star cost 693 s to 841 s of scan in #512, so I expect 900 to 1300 s for each of kn_up, c03,
+c04 and the `ell` run.
+
+| quantity | prediction | probability |
+|---|---|---|
+| XBK, XBP, XBW | pass | 85 % |
+| XB, c03 | the needle ends converged within 1e-8 of c03 | 40 % |
+| XB, c04 | the needle ends converged within 1e-8 of c04 | 30 % |
+| XBS, if XB holds for both | c03 resolved growing, c04 not resolved | 55 % |
