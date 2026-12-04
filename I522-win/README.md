@@ -62,7 +62,7 @@ at launch 22.98 GiB, nothing else of mine running.
 
 ### Steps
 
-﻿| lane | step | start | end | rc | wall s | peak GiB | memlog rows |
+| lane | step | start | end | rc | wall s | peak GiB | memlog rows |
 |---|---|---|---|---|---|---|---|
 | 0 | runs_v_small_h0.000625 | 2026-12-03T09:50:46 | 2026-12-03T09:51:21 | 0 | 35 | 0.13 | 8 |
 | 0 | runs_v_small_h0.0003125 | 2026-12-03T09:51:21 | 2026-12-03T09:52:59 | 0 | 98 | 0.13 | 18 |
