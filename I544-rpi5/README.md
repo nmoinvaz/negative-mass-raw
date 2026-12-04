@@ -126,3 +126,24 @@ I544-rpi5/
 ├── data/      the records parsed from the logs, the record script's output
 └── graph/     the ladder graph
 ```
+
+## Result (added 2026-12-04, after the runs; nothing above this line was changed)
+
+Code: nmoinvaz/negative-mass branch `wip/i544-ell3` at 9d58c50 (note `phase2/nonradial/indep_ell3_544.md`, copy in
+`data/`). `data/indep_ell3_544_output.txt` is the output of `indep_ell3_544_record.sh` (script commit beb35cd): every
+declared check passes on the real logs, and each mutation and planted failure exits 1 as required. 70 jobs, 69 exit 0;
+`d/q_snap_y_L30_N271` exits 1 (the binary128 lower start did not converge). `sha256.txt` lists the scripts run.
+
+| zero | s* (L = 70, N = 631, snapshot, `true1`) | S(70) | T | \|s* - s6\| |
+|---|---|---|---|---|
+| lower | 4.180438895030e-05 + 3.969344329375e-02 i | 9.69e-10 | 3.19e-11 | 3.36e-10 |
+| upper | 1.360890524638e-06 + 2.587111369165e-01 i | 4.85e-10 | 6.77e-12 | 3.80e-10 |
+
+Not met or open, as the note records: L = 30 converges for neither zero by any path (16 cells; the binary128 fallback
+ends on another point, 3.490668613e-04 + 0.2766282817 i); the offset to #6 is a floor of about 3e-10 that does not fall
+with L from 50 to 70, and Z passes through the background spread; the predictions for C1, for the L = 50 and 60 offsets
+and for the L = 30 convergence missed.
+
+After the data were read, the record script gained information lines that are not checks and fix no bar: the L = 30
+attempt table, the spread of S(L\*) by factor, the offsets of the base cells from s6, the range of Re s, the job exits and
+per-start times, and the L = 30 tail difference. The graph is `graph/indep_ell3_544_ladder.svg`.
