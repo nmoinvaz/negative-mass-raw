@@ -1,0 +1,109 @@
+{
+ "mutate": null,
+ "boxes": [
+  {
+   "name": "locR-BA_a1.01265",
+   "spec": "locR:BA",
+   "alpha": 1.01265,
+   "box": [
+    1e-06,
+    0.002,
+    0.321,
+    0.32225000000000004
+   ],
+   "n": 98,
+   "inside": true,
+   "R0": 0.0,
+   "R3a": 5.682561911183932e-14,
+   "R3a_n": 97,
+   "R3a_nold": 97,
+   "wind": 1.0,
+   "maxstep": 0.28998125401770686,
+   "M": [
+    0.00018785314326776514,
+    0.320996517417118
+   ],
+   "obs": 0.00010602763411133766,
+   "obs_c": [
+    5.2163555347674214e-05,
+    -9.230830238249332e-05
+   ],
+   "floor": 3.2756777026694796e-07,
+   "R5b_plain": 3.2756777030737695e-07,
+   "R5b_corr": 3.2756777026694796e-07,
+   "dB_G": [
+    0.012721480985092116,
+    0.0074396032474574126
+   ],
+   "ratioB": 138.99354063460834,
+   "errB": 0.014739528220429284,
+   "dN": [
+    -1.9640997755510616e-05,
+    -0.00011800635955682203
+   ],
+   "ratioN": 1.1282881117648818,
+   "angleN": -38.92054892180628,
+   "MN": [
+    0.0002074941410232658,
+    0.32111452377667477
+   ],
+   "errN": 7.626456574897295e-05,
+   "wind_N": 1.0,
+   "barM": 1.0602763411133767e-05,
+   "q_range": [
+    -0.16078775192062267,
+    0.3627380567801879
+   ],
+   "lg_range": [
+    452.8343474461664,
+    541.8420675038868
+   ],
+   "reG_range": [
+    415.2967117710472,
+    503.8033102866293
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "R0 G from the star equals the recorded start points",
+   "ok": true,
+   "msg": "max 0.00e+00 (bar 1e-09)"
+  },
+  {
+   "name": "R3a the re-evaluation reproduces #527's cached values",
+   "ok": true,
+   "msg": "max 5.68e-14 (bar 1e-08), common nodes 97/97"
+  },
+  {
+   "name": "R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0",
+   "ok": true,
+   "msg": "max |M - (ref + dN)| 3.28e-07, max |corrected - ref| 3.28e-07, vs floor 3.3e-07"
+  },
+  {
+   "name": "R1 P-B: |Delta_B| / obs in [0.5, 2] on 2 or more boxes",
+   "ok": false,
+   "msg": "0 of 1: ratios 139"
+  },
+  {
+   "name": "R2 P-B correction within bar_M",
+   "ok": false,
+   "msg": "0 of 1"
+  },
+  {
+   "name": "R3 P-N: |Delta_N| / obs in [0.5, 2] on 2 or more boxes",
+   "ok": false,
+   "msg": "1 of 1: ratios 1.13"
+  },
+  {
+   "name": "R3c P-N correction within bar_M",
+   "ok": false,
+   "msg": "0 of 1: 7.6e-05/1.1e-05"
+  },
+  {
+   "name": "R4 cause named: R3 and R3c on 2 or more boxes holding the zero",
+   "ok": false,
+   "msg": "none"
+  }
+ ]
+}

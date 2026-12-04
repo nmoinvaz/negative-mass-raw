@@ -171,3 +171,71 @@ is then something outside P-N, read against the residual list above); R4 then re
 How the counts are quoted: every box has its plain run (`--plant`), and S2 (a new contour) also its `misplant` and `reverse` runs, on one cache. The old
 boxes' counts are #527's and are reproduced by the same nodes (R3a). Order of the real runs: pilot pair (dev, locR-BA), then two queue workers (`lists/rA.txt`,
 `lists/rB.txt`). `real` is run on a box only after its log shows rc 0 and `RESULT`/`PLANTED` lines.
+
+## Addendum 2 (written after the official real run was read; before P-X is computed on any box, and before N1 and N2 are evaluated)
+
+### What the official run says (logs/real539_none.log, runs/real539_none.json, rc 1 as declared checks fail)
+
+All nine contours are recorded (rc 0, planted difference +1 each; counts: locR 1, A 0, B 1, BA 1, BB 0, S2 1, strips 0, 0, 0).
+R0, R3a (max 1.1e-13 over 9 boxes) and R5b pass. R1 and R2 fail: Δ_B is 61 to 412 times the observed bias. R3 passes on 9 of 9 boxes (|Δ_N| / obs 1.13 to 1.75).
+R3c passes on 3 of 9 (the three strips, whose quadrature floor 6e-5 is as large as their bias; on every locR box and S2 the correction error is 0.5 to 2.2 of the bias).
+R4 fails (S2). By the acceptance written above, **no cause is named: P-N gets the size and not the direction** (angle of Δ_N / obs: −33, −24, −68, −39, +163, −25 degrees on
+locR, A, B, BA, BB, S2). Step 4 does not run on that basis. Mutations on the real boxes (logs/real539_<mut>.log): `rate_off`, `g_const` fire R0; `old_off` fires R3a;
+`reverse`, `stride_off`, `corr_off` fire R5b; `lg_off`, `lg_90` fire R3 (0 of 9); `z0_off` changes numbers only (R3c fails unmutated, so it cannot flip). `stride_off` makes
+ACC pass by inflating the floor to 3.8e-4, above the bias: a floor above the bias passes anything, which is the strips' situation too.
+
+### Observed after reading (post hoc; not checks; script `compact_polar_moment539_describe.py`, log logs/describe539.log)
+
+1. ρ := obs − Δ_N (what P-N leaves) is, per unit area, nearly one complex number on the six boxes at 1.01265: mean +30.6 + 11.0i, largest deviation 27% of it, argument 18° to 22°
+   (Δ_N per unit area varies by 88%). Observed bias is additive over the bisection of locR to 3.4e-3 (A + B) and 2.3e-3 (BA + BB), by the contour construction.
+2. ρ = c·Δ(ln R_s) with one complex c: c = ρ / Δ(ln R_s) is +2.03 − 0.24i on locR, A, B, BA, BB, S2 (largest deviation from the mean 0.024, 1%), and 1.89 to 2.01 (−0.1 to −0.27i)
+   on the three strips of other stars. R_s = R_c + T(s) e^(−iθ) is the recorded start of the scalar plane; ln R_s is non-holomorphic only through T. This is the residual
+   "power-law term c·ln(R_s/r_m) through T(s)" that the P-N paragraph above lists as not covered.
+3. The vacuum Jacobian alone (no D, no fit; first run exploratory in the scratchpad, the log of record is `logs/asym539.log` from `compact_polar_moment539.py asym`) has decaying
+   eigenvalues λ → −k₊ + a₁/r and λ → −k₋ + a₂/r with a₁ → −0.98 and a₂ → −1.00 + 0.20i at s = z0 (r = 3840 and 15360). Then c = −(a₁ + a₂) = 1.98 − 0.20i, which is
+   3.1% from the fitted 2.03 − 0.24i. Seen before this declaration, so the exact-integral version below is a prediction only in the sense of the numbers it must reproduce.
+
+### P-X (derivation; no fitted parameter)
+
+The scalar plane starts from the decaying eigenvectors at R_s and is transported inward. Write F_un(s) = Φ(s, R_s(s)) with Φ holomorphic in both arguments, and
+∂ ln Φ / ∂R = −(λ₁ + λ₂)(R; s) (the amplitude of a solution of unit start amplitude at R, carried to the match point). Then
+ln F_un = ln Φ(s, R_c) + ∫_{R_c}^{R_s(s)} −(λ₁ + λ₂) dR, and with G = (k₊ + k₋)(R_s − R_c) + G_h(s), G_h holomorphic,
+
+    D_cached = D e^(−i Im G) = [Φ(s, R_c) e^(−G_h)] · exp( Re G − lg + Ĩ ),     Ĩ(s) = −∫_{R_c}^{R_s(s)} (λ₁ + λ₂ + k₊ + k₋) dR  (complex).
+
+The bracket is holomorphic. So q_X := Re G − lg + Ĩ is the whole non-holomorphic factor, Δ_X = Δ(q_X) = Δ_N + Δ(Ĩ), and the correction is D_cached · e^(−q_X). λ₁, λ₂ are the
+eigenvalues of `P._Jvac(R, s)[2:,2:]` nearest −k₊ and −k₋, the integral is Gauss–Legendre (48 points, checked against 32) on the straight path R_c → R_s, R_s from the recorded node.
+Asymptotically Ĩ → c ln(R_s / R_c) with c = −(a₁ + a₂). What P-X assumes (named so a miss can be read): the start eigenvectors' normalization and phase add no non-holomorphic factor
+beyond what lg removes; the O(1/R) terms of λ are enough through the integral; Φ(s, R_c) has no zero or pole in a box beyond z0. What Ĩ shares with the code under test: `_Jvac`
+(the exterior equations); it shares none of the transport, QR or determinant code.
+
+Expected before the run (a hypothesis, not a bar): the exact integral differs from c_asym ln(R_s/R_c) only by O(1/R_s) terms, so errX / |ρ| of order 3% (the c_asym–c_fit difference),
+i.e. errX below bar_M on all six boxes at 1.01265 (locR 1e-5 of 4.9e-5, A 6e-6 of 4.0e-5, B 4e-6 of 1.1e-5, BA 2e-6 of 1.1e-5, BB 2e-6 of 2.9e-6, S2 1e-6 of 7.0e-6).
+
+### Held-out boxes (new evaluations; geometry fixed here, before any count of them)
+
+α₀ = 1.01265, plain run with the planted zero at (x0 + 0.25 Δx, y1 − 0.25 Δy), the S2 recipe (`lists/rX.txt`, commands from `compact_polar_moment539.py jobs --new`):
+
+| box | Re s | Im s | area | position |
+|---|---|---|---|---|
+| N1 | [1e-6, 2e-3] | [0.3235, 0.32475] | 2.5e-6 | above locR |
+| N2 | [1e-6, 2e-3] | [0.31725, 0.3185] | 2.5e-6 | below locR (above the k₋ branch point, Im s = 0.3138) |
+
+Neither is read before both are recorded. Count expected 0 (no zero is known there); a count other than 0 is a finding, reported, and removes that box from X2.
+
+### Checks X0 to X5 (code written after this addendum; `real --box ... --px`, and `planted_x` for X0)
+
+| id | check | bar | mutation, effect when written |
+|---|---|---|---|
+| X0 | Ĩ by the routine on synthetic λ_j = −k_j + a_j/R (a₁ = −0.98, a₂ = −1.0 + 0.2i, complex R_s) equals (1.98 − 0.2i) ln(R_s/R_c) | 1e-10 relative | `x_sign` (Ĩ → −Ĩ): fires by construction |
+| X0b | quadrature converged: 32 against 48 points on every node of every real box | 1e-9 relative on Ĩ | none |
+| X5 | planted on the real nodes: M of (s − z0) e^(q_X) = z0 + Δ_X, and the corrected one = z0 (as R5b, with the complex q_X) | floor_box (1 + 1e-6) + 1e-12 | `corr_off`: fires by construction |
+| X1 | P-X correction D_cached · e^(−q_X) puts M within bar_M of z0 (count 1) or 0 (count 0) on each of locR, A, B, BA, BB, S2 | bar_M = max(0.1 obs, 2 floor_box) | `x_off` (Ĩ = 0, which is P-N): fails as R3c did, 0 of 6; `x_sign`: error 2|Δ(Ĩ)|, 0 of 6; `x_c80` (Ĩ × 0.8): error 0.2|ρ|, from the table above 5 or 6 of 6 fail |
+| X2 | the same on N1 and N2 (held out; boxes with count 0) | bar_M | as X1 |
+| X4 | the same on the three strips: reported, not acceptance (floor 6e-5 as large as the bias) | bar_M | as X1 |
+
+Acceptance of P-X (named cause): X0, X0b, X5 pass, X1 holds on all six boxes, X2 holds on every held-out box with count 0 (at least one). Direction and the ratio |Δ_X| / obs are quoted.
+If it holds, step 4 is declared in an addendum 3 before it runs; if X1 or X2 fails, no cause is named and step 4 does not run. The status of a pass: numerical evidence, the *form*
+of Ĩ suggested by the data read before this addendum, no parameter fitted, N1 and N2 not read when it was declared.
+
+Mutation effects are computed on the development box (X0, X5; X1 arithmetic) before the held-out boxes are read; the effects quoted for X1 above are from the numbers of the official run.
