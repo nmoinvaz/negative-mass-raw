@@ -42,3 +42,19 @@ The coordinator's check (not the runner's): `python3 bh_vaidya_horizon.py checkB
 
 (The runner's: launch time, pids, the step table with rc, wall and peak memory, standby gaps, and each run's last log line. Numbers
 only.)
+
+### Launch (runner, surface-laptop-4)
+
+- Raw clone `C:\Users\nathan\Source\negative-mass-raw` pulled at d93c1ab7. Code worktree `C:\Users\nathan\Source\negative-mass-i546`,
+  detached at 7a55ec8. The step listing printed 2, 2, 2 and 6 steps.
+- Launch 2026-12-03 23:48:39 (`launch\launch546.ps1`, record in `launch\launch546.log`), on AC power, free memory 19.4 GiB.
+
+| lane | queue powershell pid | keepawake pid | first step python pid |
+|---|---|---|---|
+| 0 | 19168 | 8908 | 19048 |
+| 1 | 9844 | 10608 | 24064 |
+| 2 | 10868 | 24732 | 10848 |
+| 3 | 21712 | 18688 | 23760 |
+
+memsample powershell pid 24192. Another project's job was already running (`highm_check.py scaled`, pids 15372 and 16500, about 2
+cores); it is not touched. The four lanes run at below-normal priority.
