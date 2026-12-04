@@ -315,7 +315,7 @@ Code: `compact_polar_moment539_fallback.py` (branch commit named in the notes), 
 | real, corrected start (5.98e-7 from the root) | s = z0 to 6.1e-16, 6 evaluations, 54 s |
 | real, `start_raw` (1.06e-4) | s = z0 to 5.0e-16, 14 evaluations |
 | real, `start_other` (6e-3) | 42 evaluations, not converged within the bars, 7.7e-3 from z0: F1a, F1b fail |
-| planted, scan miss `2.5e-3, 0` | the scan stops on the edge (105 evaluations, 730 s), the secant from the scan's end reaches p (42 evaluations before its end, error 7e-21): the attempt fails the acceptance but recovers p: **not used** |
+| planted, scan miss `2.5e-3, 0` | the scan stops on the edge (105 evaluations, 730 s), the secant from the scan's end reaches p (32 evaluations, error 7e-21): the attempt fails the acceptance but recovers p: **not used** |
 | planted, miss `0, -2.5e-3` | edge, 98 scan evaluations, 783 s; secant ends 1.52e-3 from p, bars False; fallback p to 0, 6 evaluations |
 | planted, miss `0, +2.5e-3` | edge, 114 scan evaluations, 818 s; secant ends 3.66e-3 from p, bars False; fallback p to 0, 6 evaluations |
 | planted `-`, `fb_off` | F2b, F2c fail |
@@ -333,3 +333,23 @@ then `compare` on the plain and `same` records (logs `logs/fb539_compare.log`, `
 ### Proposed change to the track (a diff for the note; not applied)
 
 At the step that today ends in `GIVEN UP/LOST ... nonconv`, call `with_fallback` and treat its accepted root as the star's root; the wrapper is the only new code.
+
+## Result of addendum 4 (official runs of `scripts/run_fb.sh A` and `B`, `compare`; written after they finished)
+
+All declared checks of step 4 hold as declared. Logs `logs/fb539_*.log`, records `runs/fb539_*.json`, exit statuses `done/fb539_*.rc`.
+
+| run | result | rc |
+|---|---|---|
+| real, corrected start (`fb539_real`) | F1a to F1c 3 of 3: root = z0 to 6.1e-16, 6 evaluations | 0 |
+| real, `start_other` | 1 of 3: F1a (7.7e-3 off) and F1b (42 evaluations) fire | 1 |
+| real, `start_raw` (comparison arm) | 3 of 3, 14 evaluations (meets the bar, as written in addendum 4) | 0 |
+| planted, miss (0, -2.5e-3) | F2a to F2d 4 of 4: first attempt 1.52e-3 off on the edge, fallback p to 0 in 6 evaluations | 0 |
+| planted (0, -2.5e-3), `fb_off`, `start_other` | 2 of 4 each (F2b, F2c fire) | 1, 1 |
+| planted (0, -2.5e-3), `start_raw` | 4 of 4, 10 evaluations | 0 |
+| planted, miss (0, +2.5e-3) | 4 of 4: first attempt 3.66e-3 off on the edge, fallback p to 0 in 6 evaluations | 0 |
+| `compare` plain, `same` | F3 2 of 2 (6 against 14, 6 against 10); `same` 0 of 2 | 0, 1 |
+
+`scripts/repro539.py` (not declared in the addenda; written after run 2): the nine boxes common to run 0 and run 2 hold identical M, obs_c, dN and wind (difference 0, bar 0); `--mutate=perturb` fires.
+`scripts/record539.sh` collates every log into the output of record; `graph/graph_ratios539.py` draws the ratios |Delta| / obs of P-B, P-N and P-X (`graph/ratios539.svg`, parsed as XML, not viewed).
+`scripts/run_fb.sh` and `scripts/fb_dev.sh` are the launchers of step 4; `scripts/launch_I539.sh`, `real_*.sh`, `planted_all.sh` those of the earlier steps.
+Elapsed 16:11 to about 20:10 PST on 2026-12-03, at most two processes, nice 10; no contour past 23 min.
