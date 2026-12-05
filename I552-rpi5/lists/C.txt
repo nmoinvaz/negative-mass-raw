@@ -1,0 +1,15 @@
+dev_c3scale|cd $NR && $PY -u compact_polar_upper552.py c3scale --track=$R552/runs/up_down2.json --alpha=1.0875 --out=$R552/runs/dev_c3scale.json
+dev_c3scale_prodq|cd $NR && $PY -u compact_polar_upper552.py c3scale --track=$R552/runs/up_down2.json --alpha=1.0875 --radii=3e-3,1e-2 --qmut=no_qref --out=$R552/runs/dev_c3scale_prodq.json
+dev_c3scale_b|bash $R552/scripts/run_cmd.sh c3scale --track=$R552/runs/up_down2.json --alpha=1.0875 --out=$R552/runs/dev_c3scale.json
+dev_c3scale_prodq_b|bash $R552/scripts/run_cmd.sh c3scale --track=$R552/runs/up_down2.json --alpha=1.0875 --radii=3e-3,1e-2 --qmut=no_qref --out=$R552/runs/dev_c3scale_prodq.json
+p7|bash $R552/scripts/run_track.sh p7 --plant=P7 --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.42 --ring-fit=0.8
+p7_ring_off|bash $R552/scripts/run_track.sh p7_ring_off --plant=P7 --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.42 --ring-fit=0.8 --rmut=ring_off
+up_anchor110_a2|bash $R552/scripts/run_track.sh up_anchor110_a2 --zero=up110 --dir=down --start-alpha=1.10 --end=1.10 --ref0=0.03 --r1-first=0.05 --ring-fit=0.8
+p7b|bash $R552/scripts/run_track.sh p7b --plant=P7b --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.39 --ring-fit=0.8
+p7b_ring_off|bash $R552/scripts/run_track.sh p7b_ring_off --plant=P7b --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.39 --ring-fit=0.8 --rmut=ring_off
+up_down3|after:up_anchor110_a2 bash $R552/scripts/run_track.sh up_down3 --zero=up110 --seed=1.15,1.125 --dir=down --start-alpha=1.10 --end=1.0125 --ref0=0.03 --r1-first=0.05 --start-json=$R552/runs/up_anchor110_a2.json --refine --ring-fit=0.8
+up_anchor130_a2|bash $R552/scripts/run_track.sh up_anchor130_a2 --zero=up --dir=up --start-alpha=1.30 --end=1.30 --ref0=0.004 --r1-first=0.02 --ring-fit=0.8
+up_up|after:up_anchor130_a2 bash $R552/scripts/run_track.sh up_up --zero=up --dir=up --start-alpha=1.30 --end=1.51 --ref0=0.004 --r1-first=0.02 --start-json=$R552/runs/up_anchor130_a2.json --refine --ring-fit=0.8
+p5_win88|bash $R552/scripts/run_track.sh p5_win88 --zero=up110 --plant=P5 --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none --refine --win-frac=0.88 --ring-fit=0.8
+p5_a2|bash $R552/scripts/run_track.sh p5_a2 --zero=up110 --plant=P5 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine --ring-fit=0.8
+p6_a2|bash $R552/scripts/run_track.sh p6_a2 --zero=up110 --plant=P5 --seed=1.15,1.125 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine --ring-fit=0.8

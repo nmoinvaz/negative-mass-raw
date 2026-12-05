@@ -6,3 +6,39 @@ alpha_0 = 1.1000 (start, copied from /home/nathan/Source/negative-mass-raw/I552-
 alpha_0 = 1.0875 (from 1.1000, h 0.0125): s = +8.5621703804e-08 +4.655525020252e-01i  |D| 1.5e-10  last 4.2e-15  move 3.32e-02 = 1.1 x ref 3.0e-02  guess error 3.37e-03  compass ok  evals 5  ACCEPTED  ident ok  (253 s)
     v:base          : s = +8.5621703804e-08 +4.655525020252e-01i  |D| 1.6e-10  last 1.8e-15  r_m 31.84 R 60.0 r0 0.001  (23 s)
     v:rtol 1e-12    : s = +8.5621703804e-08 +4.655525020252e-01i  |D| 1.6e-10  last 1.8e-15  r_m 31.84 R 60.0 r0 0.001  (23 s)
+    v:phi_cut 1e-12 : s = +8.5621710469e-08 +4.655525020254e-01i  |D| 2.5e-10  last 5.8e-15  r_m 39.40 R 60.0 r0 0.001  (25 s)
+    v:R x1.25       : s = +8.5621703753e-08 +4.655525020259e-01i  |D| 6.0e-11  last 7.8e-15  r_m 31.84 R 75.0 r0 0.001  (29 s)
+    v:r0 = 3e-3     : s = +8.5621703708e-08 +4.655525020252e-01i  |D| 8.3e-11  last 4.6e-15  r_m 31.84 R 60.0 r0 0.003  (22 s)
+    zerilli x2      : s = +8.5621908805e-08 +4.655525020253e-01i  |D| 6.7e-10  last 2.4e-15  r_m 31.84 R 60.0 r0 0.001  (23 s)
+    zerilli x4      : s = +8.5621880261e-08 +4.655525020253e-01i  |D| 6.2e-10  last 8.9e-15  r_m 31.84 R 60.0 r0 0.001  (28 s)
+    zerilli x8      : s = +8.5621883957e-08 +4.655525020253e-01i  |D| 1.2e-09  last 5.9e-15  r_m 31.84 R 60.0 r0 0.001  (29 s)
+  class growing, spread over the 8 6.91e-13 (bar 1e-08; sign resolved if < Re s / 10 = 8.56e-09: True)
+    compass ring point (-0.0039033488829828497+0.5435523096496923j) outside the window
+alpha_0 = 1.0750 (from 1.0875, h 0.0125): s = -3.9033488830e-03 +5.435523096497e-01i  |D| inf  last inf  move 7.81e-02 = 2.4 x ref 3.3e-02  guess error 3.91e-02  compass FAIL  evals 0  WINDOW  ident ok  (10 s)
+    compass ring point (-0.0039033488829828497+0.5435523096496923j) outside the window
+alpha_0 = 1.0750 (from 1.0875, h 0.0125): s = -3.9033488830e-03 +5.435523096497e-01i  |D| inf  last inf  move 7.81e-02 = 2.4 x ref 3.3e-02  guess error 3.91e-02  compass FAIL  evals 0  WINDOW  ident ok  (10 s)
+  GIVEN UP/LOST at alpha_0 = 1.0750: window at the smallest step 0.0125; last s = -3.9033488830e-03 +5.435523096497e-01i  |D| inf  last step inf
+reached alpha_0 = 1.0875; lost at 1.075; given up at None (window); bracket None
+== up110 down (plant None, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.1000 +2.712883678e-07   +0.432371853523  4.2e-10  0.00e+00    nan     4     start       growing  9.94e-13
+  1.0875 +8.562170380e-08   +0.465552502025  1.5e-10  3.32e-02    1.1     5  accepted       growing  6.91e-13
+  1.0750 -3.903348883e-03   +0.543552309650      inf  7.81e-02    2.4     0    window             -         -
+  1.0750 -3.903348883e-03   +0.543552309650      inf  7.81e-02    2.4     0    window             -         -
+lost at 1.075; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) None
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.0875  |z0 - root| 5.02e-04  stage-1 r 3.0e-03  ratio  0.17  rms1 0.3261 deg
+PASS  F3 up110 window rule holds on every accepted step: 1 accepted steps
+FAIL  F4 up110 reaches 1.0125 (down): reached 1.0875; lost at 1.075: window
+PASS  P8 up110 predictor starts nearer to the root than the previous root: 1 accepted stars, worst start_err/move 0.102 at 1.0875, max start_err 3.37e-03
+PASS  F5 up110 no star given up at the limit: no star passed the limit
+PASS  F6 up110 star identity at every star: dac max 0.0e+00, dw max 1.0e-09
+PASS  F8 up110 window guard at every attempt: 4 attempts, all equal
+PASS  C1 up110 compass estimate equals the secant root: 1 stars with both, max |z_compass - z_secant| 3.89e-13 (bar 1e-09)
+PASS  C2 up110 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 1 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 up110 stage-1 phase fit rms <= 0.20 deg: 1 of 1 attempts fail; max 0.3261 deg
+PASS  T1' up110 start root equals the source value: |s - source| = 3.77e-15 (bar 1e-11)
+PASS  F7 up110 1.1000 variants: spread 9.94e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 up110 1.0875 variants: spread 6.91e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+10 of 12 checks pass
+up_down2 exit 1

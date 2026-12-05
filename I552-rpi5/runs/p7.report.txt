@@ -1,0 +1,27 @@
+== P7 down (plant P7, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +5.610000000e-07   +0.060000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.2875 +1.860000000e-07   +0.101171875000  0.0e+00  4.12e-02    1.0     4  accepted       growing         -
+  1.2750 -1.890000000e-07   +0.149375000000  0.0e+00  4.82e-02    1.2     4  accepted      decaying         -
+  1.2625 -5.640000000e-07   +0.211640625000  0.0e+00  6.23e-02    1.3     4      jump             -         -
+lost at 1.2625; given up at None (jump); bracket (alpha_lo, alpha_hi, growing side) [1.275, 1.2875, 'hi']
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.2875  |z0 - root| 2.81e-04  stage-1 r 3.4e-03  ratio  0.08  rms1 0.1016 deg
+    1.2750  |z0 - root| 1.35e-04  stage-1 r 4.1e-03  ratio  0.03  rms1 0.1024 deg
+    1.2625  |z0 - root| 4.06e-04  stage-1 r 2.8e-03  ratio  0.14  rms1 0.0778 deg
+FAIL  F1 P7 recovered, sequence and rejections: accepted [1.3, 1.2875, 1.275] (expected [1.3, 1.2875, 1.275]), max error 0.00e+00 (bar 1e-09), rejected [(1.275, 1.2625, 'jump')] (expected [])
+FAIL  F2 P7 bracket: bracket [1.275, 1.2875, 'hi'] (expected None)
+PASS  F3 P7 window rule holds on every accepted step: 2 accepted steps
+FAIL  F4 P7 reaches 1.2625 (down): reached 1.275; lost at 1.2625: jump
+PASS  P8 P7 predictor starts nearer to the root than the previous root: 2 accepted stars, worst start_err/move 0.171 at 1.2875, max start_err 7.03e-03
+PASS  F5 P7 no star given up at the limit: no star passed the limit
+PASS  F6 P7 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 P7 window guard at every attempt: 4 attempts, all equal
+PASS  C1 P7 compass estimate equals the secant root: 3 stars with both, max |z_compass - z_secant| 7.07e-15 (bar 1e-09)
+PASS  C2 P7 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 2 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+PASS  C3 P7 stage-1 phase fit rms <= 0.20 deg: 0 of 3 attempts fail; max 0.1024 deg
+PASS  F9 P7 window parameters are the declared ones: WIN_FRAC 0.97, WIN_CAP 0.58, WIN_RING 0.42
+PASS  F10 P7 ring radius is the declared rule (RING_FIT 0.8): 3 attempts
+PASS  F11 P7 the stage-0 ring stays inside the ring guard: 3 attempts, smallest margin 0.0071
+PASS  F12 P7 the clamp changed r1 on at least one attempt (liveness of the control): 1 of 3 attempts: 1.2625 0.0552 -> 0.0284
+12 of 15 checks pass

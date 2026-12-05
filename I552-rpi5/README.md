@@ -105,6 +105,65 @@ This amendment was made after seeing a failure; the controls below were written 
 | P6 | `track --plant=P5 --seed=1.15,1.125 --zero=up110 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine`, then `report`: P5's checks (F1, F2, F3, F4, F5, F6, F8, P8, C1, C2, C3) with the seeded first guess (P8 now includes the first star) | as P5 | `--smut=seed_swap` (the two seed roots on each other's alphas), `--end=1.0875`: at least one of P8, F1, F4 fails |
 | A3 | the real seeded down chain `up_down2` (`--seed=1.15,1.125`, otherwise the call of `up_down`) and its `report` | #518's | none new |
 
+**A2 (2026-12-05, after `up_down2`; post hoc, the controls and bars below were written before they run).** `logs/up_down2.log`, `runs/up_down2.json` (rc 1) and `runs/up_down2.report.txt` stay as the
+record of the declared rule at 1.0750.
+
+*Finding W (a discrepancy in my launch, not a property of the zero).* Item 2 above declares `--win-cap 0.58 --win-frac 0.97`. No job line passed `--win-frac`, and the wrapper's default is #505's
+`M.WIN_FRAC` = 0.88. All ten track records (`p5`, `p5_no_qref`, `p5_sign_flip`, `p6_seed`, `p6_seed_swap`, `start_offset`, `up_anchor110`, `up_anchor130`, `up_down`, `up_down2`) have `params.WIN_FRAC` = 0.88, so
+their secant guard was min(0.58, 0.88 (1 - w)). F8 recomputes the guard from each record's own params and could not see it. The ring guard `wring` = 0.97 (1 - w) is a separate constant (`WIN_RING`) and was
+as declared everywhere. At 1.0750 the guard 0.4898 is below the guess (Im 0.5047), so the secant would have stopped there had the compass passed.
+
+*Finding R (the loss at 1.0750).* 1.0875 was accepted (Re s +8.5622e-8, Im s 0.4655525). At 1.0750 the seeded quadratic guess is -1.0526e-7 + 0.504650i, r1 = |guess - prev| = 0.0391 (#518's rule), and the
+stage-0 ring's top, Im 0.5436, is above wring = 0.5399; the ring guard raised before any evaluation at the root. The gap 1 - w - Im s of the zero is 0.1365 at 1.10 and 0.0983 at 1.0875: the zero
+approaches the branch point of k, and a ring of the radius #518's rule gives no longer fits. Not a failure of the root and not an effect of finding W.
+
+*Changes, all in `compact_polar_upper552.py`; #518's acceptance, bars, step rule and secant are not touched.*
+1. `--win-frac` default 0.97, `--win-cap` 0.58, new `--win-ring` (the ring guard factor, #518's `WIN_RING`, default 0.97, recorded in params).
+2. `--ring-fit X` (default 0 = #518's rule; every A2 record uses X = 0.8): r1 <- max(R1_MIN, min(r1_518, X (wring - |Im guess|))), at every non-start attempt including the refinement. At 1.0750 on
+   `up_down2`'s numbers: min(0.0391, 0.8 x 0.0353) = 0.0282, ring top 0.5329 < 0.5399. The ring is a numerical device; the root is the secant's at rtol 1e-12, and the verification ring and C1, C2 still decide.
+3. New checks. **F9**: `WIN_FRAC`, `WIN_CAP`, `WIN_RING` of the record equal the declared 0.97, 0.58, 0.97 (P7 declares `WIN_RING` 0.42). The ten pre-A2 records fail F9; they stay as records and
+   are listed as such. **F10**: at every non-start attempt `r1_used` = the rule recomputed from the stored `r1_in`, `ring_gap`, RING_FIT (1e-12 relative). **F11**: |Im guess| + `r1_used` <= wring.
+   **F12** (P7 only, liveness of the control): the clamp changed r1 on at least one attempt.
+4. Re-runs under A2: `up_anchor110_a2`, `up_anchor130_a2` (the same start solves; bar: root within 1e-11 of the pre-A2 record, Re s and Im s), `p5_a2`, `p6_a2` (P5, P6 calls with `--ring-fit=0.8`; bar: their checks as P5/P6
+   and each accepted root within 1e-11 of the pre-A2 record; F10 with the clamp inactive, r1_used = r1_in), `up_down3` (the call of `up_down2` + `--ring-fit=0.8`, start from `up_anchor110_a2`;
+   bar: #518's checks, and its 1.0875 root within 1e-11 of `up_down2`'s), `up_up` (queued unchanged but for `--ring-fit=0.8` and the `_a2` start).
+
+| id | check | bar | mutation (must fire) |
+|---|---|---|---|
+| P7 | `track --plant=P7 --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.42 --ring-fit=0.8`, then `report`. P7(a) = 3e-5 (a - 1.2813) + i [0.06 + 3.2 d + 600 d^3], d = 1.30 - a: Im rises 0.04 per step, the quadratic predictor misses by about 7e-3, the ring guard 0.42 (1 - w) is 0.029 above the root at 1.2625 and the unclamped ring (0.055) does not fit, the clamped one (0.028) does (offline arithmetic with #518's predictor and the stored w, `scripts/sim_p7.py`). The nearest real zero is the upper zero 0.06 away in Im s | F1 (stars 1.2875, 1.275, 1.2625, error <= `T.BAR_PLANT`), F2 (bracket 1.2875 / 1.275), F3, F4, F6, F8, P8, C1, C2, C3, F9, F10, F11, F12 all pass; if C3 fails the cause is stated (the real zero at 0.06) and the bar stays | `--rmut=ring_off` (clamp skipped, record says 0.8): F4 and F10 and F11 fail |
+| W | `p5_win88`: the P5 call with `--end=1.0875 --win-frac=0.88 --ring-fit=0.8` | all P5 checks pass except F9 | F9 fails (the control that can fail for finding W) |
+| A2r | the five re-runs of item 4, compared to their pre-A2 records by `compact_polar_upper552_summary.py` | differences <= 1e-11 | none new (a difference is reported) |
+
+C3 on the real chain: `up_down2` has C3 FAIL at 1.0875 (stage-1 rms 0.3261 deg, bar 0.20). The bar is #518's and stays. Diagnostic (not a check) `c3scale`: the stage-1 joint fit about the accepted root at ring
+radii 3e-4 to 3e-2, with the dispatcher and with #6's q everywhere (`dev_c3scale_b`, `dev_c3scale_prodq_b`); its reading goes into the results.
+
+**A3 (2026-12-05, after `p7`, before `p7b`).** `p7` (the P7 of A2, `runs/p7.json`, `p7.report.txt`, `logs/p7.log`) did not meet its declared bar: F1, F2 and F4 FAIL, F3, F6, F8, P8, C1, C2, C3 and F9 to F12 pass.
+Cause: my P7 geometry. The third step moves the planted root by 0.0623 (Im 0.14938 to 0.21164), above `BAR_JUMP` 0.05, so #518's step rule rejected 1.2625 at the smallest step (status `jump`,
+lost). `scripts/sim_p7.py` applied the ring guard but not the jump bar. What `p7` did show: the planted roots at 1.2875, 1.2750 and 1.2625 are recovered exactly (planted error 0), the clamp
+changed r1 at 1.2625 from 0.0552 to 0.0284 (F12), the ring top stayed inside wring (F11, margin 0.0071), r1 followed the rule (F10), the parameters were the declared ones (F9). The bar is not
+loosened. `p7_ring_off` was stopped by me 40 s after its start (rc 143, `logs/p7_ring_off.log` kept): it ran the same flawed plant and a clean run follows.
+
+Replacement control P7b (a new plant name; P7 and its record stay): the cubic coefficient is 250, not 600, and `--win-ring=0.39`.
+P7b(a) = 3e-5 (a - 1.2813) + i [0.06 + 3.2 d + 250 d^3], d = 1.30 - a. Offline arithmetic with #518's predictor, the stored w, the step rule's jump bar and the ring guard (`scripts/sim_p7b.py`,
+which reuses `sim_p7.py`'s predictor and ring-guard code; the table is its output; its ring-fit test uses a top of Im guess + 0.995 r1, the table's tops are Im guess + r1):
+
+| alpha_0 | Im p | move (bar 0.05) | guess error | r1 by #518's rule | wring = 0.39 (1 - w) | ring top unclamped | ring top clamped |
+|---|---|---|---|---|---|---|---|
+| 1.2875 | 0.10049 | 0.04049 | 2.9e-3 | 0.0376 | 0.2218 | 0.135 | 0.135 (no clamp) |
+| 1.2750 | 0.14391 | 0.04342 | 2.9e-3 | 0.0405 | 0.2224 | 0.182 | 0.182 (no clamp) |
+| 1.2625 | 0.19318 | 0.04928 | 2.9e-3 | 0.0463 | 0.2230 | 0.2366 (outside) | 0.2164 (inside) |
+
+Call: `track --plant=P7b --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.39 --ring-fit=0.8`, then `report`.
+Bar: F1 (stars 1.2875, 1.275, 1.2625, planted error <= `T.BAR_PLANT`, no rejection), F2 (bracket 1.2875 / 1.275), F3, F4, F6, F8, P8, C1, C2, C3, F9, F10, F11 and F12 all pass (F12: the clamp changed r1 at
+1.2625). Mutation `p7b_ring_off` (`--rmut=ring_off`): F4 (the unclamped ring leaves the guard at 1.2625), F10 and F11 fail. P7 is not used for any claim about the real chains beyond what its
+passing checks say above. The A2 re-run and the real chains `up_down3`, `up_up` are queued after `p7b` and `p7b_ring_off`; a failure of either decides whether they stand.
+
+**A4 (2026-12-05, after `up_anchor110_a2`).** `up_anchor110_a2` (a start-only record) exited 1 because F10 and F11 failed with "0 attempts". A2 declares F10 and F11 "at every non-start attempt", which is
+vacuous for a record with no attempt beyond the start; my code required at least one. The code now tests the attempts after the start star (attempt 0, solved from its source value): a start-only
+record reports "n/a, start only" and passes, and a record whose non-start attempts lack `r1_used` or break the rule fails. The queue's rc 1 of `up_anchor110_a2` stays in `queue.log`; its report
+was regenerated from the same json (`runs/up_anchor110_a2.report.txt`; the first one is `runs/up_anchor110_a2.report_before_A4.txt`). The solve is not repeated. The re-checked P7 record gives the same
+F9 to F12 as before.
+
 ## Runs of record, results, amendments
 
 (filled in as the runs finish)
