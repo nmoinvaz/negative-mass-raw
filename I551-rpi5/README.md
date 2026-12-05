@@ -226,3 +226,32 @@ The change. The compass verify ring is #518's check on a start. The task's rule 
 Also: the job `star_1.1875` started from the one-point history of the failed 1.1938 record (predicted root = 1.2000's, compass r1 3e-3, the root is about 1.5e-2 away) and was stopped by PID after 121 s (rc 143); its log is `logs/star_1.1875.aborted.log`. It is rerun after the route-2 record of 1.1938 exists, with that record as `--prev-json` (two history points). Its 121 s count in the compute.
 
 The mutations of the registered set apply to route-2 records through `verdict` (`root_last`, `root_far`, `variant_shift`, `cls_flip`, `sign_flip`, `count_split`) and through `star --record-in` (`ring_*`, `box_*`), as for any record.
+
+### Amendment 4: route 2 re-centers once, with a planted test first (2026-12-04, after one run of amendment 3's route 2; written before the next run)
+
+What happened to amendment 3's route 2 (the secant from the rejected candidate). One run, `star_1.1938_r2` (files kept as `*_r2.stopped.*`): the secant started 1e-8 from the zero, on the plateau of D (|D| 3e-3 to 5e-3 within 1e-8 of the zero),
+ran to its 42-evaluation cap, and returned status `converged` with last step 1.6e-6 and |D| 5.3e-3 at Re s +2.77e-7, 9.2e-7 from the candidate. That is not a root: R1's last-step bar (1e-10) fails.
+I stopped the job during its variants part by PID (rc 143); the next job `star_1.1875` then started from that record's history, which held the non-root, and was stopped by PID after 8 s (`logs/star_1.1875.aborted2.log`). Both stops count in the compute.
+The secant from a start 1e-8 off does not converge on D's plateau, so amendment 3's route 2 is withdrawn.
+
+Route 2 as of this amendment. The compass verify ring (radius 1e-8, order-0 fit) of a rejected candidate also estimates where the zero is (its order-0 shift, 1.01e-8 at 1.1938). Route 2 then:
+
+1. takes that estimate as the new center (one re-centering, no iteration);
+2. runs the same verify ring about it and applies #518's bars unchanged (winding +1, order-0 shift <= BAR_C = 1e-9);
+3. only if both hold, starts the secant (`M.attempt` with `first=True`) from the new center. Otherwise the star keeps status `compass`, and R1 fails.
+
+Then R1 to R5 stand, as in amendment 3. A route-2 record carries `route: 2`.
+
+Planted test of route 2 before any star uses it (`plant2`). The known answer is star 1.2000's accepted root (R1 to R5 pass; found from #518's stored root, not by route 2):
+a candidate is placed at offsets 3e-9, 1e-8, 3e-8 from it, in the directions +Re s and -Im s (6 runs), and route 2 runs from each.
+
+| id | check | bar | mutation (fires it) |
+|---|---|---|---|
+| P2 | route 2 returns the known root from the offsets <= 1e-8 (4 runs) | each: status converged, last step <= 1e-10, root within 1e-10 of the known root. The 3e-8 runs are reported, with no bar | `r2_nocenter` (the verify ring keeps the rejected center; it must be rejected since the offset exceeds BAR_C) |
+
+Stars use route 2 only if P2 passes and `r2_nocenter` fires it. If P2 fails, 1.1938 stays undetermined and the result is reported.
+
+Two changes of the script that decide nothing: a root whose last step exceeds 1e-10 (R1 fails) is not appended to the chain history and its variants, ring and box are skipped (they would be computed about a non-root); the registered `root` part otherwise runs as before.
+For `--mutate=r2_nocenter` on a star, the target is R1 (the rejected candidate is not re-centered, so status stays `compass`).
+
+Lane D's star `star_1.1812` is registered-route and unaffected; if its compass verify rejects the candidate, route 2 applies to it afterwards, the same way.
