@@ -255,3 +255,26 @@ Two changes of the script that decide nothing: a root whose last step exceeds 1e
 For `--mutate=r2_nocenter` on a star, the target is R1 (the rejected candidate is not re-centered, so status stays `compass`).
 
 Lane D's star `star_1.1812` is registered-route and unaffected; if its compass verify rejects the candidate, route 2 applies to it afterwards, the same way.
+
+### Amendment 5: P2 failed; starts of 1.1875 and 1.1812 (2026-12-04, written before either star runs)
+
+P2 result (`runs/plant2.json`, `logs/plant2.log`, rc 1): FAIL, 2 of 4 runs at offsets <= 1e-8 pass the bar (offsets 3e-9: both pass, root error <= 1e-14; 3e-8: both pass, reported only).
+The two failures: offset 1e-8 +Re (the re-centered verify ring still shifts 7.0e-9 > 1e-9, status `compass`); offset 1e-8 -Im (re-centering accepted, shift 1.4e-10, but the secant stopped at last step 4.4e-7, 4.4e-7 from the known root).
+The pass at 3e-8 and the fail at 1e-8 are not monotone in the offset, and I did not isolate why (no further variant of route 2 is tried: the budget goes to the grid).
+Consequence, as declared in amendment 4: **route 2 is not used on any star.** Star 1.1938 keeps its registered result (R1 FAIL: compass verify winding 0, shift 1.01e-8; undetermined).
+Mutation `r2_nocenter` (`plant2_nocenter`): fires P2 (every run ends status `compass`).
+
+Star 1.1812 under the registered route (`star_1.1812`, rc 1, from the one-point history {1.1750}, r1 = 2e-2 as the plan said): R1 FAIL. The stage-0 ring (r 2e-2, reaching Re s about -2e-2) shows winding -1 and rms 53 deg,
+the same ring size and band where step 1 measured rms 85.9 deg with the Riccati branch of production `zerilli_q`; the compass walked 4.1e-2 from the start and ended at status `compass`.
+So the registered start for 1.1812 cannot work in this form. Reason stated, change declared:
+
+1. **1.1875** starts as the first star of a chain does (secant from a stored root, no compass): from #518's converged secant root at 1.1875, `runs/track_c03_dip1.json`
+   (Re s +2.5169e-10, Im s 0.47107817, last step 5.3e-15, compass-to-secant distance 5.4e-15). #518 rejected it only on its |D| <= 1e-8 bar (|D| = 3.5e-8), a bar this task does not use.
+   R1 as for 1.2000 and 1.1750: status converged, last step <= 1e-10, the root within 1e-6 of the stored root. `stored_root` reads the two #518 files `track_c03_down.json` and `track_c03_dip1.json`, nothing else.
+2. **1.1812** is chained with the registered compass, `M.predict` and `M.r1_of` unchanged, from the accepted roots of 1.2000, 1.1750 and 1.1875 in that order (`--hist-from`; the Lagrange rule reads the last three, the nearest root, 1.1875, is last).
+   Only roots that pass R1's own conditions enter the history. If 1.1875's R1 fails, the history is 1.2000 and 1.1750 and the star is run once on that.
+   #518's compass root at 1.1812 (dipstar) is not used as a start: #518's secant from it ran 42 evaluations without converging, and route 2 failed the same way, so a repeat is expected to fail.
+3. Tier 2 follows the plan's order after these two stars; its chains also read `--hist-from` with the nearest accepted roots, the nearest last.
+
+Checks, bars and mutations are unchanged: R1 to R5, `ring_*`, `box_*` on the 1.2000 record, `root_last`, `root_far`, `variant_shift`, `cls_flip`, `sign_flip`, `count_split` on every record.
+`--hist-from` and the second stored-root file are the only code changes; the 1.2000 and 1.1750 records were made without them and are kept.
