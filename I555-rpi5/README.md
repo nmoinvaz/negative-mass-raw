@@ -208,3 +208,22 @@ Cap 10 h compute; expected under 3 h.
    at the 1e-7 scale (non-monotone through 1e-8, 1e-7), so the minimum is shallow: a near collision of the trapped mode with a cavity mode at that wall,
    not a clean closed zero. The member passes the declared mu bar (7.3e-7 <= 1e-6) and the mode (0.0862, four members, three with mu <= 1e-9) is
    counted by the rule as declared; the prediction table marks it as resting on three converged members.
+9. **Check and mutation queues finished (2026-12-05, 07:05).** `jobs_check.txt` 43 of 43 and `jobs_mut.txt` 6 of 6 ran (exit codes in `runs/*.rc`;
+   `count555_output.txt` lists them). One declared mutation was left out of the queue by mistake, `--check=pole --mutate=ell`; it was run by hand
+   afterwards (`runs/chk_mut_ell_pole.*`) and fired (the check raised `LinAlgError`, which `count555_check.py` counts as a fired check).
+   Baseline checks: `s0` and `zr` 0 at all eight runs (the wall code calls the same Zerilli propagators as `Star`, so these two verify the wiring, not
+   independent physics; their mutations fire); `lval` ok at both stars (reality 0, vacuum <= 1.2e-12, Wronskian <= 1.1e-10); `pole` ok (eta within
+   5.6e-4 relative of Re s at 1.30, 3.9e-5 at 1.10, delay sign -1); `ladder` ok; `var` ok at seven runs (worst 6.1e-12 against 3e-8) and
+   **FAILS at 1.30 l = 5 (2.63e-7, bar 3e-8)**. That deviation is the same for rm28, rfar150, gauss10 and mesh_half (2.6297e-7, 2.6297e-7, 2.6297e-7,
+   2.6297e-7), and the check's own polish (h0 1e-6, 5 rounds) moves the shallow wall-2 member of Amendment 8 by 2.630e-7 on the default star
+   (`diag/repol_a1.30_l5_w2.log`), while it moves a converged member by 0 (`diag/repol_a1.30_l5_w0.log`). So the variants do not move the mode; the
+   shallow member is not a fixed point of the check's polish. The failure is the same defect as the `wall` failure at that run and is reported
+   as a failure of record; the bar is unchanged.
+   **Mutations that did not fire:** `bgshift` under `lval` (reality, vacuum and Wronskian do not read the background; #554 fired it through other checks)
+   and `kappa` under `pole` and under the star run of l = 3 (count 4, negative 4, every sigma_T identical to the baseline to 1e-9; #554 recorded
+   `kappa` missed too, its eta unchanged to 7.8e-6). The closed-star mismatch and the open S near these poles do not depend on the sign of the far-field
+   decay constants at the level these checks read. These two are open gaps in the checks, not in the count: no result of record rests on
+   `kappa` or `bgshift` alone, but nothing here could detect those two errors either. All other mutations fired: planted 8 of 8; star checks s0, zr, wallswap,
+   coarse, ladderstrict, moncrief, ell, noreal, outgoing (lval), swap, qsign, omega, ell (pole); star runs swap (4 of 4 signs flip), onewall, tol50, need2, tau.
+   `count555_compare.py` as first written printed `None` for the name of the two Star-mutation rescans (the analysis json does not carry it); it now takes the
+   name from the file name, and the output was regenerated.
