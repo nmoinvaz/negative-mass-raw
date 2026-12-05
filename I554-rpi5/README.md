@@ -85,3 +85,53 @@ Fire = the check's bar is violated. A mutation that does not fire its check is r
 
 1. PL (seconds). 2. S code checks. 3. W: four resonances, about 200 S evaluations each (about 0.1 s each at rm = 34). 4. T: 7 stars. 5. mutations on c04.
 Cap 10 h compute; the S evaluation is cheap, so the cost is expected to be minutes, not hours.
+
+## Amendments (2026-12-05, written before the W and T runs of record were read)
+
+1. **PL `window` missed.** The declared mutation (u_max = 3e-2 for all fits) did not violate the 1 % bar: the worst rate error was 3.2e-4 (neighbor case,
+   `runs/pl_window.json`, `logs/pl_window.log`, first batch, no spread gate). A development scan (u_max 0.3, 1, 3; not kept) stayed below 1 % as well
+   (worst 8.6e-3 at u_max = 1, bgphase): the planted models lie in the estimator's model class except for the neighbor. At u_max = 3 the bgphase fit spread
+   is 2e8 times eta, so the rule already used for W and T (|eta| > 3 spread) fires. Amendment: that gate is also applied to the 8 PL1 cases, and the
+   mutation `window3` (u_max = 3 for all fits) is added. `window` stays declared and is reported as MISSED. The first batch (`pl_*`) is kept; the
+   batch with the gate is `pl_v2_*`. The first batch also had a bug in `scripts/run_pl.sh`: its `.rc` file always held 0 (the exit codes are in the logs).
+2. **Numerical variants.** Every star is rerun under the ten variants of `realaxis554_check.py` (r_m 20, 28, 44; r_far 80, 150; Gauss order 6, 10; mesh
+   halving; r00 1e-3, 5e-3), `--variant=NAME`. The outcome of record is the default run. An outcome is called robust when it is the same under every
+   variant. The half-range of eta over the variants is reported as the *variant spread*, a separate and larger error estimate than the E1.3 fit spread.
+3. **Star mutations through W.** On c04 at 1.30, `--mutate=` qsign, omega, kappa, swap, ell, moncrief, noreal, outgoing, bgshift. Fire = the W bar fails
+   or the fit fails (a failed fit is recorded, not hidden). `outgoing` (Zerilli series with s -> -s: Wronskian sign flips) is new.
+4. **Development before the runs of record.** The estimators were run on c04 at 1.30 and on the four c03 stars (unrecorded scratch runs) to see that the
+   code ran; no bar, window or ensemble choice was changed after them.
+5. **S-code checks** (`logs/check_*.log`): all bars met unmutated; moncrief, ell, noreal, outgoing and bgshift each fired.
+
+## Results (2026-12-05)
+
+Code: `wip/i554-realaxis` eccfd49 (note `phase2/nonradial/realaxis554.md`, numbers `realaxis554_output.txt` produced by `realaxis554_output.sh`).
+Status: numerical evidence. The summaries are `runs/summary_W.json`, `runs/summary_T_c03.json`, `runs/summary_T_up.json`.
+
+| item | verdict |
+|---|---|
+| PL (planted rate and sign) | PASS: 8 of 8 PL1 cases within 4.4e-10 of the exact rate with the right sign; PL2 touch O1 and control O2 for both signs of eps |
+| W (four widths at 1.30) | PASS: all four, largest difference to the stored Re s 7.8e-6 (c04), bar 2 %; delay sign -1, below 1 - omega |
+| T c03 (1.1750, 1.1781, 1.1812, 1.1875) | O1 TOUCH, five references and ten variants; delay -1 and valid at all four stars; g changes sign between 1.1781 and 1.1812 |
+| T upper zero (1.0875, 1.0750, 1.0688) | O1 TOUCH, same; delay -1 and valid at all three; g changes sign between 1.0750 and 1.0875 |
+
+g = 0 is interpolated, not seen: c03 1.18089 (linear on the pair), 1.18088 (polynomial through all four); upper zero 1.07745 (linear),
+1.07666 (quadratic through all three). No star lies there. H is not falsified (no delay-sign change at any of the 7 stars). P3's claim that the
+minimum of Re s is exactly 0 is untested.
+
+Mutations: PL conj, rate2, noise, branch, window3 FIRED, **window MISSED**. S-code checks: moncrief, ell, noreal, outgoing, bgshift FIRED, **kappa MISSED**.
+W on c04: qsign, omega, swap, ell, noreal, outgoing, bgshift FIRED; **kappa MISSED** (eta unchanged to 7.8e-6 relative), **moncrief MISSED** at W
+(eta moves 0.9 %, inside the 2 % bar; it fires at the S-code vacuum check, as declared in Amendment 5).
+
+Not run: the stars 1.0781 and 1.0719 of the upper zero. There are no snapshots for them and their zeros would need a root finder, which is
+forbidden here (#552's chain has no star at those alphas).
+
+Disclosure of development runs after the runs of record: `dev/kappa_relax.py`, `dev/kappa_relax.log`. It tests why `kappa` is missed: |S_kappa - S| at the
+c04 pole is 2.2e-9 at r_far = 110, 3.8e-3 at 40, 0.74 at 30 and 1.8e-3 at 24 (rm = 20). The first attempt crashed (r_far below rm = 34, a negative mesh
+count) and was rerun with rm = 20. So the mutation acts, and is below every bar at r_far = 110. No bar, window or choice of the runs of record was changed.
+
+Offsets reported with no bar: sigma0 of the S-pole minus the stored Im s is 1.4e-10 or smaller at 1.30, and -0.5e-9 to -7.1e-9 on the T stars.
+The ratio -eta/g^2 is 0.348 to 0.390 on c03 and 0.304 to 0.445 on the upper zero (the scale of g is relative).
+
+Compute: 100 star runs, 0.60 h (sum of `sec` in `runs/res_*.json`), plus the PL runs, the S-code checks and the summaries (minutes). Cap was 10 h.
+Pairs of processes at nice 10, one thread each, load below 4.

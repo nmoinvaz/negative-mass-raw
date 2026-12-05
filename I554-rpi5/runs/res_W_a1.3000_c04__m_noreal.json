@@ -1,0 +1,24 @@
+{
+ "label": "W_a1.3000_c04__m_noreal",
+ "snap": "/home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz",
+ "sig_guess": 0.5126371315002534,
+ "eta_guess": 2.4244694346732e-09,
+ "mutation": "noreal",
+ "variant": null,
+ "omega": 0.4328271212979357,
+ "one_minus_omega": 0.5671728787020642,
+ "r_edge": 31.472828846548175,
+ "rm": 34.472828846548175,
+ "rfar": 110.0,
+ "rrefs": [
+  15.736414423274088,
+  7.868207211637044,
+  23.604621634911133,
+  31.472828846548175
+ ],
+ "m": 8,
+ "Mext": -6.501539990528183,
+ "error": "RuntimeError('reality structure broken: max|Im T| / max|Re T| = 9.76e-01')",
+ "trace": "Traceback (most recent call last):\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_run.py\", line 41, in main\n    r = est.analyze(ev, Fs, float(a['sig']), float(a['eta']))\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_est.py\", line 176, in analyze\n    sig_c, f0 = localize(Sfun, sig_guess, eta_guess, deg=deg)\n                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_est.py\", line 93, in localize\n    S = Sfun(sig)\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_run.py\", line 38, in <lambda>\n    ev = lambda sig: np.array([get(s)['S'] for s in sig])\n                               ~~~^^^\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_run.py\", line 35, in get\n    cache[k] = st.scatter(k)\n               ~~~~~~~~~~^^^\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_star.py\", line 266, in scatter\n    Pint = self._prop(sigma, self._edges_int)\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_star.py\", line 138, in _prop\n    Tn, h = self._T(sigma, edges)\n            ~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i554/phase2/nonradial/realaxis554_star.py\", line 133, in _T\n    raise RuntimeError(f'reality structure broken: max|Im T| / max|Re T| = {im:.2e}')\nRuntimeError: reality structure broken: max|Im T| / max|Re T| = 9.76e-01\n",
+ "sec": 0.030132532119750977
+}
