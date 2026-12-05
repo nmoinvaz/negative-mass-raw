@@ -326,3 +326,10 @@ Runs: `phi_cut 1e-12` at 1.1781 (registered record) and at 1.1812 (route-3 recor
 Planted truth first, on a known answer: `--control` runs the same code with variant `base` (D = the base D) at 1.1781: PASS needs the rings to locate the zero, the verify ring ok, the secant converged with last step <= 1e-10,
 and the root within 1e-12 of the base root. Mutation `--mutate=conj` (D conjugated on every ring, winding -1) must make the control exit 1. The `phi_cut` runs follow only if the control exits 0 and its mutation exits 1.
 Nothing else changes: R1 to R5, route 3 and the grid stand. Tier-2 stars not yet run (1.1844, 1.1906, 1.1969) are not started: the cap leaves no room for a star (1.1781 took 2432 s counted).
+
+Change to amendment 7's run list (2026-12-04, before any X-phi run): `vzero_phi_1.1781` is dropped. The route-3 rerun of 1.1781's variants converged `phi_cut 1e-12` at Re s +4.97861e-11,
+6e-17 in Re s from the variant `base` root of the same run (Im s agrees to the 1e-13 printed), so that variant's zero is not displaced there and the diagnostic has no question left at 1.1781. The control and its mutation stay at 1.1781 (the code path is the same); the `phi_cut` run stays at 1.1812.
+
+Control run 1 of X-phi (`vzero_ctl_1.1781`, log kept as `logs/vzero_ctl_1.1781.bug1.log`, rc 1): the rings located the zero (order-0 estimate Re s +4.97722e-11, 1.4e-14 from the base root), the verify ring was ok,
+then the report line crashed (`TypeError`, the secant's complex root was passed to a pair reader). A bug of the script, not a failed check. One line fixed (`complex(r["s"])`); the control and its mutation rerun as
+`vzero_ctl2_1.1781` and `vzero_ctl2_conj_1.1781`, and the `phi_cut` run's gate reads those. The first `vzero_ctl_conj_1.1781` (same code up to the crash point) runs as queued and is kept.
