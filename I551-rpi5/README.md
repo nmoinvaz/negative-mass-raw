@@ -309,3 +309,20 @@ rerun with `--route3`, and if its R2 stalls, the variants rerun under route 3. (
 The gate `scripts/gated3.sh` runs a route-3 star only if `plant3` (full) exited 0, `plant3_registered` exited 1 and `plant3_shift` exited 1. A failed P3 is a result and route 3 is then not used.
 The second-point displacement 1e-10 is the only value tried; if route 3 fails at a star the failure is reported and no other displacement is run.
 Compute counts as before; tier 2 after these runs only within the cap (counted compute + 30 min <= 6 h at the start of the job).
+
+### Amendment 7: a diagnostic of the stalled variants (2026-12-04, after `star_1.1781`, `star_1.1812_r3` variants; written before any run of it)
+
+Results read before this declaration. `star_1.1781` (registered secant): R1, R3, R4, R5 pass; R2 FAILS, variants `phi_cut 1e-12` (last step 3.3e-4) and `R x1.25` (last step 7.4e-5, ended at Re s -2.6e-2) did not converge;
+the other six agree with the base root (Re s +4.9786e-11) to 1e-17. `star_1.1812_r3` (route 3): the root converged (Re s +6.1004e-13, last step 6.7e-15, from the compass); seven of eight variants
+agree with it to 1e-17; `phi_cut 1e-12` did not converge (last step 1.7e-7, |D| 3.5e-3, on the plateau). So route 3 fixed `R x1.25` at 1.1812 and not `phi_cut 1e-12`.
+The hypothesis of amendment 6 (the second point is why those variants stall) is therefore true for `R x1.25` at 1.1812 and false for `phi_cut 1e-12`.
+Reading P3a's offset 1e-9 (3 of 6 recover the plant), the likely cause for `phi_cut` is that its zero lies 1e-9 or more from the base root: the variant changes the matching radius (r_m 49 against 41), so D moves.
+If so, R2's spread clause (spread < |Re s| / 10, Re s between 6e-13 and 2.5e-10 here) cannot hold at these stars whatever the finder does. This is a statement about the data and is tested here, not assumed.
+
+**X-phi (diagnostic, no class, no R2 value).** `compact_polar_touch551_vzero.py` for a star record and a variant: rings of radius 1e-8, 1e-7, 1e-6 about the base root until the winding of the variant's D is +1;
+the order-0 phase fit of that ring is the estimate of the variant's zero; one verify ring of 1e-8 about it (winding +1, shift <= 1e-9, as the compass); then route 3's secant from the estimate.
+It reports the variant's root, the distance from the base root and whether R2's spread clause would hold. An estimator route (a ring fit) plus a secant, not R2's registered start: the registered R2 results stay as they are.
+Runs: `phi_cut 1e-12` at 1.1781 (registered record) and at 1.1812 (route-3 record); at 1.1875 and 1.1750 only if the compute cap allows after the declared route-3 reruns.
+Planted truth first, on a known answer: `--control` runs the same code with variant `base` (D = the base D) at 1.1781: PASS needs the rings to locate the zero, the verify ring ok, the secant converged with last step <= 1e-10,
+and the root within 1e-12 of the base root. Mutation `--mutate=conj` (D conjugated on every ring, winding -1) must make the control exit 1. The `phi_cut` runs follow only if the control exits 0 and its mutation exits 1.
+Nothing else changes: R1 to R5, route 3 and the grid stand. Tier-2 stars not yet run (1.1844, 1.1906, 1.1969) are not started: the cap leaves no room for a star (1.1781 took 2432 s counted).
