@@ -1,14 +1,14 @@
 # stage C: the l = 4, 5 analyses (REG gate inside every R1 job), then the law and the scoring mutations
 REG_missing|$PY ellscale556_real.py --mode=cand --id=130l4n1 --mutate=reg_missing --out=$OUT
-R1_130l4n1|$PY ellscale556_real.py --mode=cand --id=130l4n1 --out=$OUT
-R1_130l4n2|$PY ellscale556_real.py --mode=cand --id=130l4n2 --out=$OUT
-R1_130l4n3|$PY ellscale556_real.py --mode=cand --id=130l4n3 --out=$OUT
-R1_130l4n4|$PY ellscale556_real.py --mode=cand --id=130l4n4 --out=$OUT
-R1_130l5n1|$PY ellscale556_real.py --mode=cand --id=130l5n1 --out=$OUT
-R1_130l5n2|$PY ellscale556_real.py --mode=cand --id=130l5n2 --out=$OUT
-R1_130l5n3|$PY ellscale556_real.py --mode=cand --id=130l5n3 --out=$OUT
-R1_110l4n1|$PY ellscale556_real.py --mode=cand --id=110l4n1 --out=$OUT
-R1_110l5n1|$PY ellscale556_real.py --mode=cand --id=110l5n1 --out=$OUT
+R1_130l4n1@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l4n1 --out=$OUT
+R1_130l4n2@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l4n2 --out=$OUT
+R1_130l4n3@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l4n3 --out=$OUT
+R1_130l4n4@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l4n4 --out=$OUT
+R1_130l5n1@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l5n1 --out=$OUT
+R1_130l5n2@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l5n2 --out=$OUT
+R1_130l5n3@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=130l5n3 --out=$OUT
+R1_110l4n1@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=110l4n1 --out=$OUT
+R1_110l5n1@FL=0,FL_floor_off=1|$PY ellscale556_real.py --mode=cand --id=110l5n1 --out=$OUT
 R1_130l4n2_ell@R1_130l4n2=0|$PY ellscale556_real.py --mode=cand --id=130l4n2 --mutate=ell --out=$OUT
 R1_130l4n2_qsign@R1_130l4n2=0|$PY ellscale556_real.py --mode=cand --id=130l4n2 --mutate=qsign --out=$OUT
 LAW@R1_130l4n1,R1_130l4n2,R1_130l4n3,R1_130l4n4,R1_130l5n1,R1_130l5n2,R1_130l5n3,R1_110l4n1,R1_110l5n1|$PY ellscale556_fit.py --mode=law --out=$OUT

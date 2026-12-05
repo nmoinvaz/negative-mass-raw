@@ -173,3 +173,13 @@ names. Added, as the gate for what follows (not as a replacement of RP):
 - RP-L gates the R1 jobs (`RPL=0` and the four mutations at 1). The coordinator may overrule A3; the l = 4 and 5 results
   then carry "numerical evidence under A3, RP as declared not met".
 
+**A4** (2026-12-05, coordinator's condition on A3, declared before any l = 4 or 5 run). A l = 4 or 5 mode whose recorded
+|eta| (the 1e-9 ladder member of R1) is below the S-code floor ETA_FLOOR = 1e-11 is reported as "below floor, class
+undetermined" with its sigma0 and |eta| bound (the largest |eta| among the fitted ladder members). It is neither confirmed
+nor missed in #555's count (SC), and it is neither held nor missed by a prediction in the law scoring (PR): the registered
+count of PR is the number of predicted modes not below floor. The floor takes precedence over an R1 verdict. SC passes iff the
+listed count equals #555's registered count and no listed mode is missed (not confirmed and not below floor). Check FL
+(`ellscale556_fit.py --mode=floor`, jobs `FL`, `FL_floor_off`): six synthetic R1 files, eta 5e-12, 2e-11, 9.99e-12, 1.0001e-11,
+3e-14 (R1 failing) and a failed middle member; the class and the rate-of-record rule must come out as written;
+`--mutate=floor_off` sets the floor to 1e-30 and must exit 1. FL gates the l = 4, 5 R1 jobs.
+
