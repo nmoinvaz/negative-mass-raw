@@ -170,3 +170,41 @@ Cap 10 h compute; expected under 3 h.
    they are. New check `ladder` (a planted pole, eta = -1e-5 and +1e-5, whose far points raise beyond sigma_0 + 4e-3: signs -1 and +1, exactly the 2
    entries with 30 eta > 4e-3 invalid, none raising), with `--mutate=ladderstrict` (no handling). The two analyses were rerun on the stored scans.
    The planted operator was rerun with the changed `count555_core.py`.
+7. **Results of record at l = 2, and the supplementary checks declared after them (2026-12-05, written before the planted-large run and the full-rule control run).**
+   Reading the eight runs of record: at l = 2 the rule of record returns, at 1.30, s2 and two negative-energy modes with no known zero (0.3397, 0.4619)
+   but not s1 (eta = 9.9e-5), and at 1.10 two modes with no known zero but not s1 (eta = 1.44e-4). C and P fail as declared at l = 2, for both stars.
+   The shifted-wall control is [0, 0, 1] at 1.30 l = 2 (declared bar 0, so it fails there). These stand as the results of record; no rule is changed.
+   Diagnosis (`count555_diag.py --run=... --zero=...`, output `diag/miss_*.json`, run after seeing the miss; no bar): at s1 the closed frequencies of
+   the walls lie at sigma_0 + (about +-1) eta, which exceeds `tol` = 1e-4 once eta is near 1e-4, and at 1.30 two of five walls have no real closed
+   frequency near s1 (shallow minima, mu^2 above the bar: a Krein collision), leaving three deep members, below `need` = 4. Two supplementary checks:
+   - **planted-large** (`count555_planted.py --set=large`): nine oscillators, three with eta in {1e-5, 2e-5, 3e-5} and six with eta in {1e-4, 1.4e-4, 2e-4}
+     (two each), on the same walls, the rule of record unchanged. Declared expectation (the diagnosis above): all three small-eta oscillators are found
+     with the right sign and frequency (P bar as in the planted operator), and at least one of the six large-eta oscillators is missed. It exits 1 when
+     the expectation fails (all six found, or a small-eta one missed): the diagnosis would then be wrong. No mutation: it is a limit demonstration, and
+     the rule's own mutations are the planted operator's.
+   - **full-rule control** (`count555_diag.py --control`): the shifted-wall control passed through the whole rule (cluster, polish, mu bar, agreement
+     within `tol`), for the three shifts and the eight runs. Declared bar 0 kept clusters. A raw cluster that the polish stage removes is not a mode.
+   Not done here, recommended: a rule that tolerates eta >= 1e-4 (a tolerance that scales with eta, or a fit of the wall frequencies to
+   sigma_0 + eta cot(sigma r*_w + delta)), validated on planted-large first.
+8. **Wall-check failures and supplementary results (2026-12-05, written after the check queue had reached the `wall` runs and the diagnostics below).**
+   Planted-large (`diag/planted_large.log`, exit 0 = expectation met): the three small-eta oscillators (1e-5, 2e-5, 3e-5) are found with the right sign
+   and frequency; of the six with eta 1e-4 to 2e-4 one is found (eta 1.4e-4, dsigma 9.5e-5, just inside `tol`) and five are missed. The shifted-wall
+   control of that run is [1, 0, 0] (one raw cluster at the first shift; the declared expectation of that run does not include the control, it is
+   reported). Full-rule control (`diag/control_fullrule.log`): 0 kept clusters for 8 runs x 3 shifts; the raw control of 1.30 l = 2 ([0, 0, 1])
+   is one raw cluster removed by the polish stage. The declared bar of the runs of record (0 raw clusters) fails there and stands as a failure.
+   **`wall` check FAILS at two of eight runs (bar 1e-6, not changed):**
+
+   | run | max \|sin\| | member | what |
+   |---|---|---|---|
+   | 1.30 l = 2 | 6.5e-6 | mode 0.46189045, walls 0, 1, 2, 4 (3: 9.9e-7) | the mode is narrower than the polish resolution (see below) |
+   | 1.30 l = 5 | 6.0e-4 | mode 0.0861876, wall 2 (sigma 0.0862487) | member not a converged closed zero: mu 7.3e-7, bar 1e-6 |
+
+   `diag/sens_a1.30_l2_0.4619.log`: at sigma +- 1e-12 from the polished point the l = 2 check value rises from 6.5e-6 to 4.3e-2 at wall 0 and to 0.1 to 0.3
+   at the others, and to 0.4 to 1 at +-1e-10. The angle of the open null direction turns at most at the rate 1/eta, so eta <= about 2e-11 for this mode
+   (an upper bound from the slope, not an estimate of record), and a |sin| of 1e-6 needs sigma to about 1e-17, below what the polish (last step 1e-10)
+   or the double-precision frequency grid can deliver. The same check passes at the other 12 members of that run (3.5e-9 to 1e-7 range at the other
+   runs), so the failure is the bar's resolution at an extremely narrow mode, not a wrong wall vector. `diag/repol_a1.30_l5_w2.log`: the l = 5 member,
+   polished again from its stored frequency with steps from 1e-8, stays at mu 7.0e-7 (best 4.2e-7 at -1e-7, |sin| 5.8e-4); mu(sigma) there has structure
+   at the 1e-7 scale (non-monotone through 1e-8, 1e-7), so the minimum is shallow: a near collision of the trapped mode with a cavity mode at that wall,
+   not a clean closed zero. The member passes the declared mu bar (7.3e-7 <= 1e-6) and the mode (0.0862, four members, three with mu <= 1e-9) is
+   counted by the rule as declared; the prediction table marks it as resting on three converged members.
