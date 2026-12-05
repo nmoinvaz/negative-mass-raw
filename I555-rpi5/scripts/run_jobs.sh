@@ -5,6 +5,7 @@ R=$HOME/Source/negative-mass-raw/I555-rpi5
 PY=$HOME/Source/negative-mass-venv314/bin/python
 SNAP13=$HOME/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz
 SNAP11=$HOME/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz
+export PY R SNAP13 SNAP11
 cd $HOME/Source/negative-mass-i555/phase2/nonradial || exit 1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 while IFS='|' read -r NAME CMD; do

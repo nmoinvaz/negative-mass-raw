@@ -1,0 +1,16 @@
+{
+ "label": "a1.10_l2",
+ "snap": "/home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz",
+ "ell": 2,
+ "mutation": null,
+ "variant": null,
+ "omega": 0.43125267717778815,
+ "one_minus_omega": 0.5687473228222119,
+ "r_edge": 14.868467116779195,
+ "rm": 17.868467116779193,
+ "rfar": 110.0,
+ "Mext": -0.9503982753067494,
+ "error": "LinAlgError('SVD did not converge')",
+ "trace": "Traceback (most recent call last):\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/count555_run.py\", line 81, in main\n    res = core.analyze_scan(sg, mu, fw, passfn, Sfun, mut=core_mut, log=log)\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/count555_core.py\", line 134, in analyze_scan\n    sign, rows = sign_ladder(Sfun, m['sigma_T'], ladder, flip=(mut == 'tau'))\n                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/count555_core.py\", line 74, in sign_ladder\n    d = est.delay_sign(Sfun, sig0, e)\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/realaxis554_est.py\", line 153, in delay_sign\n    tf = [delay(Sfun, np.array([sig0 + s * uf]), 0.1 * uf)[0] for s in (1, -1)]\n          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/realaxis554_est.py\", line 144, in delay\n    return -np.angle(Sfun(sig + h) / Sfun(sig - h)) / (2 * h)\n                     ~~~~^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/count555_run.py\", line 80, in <lambda>\n    Sfun = lambda sig: np.array([st.scatter(float(s))['S'] for s in sig])\n                                 ~~~~~~~~~~^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i555/phase2/nonradial/realaxis554_star.py\", line 312, in scatter\n    U, sv, Vt = np.linalg.svd(Mx / rs[:, None])\n                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/linalg/_linalg.py\", line 1840, in svd\n    u, s, vh = gufunc(a, signature=signature)\n               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/linalg/_linalg.py\", line 153, in _raise_linalgerror_svd_nonconvergence\n    raise LinAlgError(\"SVD did not converge\")\nnumpy.linalg.LinAlgError: SVD did not converge\n",
+ "sec": 507.28960967063904
+}

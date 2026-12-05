@@ -123,6 +123,7 @@ Mutations: `drop` (one oscillator removed: count 5), `epsflip` (one energy sign 
 | var | polished trapped frequencies under rm28, rfar150, gauss10, mesh_half move by | 3e-8 | `coarse` (hint 4.0, hext 8.0) |
 | lval | #554's reality, vacuum, Wronskian at l = 2, 4, 5, both alphas | 1e-12, 1e-9, 1e-9 | `moncrief`, `ell`, `noreal`, `outgoing`, `bgshift` (as #554) |
 | pole | l = 2: `est.analyze` on the star S near the known s1 gives \|eta - (-Re s)\| / Re s and delay sign -1 | 1 %, sign -1 | `swap`, `kappa`, `ell`, `qsign`, `omega` |
+| ladder | sign ladder of a planted pole whose far points leave the domain: signs -1 and +1 for eta = -1e-5 and +1e-5, exactly 2 of 15 entries invalid, none raising | as stated | `ladderstrict` (no handling) |
 
 **Star runs of record:** the two stars times l = 2, 3, 4, 5 (8 runs), `count555_run.py`. Their bars are C and P above, the shifted-wall control
 (0 clusters) and `n_undecided` reported. Mutations on l = 3 at 1.30: `kappa`, `swap` (Star mutations, rescan), `onewall`, `tol50`, `need2`, `tau`
@@ -153,3 +154,19 @@ Cap 10 h compute; expected under 3 h.
    1.1e-6 and is the declared mutation. The bar was not changed. The development scan of l = 3 at 1.30 (step 1e-4, `count 4, negative 4, undecided 0`,
    control 0) put the four sigma_T within 3.4e-6, 1.9e-7, 3.6e-9 and 4e-10 of the stored Im s of c01 to c04 (bars 8.4e-4, 2.7e-5, 6.3e-7, 6.8e-8), and
    the `wall` check at 1.0e-7 (bar 1e-6) with `wallswap` firing. These are development numbers; the runs of record rerun them.
+4. **First launch of the scans failed (exit 127, 05:40).** `run_jobs.sh` did not export `PY`, `R`, `SNAP13`, `SNAP11` to the job's shell, so all eight
+   jobs ended at once without computing. Logs are kept in `logs/failed_start_exit127/`; the runner was fixed (one `export` line) and the queue restarted.
+5. **Vertex values beside the bar (coordinator, 2026-12-05, before the scans of record were read).** The bar of step 3 of the rule is on mu at the polished
+   vertex, `polish_mu` = 1e-6, i.e. mu^2 <= 1e-12. `count555_compare.py` prints, for every polished cluster member of every run, mu^2 beside that bar and
+   whether the member passed, and lists the near misses (1e-6 < mu <= 1e-3: dropped by the bar, never counted). The `modes` of the run json already hold
+   the member mu. The coordinator confirmed that the real three-point parabola minimizer of mu^2 is inside the rules (the ban is #6's and #501's
+   determinants and complex root finders).
+6. **Sign ladder at modes near threshold (found at the scans of record, 2026-12-05).** Two of the eight analyses (1.30 l = 4, 1.10 l = 2) stopped with
+   `LinAlgError('SVD did not converge')` in the sign ladder (exit 2, logs and json kept in `logs/failed_sign_ladder/`): the far points of the E2
+   delay estimate are sigma_T +- 30 eta, and for the larger ladder entries they pass 1 - omega, where the star's scattering matrix is undefined. The
+   scans themselves had finished and are stored. The rule is unchanged (a ladder entry is invalid when it cannot be evaluated; the sign needs at least
+   two valid entries that agree). The only code change is that `sign_ladder` marks an entry invalid when its evaluation raises `LinAlgError`, with
+   the error recorded in the row, instead of aborting the analysis. It cannot change a run that did not raise, so the six runs that completed stand as
+   they are. New check `ladder` (a planted pole, eta = -1e-5 and +1e-5, whose far points raise beyond sigma_0 + 4e-3: signs -1 and +1, exactly the 2
+   entries with 30 eta > 4e-3 invalid, none raising), with `--mutate=ladderstrict` (no handling). The two analyses were rerun on the stored scans.
+   The planted operator was rerun with the changed `count555_core.py`.
