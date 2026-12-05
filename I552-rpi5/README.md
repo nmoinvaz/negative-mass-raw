@@ -239,6 +239,8 @@ stars are accepted (ring only where `plan` waives the box; the box after the cha
 Observed before any pass 2 of `up_down5`: Re s at 1.0750 is +4.1726e-09 and at 1.0688 is +1.0937e-07 (the same record, identity ok), so Re s along the down chain is not monotone between those two stars. The 0.0062
 gap between them holds no star, and no run of this issue samples it; a sign change there would not be a bracket of accepted stars. This is reported as an open gap, not filled by an unplanned solve.
 
+**Schedule change 2 (2026-12-05 03:23, at 6.66 h counted + 1.0 h dev bound = 7.66 h of the 8 h cap).** Pass 2 of both chains is done and `p5_win88` ran (`lists/K.txt`; it must fail F9 alone, and does). Of the two remaining controls only `p5_a2` (about 13 min, 0.22 h) fits under the cap (7.88 h), so only it runs; `p6_a2` (12.8 min) does not and is not run. c04 is not followed in either direction (cap); that is a result of the schedule, not of the zero. Bars unchanged: `p5_a2` passes every check, and its accepted roots equal `p5`'s at 1e-11 (the PAIRS line of the summary).
+
 ## Runs of record, results, amendments
 
 **`up_down4` (2026-12-05 01:25 to 01:52, rc 1; `runs/up_down4.json`, `up_down4.report.txt`, `logs/up_down4.log`).** The real down chain from 1.10 under A5, against the bars of A5:
@@ -261,3 +263,52 @@ The chain ends with Re s still positive at 1.0750 and no sign change among the a
 is 1.0625, beyond the branch point's height. The finite differences of Re s (-1.86e-07, -8.1e-08 per 0.0125) do not say whether Re s reaches 0 between 1.0750 and 1.0625; that is the open question of this
 chain. **Not an amendment, a request to the coordinator:** a down chain below 1.0750 with HMIN 0.003125 (H0 and everything else unchanged) would place stars between 1.0750 and the alpha_0 where the zero's height reaches the ring
 guard (a few thousandths below 1.0750 by the linear predictor; the run decides). It is not run unless the coordinator allows steps below 0.0125.
+
+**`up_down5` (2026-12-05 02:19 to 02:51, rc 1; `runs/up_down5.json`, `up_down5.report.txt`, `logs/up_down5.log`).** The real down chain from 1.10 under A5 and A6 (HMIN 0.003125). `1 - w` is the branch point's height (the ring guard is 0.97 of it).
+
+| alpha_0 | Re s | Im s | 1 - w | 1 - w - Im s | class, spread over 8 | compass |
+|---|---|---|---|---|---|---|
+| 1.1000 | +2.712884e-07 | 0.4323718535 | 0.56875 | 0.13638 | growing, 9.9e-13 | start |
+| 1.0875 | +8.562170e-08 | 0.4655525020 | 0.56378 | 0.09823 | growing, 6.9e-13 | ok |
+| 1.0750 | +4.172553e-09 | 0.5077789700 | 0.55665 | 0.04887 | growing, 2.6e-13 | A5: shift 2.01e-09 > 1e-9, secant from the ring centre |
+| 1.0688 | +1.093724e-07 | 0.5330517360 | 0.55197 | 0.01892 | growing, 3.3e-13 | ok |
+| 1.0656 (guess) | +2.0144e-07 | 0.54722 | 0.54917 | 0.00195 | lost (window): guess above the ring guard 0.53269, below 1 - w | not run, 0 evaluations |
+
+The accepted stars equal `up_down4`'s at 1.1000, 1.0875 and 1.0750 to 0.0 (bar 1e-11). Attempts after 1.0750: 1.0500 (twice) and 1.0625 (three times) and 1.0656 were rejected as `window` with 0 evaluations of D; 1.0688 was accepted
+at h = 0.00625; the last attempt, 1.0656 at h = 0.0032 (the minimum 0.003125, rounded to 4 decimals in alpha_0), was rejected, so the chain is lost there. 15 of 19 checks pass: T1', F3,
+F5 to F10 (F7 at four stars), F13, F14, P8, C1. The four failures: F4 (chain lost at 1.0656, as the bar allowed), C2 (1 of 3 accepted stars failed the verification ring: the A5 star at 1.0750; 1.0688 passes), C3 (report only: 0.3261 deg
+at 1.0875, 0.6648 deg at 1.0750; 0.0583 deg at 1.0688 passes), F11 (the window-rejected attempts' guess lies beyond the guard, the same miss as `up_down4`, reported and not changed).
+Re s is positive at every accepted star and not monotone along the chain: 2.7129e-07, 8.5622e-08, 4.1726e-09, 1.0937e-07. 1 - w - Im s falls 0.136, 0.098, 0.049, 0.019: the zero approaches the branch point and the ring guard stops the chain
+0.00195 short of it by the guess. No sign change among the accepted stars. The 0.0062 gap between 1.0750 and 1.0688 holds no star (see "Schedule change").
+
+**`up_up` (2026-12-05 01:52 to 02:59, rc 0; `runs/up_up.json`, `up_up.report.txt`, `logs/up_up.log`).** The real up chain from 1.30 to 1.51, 22 of 22 checks pass.
+
+| alpha_0 | Re s | Im s | 1 - w | 1 - w - Im s | class, spread over 8 |
+|---|---|---|---|---|---|
+| 1.3000 | +1.360885e-06 | 0.2587111373 | 0.56717 | 0.30846 | growing, 7.5e-12 (start) |
+| 1.3125 | +1.366070e-06 | 0.2548885478 | 0.56548 | 0.31059 | growing, 7.8e-12 |
+| 1.3250 | +1.369141e-06 | 0.2513548152 | 0.56372 | 0.31237 | growing, 7.9e-12 |
+| 1.3500 | +1.370109e-06 | 0.2450398939 | 0.56003 | 0.31499 | growing, 8.0e-12 |
+| 1.4000 | +1.357405e-06 | 0.2348107559 | 0.55209 | 0.31728 | growing, 8.5e-12 |
+| 1.4500 | +1.332706e-06 | 0.2269577039 | 0.54358 | 0.31662 | growing, 8.7e-12 |
+| 1.5000 | +1.301521e-06 | 0.2208192195 | 0.53466 | 0.31384 | growing, 8.6e-12 |
+| 1.5100 | +1.294811e-06 | 0.2197562919 | 0.53284 | 0.31308 | growing, 8.7e-12 |
+
+Re s peaks at 1.3500 (+1.3701e-06) and falls by 5.5% to 1.5100; it stays about 1.3e-06 above zero, and the zero stays 0.31 below the branch point. No sign change; no extrapolation is made.
+
+**Pass 2 (`runs/star_*.json`, `runs/verdict_up.txt`, `runs/verdict_down.txt`).** Ring winding of D about the root at rtol 1e-10 and 1e-12, the box where the declared rule asks for one (anchor, last star, |Re s| < 1e-7), class by R1 to R5. All twelve stars of the two chains
+(1.0688, 1.0750, 1.0875, 1.1000, 1.3000, 1.3125, 1.3250, 1.3500, 1.4000, 1.4500, 1.5000, 1.5100) are `growing`, R1 to R5 ok, ring winding +1 at both tolerances; boxes (R, L) = (+1, 0) at both tolerances at 1.0688, 1.0750, 1.0875, 1.1000, 1.3000 and 1.5100;
+boxes waived at the other six (|Re s| >= 1e-7), as declared. `verdict_down` and `verdict_up` find no bracket. The box max step is 0.785 rad (0.982 rad at 1.0750).
+
+**Controls of this segment.** `steps` S1 to S3 pass and `steps --mutate=no_progress` fails S2 and S3 (A6c); `p5_a6` passes 15 of 15 and `p5_a6_hmin_default` fails F14 alone (A6 correction); `p5_win88` (`lists/K.txt`, WIN_FRAC 0.88, 03:15 to 03:19, rc 1) fails F9 alone, 14 of 15, as declared.
+`p5_no_qref` did not fire its target C3 (10 of 10 pass); the cause is not established. `c3scale` (diagnostic, not a check) at 1.0875: the stage-1 phase fit rms is 0.0033, 0.0370, 0.333, 3.71 and 88.1 deg at ring radii 3e-4, 1e-3, 3e-3, 1e-2 and 3e-2
+(successive ratios 11.1, 9.0, 11.1, 23.8 for radius ratios 3.3, 3, 3.3, 3): r^2 up to 1e-2 (r^2 would give 11.1, 9, 11.1, 9), a higher power at 3e-2; and #6's own `q` everywhere gives 0.33281 and 3.7081 deg at 3e-3 and 1e-2, the same to four digits as the dispatcher's 0.3328 and 3.7071. The C3
+failures on the real stars (bar 0.20 deg; stage-1 ring radius 3.0e-3 at 1.0875, 2.8e-3 at 1.0750, 3.0e-4 at 1.0688 which passes at 0.0583 deg) are therefore the truncation of the order-1 fit at that radius, not an error of `q`; this is read from the table, not proved, and the bar was not changed.
+
+**Not done.** c04 (both ways): the cap. `p6_a2`: the cap. The down chain from 1.0688 to 1.0125 and the open 0.0062 gap above: no star. No sign change was found, so no bracket exists on [1.0688, 1.5100].
+
+**`p5_a2` (2026-12-05 03:23 to 03:36, rc 0; `lists/L.txt`, `runs/p5_a2.json`, `p5_a2.report.txt`).** The P5 plant at the declared window parameters (WIN_FRAC 0.97, RING_FIT 0.8): 16 of 16 checks pass, including F1 (accepted 1.10, 1.0875, 1.075, 1.05, 1.0625, max error 0.0),
+F2 (bracket [1.05, 1.0625, hi]) and F9. Its accepted roots equal `p5`'s (WIN_FRAC 0.88) to 0.0 on 5 common stars (bar 1e-11), so discrepancy W did not change the planted result. The A2 re-runs of the two real anchors agree to 0.0 as well.
+
+**Counted compute (end).** 6.87 h over 77 finished jobs, 0 running (`python3 scripts/compute_used.py`, the sum of end - start over every lane in `queue.log`), plus the declared 1.0 h bound for development runs: 7.87 h of the 8 h cap.
+Nothing runs now.

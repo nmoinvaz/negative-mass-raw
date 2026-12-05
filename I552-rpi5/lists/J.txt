@@ -1,0 +1,9 @@
+parts_1.3125|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.3125 --box=no --out=$R552/runs/star_1.3125.json
+parts_1.3250|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.3250 --box=no --out=$R552/runs/star_1.3250.json
+parts_1.3500|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.3500 --box=no --out=$R552/runs/star_1.3500.json
+parts_1.4000|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.4000 --box=no --out=$R552/runs/star_1.4000.json
+parts_1.4500|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.4500 --box=no --out=$R552/runs/star_1.4500.json
+parts_1.5000|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.5000 --box=no --out=$R552/runs/star_1.5000.json
+parts_1.5100|$PY -u compact_polar_upper552.py parts --track=$R552/runs/up_up.json --alpha=1.5100 --box=yes --out=$R552/runs/star_1.5100.json
+verdict_up|after:parts_1.5100 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.3000.json,$R552/runs/star_1.3125.json,$R552/runs/star_1.3250.json,$R552/runs/star_1.3500.json,$R552/runs/star_1.4000.json,$R552/runs/star_1.4500.json,$R552/runs/star_1.5000.json,$R552/runs/star_1.5100.json --out=$R552/runs/verdict_up.txt
+verdict_down|after:verdict_1.0688 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json,$R552/runs/star_1.0875.json,$R552/runs/star_1.0750.json,$R552/runs/star_1.0688.json --out=$R552/runs/verdict_down.txt
