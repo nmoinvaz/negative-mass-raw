@@ -278,3 +278,34 @@ So the registered start for 1.1812 cannot work in this form. Reason stated, chan
 
 Checks, bars and mutations are unchanged: R1 to R5, `ring_*`, `box_*` on the 1.2000 record, `root_last`, `root_far`, `variant_shift`, `cls_flip`, `sign_flip`, `count_split` on every record.
 `--hist-from` and the second stored-root file are the only code changes; the 1.2000 and 1.1750 records were made without them and are kept.
+
+### Amendment 6: route 3, a secant whose second point lies inside the needle (2026-12-04, after `trace_1.1812`; written before any route-3 run)
+
+Cause found at 1.1812 (`logs/trace_1.1812.log`, `compact_polar_touch551_trace.py`, rc 0), from the verified compass root (Re s +6.319e-13, Im s 0.47855085896878, |D| 3.1e-7):
+#366's secant (`Z.secant`) puts its second point at s0 (1 + 1e-6), 4.8e-7 away. There |D| = 5.1e-3, the plateau of the needle. The iterates then run into a 4-cycle on the plateau (steps 3e-7 to 6e-7)
+and stop at the evaluation cap (42 evaluations, last step 5.8e-7, Re s -8.0e-8, 251 s). With the second point at s0 + 1e-10 s0/|s0| the same start converges in 4 iterations to
+Re s +6.103e-13, Im s 0.478550858968787, last step 8.6e-15, |D| 1.5e-7 (24 s). The needle is about 4e-10 wide: |D| 3.1e-7 at 2.3e-14 from the root gives a slope 1.3e7, and the plateau is 5.1e-3.
+So the zero at 1.1812 exists and lies at Re s +6.1e-13 (one start, one second point; not yet a class). The registered 1.1812 failure (R1) was the compass route (production `zerilli_q` at r1 = 2e-2),
+and `star_1.1812_h3`'s failure was this secant, from a compass root that passed its verify ring.
+Hypothesis, not tested: the same second point is why the variants `phi_cut 1e-12` (1.1750, 1.1875) and `R x1.25` (1.1875) stall in R2 (their start, the base root, lies 1e-9 to 1e-8 from their own zero).
+
+**Change (route 3).** `--route3` of `star` replaces `Z.secant` by `needle_secant`: #366's iteration unchanged (tolerance 1e-14, `nmax` 40) with the second point at s0 + 1e-10 s0/|s0|.
+It applies to every secant of that run (the root, if the `root` part runs, and the 8 variants). No bar, check, mutation or start rule changes; R1 to R5 are evaluated by the same code.
+Both results are kept: a record made with the registered secant stays as it is and its class is reported as the **registered** class; a route-3 record gets its own class, reported as the **amended** class.
+The amended classes are post-hoc (the cause was found after the registered runs), and the answer says so.
+
+**Scope.** (a) 1.1812: `star --hist-from=1.2000,1.1875,1.1750 --route3` (the compass as in amendment 5, then the needle secant). (b) 1.1875 and 1.1750: the variants only,
+`--record-in <registered record> --parts variants --route3`; the root, ring and box of the registered record stay (their R1, R3, R4 passed). (c) 1.1781, if its registered R1 fails after a verified compass,
+rerun with `--route3`, and if its R2 stalls, the variants rerun under route 3. (d) Tier-2 stars not yet started run with `--route3` from the start. Nothing is added after seeing data.
+
+**Planted truth first (`plant3`), run before any route-3 star; the stars are gated on it.**
+
+| id | check | bar | mutation (fires it) |
+|---|---|---|---|
+| P3a | a planted needle D = K u / sqrt(1 + abs(u)^2), u = (z - p) / w, p = 6.1e-13 + 0.4785508589688 i, w = 4e-10, K = 5.1e-3 (read off the trace), plus complex Gaussian noise of 3e-5 K per evaluation; starts at p + d (+Re and -Im), d = 1e-12, 1e-11, 1e-10, 3 seeds each (18 runs) | all 18 end within 1e-12 of p with last step <= 1e-10; d = 1e-9 (6 runs) reported, no bar | `p3_registered` (the registered secant on the same needle; must fail P3a) |
+| P3b | `F.secant_fine` under route 3 on the real D at 1.2000, 1.1875 and 1.1750, from the registered record's root + 1e-11 (+Re and -Im), rtol 1e-12 (6 runs) | each status converged, last step <= 1e-10, within 1e-12 of the registered record's root | `p3_shift` (the known root moved by 1e-9; must fail P3b) |
+
+`plant3 --skip-real` runs P3a only (no D of a star, seconds); its mutation `p3_registered` runs with it. A mutation run exits 1 when its check fails.
+The gate `scripts/gated3.sh` runs a route-3 star only if `plant3` (full) exited 0, `plant3_registered` exited 1 and `plant3_shift` exited 1. A failed P3 is a result and route 3 is then not used.
+The second-point displacement 1e-10 is the only value tried; if route 3 fails at a star the failure is reported and no other displacement is run.
+Compute counts as before; tier 2 after these runs only within the cap (counted compute + 30 min <= 6 h at the start of the job).
