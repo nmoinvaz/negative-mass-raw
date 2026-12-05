@@ -1,0 +1,16 @@
+I|$PY ell2cand560_imports.py
+I_plant|$PY ell2cand560_imports.py --plant compact_polar
+IP|$PY ell2cand560_ip.py --mode=plant --out=$OUT
+IP_offp|$PY ell2cand560_ip.py --mode=plant --mutate=offp --out=$OUT
+IC@IP=0,IP_offp=1|$PY ell2cand560_ip.py --mode=ctrl --out=$OUT
+IC_c_shift@IC=0|$PY ell2cand560_ip.py --mode=ctrl --mutate=c_shift --out=$OUT
+I1_L2a@IC=0,R1_L2a|$PY ell2cand560_ip.py --mode=cand --cand=L2a --out=$OUT
+I1_L2b@IC=0,R1_L2b|$PY ell2cand560_ip.py --mode=cand --cand=L2b --out=$OUT
+I1_L2c@IC=0,R1_L2c|$PY ell2cand560_ip.py --mode=cand --cand=L2c --out=$OUT
+I1_L2d@IC=0,R1_L2d|$PY ell2cand560_ip.py --mode=cand --cand=L2d --out=$OUT
+I1_L2a_ell@I1_L2a|$PY ell2cand560_ip.py --mode=cand --cand=L2a --mutate=ell --out=$OUT
+I1_L2b_ell@I1_L2b|$PY ell2cand560_ip.py --mode=cand --cand=L2b --mutate=ell --out=$OUT
+I1_L2c_ell@I1_L2c|$PY ell2cand560_ip.py --mode=cand --cand=L2c --mutate=ell --out=$OUT
+I1_L2d_ell@I1_L2d|$PY ell2cand560_ip.py --mode=cand --cand=L2d --mutate=ell --out=$OUT
+D1_L2c_ell@D1_L2c|$PY ell2cand560_d6.py --mode=cand --cand=L2c --mutate=ell --out=$OUT
+D1_L2d_ell@D1_L2d|$PY ell2cand560_d6.py --mode=cand --cand=L2d --mutate=ell --out=$OUT

@@ -1,0 +1,37 @@
+RP|$PY ell2cand560_real.py --mode=plant --out=$OUT
+RP_conj|$PY ell2cand560_real.py --mode=plant --mutate=conj --out=$OUT
+RP_rate2|$PY ell2cand560_real.py --mode=plant --mutate=rate2 --out=$OUT
+RP_noise|$PY ell2cand560_real.py --mode=plant --mutate=noise --out=$OUT
+DP|$PY ell2cand560_d6.py --mode=plant --out=$OUT
+DP_p3_registered|$PY ell2cand560_d6.py --mode=plant --mutate=p3_registered --out=$OUT
+DP2|$PY ell2cand560_d6.py --mode=plant2 --out=$OUT
+DP2_p3_registered|$PY ell2cand560_d6.py --mode=plant2 --mutate=p3_registered --out=$OUT
+DFP|$PY indep_ell3_549_noise.py --planted
+DFP_nolin|$PY indep_ell3_549_noise.py --planted --mutate=nolin
+DFP_double|$PY indep_ell3_549_noise.py --planted --mutate=double
+RC@RP=0|$PY ell2cand560_real.py --mode=ctrl --out=$OUT
+RC_c_shift@RC=0|$PY ell2cand560_real.py --mode=ctrl --mutate=c_shift --out=$OUT
+R1_L2a@RP=0,RP_conj=1,RP_rate2=1,RP_noise=1|$PY ell2cand560_real.py --mode=cand --cand=L2a --out=$OUT
+R1_L2b@RP=0,RP_conj=1,RP_rate2=1,RP_noise=1|$PY ell2cand560_real.py --mode=cand --cand=L2b --out=$OUT
+R1_L2c@RP=0,RP_conj=1,RP_rate2=1,RP_noise=1|$PY ell2cand560_real.py --mode=cand --cand=L2c --out=$OUT
+R1_L2d@RP=0,RP_conj=1,RP_rate2=1,RP_noise=1|$PY ell2cand560_real.py --mode=cand --cand=L2d --out=$OUT
+R1_L2a_ell@R1_L2a|$PY ell2cand560_real.py --mode=cand --cand=L2a --mutate=ell --out=$OUT
+R1_L2a_qsign@R1_L2a|$PY ell2cand560_real.py --mode=cand --cand=L2a --mutate=qsign --out=$OUT
+R1_L2b_ell@R1_L2b|$PY ell2cand560_real.py --mode=cand --cand=L2b --mutate=ell --out=$OUT
+R1_L2b_qsign@R1_L2b|$PY ell2cand560_real.py --mode=cand --cand=L2b --mutate=qsign --out=$OUT
+R1_L2c_ell@R1_L2c|$PY ell2cand560_real.py --mode=cand --cand=L2c --mutate=ell --out=$OUT
+R1_L2c_qsign@R1_L2c|$PY ell2cand560_real.py --mode=cand --cand=L2c --mutate=qsign --out=$OUT
+R1_L2d_ell@R1_L2d|$PY ell2cand560_real.py --mode=cand --cand=L2d --mutate=ell --out=$OUT
+R1_L2d_qsign@R1_L2d|$PY ell2cand560_real.py --mode=cand --cand=L2d --mutate=qsign --out=$OUT
+DC@DP,DP_p3_registered,DFP=0,DFP_nolin=1,DFP_double=1|$PY ell2cand560_d6.py --mode=ctrl --out=$OUT
+DC_c_shift@DC=0|$PY ell2cand560_d6.py --mode=ctrl --mutate=c_shift --out=$OUT
+D1_L2a@R1_L2a,DP,DP_p3_registered,DFP=0,DFP_nolin=1,DFP_double=1|$PY ell2cand560_d6.py --mode=cand --cand=L2a --out=$OUT
+D1_L2b@R1_L2b,DP,DP_p3_registered,DFP=0,DFP_nolin=1,DFP_double=1|$PY ell2cand560_d6.py --mode=cand --cand=L2b --out=$OUT
+D1_L2c@R1_L2c,DP,DP_p3_registered,DFP=0,DFP_nolin=1,DFP_double=1|$PY ell2cand560_d6.py --mode=cand --cand=L2c --out=$OUT
+D1_L2d@R1_L2d,DP,DP_p3_registered,DFP=0,DFP_nolin=1,DFP_double=1|$PY ell2cand560_d6.py --mode=cand --cand=L2d --out=$OUT
+D1_L2a_ell@D1_L2a|$PY ell2cand560_d6.py --mode=cand --cand=L2a --mutate=ell --out=$OUT
+D1_L2a_p3_registered@D1_L2a|$PY ell2cand560_d6.py --mode=cand --cand=L2a --mutate=p3_registered --out=$OUT
+D1_L2b_ell@D1_L2b|$PY ell2cand560_d6.py --mode=cand --cand=L2b --mutate=ell --out=$OUT
+D1_L2b_p3_registered@D1_L2b|$PY ell2cand560_d6.py --mode=cand --cand=L2b --mutate=p3_registered --out=$OUT
+D1_L2c_p3_registered@D1_L2c|$PY ell2cand560_d6.py --mode=cand --cand=L2c --mutate=p3_registered --out=$OUT
+D1_L2d_p3_registered@D1_L2d|$PY ell2cand560_d6.py --mode=cand --cand=L2d --mutate=p3_registered --out=$OUT
