@@ -1,0 +1,7 @@
+dose_prod|$PY -u compact_polar_touch551.py dose --which=prod --out=$R518/runs/dose_prod.json
+dose_ref|$PY -u compact_polar_touch551.py dose --which=ref --out=$R518/runs/dose_ref.json
+dosecheck|$PY -u compact_polar_touch551.py dosecheck --prod=$R518/runs/dose_prod.json --ref=$R518/runs/dose_ref.json --out=$R518/runs/dosecheck.json
+dose_ref_ray_real|$PY -u compact_polar_touch551.py dose --which=ref --mutate=ray_real --out=$R518/runs/dose_ref_ray_real.json
+dosecheck_ray_real|$PY -u compact_polar_touch551.py dosecheck --prod=$R518/runs/dose_prod.json --ref=$R518/runs/dose_ref_ray_real.json --out=$R518/runs/dosecheck_ray_real.json
+bearing|$PY -u compact_polar_touch551.py bearing --out=$R518/runs/bearing.json
+bearing_no_V|$PY -u compact_polar_touch551.py bearing --mutate=no_V --prod-from=$R518/runs/bearing.json --out=$R518/runs/bearing_no_V.json
