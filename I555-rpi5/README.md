@@ -199,11 +199,11 @@ Cap 10 h compute; expected under 3 h.
    | 1.30 l = 2 | 6.5e-6 | mode 0.46189045, walls 0, 1, 2, 4 (3: 9.9e-7) | the mode is narrower than the polish resolution (see below) |
    | 1.30 l = 5 | 6.0e-4 | mode 0.0861876, wall 2 (sigma 0.0862487) | member not a converged closed zero: mu 7.3e-7, bar 1e-6 |
 
-   `diag/sens_a1.30_l2_0.4619.log`: at sigma +- 1e-12 from the polished point the l = 2 check value rises from 6.5e-6 to 4.3e-2 at wall 0 and to 0.1 to 0.3
+   `diag/sens_a1.30_l2_0.4619.log`: at sigma +- 1e-12 from the polished point the l = 2 check value rises from 6.5e-6 to 4.3e-2 at wall 0 and to 0.15 to 0.75
    at the others, and to 0.4 to 1 at +-1e-10. The angle of the open null direction turns at most at the rate 1/eta, so eta <= about 2e-11 for this mode
    (an upper bound from the slope, not an estimate of record), and a |sin| of 1e-6 needs sigma to about 1e-17, below what the polish (last step 1e-10)
-   or the double-precision frequency grid can deliver. The same check passes at the other 12 members of that run (3.5e-9 to 1e-7 range at the other
-   runs), so the failure is the bar's resolution at an extremely narrow mode, not a wrong wall vector. `diag/repol_a1.30_l5_w2.log`: the l = 5 member,
+   or the double-precision frequency grid can deliver. Four of the five members of that mode fail and the other ten members of that run pass (wall 3 of the mode: 9.9e-7;
+   the checks of the other runs are in `runs/chk_wall_*.json`), so the failure is the bar's resolution at an extremely narrow mode, not a wrong wall vector. `diag/repol_a1.30_l5_w2.log`: the l = 5 member,
    polished again from its stored frequency with steps from 1e-8, stays at mu 7.0e-7 (best 4.2e-7 at -1e-7, |sin| 5.8e-4); mu(sigma) there has structure
    at the 1e-7 scale (non-monotone through 1e-8, 1e-7), so the minimum is shallow: a near collision of the trapped mode with a cavity mode at that wall,
    not a clean closed zero. The member passes the declared mu bar (7.3e-7 <= 1e-6) and the mode (0.0862, four members, three with mu <= 1e-9) is
