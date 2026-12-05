@@ -202,3 +202,10 @@ Compute: as in step 1 (summed job time of logged jobs, plus 1800 s for `dev/`), 
 
 - The star jobs of `lists/C.txt` and `lists/D.txt` run through `scripts/gated.sh`: they run only if `synth` exited 0 and its four mutations exited 1, else they exit 4 without running (planted truth before real data).
 - Lane C starts when step 1's lane A has ended and lane D when lane B has ended (`scripts/after.sh`), so at most 2 of my processes run.
+
+### Amendment 2 before any star run (2026-12-04, after the planted check ran)
+
+- `synth` PASSES S1 to S4 (84 of 84 each; root error <= 1.4e-19 at |Re p| >= 1e-11). `synth_mirror`, `synth_jitter`, `synth_nospread` exit 1 (S1, S2, S3 fire) as registered.
+- **The registered mutation `synth_noisyroot` did not fire S4** (exit 0, root error <= 2.4e-19): relative noise multiplies D and leaves its zero in place. It is kept, reported as not firing.
+- Added control `synth_offsetroot` (the secant runs on D + 1e-10, which moves a holomorphic zero by 1e-10; S4's bar is 1e-12). The gate of `scripts/gated.sh` now requires `synth_offsetroot` (exit 1) in place of `synth_noisyroot`.
+- The first three star jobs found the old gate closed (exit 4, no D evaluated); their logs and exit files are kept as `logs/star_*.gated1.log`, `done/star_*.gated1.rc`. No bar changed.
