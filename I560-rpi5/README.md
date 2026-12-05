@@ -185,6 +185,6 @@ of the zero. The declared DP is therefore **unchanged** and is expected to **fai
 7. **Check I** is `ell2cand560_imports.py`. Forbidden per driver: #554 driver `polar_solver`, `compact_polar*`,
    `indep_polar501`; #6 driver `indep_polar501*`, `realaxis554*`; #501 driver `polar_solver`, `compact_polar*`,
    `realaxis554*`. `--plant compact_polar` must exit 1. Shared modules are printed.
-8. **Job order.** `scripts/jobs_a.txt` (#554 and #6 jobs) and `scripts/jobs_b.txt` (import check and #501 jobs) run as
-   two processes; `NAME@DEP=N` waits for `runs/DEP.rc` and requires the exit status N (a planted check before the
+8. **Job order.** `scripts/jobs_a.txt` (#554 and #6 jobs) and `scripts/jobs_b.txt` (import check, #501 jobs and the
+   `D1_L2c_ell`, `D1_L2d_ell` mutation runs of #6) run as two processes; `NAME@DEP=N` waits for `runs/DEP.rc` and requires the exit status N (a planted check before the
    measurement it supports; its mutations exit 1). `ell2cand560_record.py` reads the runs and prints every CHECK line.

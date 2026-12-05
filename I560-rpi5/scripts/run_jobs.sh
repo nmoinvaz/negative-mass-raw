@@ -29,7 +29,7 @@ while IFS='|' read -r HEAD CMD; do
     while [ "$(cut -d' ' -f2 /proc/loadavg | cut -d. -f1)" -ge 4 ]; do sleep 60; done
   fi
   export OUT=$R/runs/$NAME.json
-  nice -n 10 bash -c "timeout 7200 $CMD" >> $R/logs/$NAME.log 2>&1
+  nice -n 10 bash -c "timeout 7200 $CMD" < /dev/null >> $R/logs/$NAME.log 2>&1
   echo $? > $R/runs/$NAME.rc
   echo "$NAME exit $(cat $R/runs/$NAME.rc)" >> $R/logs/$NAME.log
 done < "$1"
