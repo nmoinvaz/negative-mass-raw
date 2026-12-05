@@ -196,4 +196,23 @@ verification ring (#518's declared mutation, C1 and C2 and F1 fire), which is th
 
 ## Runs of record, results, amendments
 
-(filled in as the runs finish)
+**`up_down4` (2026-12-05 01:25 to 01:52, rc 1; `runs/up_down4.json`, `up_down4.report.txt`, `logs/up_down4.log`).** The real down chain from 1.10 under A5, against the bars of A5:
+
+| alpha_0 | Re s | Im s | class, spread over 8 | compass |
+|---|---|---|---|---|
+| 1.1000 | +2.712884e-07 | 0.4323718535 | growing, 9.9e-13 | start |
+| 1.0875 | +8.562170e-08 | 0.4655525020 | growing, 6.9e-13 | ok (shift 4.4e-14) |
+| 1.0750 | +4.172553e-09 | 0.5077789700 | growing, 2.6e-13 | A5: winding +1, shift 2.01e-09 > 1e-9, secant from the ring centre |
+| 1.0625 | - | - | lost (window): the attempt's guess Im 0.5591 is above the branch point's height 1 - w = 0.5462 and the ring guard 0.97 (1 - w) = 0.5298 | not run, 0 evaluations |
+
+Bars of A5: the 1.0875 root differs from `up_down3`'s by 0.0 (bar 1e-11): met. F13 passes (2 verification rings, 1 started from the ring centre under A5: 1.0750, shift 2.01e-09). The A5 star's root meets
+the root bars (|D| 1.5e-11, last step 2.7e-15, F7: 8 variants, spread 2.6e-13, sign resolved, class growing). C1 passes (max 3.9e-13), C2 fails and lists exactly the A5 star (1 of 2 accepted stars; 0 attempts
+stopped by the verification ring), C3 fails (report-only; 0.3261 deg at 1.0875, 0.6648 deg at 1.0750), F4 fails (chain lost at 1.0625, as the bar allowed). **F11 fails, which the bar did not allow:** at 1.0500
+(two attempts) and 1.0625 the guess already lies outside the ring guard, so the clamp of A2 bottoms at R1_MIN (0.003) and the "ring top" exceeds `wring`; those three attempts were rejected as `window` with 0
+evaluations of D (F8 passes: the guard is the declared one). F11 as declared cannot pass on a record that ends in a window loss; I report it as a miss of the stated bar and do not change F11. 13 of 17 checks pass:
+T1', F3, F5 to F10, P8, C1 and F13; the four failures are F4, C2, C3 and F11. The 1.0875 star is `ident ok` against `up_down3` to the last digit (the attempt is deterministic).
+
+The chain ends with Re s still positive at 1.0750 and no sign change among the accepted stars. The step rule's smallest step is 0.0125 (the coordinator's "steps of 0.0125 or larger"), so the next star
+is 1.0625, beyond the branch point's height. The finite differences of Re s (-1.86e-07, -8.1e-08 per 0.0125) do not say whether Re s reaches 0 between 1.0750 and 1.0625; that is the open question of this
+chain. **Not an amendment, a request to the coordinator:** a down chain below 1.0750 with HMIN 0.003125 (H0 and everything else unchanged) would place stars between 1.0750 and the alpha_0 where the zero's height reaches the ring
+guard (a few thousandths below 1.0750 by the linear predictor; the run decides). It is not run unless the coordinator allows steps below 0.0125.

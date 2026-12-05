@@ -1,0 +1,31 @@
+alpha_0 = 1.1000 (start): s = +1.2000000000e-06 +2.100000000000e-01i  |D| 0.0e+00  last 4.4e-18  evals 7  status converged  ident ok  (30 s)
+    compass stage 0: r 2.0e-02 z = +3.9368067681e-06 +2.1592032820474e-01i  shift 5.92e-03  rms 2.3298 deg  winding [1.0, 1.4135798584282297e-16]  (49 s)
+    compass stage 1: r 2.0e-03 z = +8.2633733093e-07 +2.1624998883604e-01i  shift 3.30e-04  rms 0.0240 deg  winding [1.0, 0.0]  (98 s)
+    compass stage 2: r 2.0e-05 z = +8.2500000001e-07 +2.1625000000000e-01i  shift 1.12e-08  rms 0.0000 deg  winding [1.0, 1.0]  (147 s)
+    compass verify: winding +1  order-0 shift 3.00e-09  rms 0.0000 deg  |D| 1.97e-10..3.64e-10  FAIL  (172 s, 56 evaluations)
+    A5: winding +1, order-0 shift 3.00e-09 > 1e-09 and <= R_VERIFY 1e-08: the secant starts from the ring centre
+alpha_0 = 1.0875 (from 1.1000, h 0.0125): s = +8.2500000000e-07 +2.162500000000e-01i  |D| 0.0e+00  last 0.0e+00  move 6.25e-03 = 1.0 x ref 6.0e-03  guess error nan  compass FAIL  evals 4  ACCEPTED  ident ok  (189 s)  planted error 0.00e+00
+reached alpha_0 = 1.0875; lost at None; given up at None (None); bracket None
+== P5 down (plant P5, mutate compass_shift), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.1000 +1.200000000e-06   +0.210000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.0875 +8.250000000e-07   +0.216250000000  0.0e+00  6.25e-03    1.0     4  accepted       growing         -
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.0875  |z0 - root| 3.30e-04  stage-1 r 2.0e-03  ratio  0.16  rms1 0.0240 deg
+PASS  F1 P5 recovered, sequence and rejections: accepted [1.1, 1.0875] (expected [1.1, 1.0875]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+PASS  F2 P5 bracket: bracket None (expected None)
+PASS  F3 P5 window rule holds on every accepted step: 1 accepted steps
+PASS  F4 P5 reaches 1.0875 (down): reached 1.0875
+PASS  F5 P5 no star given up at the limit: no star passed the limit
+PASS  F6 P5 star identity at every star: dac max 0.0e+00, dw max 1.0e-09
+PASS  F8 P5 window guard at every attempt: 2 attempts, all equal
+PASS  C1 P5 compass estimate equals the secant root: 1 stars with both, max |z_compass - z_secant| 5.47e-15 (bar 1e-09)
+FAIL  C2 P5 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 1 of 1 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+PASS  C3 P5 stage-1 phase fit rms <= 0.20 deg: 0 of 1 attempts fail; max 0.0240 deg
+PASS  F9 P5 window parameters are the declared ones: WIN_FRAC 0.97, WIN_CAP 0.58, WIN_RING 0.97
+PASS  F10 P5 ring radius is the declared rule (RING_FIT 0.8): 1 attempts
+PASS  F11 P5 the stage-0 ring stays inside the ring guard: 1 attempts, smallest margin 0.3169
+PASS  F13 P5 the compass gate is the declared one (COMPASS_A5 True): 1 verification rings, 1 started from the ring centre under A5: 1.0875 (shift 3.00e-09)
+13 of 14 checks pass
+p5_a5 exit 1
