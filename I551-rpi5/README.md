@@ -197,3 +197,8 @@ Compute: as in step 1 (summed job time of logged jobs, plus 1800 s for `dev/`), 
 - Answer in the closing comment: the classes on the grid, the star of smallest Re s with its class, and either the bracket or "no bracket on this grid" with the stars undetermined and the failing ids.
 - A crossing is not claimed from a sign change of the root alone: a bracket needs R1 to R5 at both stars.
 - A failed check of a real star is a result. No bar is changed after a star has run.
+
+### Amendment before the first step-2 run
+
+- The star jobs of `lists/C.txt` and `lists/D.txt` run through `scripts/gated.sh`: they run only if `synth` exited 0 and its four mutations exited 1, else they exit 4 without running (planted truth before real data).
+- Lane C starts when step 1's lane A has ended and lane D when lane B has ended (`scripts/after.sh`), so at most 2 of my processes run.
