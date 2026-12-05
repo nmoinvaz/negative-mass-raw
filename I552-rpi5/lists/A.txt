@@ -1,0 +1,36 @@
+selftest|$PY -u compact_polar_upper552.py selftest
+selftest_waive_all|$PY -u compact_polar_upper552.py selftest --mutate=waive_all
+selftest_no_waive|$PY -u compact_polar_upper552.py selftest --mutate=no_waive
+qcheck|$PY -u compact_polar_upper552.py qcheck --out=$R552/runs/qcheck.json
+qcheck_q_short|$PY -u compact_polar_upper552.py qcheck --mutate=q_short --out=$R552/runs/qcheck_q_short.json
+qcheck_no_V|$PY -u compact_polar_upper552.py qcheck --mutate=no_V --out=$R552/runs/qcheck_no_V.json
+synth|$PY -u compact_polar_upper552.py synth --out=$R552/runs/synth.json
+synth_synth_mirror|$PY -u compact_polar_upper552.py synth --mutate=synth_mirror --out=$R552/runs/synth_synth_mirror.json
+synth_synth_jitter|$PY -u compact_polar_upper552.py synth --mutate=synth_jitter --out=$R552/runs/synth_synth_jitter.json
+synth_synth_nospread|$PY -u compact_polar_upper552.py synth --mutate=synth_nospread --out=$R552/runs/synth_synth_nospread.json
+synth_synth_offsetroot|$PY -u compact_polar_upper552.py synth --mutate=synth_offsetroot --out=$R552/runs/synth_synth_offsetroot.json
+synth_box_shift|$PY -u compact_polar_upper552.py synth --mutate=box_shift --out=$R552/runs/synth_box_shift.json
+synth_box_conj|$PY -u compact_polar_upper552.py synth --mutate=box_conj --out=$R552/runs/synth_box_conj.json
+synth_box_coarse|$PY -u compact_polar_upper552.py synth --mutate=box_coarse --out=$R552/runs/synth_box_coarse.json
+synth_box_w_fixed|$PY -u compact_polar_upper552.py synth --mutate=box_w_fixed --out=$R552/runs/synth_box_w_fixed.json
+p3|$PY -u compact_polar_upper552.py p3 --out=$R552/runs/p3.json
+p3_shift|$PY -u compact_polar_upper552.py p3 --mutate=p3_shift --alphas=1.1 --out=$R552/runs/p3_shift.json
+p5|bash $R552/scripts/run_track.sh p5 --zero=up110 --plant=P5 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine
+p5_sign_flip|bash $R552/scripts/run_track.sh p5_sign_flip --zero=up110 --plant=P5 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine --mutate=sign_flip
+p5_no_qref|bash $R552/scripts/run_track.sh p5_no_qref --zero=up110 --plant=P5 --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none --refine --qmut=no_qref
+parts_1.1000|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=yes --out=$R552/runs/star_1.1000.json
+parts_1.3000|after:up_anchor130 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor130.json --alpha=1.30 --box=yes --out=$R552/runs/star_1.3000.json
+star_ring_shift|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=no --mutate=ring_shift --out=$R552/runs/star_1.1000_ring_shift.json
+star_ring_conj|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=no --mutate=ring_conj --out=$R552/runs/star_1.1000_ring_conj.json
+star_box_shift|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=yes --tols=1e-10 --mutate=box_shift --out=$R552/runs/star_1.1000_box_shift.json
+star_box_conj|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=yes --tols=1e-10 --mutate=box_conj --out=$R552/runs/star_1.1000_box_conj.json
+star_box_coarse|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=yes --tols=1e-10 --mutate=box_coarse --out=$R552/runs/star_1.1000_box_coarse.json
+star_box_w_fixed|after:up_anchor110 $PY -u compact_polar_upper552.py parts --track=$R552/runs/up_anchor110.json --alpha=1.10 --box=yes --tols=1e-10 --mutate=box_w_fixed --out=$R552/runs/star_1.1000_box_w_fixed.json
+verdict_1.1000|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --out=$R552/runs/verdict_1.1000.txt
+verdict_root_last|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=root_last --out=$R552/runs/verdict_1.1000_root_last.txt
+verdict_root_far|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=root_far --out=$R552/runs/verdict_1.1000_root_far.txt
+verdict_variant_shift|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=variant_shift --out=$R552/runs/verdict_1.1000_variant_shift.txt
+verdict_cls_flip|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=cls_flip --out=$R552/runs/verdict_1.1000_cls_flip.txt
+verdict_sign_flip|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=sign_flip --out=$R552/runs/verdict_1.1000_sign_flip.txt
+verdict_count_split|after:parts_1.1000 $PY -u compact_polar_upper552.py verdict --records=$R552/runs/star_1.1000.json --mutate=count_split --out=$R552/runs/verdict_1.1000_count_split.txt
+up_up|after:up_anchor130 bash $R552/scripts/run_track.sh up_up --zero=up --dir=up --start-alpha=1.30 --end=1.51 --ref0=0.004 --r1-first=0.02 --start-json=$R552/runs/up_anchor130.json --refine

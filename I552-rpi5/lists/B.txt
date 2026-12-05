@@ -1,0 +1,7 @@
+up_anchor110|bash $R552/scripts/run_track.sh up_anchor110 --zero=up110 --dir=down --start-alpha=1.10 --end=1.10 --ref0=0.03 --r1-first=0.05
+up_anchor130|bash $R552/scripts/run_track.sh up_anchor130 --zero=up --dir=up --start-alpha=1.30 --end=1.30 --ref0=0.004 --r1-first=0.02
+start_offset|bash $R552/scripts/run_track.sh start_offset --zero=up110 --dir=down --start-alpha=1.10 --end=1.10 --ref0=0.03 --r1-first=0.05 --variants=none --mutate=start_offset
+up_down|after:up_anchor110 bash $R552/scripts/run_track.sh up_down --zero=up110 --dir=down --start-alpha=1.10 --end=1.0125 --ref0=0.03 --r1-first=0.05 --start-json=$R552/runs/up_anchor110.json --refine
+p6_seed|bash $R552/scripts/run_track.sh p6_seed --zero=up110 --plant=P5 --seed=1.15,1.125 --dir=down --start-alpha=1.10 --end=1.05 --ref0=0.006 --r1-first=0.02 --variants=none --refine
+up_down2|bash $R552/scripts/run_track.sh up_down2 --zero=up110 --seed=1.15,1.125 --dir=down --start-alpha=1.10 --end=1.0125 --ref0=0.03 --r1-first=0.05 --start-json=$R552/runs/up_anchor110.json --refine
+p6_seed_swap|bash $R552/scripts/run_track.sh p6_seed_swap --zero=up110 --plant=P5 --seed=1.15,1.125 --smut=seed_swap --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none

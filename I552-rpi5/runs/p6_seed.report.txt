@@ -1,0 +1,25 @@
+== P5 down (plant P5, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.1000 +1.200000000e-06   +0.210000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.0875 +8.250000000e-07   +0.216250000000  0.0e+00  6.25e-03    1.0     4  accepted       growing         -
+  1.0750 +4.500000000e-07   +0.222500000000  0.0e+00  6.25e-03    1.0     4  accepted       growing         -
+  1.0500 -3.000000000e-07   +0.235000000000  0.0e+00  1.25e-02    2.0     4  accepted      decaying         -
+  1.0625 +7.500000000e-08   +0.228750000000  0.0e+00  6.25e-03    nan     4  accepted       growing         -
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.05, 1.0625, 'hi']
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.0875  |z0 - root| 1.05e-09  stage-1 r 6.3e-04  ratio  0.00  rms1 0.0023 deg
+    1.0750  |z0 - root| 1.22e-09  stage-1 r 6.3e-04  ratio  0.00  rms1 0.0025 deg
+    1.0500  |z0 - root| 1.22e-08  stage-1 r 1.3e-03  ratio  0.00  rms1 0.0171 deg
+    1.0625  |z0 - root| 1.22e-08  stage-1 r 1.3e-03  ratio  0.00  rms1 0.0118 deg
+PASS  F1 P5 recovered, sequence and rejections: accepted [1.1, 1.0875, 1.075, 1.05, 1.0625] (expected [1.1, 1.0875, 1.075, 1.05, 1.0625]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+PASS  F2 P5 bracket: bracket [1.05, 1.0625, 'hi'] (expected [1.05, 1.0625, 'hi'])
+PASS  F3 P5 window rule holds on every accepted step: 3 accepted steps
+PASS  F4 P5 reaches 1.05 (down): reached 1.05
+PASS  P8 P5 predictor starts nearer to the root than the previous root: 3 accepted stars, worst start_err/move 0.000 at 1.0500, max start_err 1.11e-16
+PASS  F5 P5 no star given up at the limit: no star passed the limit
+PASS  F6 P5 star identity at every star: dac max 0.0e+00, dw max 1.0e-09
+PASS  F8 P5 window guard at every attempt: 5 attempts, all equal
+PASS  C1 P5 compass estimate equals the secant root: 4 stars with both, max |z_compass - z_secant| 5.52e-15 (bar 1e-09)
+PASS  C2 P5 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 4 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+PASS  C3 P5 stage-1 phase fit rms <= 0.20 deg: 0 of 4 attempts fail; max 0.0171 deg
+11 of 11 checks pass
