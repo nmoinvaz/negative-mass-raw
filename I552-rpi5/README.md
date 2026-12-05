@@ -164,6 +164,36 @@ record reports "n/a, start only" and passes, and a record whose non-start attemp
 was regenerated from the same json (`runs/up_anchor110_a2.report.txt`; the first one is `runs/up_anchor110_a2.report_before_A4.txt`). The solve is not repeated. The re-checked P7 record gives the same
 F9 to F12 as before.
 
+**A5 (2026-12-05, after `up_down3`, before any run it governs).** `up_down3` (`runs/up_down3.json`, `up_down3.report.txt`, `logs/up_down3.log`, rc 1: F4 and C3 FAIL, 13 of 15 pass) accepted 1.0875
+(Re s +8.56217e-8, Im s 0.4655525020252, the same root as `up_down2` to every printed digit) and was lost at 1.0750, status `nonconv`, at the smallest step. The ring clamp worked (r1 0.0392 -> 0.0282, no
+window exit). The compass stages reached z = +5.6432e-9 + 0.50777896866i (stage 2, r 2.8e-5); the verification ring (R_VERIFY 1e-8) had winding +1, order-0 shift 2.01e-9 > BAR_C 1e-9, rms 0.0000 deg,
+|D| on the ring 4.82e-4 to 6.96e-4 (ratio 1.44, the signature of a ring centered 0.18 R off), so #518's design (no secant from a start the verification ring rejects) stopped the star. The step rule
+then repeated the attempt at the smallest step: `target_of` gives the same alpha for h = 0.0125, and every stage printed identical digits (the attempt is deterministic), so the second attempt could not differ.
+The zero is not lost. Winding +1 on a ring of radius 1e-8 puts it inside that ring; the shortfall is that the three-stage compass estimate, at the rtol 1e-10 evaluation floor, is 2e-9 from the ring centre
+where #518's bar is 1e-9 (at #518's 8 accepted stars of the upper chain C2 passes, 2 attempts were stopped by the verification ring and the step was halved; and C1 there has the ring centre within 2.77e-13
+of the secant root; at 1.0875 the ring passed). The ring centre, 4.17255e-9 + 0.50777897004i, is #518's own value `z` of `locate`; it is what the secant would start from.
+
+*Change (`compact_polar_upper552.py`; #518's `follow518.py` is not edited).* New `--compass-a5` (default off, recorded as `params.COMPASS_A5`). When it is on, a verification ring with winding +1 and
+BAR_C < order-0 shift <= R_VERIFY (1e-8) no longer stops the star: the secant at rtol 1e-12 starts from the ring centre, and the star is accepted or rejected by exactly the bars of any star (root
+|D| and last step, jump, ratio, the 8 variants at pass 1). The shortfall is kept, not hidden: the record has `compass.a5 = {shift, bar, r_verify}` and `compass.ok = False`, so **C2 fails for every
+star started under A5** and the log prints `compass FAIL` beside `ACCEPTED`. BAR_C, C1, C2, C3 and the winding condition are not touched; a winding other than +1, or a shift above R_VERIFY, still
+stops the star. This is a change of what a missed bar causes (a flagged, accepted star instead of a rejected one), declared after seeing one failure; the root's evidence is the secant's, not the compass's.
+New check **F13** (records with `params.COMPASS_A5`): every A5 record has winding +1, BAR_C < shift <= R_VERIFY, `compass.ok` False and COMPASS_A5 on; no attempt whose secant ran had a verification ring
+with winding != +1 or shift > BAR_C unless it is an A5 record. It reports the A5 stars.
+
+*Bars for the real chain `up_down4`* (the call of `up_down3` + `--compass-a5`; it re-solves 1.0875 from the same start, a reproduction): the 1.0875 root within 1e-11 of `up_down3`'s; every check of #518
+passes except C2 (which lists exactly the A5 stars) and C3 (report-only, r^2 scaling, see A2) and F4 if the chain ends before 1.0125; F13 passes; each A5 star's root meets the root bars. A5 stars are
+reported as "compass bar missed, root by secant". If the secant from the ring centre does not converge, `nonconv` stands as the result. The remaining real chains (`up_up`, and c04 if it runs) are queued
+with `--compass-a5`; `up_anchor130_a2` is a start-only solve and is unchanged.
+
+| id | check | bar | mutation (must fire) |
+|---|---|---|---|
+| A5a | `p5_a5`: `track --plant=P5 --zero=up110 --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none --refine --ring-fit=0.8 --compass-a5 --mutate=compass_shift` (#518's mutation: the compass estimate is moved by 3e-9 before the verification ring), then `report` | the star 1.0875 is accepted from the ring centre with the planted error <= `T.BAR_PLANT`; every check passes except **C2** (the target: the shift is 3e-9 > 1e-9); F13 passes and lists 1 A5 star | C2 must fail; if it passes, the shortfall is hidden |
+| A5b | `p5_a5_flag_off`: A5a + `--amut=a5_flag_off` (the A5 start is not flagged) | **F13** fails (A5 record with `compass.ok` True) and C2 passes | F13 must fail |
+
+A5a is the planted control for the new path: the compass shortfall is made by a known shift on a plant of known root, through the same code. Without A5 the same mutation stops the star at the
+verification ring (#518's declared mutation, C1 and C2 and F1 fire), which is the 1.0750 behavior above.
+
 ## Runs of record, results, amendments
 
 (filled in as the runs finish)
