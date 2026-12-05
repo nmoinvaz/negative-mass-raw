@@ -1,0 +1,15 @@
+# A3 worker 2: RP noise mutation, RP-L and its mutations, then the R1 controls at the known 1.10 modes and the R1 mutations
+RP_4_noise|$PY ellscale556_real.py --mode=plant --ells=4 --mutate=noise --out=$OUT
+RPL|$PY ellscale556_rpl.py --src=RP_4 --src=RP_5 --out=$OUT
+RPL_dropagree|$PY ellscale556_rpl.py --src=RP_4 --src=RP_5 --mutate=dropagree --out=$OUT
+RPL_noise@RP_4_noise=1|$PY ellscale556_rpl.py --src=RP_4_noise --out=$OUT
+R1_110l2n1@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=110l2n1 --out=$OUT
+R1_110l2n2@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=110l2n2 --out=$OUT
+R1_110l2n3@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=110l2n3 --out=$OUT
+R1_110l3n1@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=110l3n1 --out=$OUT
+R1_130l3n2_c_shift@R1_130l3n2=0|$PY ellscale556_real.py --mode=cand --id=130l3n2 --mutate=c_shift --out=$OUT
+R1_130l3n2_ell@R1_130l3n2=0|$PY ellscale556_real.py --mode=cand --id=130l3n2 --mutate=ell --out=$OUT
+R1_130l3n2_qsign@R1_130l3n2=0|$PY ellscale556_real.py --mode=cand --id=130l3n2 --mutate=qsign --out=$OUT
+R1_130l2n2_c_shift@R1_130l2n2=0|$PY ellscale556_real.py --mode=cand --id=130l2n2 --mutate=c_shift --out=$OUT
+R1_130l2n2_ell@R1_130l2n2=0|$PY ellscale556_real.py --mode=cand --id=130l2n2 --mutate=ell --out=$OUT
+R1_130l2n2_qsign@R1_130l2n2=0|$PY ellscale556_real.py --mode=cand --id=130l2n2 --mutate=qsign --out=$OUT

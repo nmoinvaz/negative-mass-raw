@@ -144,3 +144,32 @@ passes. A l = 2 or 3 mode whose R1 fails takes its known Re s of the table, and 
 the closing comment. An l = 4 or 5 mode whose R1 fails has no rate, is not scored and counts as not confirmed (PV2: not
 resolved). The two cases are fitted and reported separately where they change a fit (every series is also fitted without
 the fallback modes).
+
+**A2** (2026-12-05, before any l = 4 or 5 analysis). DC3's first run (`logs/DC3.log`, rc 1) used the known Re s with #555's
+sigma_T as the reference, and the zero's own Im s is 3.4e-6 from sigma_T (130l3n1: found 4.1804429e-5 + 0.039693443627 i, #548's
+stored c01 4.180437873e-5 + 0.039693443262 i, difference 6e-10). The reference was wrong, not the bar. DC3 is rerun as DC3b
+against the stored zeros `ZERO_L3` of `ellscale556_lib.py` (#548's c01 and c02, taken from `realaxis554_summary.STORED`), bar
+and mutations unchanged (jobs `DC3b`, `DC3b_c_shift`, `DC3b_ell`). The first run stays on record as a failure of the check as
+first written. The sigma_T of the table are #555's registered values and are not zero positions (the P bar of R1 absorbs
+this: 20 abs(eta) + 2e-8).
+
+**A3** (2026-12-05, before any R1 of record and before any l = 4 or 5 analysis). RP as declared **FAILED**: 10 of 480 barred
+cases at l = 4 (`runs/RP_4.json`, rc 1) and 8 of 384 at l = 5 (`runs/RP_5.json`, rc 1). Every one of the 18 failures has width 1e-13, variant `neighbor` and ladder guess 1e-6: the 1e-6 member captures the planted
+neighbor pole at +-5e-5 (a self-consistent mode, sign(eta) = tau sign), while the 1e-9 and 1e-12 members find the plant. The
+declared bar demanded every ladder member right. R1 does not use a member alone: it accepts a ladder only when the three eta
+agree within ETA_AGREE = 1 %, so a captured neighbor is rejected there. The failed check stays failed in the record and in
+the closing table. The jobs that waited on it (`RP_4_conj`, `RP_4_rate2`, `RP_4_noise`, the R1 jobs at the known modes and
+their mutations) exited 99 without running; their logs are in `runs/skipped_A3/` and the jobs are requeued under the same
+names. Added, as the gate for what follows (not as a replacement of RP):
+
+- **RP-L** (`ellscale556_rpl.py`, jobs `RPL`, `RPL_conj`, `RPL_rate2`, `RPL_noise`, `RPL_dropagree`): R1's ladder rule on the
+  rows of RP_4 and RP_5. Bars on the barred widths: (a) no accepted ladder is wrong (middle eta within EPS_BAR of the plant,
+  planted sign and delay sign); (b) no ladder rejected at 1e-5, 1e-8, 1e-11. Rejections at 1e-13 are reported, with no bar.
+  It does not test the P bar (the rows store no position; RC tests it). Mutations: `conj`, `rate2`, `noise` on the planted
+  run (the RP_4 mutation jobs, whose rows RP-L reads) and `--mutate=dropagree` (accept on the first member alone); each must
+  exit 1.
+- **Floor for the S code**: a rate below 1e-11 is not resolved by the S code in PV2, since the per-member RP bar holds
+  only down to w = 1e-11. R1 and RV at smaller |eta| are still run and reported.
+- RP-L gates the R1 jobs (`RPL=0` and the four mutations at 1). The coordinator may overrule A3; the l = 4 and 5 results
+  then carry "numerical evidence under A3, RP as declared not met".
+

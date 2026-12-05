@@ -1,0 +1,13 @@
+# A3 worker 1: RP mutations, RP-L on them, then the R1 controls at the known 1.30 modes
+RP_4_conj|$PY ellscale556_real.py --mode=plant --ells=4 --mutate=conj --out=$OUT
+RP_4_rate2|$PY ellscale556_real.py --mode=plant --ells=4 --mutate=rate2 --out=$OUT
+RPL_conj@RP_4_conj=1|$PY ellscale556_rpl.py --src=RP_4_conj --out=$OUT
+RPL_rate2@RP_4_rate2=1|$PY ellscale556_rpl.py --src=RP_4_rate2 --out=$OUT
+R1_130l2n1@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l2n1 --out=$OUT
+R1_130l2n2@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l2n2 --out=$OUT
+R1_130l2n3@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l2n3 --out=$OUT
+R1_130l2n4@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l2n4 --out=$OUT
+R1_130l3n1@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l3n1 --out=$OUT
+R1_130l3n2@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l3n2 --out=$OUT
+R1_130l3n3@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l3n3 --out=$OUT
+R1_130l3n4@RPL=0,RPL_conj=1,RPL_rate2=1,RPL_noise=1,RPL_dropagree=1,I=0|$PY ellscale556_real.py --mode=cand --id=130l3n4 --out=$OUT
