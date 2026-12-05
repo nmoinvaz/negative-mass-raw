@@ -99,4 +99,101 @@ Cap for the task 6 h. Never kill anything because of memory.
 
 ## Declaration, part 2: step 2
 
-Written after step 1 and before any step-2 run (see the commit log of this folder).
+Written after step 1's C3X checks were read (see "Step 1 at the time of this declaration" below) and before any step-2 run. The commit log of this folder orders the two.
+Step 2 runs with #6's D as it is (production `zerilli_q`), whatever step 1 returned: the task fixes the solver, and B1 reports whether the `q` start moves a root.
+The script is `compact_polar_touch551_cls.py`, imported modules unchanged (#518's `compact_polar_follow518.py` and everything it imports).
+
+### Step 1 at the time of this declaration
+
+At the time of writing, 2026-12-04 19:57 (queue.log has the times):
+- Run of record, unmutated: X0, Q0, Q1, Q2, X6, X8, X10b and X10c PASS. **X10a FAILS**: production rms returns to 0.006 deg at Re z0 = -1.5e-2 and -2e-2 (the bar asked for >= 1 deg at -2e-2).
+  The rms is above 0.2 deg only at Re z0 = -4e-3 .. -1e-2 (0.30, 48.8, 6.9, 0.14 deg); beyond it production `q` is on the other branch (|q_prod/q_ref - 1| about 2, `qtable`) but smooth, so the phase fit is clean again.
+  The prediction of a monotone rise was wrong. The bar is not changed.
+- By the answer rule of step 1, **C3X is not met**. The failure is reported on the issue, and step 2 runs on production D with the rule below unchanged.
+  What the data support, short of C3X: with `q_ref` the failing attempts' rms falls 59 to 93 times (X6), the passing attempt is unchanged (X8), and production is off where Re s is below -4e-3 at Im s 0.109.
+- Mutations fired so far: `qtable --mutate=ray_real` (Q0, Q1), `qtable --mutate=no_V` (Q1, Q2), `c3x --mutate=pts_rotate` (X0, X6, X8). Pending at the time of writing: `c3x_ray_real`, `c3x_no_V`, `dose_ref_ray_real` + `dosecheck_ray_real`, `bearing` (B1), `bearing_no_V`.
+- Step 2 does not wait for B1: it runs on production D whatever B1 returns, and B1 is reported beside it.
+
+### The question, the stars, the class
+
+c03 is the l = 3 even-parity zero of #6's D that starts at 3.0539e-8 + 0.387770 i at alpha_0 = 1.30 (the same zero #518 followed). It is **growing** if Re s > 0 and **decaying** if Re s < 0.
+A star is classified under rule R1 to R5 below, or reported **undetermined**. Nothing else is a class, and |D| <= 1e-8 is not used (it is recorded in every record).
+Stars are 4-decimal alpha_0 values built as #512 and #520 built them (`F.ensure_star`; the snapshots of #518 are the copies in `stars551/snap`).
+
+| tier | stars | when |
+|---|---|---|
+| 1 | 1.2000, 1.1938, 1.1875, 1.1812, 1.1750 | always |
+| 2 | 1.1969, 1.1906, 1.1844, 1.1781 | only while counted compute + 30 min <= 6 h at the start of the job. Order: first the two tier-2 stars beside the tier-1 star with the smallest Re s among those with a converged root (R1), then the others by distance to that star, ties toward larger alpha_0. Nothing is added after seeing data. |
+
+Why these: #518 has the 1.20 root (Re s +1.84e-9, one variant over the bars), the 1.175 root (+2.31e-10, variant stalled), the near-touch looks at 1.1875 (+2.52e-10, |D| = 3.5e-8) and 1.1812 (compass root +2.2e-12, ring winding +1).
+The grid is not a bracket search by bisection: it is fixed, so the answer cannot follow the data.
+
+### The rule (per star; all of R1 to R5 for a class)
+
+| id | quantity | bar |
+|---|---|---|
+| R1 | the root: #518's compass at rtol 1e-10 from the extrapolated root of the neighbor (outer radius r1 = the step from the previous root, at least 3e-3; the second star of a chain uses 2e-2 as #518's first step did), then #502's secant at rtol 1e-12 (the #549 needle polish), `M.attempt` unchanged. The first star of a chain starts the secant from #518's stored root, no compass | status converged; last secant step <= 1e-10; the root within r1 of the compass start (within 1e-6 of #518's stored root for a first star), so it is c03 and not another zero. No |D| bar. |
+| R2 | the 8 variants (`T.run_variants`: the `CP.VARIANTS` entries and zerilli x2, x4, x8; rtol 1e-12) from the root | all 8 converged with last step <= 1e-10; the base and the 8 roots on one side of Re s = 0 (none at 0); spread (max distance of a variant root from the base) <= 1e-8 and < Re s / 10 in absolute value (the sign is resolved). |
+| R3 | ring of radius 1e-8 about the root, 8 points, winding of D at rtol 1e-10 and at rtol 1e-12 | +1 at both |
+| R4 | winding of D around the box R (Re s in [0, 1e-7], Im s within 1e-7 of the root's) and the box L (Re s in [-1e-7, 0]), at rtol 1e-10 and at rtol 1e-12 (#518's `box_edges`, `K.box_winding`) | each count within 1e-6 of an integer; largest phase step <= pi/3; the counts equal at the two tolerances; (R, L) = (1, 0) or (0, 1) |
+| R5 | the class of the root (sign of Re s) against the class of the boxes ((1, 0) growing, (0, 1) decaying) | equal |
+
+All of R1 to R5 pass: the class is the root's sign. Any fails: **undetermined**, with the failing ids in the record.
+Re s of a classified star is the base root's. The 8 variant roots, the ring and the box are the three independent routes named in the task; the ring and the box share D with the root, so they check the count, not D.
+A **bracket** is reported when two adjacent classified stars (no classified star between) have opposite classes, as (alpha_lo, alpha_hi) with the box counts at both, and with any undetermined stars between them named.
+If no two classified stars differ, the report says so and gives the star of smallest Re s with its class or its failed ids. The answer to "does c03 cross near alpha_0 = 1.18" is then: not on this grid.
+Status word for everything here: numerical evidence.
+
+### Planted truth first (synthetic D, no star; `synth`), run before any star
+
+Planted zeros p at Re p = +-{1e-9, 1e-10, 1e-11, 3e-12, 1e-12, 3e-13, 1e-13}, Im p 0.4864 +- 0.003, both of #518's planted forms (holomorphic and cone), three repeats (84 rows).
+The root finder (#366's secant, as the real code) runs on the planted D without noise and the 8 variant roots are the plant plus a jitter of 1e-13 per axis; the ring and the box run on the plant with relative noise 6e-6 (#518's).
+The decision code, ring part, box part and secant are the ones the stars use.
+
+| id | check | bar | mutation (fires it) |
+|---|---|---|---|
+| S1 | the class is never the wrong sign | 84 of 84 are the planted class or undetermined | `synth_mirror` (the zero planted at -Re p) |
+| S2 | the planted sign is returned where the jitter resolves it | class = planted sign at every |Re p| >= 1e-11 | `synth_jitter` (jitter 1e-9) |
+| S3 | the rule refuses where the jitter does not resolve | class undetermined at every |Re p| <= 3e-13 | `synth_nospread` (variant roots all equal to the base) |
+| S4 | the root finder recovers the plant | error <= 1e-12 at |Re p| >= 1e-11 | `synth_noisyroot` (the secant runs on the noisy D) |
+
+Not constrained, reported: the class returned at |Re p| in (3e-13, 1e-11), which is where the rule's resolution (spread < |Re s| / 10) switches on.
+
+### Mutations on the star code (each must fire its check)
+
+| mutation | where | fires | how it is run |
+|---|---|---|---|
+| `root_last` | `verdict` | R1 | the base root's last step set to 1e-8, on every star |
+| `root_far` | `verdict` | R1 | the root's distance from its start set to 3 r1, on every star |
+| `variant_shift` | `verdict` | R2 | variant 0's root moved by 3e-8, on every star |
+| `ring_shift` | `star --record-in` | R3 | ring moved 3e-8 off the root, both tolerances |
+| `ring_conj` | `star --record-in` | R3 | D conjugated on the ring |
+| `box_shift` | `star --record-in --tols=1e-10` | R4 | boxes moved 1e-6 off, rtol 1e-10 (the rtol 1e-12 counts stay from the unmutated record) |
+| `box_conj` | `star --record-in --tols=1e-10` | R4 | D conjugated on the boxes |
+| `box_coarse` | `star --record-in --tols=1e-10` | R4 | the phase-step control set to 3.0 (the step bound pi/3 must fail) |
+| `count_split` | `verdict` | R4 | the rtol 1e-12 count of R raised by 1 |
+| `cls_flip` | `verdict` | R5 | the root's class flipped |
+| `sign_flip` | `verdict` | R5 (and R2) | Re s of the base root negated |
+
+The star mutations run at the first tier-1 star whose unmutated record has R3 and R4 passing; the verdict mutations run on all records. A mutation run exits 1 when the named check fires.
+Compass-level mutations of #518 (`compass_conj`, `compass_shift`, ...) are not rerun: #518's registered set stands and R1 does not use the compass beyond the start.
+
+### Run plan
+
+Lane C (`lists/C.txt`) and lane D (`lists/D.txt`), two processes at nice 10 with one thread each, the same launcher; step 1's lanes A and B finish first or run beside them within the 2-process cap (a lane starts only when fewer than 2 of mine run).
+
+1. `synth` and its four mutations (CPU only, seconds).
+2. Chain 1 (lane C): 1.2000 (from #518's stored root, no compass), then 1.1938, then 1.1875 (each `--prev-json` the previous record).
+   Chain 2 (lane D): 1.1750 (from #518's stored root), then 1.1812 (`--r1=2e-2`); chain 1's 1.1938 also takes `--r1=2e-2`.
+   Each star is one job: `star --alpha=A (--from518 | --prev-json=J) --out=runs/star_A.json` with parts root, variants, ring, box (about 25 min estimated).
+3. Mutation runs on the star code at the first star with R3, R4 passing; `verdict` on all records and its four mutations.
+4. Tier 2 by the order above, if compute allows.
+5. Summary script, note, figures from files with producing scripts.
+
+Compute: as in step 1 (summed job time of logged jobs, plus 1800 s for `dev/`), cap 6 h for the whole task, stop and report at 6 h.
+
+### Answer rule for step 2
+
+- Answer in the closing comment: the classes on the grid, the star of smallest Re s with its class, and either the bracket or "no bracket on this grid" with the stars undetermined and the failing ids.
+- A crossing is not claimed from a sign change of the root alone: a bracket needs R1 to R5 at both stars.
+- A failed check of a real star is a result. No bar is changed after a star has run.
