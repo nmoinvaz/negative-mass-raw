@@ -333,3 +333,57 @@ Change to amendment 7's run list (2026-12-04, before any X-phi run): `vzero_phi_
 Control run 1 of X-phi (`vzero_ctl_1.1781`, log kept as `logs/vzero_ctl_1.1781.bug1.log`, rc 1): the rings located the zero (order-0 estimate Re s +4.97722e-11, 1.4e-14 from the base root), the verify ring was ok,
 then the report line crashed (`TypeError`, the secant's complex root was passed to a pair reader). A bug of the script, not a failed check. One line fixed (`complex(r["s"])`); the control and its mutation rerun as
 `vzero_ctl2_1.1781` and `vzero_ctl2_conj_1.1781`, and the `phi_cut` run's gate reads those. The first `vzero_ctl_conj_1.1781` (same code up to the crash point) runs as queued and is kept.
+
+### Amendment 8: the verdict runs (2026-12-04, after `star_1.1750_r3` and before any `verdict` run of record)
+
+Read before this declaration: the route-3 reruns of 1.1875, 1.1781 and 1.1750 pass R1 to R5 (growing); 1.1812 under route 3 fails R2 only (`phi_cut 1e-12` stalled, spread 5.89e-8); 1.1938 fails R1
+(compass; its record has no root and no ring or box); 1.2000 passes (registered secant, unchanged). A trial of `verdict` on the six amended records wrote only to the scratchpad (it ran, no crash).
+The task's rule is R1 to R5 as declared; the amended class below is the same rule with route 3's second point (amendment 6), post hoc, and says so wherever it is quoted.
+
+Two verdict sets, both reported: **amended** = `star_1.2000`, `star_1.1938`, `star_1.1875_r3`, `star_1.1812_r3`, `star_1.1781_r3`, `star_1.1750_r3`; **registered** = `star_1.2000`, `star_1.1938`, `star_1.1875`,
+`star_1.1812_h3`, `star_1.1781`, `star_1.1750` (the records of the registered secant, the 1.1812 one with the h3 compass).
+Jobs (`lists/N.txt`, each exits 0 for the unmutated runs): `verdict_amended`, `verdict_registered`, `verdict_pass` (control: the amended records whose R1 to R5 all pass unmutated, 1.2000, 1.1875_r3, 1.1781_r3,
+1.1750_r3; must give 4 growing).
+Mutations (`verdict --mutate=`: `root_last`, `root_far`, `variant_shift`, `cls_flip`, `sign_flip`, `count_split`, each exits 1 when its target check fails on some record): run on `verdict_pass`'s four records
+(`vm_<name>`), where the target passes unmutated, so a fire is the mutation's. The same six on the full amended set (`vma_<name>`), as declared in part 2, are reported too; there a fire is not evidence,
+because 1.1938 already fails R1, R2, R4 and R5 and 1.1812 fails R2 unmutated. `sign_flip` fires R5 (and R2).
+Bars: the six `vm_` mutations exit 1, `verdict_pass` exits 0 with 4 growing and no bracket. A mutation that does not fire is reported as a check that cannot fail.
+Class reported for the grid is the amended one with the registered one beside it. A bracket needs two adjacent classified stars of opposite class; none is expected from the data read above, and none is sought
+beyond what `verdict` finds.
+
+## Results (2026-12-04; written after every job above finished; numbers are from `logs/` and `runs/`, exit codes from `done/`)
+
+Counted compute 5.63 h of 6 h (`compact_polar_touch551_summary.py`: 18477 s logged + 1800 s for `dev/`). Tier-2 stars (1.1969, 1.1906, 1.1844) are not run: the start rule needs counted compute + 30 min <= 6 h, and 5.63 h + 0.5 h is over.
+
+**Step 1 (C3X).** C3X is NOT met by the rule of part 1: X10a fails. Passed: X0 (3 of 3), Q0, Q1, Q2, X6 (failA 0.3206 -> 0.0054 deg, failB 0.3925 -> 0.0042 deg with `q_ref`; ratios 59.5 and 92.7), X8, X10b, X10c.
+The cause H_ric is sufficient for the two planted misses (`q` alone moves them under the 0.2 deg bar) and `c3x --mutate=ray_real` brings 0.3925 deg back (X6 fires). X10a fails because the production error is not a dose that grows with
+the negative Re s of the ring: production rms 0.0062 at Re z0 +2e-3 and 0, 0.0078 at -2e-3, 0.2989 at -4e-3, 48.82 at -6e-3, 6.94 at -8e-3, 0.139 at -1e-2, then 0.0060 and 0.0058 at -1.5e-2 and -2e-2 (the bar wanted >= 1 deg at -2e-2).
+`q_ref` is 0.006 deg at all nine. So the real-axis Riccati integration is wrong on a band of Re s (-4e-3 to -1e-2 at this star) and right again beyond it. Mutations fired: `qtable_ray_real`, `qtable_no_V`, `c3x_pts_rotate`, `c3x_ray_real`, `c3x_no_V`, `dosecheck_ray_real`, `bearing_no_V`.
+Bearing on the class of a root: B1 passes at 1.30 and 1.20 and fails at 1.175 on its |D| <= 1e-8 clause only (production |D| 2.2e-8); the Re s shift is -2.2e-16 against the limit 2.3e-11, and the prod and ref roots agree to <= 7e-14 at all three (Re s shift <= 4.7e-14). Q2 passes (<= 2.1e-6).
+C3 does not move a root at |Re s| <= 1e-5. It bears on the class through the compass route: the registered 1.1938 compass failed stage-1 phase fit with rms 85.9 deg (r1 = 2e-2, ring points to Re s -2e-2) and the registered 1.1812 compass 53.2 deg.
+
+**Step 2, amended class** (route-3 records; post hoc, see amendments 6 to 8) `verdict_amended`, exit 0:
+
+| alpha_0 | Re s of the root | class | failed |
+|---|---|---|---|
+| 1.2000 | +1.8358e-09 | growing | none |
+| 1.1938 | none (compass failed) | undetermined | R1 to R5 |
+| 1.1875 | +2.5169e-10 | growing | none |
+| 1.1812 | +6.1004e-13 | undetermined | R2 (`phi_cut 1e-12` last step 1.7e-7, spread 5.89e-8) |
+| 1.1781 | +4.9786e-11 | growing | none |
+| 1.1750 | +2.3069e-10 | growing | none |
+
+No bracket. The classified star of smallest Re s is 1.1781 (+4.9786e-11, growing). 1.1812 has the smallest root (+6.1e-13) and R1, R3, R4 and R5 pass there (ring winding +1 at both tolerances, box (R, L) = (1, 0)); R2 fails on one variant.
+**Registered class** (registered-secant records, `verdict_registered`): 1.2000 growing, the other five undetermined (R2 at 1.1875, 1.1781 and 1.1750; R1 to R5 at 1.1938 and at 1.1812_h3). No bracket.
+
+**X-phi.** Control `vzero_ctl2_1.1781` exit 0 (root 2.3e-15 from the base root); `vzero_ctl2_conj_1.1781` exit 1 (fired). The first control `vzero_ctl_1.1781` crashed on a script bug (above), its log is kept.
+`phi_cut 1e-12` at 1.1812: the ring estimate of the variant's zero is +6.171e-13 (7e-15 from the base root; verify ring winding +1, shift 8.4e-16). The route-3 secant from it did NOT converge: last step 1.85e-10 after 42 evaluations,
+final point Re s -1.3465e-10 (1.39e-10 from the base root, the other side of Re s = 0). The script's log line prints `converged` for any return without an exception (`F.secant_fine`'s status); the record's `converged` field is false and is the result.
+The word printed is fixed in the code after this run (`compact_polar_touch551_vzero.py` in branch commit 1c3bb6e, together with the note and the summary; its message does not name it); the log is unchanged. Reading: the variant's D has no secant root resolved at 1e-10 here, and the ring estimate does not separate it from the base root. Whether the variant's zero is displaced is not decided; a ring fit is an estimator, not an enclosure.
+
+**Mutations and planted checks of step 2.** `synth` S1 to S4 pass (exit 0); `synth_mirror`, `synth_jitter`, `synth_nospread`, `synth_offsetroot` fire; `synth_noisyroot` does NOT fire S4 (exit 0). Star mutations at 1.2000 `ring_shift`, `ring_conj`, `box_shift`,
+`box_conj`, `box_coarse` fire. `plant2` (route 2) FAILED, 2 of 4 (route 2 withdrawn; amendment 5); `plant2_nocenter` fired. `plant3` P3a 18 of 18 and P3b 6 of 6 pass, `plant3_registered` and `plant3_shift` fire. The six `verdict` mutations exit 1 on the four all-pass records
+(`vm_*`); the same six exit 1 on the full set (`vma_*`), which is not evidence for the four whose target already fails on 1.1938 and 1.1812.
+Quoted numbers: `compact_polar_touch551_output.txt` in the repository (produced by `compact_polar_touch551_summary.py`).
+
+Correction to amendment 7's wording: at 1.1812 under route 3 the seven variants other than `phi_cut` agree with the base root to 1.4e-18 in Re s and 5e-13 in Im s (`R x1.25` is the Im s outlier); "1e-17" there meant Re s only.
