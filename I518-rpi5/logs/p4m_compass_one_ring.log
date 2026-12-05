@@ -1,0 +1,24 @@
+alpha_0 = 1.3000 (start): s = +5.0000000000e-04 +1.100000000000e-01i  |D| 0.0e+00  last 4.8e-17  evals 7  status converged  ident ok  (36 s)
+    compass stage 0: r 1.0e-02 z = -4.9833452963e-04 +1.1995002345944e-01i  shift 1.00e-02  rms 85.4430 deg  winding [0.9999999999999999]  (29 s)
+    compass stage 1: r 1.0e-03 z = +7.9357474804e+00 +7.3503035080325e+00i  shift 1.07e+01  rms 114.5010 deg  winding [1.4135798584282297e-16]  (58 s)
+    compass ring point (7.935754154981168+7.350310954463694j) outside the window
+alpha_0 = 1.2875 (from 1.3000, h 0.0125): s = +7.9357541550e+00 +7.350310954464e+00i  |D| inf  last inf  move 1.07e+01 = 107419.9 x ref 1.0e-04  guess error nan  compass FAIL  evals 0  WINDOW  ident ok  (58 s)  planted error 1.07e+01
+  GIVEN UP/LOST at alpha_0 = 1.2875: window at the smallest step 0.0125; last s = +7.9357541550e+00 +7.350310954464e+00i  |D| inf  last step inf
+reached alpha_0 = 1.3; lost at 1.2875; given up at None (window); bracket None
+== P4 down (plant P4, mutate compass_one_ring), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.2875 +7.935754155e+00   +7.350310954464      inf  1.07e+01 107419.9     0    window             -         -
+lost at 1.2875; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) None
+FAIL  F1 P4 recovered, sequence and rejections: accepted [1.3] (expected [1.3, 1.2875]), max error 0.00e+00 (bar 1e-09), rejected [(1.3, 1.2875, 'window')] (expected [])
+PASS  F2 P4 bracket: bracket None (expected None)
+PASS  F3 P4 window rule holds on every accepted step: 0 accepted steps
+FAIL  F4 P4 reaches 1.2875 (down): reached 1.3; lost at 1.2875: window
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 2.3e-10
+PASS  F8 P4 window guard at every attempt: 2 attempts, all equal
+FAIL  C1 P4 compass estimate equals the secant root: 0 stars with both, max |z_compass - z_secant| nan (bar 1e-09)
+FAIL  C2 P4 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 0 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 P4 stage-1 phase fit rms <= 0.20 deg: 0 of 0 attempts fail; max nan deg
+5 of 10 checks pass
+p4m_compass_one_ring exit 1

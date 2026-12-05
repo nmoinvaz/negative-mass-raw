@@ -1,0 +1,25 @@
+synth|$PY -u compact_polar_follow518.py synth --out=$R518/runs/synth.json
+synth_shift|$PY -u compact_polar_follow518.py synth --mutate=synth_shift --out=$R518/runs/synth_shift.json
+synth_conj|$PY -u compact_polar_follow518.py synth --mutate=synth_conj --out=$R518/runs/synth_conj.json
+synth_one_ring|$PY -u compact_polar_follow518.py synth --mutate=synth_one_ring --out=$R518/runs/synth_one_ring.json
+synthbox|$PY -u compact_polar_follow518.py synthbox --out=$R518/runs/synthbox.json
+synthbox_box_conj|$PY -u compact_polar_follow518.py synthbox --mutate=box_conj --out=$R518/runs/synthbox_box_conj.json
+synthbox_box_shift|$PY -u compact_polar_follow518.py synthbox --mutate=box_shift --out=$R518/runs/synthbox_box_shift.json
+synthbox_box_coarse|$PY -u compact_polar_follow518.py synthbox --mutate=box_coarse --out=$R518/runs/synthbox_box_coarse.json
+p4a|bash $R518/scripts/run_track.sh p4a --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.05 --ref0=1e-4 --r1-first=1e-2 --end=1.25
+p4m|bash $R518/scripts/run_track.sh p4m --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.275
+p4m_compass_conj|bash $R518/scripts/run_track.sh p4m_compass_conj --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.2875 --mutate=compass_conj
+p4m_compass_bias|bash $R518/scripts/run_track.sh p4m_compass_bias --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.2875 --mutate=compass_bias
+p4m_no_early_stop|bash $R518/scripts/run_track.sh p4m_no_early_stop --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.2875 --mutate=no_early_stop
+p4m_predict_sign|bash $R518/scripts/run_track.sh p4m_predict_sign --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.275 --mutate=predict_sign
+p4a_no_window|bash $R518/scripts/run_track.sh p4a_no_window --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.05 --ref0=1e-4 --r1-first=1e-2 --end=1.25 --mutate=no_window
+p4s_timeout|bash $R518/scripts/run_track.sh p4s_timeout --plant=P4 --dir=down --variants=none --win-cap=0.58 --win-frac=0.97 --h0=0.0125 --ref0=1e-4 --r1-first=1e-2 --end=1.30 --mutate=timeout
+synth_one_ring2|$PY -u compact_polar_follow518.py synth --mutate=synth_one_ring --out=$R518/runs/synth_one_ring2.json
+c3diag|$PY -u compact_polar_follow518_c3diag.py --run=$R518/runs/p4a.json --out=$R518/runs/c3diag.json
+c3diag_rtol_same|$PY -u compact_polar_follow518_c3diag.py --run=$R518/runs/p4a.json --from=$R518/runs/c3diag.json --mutate=rtol_same --out=$R518/runs/c3diag_rtol_same.json
+c3diag_order_same|$PY -u compact_polar_follow518_c3diag.py --run=$R518/runs/p4a.json --from=$R518/runs/c3diag.json --mutate=order_same --out=$R518/runs/c3diag_order_same.json
+track_up_down|bash $R518/scripts/run_track.sh track_up_down --zero=up --ref0=4e-3 --r1-first=2e-2 --win-cap=0.58 --win-frac=0.97 --refine --variants=v8 --dir=down --end=1.10
+track_c03_dip1|bash $R518/scripts/run_track.sh track_c03_dip1 --zero=c03 --ref0=7e-3 --r1-first=2e-2 --win-cap=0.58 --win-frac=0.97 --refine --variants=v8 --dir=down --start-alpha=1.2 --start-json=$R518/runs/start_c03_1.2000.json --h0=0.0125 --end=1.1875
+track_c03_dip2|bash $R518/scripts/run_track.sh track_c03_dip2 --zero=c03 --ref0=7e-3 --r1-first=2e-2 --win-cap=0.58 --win-frac=0.97 --refine --variants=v8 --dir=down --start-alpha=1.2 --start-json=$R518/runs/start_c03_1.2000.json --h0=0.01875 --end=1.18125
+c3pts|$PY -u compact_polar_follow518_c3pts.py --from=$R518/runs/c3diag.json --run=$R518/runs/p4a.json
+track_up_up|bash $R518/scripts/run_track.sh track_up_up --zero=up --ref0=4e-3 --r1-first=2e-2 --win-cap=0.58 --win-frac=0.97 --refine --variants=v8 --dir=up --end=1.51 --start-json=$R518/runs/track_up_down.json

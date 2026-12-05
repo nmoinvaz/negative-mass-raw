@@ -1,0 +1,36 @@
+alpha_0 = 1.3000 (start): s = +5.0000000000e-04 +1.100000000000e-01i  |D| 0.0e+00  last 4.8e-17  evals 7  status converged  ident ok  (36 s)
+    compass stage 0: r 1.0e-02 z = -9.4500221042e-03 +1.0900163704067e-01i  shift 1.00e-02  rms 17.9725 deg  winding [0.0, 0.0]  (56 s)
+    compass stage 1: r 1.0e-03 z = -8.9097944566e-03 +1.1000310253938e-01i  shift 1.14e-03  rms 0.3206 deg  winding [-1.4135798584282297e-16, 0.0]  (114 s)
+    compass stage 2: r 1.0e-05 z = -8.8999999955e-03 +1.1000000002904e-01i  shift 1.03e-05  rms 0.0001 deg  winding [7.067899292141149e-17, 7.067899292141149e-17]  (172 s)
+    compass verify: winding +1  order-0 shift 2.94e-11  rms 0.0000 deg  |D| 5.15e-10..5.18e-10  ok  (201 s, 56 evaluations)
+alpha_0 = 1.2500 (from 1.3000, h 0.0500): s = -8.9000000000e-03 +1.100000000000e-01i  |D| 0.0e+00  last 0.0e+00  move 9.40e-03 = 9.4 x ref 1.0e-03  guess error nan  compass ok  evals 4  ACCEPTED  ident ok  (222 s)  planted error 0.00e+00
+    compass stage 0: r 9.4e-03 z = +1.7500053123e-03 +1.1727714345014e-01i  shift 9.40e-03  rms 23.8385 deg  winding [0.9999999999999999, 0.0]  (58 s)
+    compass stage 1: r 9.4e-04 z = -1.3023387017e-03 +1.1000444043482e-01i  shift 7.89e-03  rms 0.0007 deg  winding [0.0, 0.0]  (115 s)
+    compass stage 2: r 9.4e-06 z = -1.4000001936e-03 +1.1000000001165e-01i  shift 9.78e-05  rms 0.0000 deg  winding [7.067899292141149e-17, -7.067899292141149e-17]  (172 s)
+    compass verify: winding +1  order-0 shift 1.94e-10  rms 0.0000 deg  |D| 4.30e-10..4.46e-10  ok  (201 s, 56 evaluations)
+refine alpha_0 = 1.2750 (bracket 1.2500 .. 1.3000): s = -1.4000000000e-03 +1.100000000000e-01i  |D| 0.0e+00  last 0.0e+00  ACCEPTED  (222 s)
+    compass stage 0: r 3.0e-03 z = +2.5037228510e-04 +1.0999973735586e-01i  shift 7.00e-04  rms 0.0682 deg  winding [1.0, 0.0]  (58 s)
+    compass stage 1: r 3.0e-04 z = +2.4999999990e-04 +1.0999999999966e-01i  shift 4.56e-07  rms 0.0007 deg  winding [1.0, 1.0]  (116 s)
+    compass stage 2: r 3.0e-06 z = +2.5000000000e-04 +1.1000000000000e-01i  shift 3.53e-13  rms 0.0000 deg  winding [1.0, 1.0]  (174 s)
+    compass verify: winding +1  order-0 shift 3.63e-15  rms 0.0000 deg  |D| 4.64e-10..4.64e-10  ok  (204 s, 56 evaluations)
+refine alpha_0 = 1.2875 (bracket 1.2750 .. 1.3000): s = +2.5000000000e-04 +1.100000000000e-01i  |D| 0.0e+00  last 0.0e+00  ACCEPTED  (225 s)
+reached alpha_0 = 1.25; lost at None; given up at None (None); bracket [1.275, 1.2875, 'hi']
+== P4 down (plant P4, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.2500 -8.900000000e-03   +0.110000000000  0.0e+00  9.40e-03    9.4     4  accepted      decaying         -
+  1.2750 -1.400000000e-03   +0.110000000000  0.0e+00  1.90e-03    nan     4  accepted      decaying         -
+  1.2875 +2.500000000e-04   +0.110000000000  0.0e+00  2.50e-04    nan     4  accepted       growing         -
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.275, 1.2875, 'hi']
+PASS  F1 P4 recovered, sequence and rejections: accepted [1.3, 1.25, 1.275, 1.2875] (expected [1.3, 1.25, 1.275, 1.2875]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+PASS  F2 P4 bracket: bracket [1.275, 1.2875, 'hi'] (expected [1.275, 1.2875, 'hi'])
+PASS  F3 P4 window rule holds on every accepted step: 1 accepted steps
+PASS  F4 P4 reaches 1.25 (down): reached 1.25
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 P4 window guard at every attempt: 4 attempts, all equal
+PASS  C1 P4 compass estimate equals the secant root: 3 stars with both, max |z_compass - z_secant| 3.63e-15 (bar 1e-09)
+PASS  C2 P4 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 3 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 P4 stage-1 phase fit rms <= 0.20 deg: 1 of 3 attempts fail; max 0.3206 deg
+9 of 10 checks pass
+p4b exit 1

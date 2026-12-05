@@ -1,0 +1,34 @@
+alpha_0 = 1.3000 (start): s = +5.0000000000e-04 +1.100000000000e-01i  |D| 0.0e+00  last 4.8e-17  evals 7  status converged  ident ok  (36 s)
+    compass stage 0: r 1.0e-02 z = +2.2853166007e-04 +1.1002280493079e-01i  shift 2.72e-04  rms 49.1900 deg  winding [0.9999999999999999, 1.0]  (58 s)
+    compass stage 1: r 1.0e-03 z = +2.5000004953e-04 +1.1000000008956e-01i  shift 3.13e-05  rms 0.0074 deg  winding [1.0, 0.9999999999999999]  (117 s)
+    compass stage 2: r 1.0e-05 z = +2.5000000000e-04 +1.1000000000000e-01i  shift 1.02e-10  rms 0.0000 deg  winding [1.0, 1.0]  (175 s)
+    compass verify: winding +1  order-0 shift 3.63e-15  rms 0.0000 deg  |D| 4.64e-10..4.64e-10  ok  (204 s, 56 evaluations)
+alpha_0 = 1.2875 (from 1.3000, h 0.0125): s = +2.5000000000e-04 +1.100000000000e-01i  |D| 0.0e+00  last 0.0e+00  move 2.50e-04 = 2.5 x ref 1.0e-04  guess error nan  compass ok  evals 4  ACCEPTED  ident ok  (225 s)  planted error 0.00e+00
+    compass stage 0: r 3.0e-03 z = -1.4068064943e-03 +1.1000012856774e-01i  shift 1.41e-03  rms 0.0465 deg  winding [1.0, 0.0]  (58 s)
+    compass stage 1: r 3.0e-04 z = -1.3999999974e-03 +1.0999999999669e-01i  shift 6.81e-06  rms 0.0007 deg  winding [0.9999999999999999, 1.0]  (116 s)
+    compass stage 2: r 3.0e-06 z = -1.4000000000e-03 +1.1000000000000e-01i  shift 4.23e-12  rms 0.0000 deg  winding [1.0, 1.0]  (174 s)
+    compass verify: winding +1  order-0 shift 3.54e-15  rms 0.0000 deg  |D| 4.38e-10..4.38e-10  ok  (202 s, 56 evaluations)
+alpha_0 = 1.2750 (from 1.2875, h 0.0125): s = -1.4000000000e-03 +1.100000000000e-01i  |D| 0.0e+00  last 0.0e+00  move 1.65e-03 = 6.6 x ref 2.5e-04  guess error 1.40e-03  compass ok  evals 4  ACCEPTED  ident ok  (224 s)  planted error 0.00e+00
+reached alpha_0 = 1.275; lost at None; given up at None (None); bracket [1.275, 1.2875, 'lo']
+== P4 down (plant P4, mutate sign_flip), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  0.00e+00    nan     7     start      decaying         -
+  1.2875 +2.500000000e-04   +0.110000000000  0.0e+00  2.50e-04    2.5     4  accepted      decaying         -
+  1.2750 -1.400000000e-03   +0.110000000000  0.0e+00  1.65e-03    6.6     4  accepted       growing         -
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.275, 1.2875, 'lo']
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.2875  |z0 - root| 3.13e-05  stage-1 r 1.0e-03  ratio  0.03  rms1 0.0074 deg
+    1.2750  |z0 - root| 6.81e-06  stage-1 r 3.0e-04  ratio  0.02  rms1 0.0007 deg
+PASS  F1 P4 recovered, sequence and rejections: accepted [1.3, 1.2875, 1.275] (expected [1.3, 1.2875, 1.275]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+FAIL  F2 P4 bracket: bracket [1.275, 1.2875, 'lo'] (expected [1.275, 1.2875, 'hi'])
+PASS  F3 P4 window rule holds on every accepted step: 2 accepted steps
+PASS  F4 P4 reaches 1.275 (down): reached 1.275
+PASS  P8 P4 predictor starts nearer to the root than the previous root: 1 accepted stars, worst start_err/move 0.848 at 1.2750, max start_err 1.40e-03
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 P4 window guard at every attempt: 3 attempts, all equal
+PASS  C1 P4 compass estimate equals the secant root: 2 stars with both, max |z_compass - z_secant| 3.63e-15 (bar 1e-09)
+PASS  C2 P4 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 2 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+PASS  C3 P4 stage-1 phase fit rms <= 0.20 deg: 0 of 2 attempts fail; max 0.0074 deg
+10 of 11 checks pass
+p4m_sign_flip exit 1

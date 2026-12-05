@@ -1,0 +1,21 @@
+    synth 0 holomorphic compass stage 0: r 1.0e-02 z = +1.8956181017e-03 +4.0386651997768e-01i  shift 1.00e-02  rms 25.0162 deg  winding [0.0]  (0 s)
+    synth 0 holomorphic compass stage 1: r 1.0e-03 z = +8.3709563175e-02 +7.6314420604283e-01i  shift 3.68e-01  rms 101.3134 deg  winding [-7.067899292141149e-17]  (0 s)
+    synth 0 holomorphic compass stage 2: r 1.0e-05 z = +7.9589922896e-02 +7.5947365137776e-01i  shift 5.52e-03  rms 111.3230 deg  winding [0.0]  (0 s)
+    synth 0 holomorphic compass verify: winding +0  order-0 shift 5.76e-04  rms 0.0010 deg  |D| 1.39e+11..1.39e+11  FAIL  (0 s, 32 evaluations)
+synth  0 holomorphic  r1 1e-02 offset 9.5e-03: error 3.65e-01  compass ok False  FAIL
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i518/phase2/nonradial/compact_polar_follow518.py", line 709, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i518/phase2/nonradial/compact_polar_follow518.py", line 705, in main
+    return {"track": cmd_track, "synth": cmd_synth, "synthbox": cmd_synthbox, "box": cmd_box, "report": cmd_report}[a.cmd](a)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i518/phase2/nonradial/compact_polar_follow518.py", line 504, in cmd_synth
+    rec = locate(D, p + off, r1, "compass_" + a.mutate[6:] if a.mutate and a.mutate.startswith("synth_") and a.mutate != "synth_shift" else None, tag=f"synth {trial} {name} ")
+  File "/home/nathan/Source/negative-mass-i518/phase2/nonradial/compact_polar_follow518.py", line 110, in locate
+    fit = K.fit(np.array(pts), np.array(ds), z, 1, scale=radii[-1])
+  File "/home/nathan/Source/negative-mass-i518/phase2/nonradial/compact_polar_follow518_compass.py", line 61, in fit
+    err = float(math.sqrt(cov[0, 0] + cov[1, 1]))
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: expected a nonnegative input, got -68431.18448884907
+synth_one_ring exit 1

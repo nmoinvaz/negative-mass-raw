@@ -1,0 +1,18 @@
+== P4 down (plant P4, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +5.000000000e-04   +0.110000000000  0.0e+00  0.00e+00    nan     7     start       growing         -
+  1.2875 +2.500000000e-04   +0.110000000000  0.0e+00  2.50e-04    2.5     4  accepted       growing         -
+  1.2750 -1.400000000e-03   +0.110000000000  0.0e+00  1.65e-03    6.6     4  accepted      decaying         -
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.275, 1.2875, 'hi']
+PASS  F1 P4 recovered, sequence and rejections: accepted [1.3, 1.2875, 1.275] (expected [1.3, 1.2875, 1.275]), max error 0.00e+00 (bar 1e-09), rejected [] (expected [])
+PASS  F2 P4 bracket: bracket [1.275, 1.2875, 'hi'] (expected [1.275, 1.2875, 'hi'])
+PASS  F3 P4 window rule holds on every accepted step: 2 accepted steps
+PASS  F4 P4 reaches 1.275 (down): reached 1.275
+PASS  P8 P4 predictor starts nearer to the root than the previous root: 1 accepted stars, worst start_err/move 0.848 at 1.2750, max start_err 1.40e-03
+PASS  F5 P4 no star given up at the limit: no star passed the limit
+PASS  F6 P4 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 P4 window guard at every attempt: 3 attempts, all equal
+PASS  C1 P4 compass estimate equals the secant root: 2 stars with both, max |z_compass - z_secant| 3.63e-15 (bar 1e-09)
+PASS  C2 P4 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 2 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+PASS  C3 P4 stage-1 phase fit rms <= 0.20 deg: 0 of 2 attempts fail; max 0.0074 deg
+11 of 11 checks pass
