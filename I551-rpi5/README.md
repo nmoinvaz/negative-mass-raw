@@ -209,3 +209,20 @@ Compute: as in step 1 (summed job time of logged jobs, plus 1800 s for `dev/`), 
 - **The registered mutation `synth_noisyroot` did not fire S4** (exit 0, root error <= 2.4e-19): relative noise multiplies D and leaves its zero in place. It is kept, reported as not firing.
 - Added control `synth_offsetroot` (the secant runs on D + 1e-10, which moves a holomorphic zero by 1e-10; S4's bar is 1e-12). The gate of `scripts/gated.sh` now requires `synth_offsetroot` (exit 1) in place of `synth_noisyroot`.
 - The first three star jobs found the old gate closed (exit 4, no D evaluated); their logs and exit files are kept as `logs/star_*.gated1.log`, `done/star_*.gated1.rc`. No bar changed.
+
+### Amendment 3: route 2 for a rejected compass candidate (2026-12-04, after star 1.1938 ran; written before any route-2 run)
+
+What happened. Star 1.1938 (`star_1.1938`, registered route) ended at R1 FAIL. The compass stages 0 to 2 ran (stage 0 at r 2e-2 has rms 85.9 deg, stages 1 and 2 0.023 and 0.000 deg) and reached the candidate +3.7596e-9 + 0.464051 i, 6.5e-3 from the start.
+Its verify ring (radius 1e-8) found winding 0 and an order-0 shift of 1.01e-8, so the candidate is about 1e-8 from the zero, as far as that ring can see. `M.attempt` then returns status `compass` and starts no secant.
+The star is undetermined by the registered route, and that record stays (`runs/star_1.1938.json`, `logs/star_1.1938.log`).
+
+The change. The compass verify ring is #518's check on a start. The task's rule is on the root (variants, ring, box), so a rejected candidate is also tried as a start:
+
+- **Route 2.** If the compass verify rejects the candidate (status `compass`), the secant of R1 (rtol 1e-12, `M.attempt` with `first=True`, so no compass) starts from that candidate. It is a new part `route2` of `star --record-in=<the rejected record> --parts=route2,variants,ring,box`, written to a new record `star_<alpha>_r2.json`. The record carries `route: 2`.
+- **Unchanged.** R1 (status converged, last step <= 1e-10, root within r1 of the extrapolated start), R2, R3, R4, R5 and every bar. The root of a route-2 record is classified by the same five checks, so a root from a start the compass doubted is accepted only if its variants, ring and boxes agree.
+- **Reported.** The class of a route-2 star is labelled `route 2` in the table and the closing comment. The registered-route verdict (undetermined) of the same star is given beside it. A bracket that needs a route-2 star says so.
+- Route 2 is used only where the registered route returned status `compass`. A star whose registered route converged keeps it.
+
+Also: the job `star_1.1875` started from the one-point history of the failed 1.1938 record (predicted root = 1.2000's, compass r1 3e-3, the root is about 1.5e-2 away) and was stopped by PID after 121 s (rc 143); its log is `logs/star_1.1875.aborted.log`. It is rerun after the route-2 record of 1.1938 exists, with that record as `--prev-json` (two history points). Its 121 s count in the compute.
+
+The mutations of the registered set apply to route-2 records through `verdict` (`root_last`, `root_far`, `variant_shift`, `cls_flip`, `sign_flip`, `count_split`) and through `star --record-in` (`ring_*`, `box_*`), as for any record.
