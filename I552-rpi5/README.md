@@ -194,6 +194,51 @@ with `--compass-a5`; `up_anchor130_a2` is a start-only solve and is unchanged.
 A5a is the planted control for the new path: the compass shortfall is made by a known shift on a plant of known root, through the same code. Without A5 the same mutation stops the star at the
 verification ring (#518's declared mutation, C1 and C2 and F1 fire), which is the 1.0750 behavior above.
 
+**A6 (2026-12-05, after `up_down4`, before any run it governs; made after reading 1.0750 and the 1.0625 loss).** The task text fixed the down chain at steps of 0.0125 or larger (HMIN 0.0125 = H0). `up_down4`
+ended at 1.0750 (Re s +4.17e-9, A5 star) and was lost at 1.0625 (window; the guess Im s 0.5591 above the branch point's height 1 - w = 0.5462), so with that step the chain cannot place a star between 1.0750
+and 1.0625 and cannot say whether Re s changes sign there. I asked on #552 (comment 7436075585, and by `hc`); the coordinator approved on #552 at 2026-12-05T09:57:40Z: the down chain below 1.0750 may use
+steps under 0.0125, down to HMIN 0.003125, everything else unchanged, the guard that stops a guess above the branch point included. They also asked that the closing table give 1 - w beside Im s for
+every accepted star and for the guess that stops the chain (no run changes for it; `compact_polar_upper552_summary.py` prints it from `wring` / `wring_fit` of the records, 1 - w = wring / 0.97).
+
+*Change (`compact_polar_upper552.py`, commit a13e479).* (1) `--a6` sets `--hmin=0.003125` (H0 0.0125, HMAX 0.05, RATIO 10, the window parameters, A2 and A5 are untouched) and records `params.A6`. Under #518's
+rule a ratio breach is waived only at the smallest step, so the waiver now applies at 0.003125 instead of 0.0125: a breach at 0.0125 or 0.00625 halves the step. The stars 1.0875 and 1.0750 have ratios
+1.1 and 1.3 (bar 10), so the replay of `up_down4` up to 1.0750 does not change. (2) `target_of` (#518, 4-decimal rounding) returns al_prev itself at h = 0.003125 from 1.0719 (1.071875 rounds to
+1.0719): a stall that would solve the same star twice. The wrapper replaces it by #518's snapping plus one further grid point wherever #518's returns no progress; the stars of the finer grid are
+1.0719, 1.0688, 1.0656 (4-decimal alphas). Check `steps` (`logs/steps_a6.log`, rc 0): S1 the replacement equals #518's on 732 cases of the old grid (h 0.0125, 0.025, 0.05, both directions), S2 a step of
+h 0.00625 or 0.003125 moves by 0.4 h to 1.6 h, S3 twelve steps of h 0.003125 from 1.0750 descend. Mutation `steps --mutate=no_progress` (the replacement off; `logs/steps_a6_no_progress.log`, rc 1): S2 and
+S3 fail (1.0719 -> 1.0719). (3) New check **F14** (records with `params.A6`): HMIN is 0.003125 under A6 and 0.0125 otherwise, and A6 is used only on the `up110` down chain.
+
+*Controls (planted truth through the same code).* A6a `p5_a6` = `p5_a5`'s call without the mutation + `--a6`: all checks pass, F14 included. A6b `p5_a6_hmin_default` = A6a + `--amut=a6_hmin_default` (A6 recorded,
+HMIN left at 0.0125): **F14** must fail and nothing else. Both run before the real chain; a failure of either stops `up_down5`.
+
+*Bars for the real chain `up_down5`* (the call of `up_down4` + `--a6`; it replays 1.0875 and 1.0750 and then goes below): the roots of 1.10, 1.0875 and 1.0750 equal `up_down4`'s within 1e-11; F9, F13, F14, F8
+pass (the guard is the declared one); every other check of #518 passes except C2 (lists exactly the A5 stars), C3 (report-only), F4 if the chain ends before 1.0125, and F11 on an attempt rejected as `window`
+with the guess already beyond the ring guard (the miss of `up_down4`, same reading; F11 failing on an attempt that ran D is a miss); each new accepted star meets the root bars (F7, F6, `ident`). Outcomes,
+all reported as found: (a) Re s changes sign between two accepted stars: bracket, `--refine`, then pass 2 (ring winding and box counts at rtol 1e-10 and 1e-12 on both stars, `plan`); (b) the chain ends
+by window or `nonconv` at the smallest step with every accepted Re s positive: the result is "no sign change down to alpha_stop", with the guess that stopped it, its Im s and 1 - w. No crossing is claimed
+from the finite differences.
+
+| id | check | bar | mutation (must fire) |
+|---|---|---|---|
+| A6a | `p5_a6`: `track --plant=P5 --zero=up110 --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none --refine --ring-fit=0.8 --compass-a5 --a6`, then `report` | planted error <= `T.BAR_PLANT`; every check passes, F14 with HMIN 0.003125 | A6b |
+| A6b | A6a + `--amut=a6_hmin_default` | F14 fails (A6 True, HMIN 0.0125), nothing else | F14 must fail |
+| A6c | `steps` | S1, S2, S3 pass | `steps --mutate=no_progress`: S2, S3 fail |
+
+**A6 correction (2026-12-05, after `p5_a6` and `p5_a6_hmin_default`, before any run it governs).** Both planted controls ran (`runs/p5_a6.json`, `p5_a6_hmin_default.json`). `p5_a6` exited 1: 14 of 15
+checks pass and **F14 fails** ("A6 on a P5 down chain (declared: up110, down)"), where A6a's bar says every check passes. Cause: a plant record names the plant in `zero` ("P5"; `--zero=up110` only selects the
+background), so F14's scope clause `zero == up110` fails on every planted run; the HMIN clause passed (0.003125). That is an error of my check, found by the control, and the clause was not declared for plants.
+`p5_a6_hmin_default` fails F14 for two reasons (HMIN 0.0125 against 0.003125, and the same scope clause), so its failure is not yet evidence that the HMIN clause can fire. Correction: `cmd_track` records
+`params.ZERO_ARG` (the `--zero` argument); F14 requires `ZERO_ARG == up110` where it is recorded (every chain from `up_down5` on, planted or real) and, for the two planted records that predate it,
+tests the direction only. The strength of F14 on the real chain is unchanged. The two reports are regenerated from the same jsons (no solve is repeated): the first ones stay as
+`runs/p5_a6.report_before_A6fix.txt` and `runs/p5_a6_hmin_default.report_before_A6fix.txt`; the queue's rc 1 of both stays in `queue.log`. Bars after the correction: `p5_a6` all checks pass; `p5_a6_hmin_default`
+F14 fails with "HMIN 0.0125 (declared 0.003125)" and no other message, nothing else fails. The ZERO_ARG clause has no mutation of its own: it is a scope guard that no control makes fire, and it is reported as untested.
+
+**Schedule change (2026-12-05 02:55, at 5.60 h counted + 1.0 h dev bound of the 8 h cap).** The three lower-priority controls `p5_win88`, `p5_a2`, `p6_a2` moved from `lists/C.txt` (lines 16 to 18, behind `up_up`) to
+`lists/I.txt`, to be run only if counted compute remains after the chains and pass 2 of the real stars; the earlier list is kept at `lists/C.before_split.txt`. Pass 2 of the down chain runs from `lists/H.txt` as the
+stars are accepted (ring only where `plan` waives the box; the box after the chain ends, for the last star). Pass 2 of `up_up` is ring-only (about 1.5 min a star) except the last star and the anchor. Nothing in a bar changes.
+Observed before any pass 2 of `up_down5`: Re s at 1.0750 is +4.1726e-09 and at 1.0688 is +1.0937e-07 (the same record, identity ok), so Re s along the down chain is not monotone between those two stars. The 0.0062
+gap between them holds no star, and no run of this issue samples it; a sign change there would not be a bracket of accepted stars. This is reported as an open gap, not filled by an unplanned solve.
+
 ## Runs of record, results, amendments
 
 **`up_down4` (2026-12-05 01:25 to 01:52, rc 1; `runs/up_down4.json`, `up_down4.report.txt`, `logs/up_down4.log`).** The real down chain from 1.10 under A5, against the bars of A5:
