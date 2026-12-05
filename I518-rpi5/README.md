@@ -220,3 +220,43 @@ log exists is skipped; no subagents; the other lane's processes (choptuik-large-
    `decaying`, the bracket is read from the registered rule on the stars of the down record, the dip records and the 1.20 start, and its boxes are queued at its two stars. If every class is `growing`, the code's
    bracket [1.1625, 1.175] is still the one registered, and its boxes (list B, after `track_c03_up`) run only if the cap allows; B5 then reads "not run: cap" and not PASS. The upper zero's up track and c3pts are
    behind the dips in list A and run only if the cap allows.
+10. A box takes 3-4 min (registered above), so the 20 box jobs of note 8 (13 boxes, 7 reports) cost about 1 h, not more. They are moved from list B (behind `track_c03_up`, which would not end before the cap) to list A,
+    behind the two dip runs and in front of `c3pts` and `track_up_up`. No job is changed, only its place in the queue.
+11. **The two dip runs failed; one was off-grid** (`runs/track_c03_dip1.report.txt`, `_dip2`; written before the ring jobs below run).
+    * `track_c03_dip1` (1.1875): compass ok (2.96e-14 from the secant root), secant converged (last step 5.3e-15) at Re s +2.5169e-10, Im s 0.4710782, but |D| = 3.5e-8 against the bar 1e-8: NONCONV, lost at the smallest
+      step. Not an accepted star; its numbers are not a result. Both quadratics of note 9 are off by more than their own differences (-3.8e-11 and +1.67e-9 predicted).
+    * `track_c03_dip2` was specified off the 4-decimal star grid: 1.18125 is built and read as the star 1.1812 (`stars518/mid/a1.1812`), so its identity check FAILED, as it must (the secant ran on the 1.1812 star's D under a
+      label of 1.18125). My mistake in note 9, not a result. The attempt still holds a reading of D at the 1.1812 star: the compass stage 2 root is Re s +2.2007e-12, Im s 0.47855086 (verification ring: winding +1, order-0
+      shift 3.9e-12, |D| 4.9e-3 .. 5.2e-3 on the ring of radius 1e-8), and the secant at rtol 1e-12 from it ran 42 evaluations to Re s +1.15e-7 with |D| 5.1e-3 (no root; C1 FAILS at 9.1e-7). The halved step (1.1906) failed
+      the compass (verification winding 0, shift 2.7e-7), at 0.0094 below the smallest step.
+    * Question the 1.1812 reading leaves: is there a zero at rtol 1e-12 where the compass put one at rtol 1e-10? Jobs `ring1875` (control, a ring of radius 1e-8, 16 points, about the 1.1875 secant root), `ring1812`
+      (the question) and `ring1875_shift` (the control's centre moved by 1e-6 in Re s) run `compact_polar_follow518_ring.py`. Bars: the control's winding is +1 at both rtol 1e-10 and 1e-12 with every phase
+      step below pi (else the ring cannot see a needle at that tolerance and `ring1812` says nothing); `ring1875_shift` must exit 1 (winding 0). Reading of `ring1812` before the data: winding +1 at both tolerances means
+      a zero exists at 1.1812 at both and the secant's failure is the secant's; +1 at 1e-10 and 0 at 1e-12 means the compass root is a tolerance artifact; 0 at both means the verification ring is not reproduced.
+      No acceptance depends on it. The dip stars and the rings are not extra acceptance rows; they are evidence for the reported near-touch.
+12. **Ring results and a near-edge planted box check** (the ring jobs ran before this note; their bars are in note 11).
+    * `ring1875` PASS at rtol 1e-10 and 1e-12 (winding +1, max phase step 0.393 rad), `ring1875_shift` exit 1 (winding 0 at both), so the ring sees a needle at both tolerances and its mutation fires. `ring1812`: winding +1 at
+      both tolerances (|D| 4.9e-3 .. 5.2e-3 on the ring). So a zero of #6's D exists within 1e-8 of the compass root at the star 1.1812 at rtol 1e-12 too: the secant's failure there is the secant's.
+      A ring of radius 1e-8 cannot give the sign of Re s of a zero inside it (|Re s| < 1e-8), so the sign at 1.1812 is not decided by it.
+    * The registered SB check plants zeros 1e-9 .. 3.2e-7 from the box edge Re s = 0. The real near-touch is closer (Re s +2.3e-10 at 1.175 and +2.2e-12 at 1.1812). `synthbox` gets `--exp-lo`/`--exp-hi` (defaults
+      -9 and -6.5, the registered range, so every earlier run is unchanged) and job `synthbox_near` runs `--exp-lo=-12 --exp-hi=-10`: SB's bar and count (8 trials x {holomorphic, cone} x {R, L} = 32 of 32 within
+      1e-6 of the integer expected, max phase step <= pi/3). `synthbox_near_box_shift` (`--mutate=box_shift`) must exit 1. A failure of `synthbox_near` means the boxes cannot resolve the side of a zero that near the edge:
+      the 1.175 boxes then say nothing about the sign, and no tolerance is changed.
+13. **Two boxes at the 1.1812 compass root; `track_up_up` dropped.** Counted compute is 8.7 h at this note and `track_up_up` cannot finish in the remainder, so it is removed from list A (not run; the upper zero up
+    direction is reported as not run). In its place, before `c3pts`: `box_dip1812_R` and `box_dip1812_L`, the registered `box` job (rtol 1e-10, half 1e-7, bars B1 and B3) about the compass root
+    (Re s +2.2007e-12, Im s 0.47855086) of the unaccepted 1.1812 attempt, read from `runs/dipstar_c03_1.1812.json` (marked derived, `ok: true` only so `box` reads it; not an accepted star and not a track). Expectation
+    before the data: R count +1 and L count 0 (the compass root is at Re s > 0). Any other count is reported as a disagreement with the compass; neither box is an acceptance row, and no bracket is claimed from them.
+    Planted truth for a zero this near the edge is `synthbox_near` (note 12). A count of +1 on R at 1.1812 is a statement about D at rtol 1e-10 only.
+14. **Final state** (nothing running; counted compute 9.24 h of 10 h: 7.24 h logged in `queue.log` plus the 2.00 h development bound; the rest is not used because c04 and the upper zero's up direction need more than 0.7 h).
+    Numbers below come from `compact_polar_follow518_output.txt` (script `compact_polar_follow518_summary.py`, code commit on branch `wip/i518-ell3-follow`) and `compact_polar_follow518_graph.txt` / `.svg` (unviewed: rpi5 has no renderer).
+    * c03 down: 8 accepted stars 1.30 .. 1.15, lost at 1.1375 by the window (F4 FAIL, reached 1.15; the iterate ended at Im s 0.5639, Re s +1.4e-2, over the bound 0.5589); Re s +3.05e-8 (1.30), +1.51e-8 (1.25), +1.84e-9 (1.20), +2.31e-10 (1.175, class undetermined, 7 of 8 variants agree),
+      +2.64e-9 (1.1625), +8.90e-9 (1.15). Re s falls to a minimum between 1.1625 and 1.20 (about 1.175 to 1.18) and rises again on both sides: no sign change was found, so there is no valid bracket. The registered bracket (1.1625, 1.175) is the
+      "undetermined" star, not a sign change (note 8); its boxes were run as registered: B1-B5 PASS (R holds the zero at both stars, L none, plants add one).
+    * c03 up: 8 accepted stars 1.30 .. 1.51, all growing, every check PASS (C3 and F7 8 of 8 included). Re s +3.05e-8 .. +7.34e-8.
+    * Between 1.175 and 1.20 no star was accepted: 1.1875 located the root (secant last step 5.3e-15, Re s +2.5169e-10) but |D| 3.5e-8 > 1e-8; 1.18125 was off the star grid (my mistake, note 11); 1.1906 failed the
+      compass. Evidence at 1.1812, none of it an acceptance row: ring winding +1 at rtol 1e-10 and 1e-12 (control and mutation as registered), box R +1 and L 0 about the compass root Re s +2.2007e-12 (rtol 1e-10),
+      `synthbox_near` 32 of 32 with its mutation firing. So a zero of D lies within 1e-8 of Re s = 0 at 1.1812 at both tolerances, and the rtol 1e-10 box puts it at Re s > 0; whether Re s touches 0 or crosses twice between 1.175 and 1.20 is not decided.
+    * Upper zero down: 9 accepted stars 1.30 .. 1.10, all growing, every check PASS except C3 (2 of 10 attempts, max 0.42 deg). Re s +1.36e-6 (1.30) to +2.71e-7 (1.10). Up direction and c04 not run.
+    * Controls: P4m PASS; P4a and P4b FAIL C3 only (reported, not loosened; X2 and X4 of `c3diag` refuted both candidate causes, the cause is open); every registered mutation fired except `p4m_secant_cap`
+      (replaced by `p4s_secant_cap0`, fired; note 3) and `synth_one_ring` (crashed; `synth_one_ring2` fired); `mrep_*` fire B1/B2 (`box_conj`, `box_shift`, `box_shift_p`), B3 (`box_coarse`), B4 (`cls_flip`), B5.
+    * C3 fails on 4 of 9 attempts of c03 down (max 0.70 deg) and passes on all c03 up attempts; F7 fails at 1.20, 1.175 and 1.15 of c03 down because variant roots miss the root bars where |D| sits at 1e-8 to 4e-8.

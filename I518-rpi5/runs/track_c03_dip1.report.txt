@@ -1,0 +1,18 @@
+== c03 down (plant None, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.2000 +1.835806236e-09   +0.457532193125  3.7e-09  4.15e-02    2.7     7  accepted       growing  1.72e-13
+  1.1875 +2.516903621e-10   +0.471078171754  3.5e-08  1.35e-02    1.9     8   nonconv             -         -
+lost at 1.1875; given up at None (nonconv); bracket (alpha_lo, alpha_hi, growing side) None
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.2000  |z0 - root| 2.04e-03  stage-1 r 3.8e-03  ratio  0.53  rms1 0.2271 deg
+    1.1875  |z0 - root| 5.48e-03  stage-1 r 2.0e-03  ratio  2.74  rms1 0.0413 deg
+PASS  F3 c03 window rule holds on every accepted step: 0 accepted steps
+FAIL  F4 c03 reaches 1.1875 (down): reached 1.2; lost at 1.1875: nonconv
+PASS  F5 c03 no star given up at the limit: no star passed the limit
+PASS  F6 c03 star identity at every star: dac max 0.0e+00, dw max 1.0e-10
+PASS  F8 c03 window guard at every attempt: 2 attempts, all equal
+PASS  C1 c03 compass estimate equals the secant root: 2 stars with both, max |z_compass - z_secant| 2.96e-14 (bar 1e-09)
+PASS  C2 c03 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 1 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 c03 stage-1 phase fit rms <= 0.20 deg: 1 of 2 attempts fail; max 0.2271 deg
+FAIL  F7 c03 1.2000 variants: spread 1.72e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+6 of 9 checks pass

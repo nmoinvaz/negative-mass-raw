@@ -1,0 +1,61 @@
+== c03 down (plant None, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +3.053868384e-08   +0.387769600837  6.8e-10  0.00e+00    nan     8     start       growing  2.13e-13
+  1.2875 +2.676386636e-08   +0.393949010876  4.2e-10  6.18e-03    0.9     6  accepted       growing  2.29e-13
+  1.2750 +2.289889589e-08   +0.400672132008  1.6e-09  6.72e-03    1.1     6  accepted       growing  2.63e-13
+  1.2500 +1.507457002e-08   +0.416046150602  1.9e-09  1.54e-02    2.3     6  accepted       growing  1.44e-13
+  1.2000 +1.835806236e-09   +0.457532193125  3.7e-09  4.15e-02    2.7     7  accepted       growing  1.72e-13
+  1.1500 -5.571050572e-03   +0.568860174587      inf  1.11e-01    2.7     0    window             -         -
+  1.1750 +2.306929045e-10   +0.486381416100  5.1e-09  2.88e-02    0.7     7  accepted  undetermined  9.34e-05
+  1.1500 +8.897915479e-09   +0.523803131654      inf  3.74e-02    1.3     0   nonconv             -         -
+  1.1500 +8.897915479e-09   +0.523803131654      inf  3.74e-02    1.3     0   nonconv             -         -
+  1.1625 +2.640631773e-09   +0.503802171937  8.1e-09  1.74e-02    0.6     6  accepted       growing  4.90e-13
+  1.1500 +8.897915906e-09   +0.523803131654  3.1e-10  2.00e-02    1.1     7  accepted       growing  1.08e-12
+  1.1000 +5.970032232e-02   +0.635599014315      inf  1.27e-01    6.3     0    window             -         -
+  1.1250 +4.750405023e-02   +0.576311962722      inf  7.08e-02    3.5     0    window             -         -
+  1.1375 +1.429347344e-02   +0.563865888700      inf  4.25e-02    2.1     0    window             -         -
+lost at 1.1375; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) [1.1625, 1.175, 'lo']
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.2875  |z0 - root| 6.66e-04  stage-1 r 2.0e-03  ratio  0.33  rms1 0.0463 deg
+    1.2750  |z0 - root| 1.25e-07  stage-1 r 6.2e-04  ratio  0.00  rms1 0.0050 deg
+    1.2500  |z0 - root| 6.62e-07  stage-1 r 1.5e-03  ratio  0.00  rms1 0.0335 deg
+    1.2000  |z0 - root| 2.04e-03  stage-1 r 3.8e-03  ratio  0.53  rms1 0.2271 deg
+    1.1750  |z0 - root| 1.80e-03  stage-1 r 2.6e-03  ratio  0.69  rms1 0.1983 deg
+    1.1500  |z0 - root| 4.66e-03  stage-1 r 3.4e-03  ratio  1.36  rms1 0.7038 deg
+    1.1500  |z0 - root| 4.66e-03  stage-1 r 3.4e-03  ratio  1.36  rms1 0.7038 deg
+    1.1625  |z0 - root| 1.30e-03  stage-1 r 1.6e-03  ratio  0.79  rms1 0.1060 deg
+    1.1500  |z0 - root| 1.41e-03  stage-1 r 1.9e-03  ratio  0.73  rms1 0.2532 deg
+box 1.1625 side L: count +0.000000000 expect 0  38 samples  max step 0.869  min |D| 9.90e-04  (169 s)
+box 1.1625 side L planted: count +1.000000000 expect 1  32 samples  max step 1.002  min |D| 4.95e-11  (144 s)
+box 1.1625 side R: count +1.000000000 expect 1  38 samples  max step 0.869  min |D| 9.90e-04  (169 s)
+box 1.1625 side R: count +1.000000000 expect 1  38 samples  max step 0.869  min |D| 9.90e-04  (169 s)
+box 1.1625 side R planted: count +2.000000000 expect 2  38 samples  max step 0.932  min |D| 4.95e-11  (171 s)
+box 1.1750 side L: count +0.000000000 expect 0  44 samples  max step 1.037  min |D| 4.76e-04  (188 s)
+box 1.1750 side L planted: count +1.000000000 expect 1  44 samples  max step 1.030  min |D| 2.38e-11  (191 s)
+box 1.1750 side R: count +1.000000000 expect 1  44 samples  max step 1.037  min |D| 4.76e-04  (196 s)
+box 1.1750 side R planted: count +2.000000000 expect 2  44 samples  max step 1.045  min |D| 2.38e-11  (187 s)
+PASS  F3 c03 window rule holds on every accepted step: 7 accepted steps
+FAIL  F4 c03 reaches 1.1 (down): reached 1.15; lost at 1.1375: window
+PASS  P8 c03 predictor starts nearer to the root than the previous root: 6 accepted stars, worst start_err/move 0.095 at 1.1750, max start_err 3.03e-03
+PASS  F5 c03 no star given up at the limit: no star passed the limit
+PASS  F6 c03 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 c03 window guard at every attempt: 14 attempts, all equal
+PASS  C1 c03 compass estimate equals the secant root: 7 stars with both, max |z_compass - z_secant| 1.19e-13 (bar 1e-09)
+PASS  C2 c03 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 7 accepted stars fail; 2 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 c03 stage-1 phase fit rms <= 0.20 deg: 4 of 9 attempts fail; max 0.7038 deg
+PASS  T1' c03 start root equals the source value: |s - source| = 2.14e-13 (bar 1e-11)
+PASS  F7 c03 1.3000 variants: spread 2.13e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c03 1.2875 variants: spread 2.29e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c03 1.2750 variants: spread 2.63e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c03 1.2500 variants: spread 1.44e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+FAIL  F7 c03 1.2000 variants: spread 1.72e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+FAIL  F7 c03 1.1750 variants: spread 9.34e-05 (bar 1e-08), 5 variant roots miss the root bars, liveness failures [], class undetermined, sign resolved False
+PASS  F7 c03 1.1625 variants: spread 4.90e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+FAIL  F7 c03 1.1500 variants: spread 1.08e-12 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  B1 count equals the zeros inside (secant root, plus the plant): 1.1750R +1.000000 (expect 1); 1.1750Rp +2.000000 (expect 2); 1.1750L +0.000000 (expect 0); 1.1750Lp +1.000000 (expect 1); 1.1625R +1.000000 (expect 1); 1.1625Rp +2.000000 (expect 2); 1.1625L +0.000000 (expect 0); 1.1625Lp +1.000000 (expect 1); 1.1625R +1.000000 (expect 1)
+PASS  B3 counts are integers and the boundary is resolved: max distance from an integer 4.4e-16, max step 1.045 rad
+PASS  B2 a planted zero adds one to the count of its box: 1.1750R +2.000000 - +1.000000; 1.1750L +1.000000 - +0.000000; 1.1625R +2.000000 - +1.000000; 1.1625L +1.000000 - +0.000000
+FAIL  B4 the box on the side of the class holds the zero, the other none: 1.1625 growing side R count +1.000; 1.1625 growing side L count +0.000; 1.1625 decaying side R count +1.000
+PASS  B5 c03 down boxes on both sides at both bracket stars 1.1625, 1.1750: all four present
+17 of 23 checks pass
+mrep_cls_flip exit 1
