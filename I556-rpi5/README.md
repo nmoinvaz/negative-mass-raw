@@ -183,3 +183,27 @@ listed count equals #555's registered count and no listed mode is missed (not co
 3e-14 (R1 failing) and a failed middle member; the class and the rate-of-record rule must come out as written;
 `--mutate=floor_off` sets the floor to 1e-30 and must exit 1. FL gates the l = 4, 5 R1 jobs.
 
+
+### Stage D launch (2026-12-05)
+
+R1 at the four l = 4 modes of 1.30 gave |eta| 2.19e-05 (n1), 1.81e-06 (n2), 2.14e-08 (n3), 1.48e-08 (n4), so D1 runs on n1 and n2 as declared.
+The pilot is the smaller, n2 (`scripts/jobs_d1.txt`, started at once). n1 (`scripts/jobs_d2.txt`) starts when queue C has finished, so at
+most two processes run. Each job stops at 2 h (the runner's `timeout 7200`). The mutations run only after their mode's D1 job ends.
+
+## Result of record (2026-12-05)
+
+`phase2/nonradial/ellscale556_output.txt` (branch `wip/i556-ell-scaling`; `ellscale556_output.sh` regenerates it from `runs/`) is the record. It exits 1
+with four failed checks, all reported and none changed:
+
+| check | outcome | cause |
+|---|---|---|
+| RP | FAIL as declared, 18 of 864 barred ladder cases (l = 4: 10, l = 5: 8) | all at width 1e-13, variant `neighbor`, guess 1e-6 (A3) |
+| RC | FAIL, 130l2n1 | R1 fails on the sigma = 0 window; the known Re s is used (A1) |
+| D1-mut-130l4n1 | FAIL, `p3_registered` exits 0, `ell` exits 1 | the root is found without route 3 (Re s 2.2e-5) |
+| D1-mut-130l4n2 | FAIL, `p3_registered` exits 0, `ell` exits 1 | the same (Re s 1.8e-6) |
+
+RP-L, FL, DP2 (its `p3_registered` fires), DC3 (A2), REG, R1, RV, R1-mut, SC (both mutations fire) and D1 for both modes pass. D1 `p3_registered`
+is a failed check, not a pass: route 3 is not exercised by a real root at |eta| >= 1.8e-6. Nothing was run at l = 4 below that (130l4n3 and 130l4n4
+at 2.1e-8 and 1.5e-8 are a recommended task). Scoring: 9 of 9 registered #555 modes confirmed, none below the floor. Precision: l = 4 needs
+binary128 from the start is False (PV1 none, PV2 all, PV3 both). Laws: F1 0 of 8 within a factor 3, F2 1, FR 4, FS 5; no form holds (PR).
+`ellscale556_rates.svg` is the graph (`ellscale556_graph.py`), `ellscale556.md` in the worktree is the proposed text.
