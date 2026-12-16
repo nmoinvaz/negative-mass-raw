@@ -168,3 +168,55 @@ At most two processes, nice 10.
 Queue: tasks 1 and 2 share one job list (`scripts/jobs_t1.txt`: DS, PD, DS_shuffle, DP, DP_step1e-10, PD_grid, PD_kappa, PD_offp, D1, I1,
 D1_ell, I1_ell), so the two workers interleave; the dependencies above are unchanged (DP and D1 on DS and DP, I1 on PD).
 
+
+## Task 1 results so far (2026-12-16, written while D1 runs, before D1 ends) and amendment A2
+
+DS FAIL: fit rms 0.688 (bar 0.3), fitted w 1.9e-14 and p - z50 = -1.0e-9, both outside the range the fit was started in
+(`logs/DS.log`). `|D|` at z50 is 1.5435e-3, 5.2 % under the plateau 1.629e-3, and the phase turns by pi on +Im between 3e-10 and
+1e-9 (|D| 1.418e-3 at 3e-10, 1.401e-3 at 1e-9), so #6's D has no zero at #501's root. DS_shuffle was skipped (exit 99): it was queued
+on DS = 0, and a mutation cannot show that a check can fail once the check already fails on the real profile.
+
+DP FAIL: 36 of 144 barred runs fail (`runs/DP.json`). Every failing run starts on the +Im or -Im axis at 2 w or 5 w, 3 steps x 2 x 2
+x 3 seeds = 36, 42 evaluations each, ends 1e-8 to 1e-5 off. All 72 runs from 0.1 w and 1 w pass, and all 36 runs from +-Re at 2 w
+and 5 w pass. The registered step 1e-10 also fails (12 of 48), so its firing does not show the choice of step matters.
+
+Cause, stated before any variant: `needle_secant` puts its second point at s0 + step s0/|s0|, and s0/|s0| is +i to 1e-10 for Re s0
+<< Im s0. The iteration is a one-dimensional secant along the Im axis. On that axis the planted D is i K y/sqrt(1 + y^2) (y in
+units of w), which saturates; Newton on y/sqrt(1 + y^2) maps y to -y^3, so the basin is |y| < 1, and a secant with a finite step
+behaves the same. A real offset is turned into a real shift by the complex ratio, so +-Re starts converge from any distance. The
+bar "from starts up to 5 w away" is therefore not reachable by this iteration at any step, for a plant of this saturating form.
+
+D1 is run as registered (class "unvalidated"). Prediction, before D1 ends: NOT FOUND, 6 of 6 ends not converged or outside B,
+because the DS profile puts the phase turn of #6's D about 5e-10 above z50 on the Im axis, which is several needle widths if w is
+2e-10 as the |D| dip suggests, outside the |y| < 1 basin.
+
+A2: refit of the stored DS profile, no new D evaluation. `miss561_refit.py --ds=runs/DS.json [--mutate=shuffle]` uses DS's model
+(D = Kc u/sqrt(1 + |u|^2), u = (z - p)/w), residual and bar (rms <= 0.3) with a start grid in place of DS's four starts: p - z50 in
+{-3e-9, -1e-9, -3e-10, 0, 3e-10, 1e-9, 3e-9}^2 (49 points) x w in {1e-11, 1e-10, 3e-10, 1e-9} (196 fits). Reported: best rms, w, p - z50,
+|p - z50|/w, the number of starts within 5 % of the best rms. If rms <= 0.3 the DS failure came from its start grid and not from the
+model, and a plant at the fitted structure is a follow-up (not run here). If not, the isotropic needle does not describe the profile.
+`--mutate=shuffle` (D permuted over the 64 points) must end above 0.3. A fit over a profile is a spread over fit choices, not an
+enclosure, and it does not decide the sign of Re s at 2.2e-11. It is a diagnostic of a failed check; DS stays FAIL in the record.
+Run when a worker is idle, to stay within two processes.
+
+A2 control R0 (written before the refit ran): the same code with DS's own four starts must reproduce DS's stored rms 0.688 within a
+relative 1e-6, else the refit is not DS's model and its result is void. The refit exits 0 only if R0 holds and the best rms <= 0.3.
+
+## Results of D1, PD, I1 and the A2 refit (2026-12-16, written after the runs; no bar above was changed)
+
+D1 (unvalidated, DP failed): NOT FOUND, 0 of 6 converged, 0 in B. E50 ends at Re s -2.9e-2, +2.7e-5 (last step 8e-5) and -3.0e-2
+(steps 1e-11, 1e-12, 1e-13); E60 ends at Re s -2.1e-6, -1.7e-6, -1.6e-6 with |D| at the plateau 1.63e-3 (last steps 4e-6 to 5e-6).
+
+PD passes (12 of 12, |s - p| <= 1.1e-15, last step <= 2.3e-16, at most 3 iterations); `grid` ends 1.2e-3 off, `kappa` 2.4e-2 off, `offp` 1.0e-9 off (all exit 1).
+I1: NOT FOUND, 0 of 12 converged. (60,541) ends at Re s 1.24e-5 to 1.72e-5, Im s within 5e-6 of sigma_T, last steps 4e-6 to 1e-5
+after 30 iterations; (70,641) ends at Re s -9.2e-3 to +3.0e-2, last steps 9e-7 to 6e-5. I1 ell (4 starts) ends not converged, so its exit 1
+is not the registered "the end moves": there was no converged root to move. The floor in Re s at (60,541) is ~1e-5, 700 times the
+expected Re s 2.13e-8, and it grows at the finer grid, while PD recovers a planted pole to 1e-15 on the same grids.
+
+A2 limit, found when writing the note: the A2 minima sit on their start-grid values of the Im offset to four digits (1.000e-9,
+3.000e-10, 3.000e-9), so MINPACK did not move p along Im. `miss561_refit.py --pscan` (diagnostic, no bar, no new D evaluation; log
+`logs/REFIT_pscan.log`, `runs/REFIT_pscan.json`) holds the Im offset of p fixed and fits the Re offset, w and Kc: rms 0.269 at 2e-10,
+0.067 at 4e-10, 0.0178 at 6e-10, 0.0094 at 7e-10, 0.0283 at 8e-10, 0.132 at 1e-9, 0.260 at 2e-9. The profile puts the zero of #6's D
+at about 7e-10 i above #501's root (w ~2e-10), not at 1e-9 i, and A2's reported 1.0e-9 i is a stuck start, not a minimum. The
+"2.87 widths" quoted above is therefore replaced by about 3 widths (7e-10 / 2.1e-10 = 3.3) in the note. A fit over a profile is a
+spread over fit choices, not an enclosure.
