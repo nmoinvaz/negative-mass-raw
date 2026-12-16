@@ -1,0 +1,13 @@
+# tasks 1 and 2 of README I561-rpi5, interleaved over the two workers: DS, DP, D1 (task 1); PD, I1 (task 2). NAME[@DEPS]|command
+DS|$PY miss561_d6.py --mode=struct --out=$OUT
+PD|$PY miss561_ip.py --mode=plant --out=$OUT
+DS_shuffle@DS=0|$PY miss561_d6.py --mode=struct --mutate=shuffle --ds=$R/runs/DS.json --out=$OUT
+DP@DS|$PY miss561_d6.py --mode=plant --ds=$R/runs/DS.json --out=$OUT
+DP_step1e-10@DS|$PY miss561_d6.py --mode=plant --mutate=step1e-10 --ds=$R/runs/DS.json --out=$OUT
+PD_grid|$PY miss561_ip.py --mode=plant --mutate=grid --out=$OUT
+PD_kappa|$PY miss561_ip.py --mode=plant --mutate=kappa --out=$OUT
+PD_offp|$PY miss561_ip.py --mode=plant --mutate=offp --out=$OUT
+D1@DP|$PY miss561_d6.py --mode=cand --out=$OUT
+I1@PD|$PY miss561_ip.py --mode=cand --out=$OUT
+D1_ell@DP|$PY miss561_d6.py --mode=cand --mutate=ell --out=$OUT
+I1_ell@PD|$PY miss561_ip.py --mode=cand --mutate=ell --nstart=2 --out=$OUT

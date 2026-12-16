@@ -1,0 +1,29 @@
+# task 3 of README I561-rpi5: B1, B2, ID, RC, R1+RV, ES. NAME[@DEPS]|command
+build_col110|$PY miss561_build.py --mode=build --out=$R/stars/col110_R80.npz
+sha_col110@build_col110=0|sha256sum $R/stars/col110_R80.npz >> $R/logs/stars.sha256
+herm_col110@build_col110=0|$PY miss561_build.py --mode=herm --out=$R/stars/col110_R80.npz
+ident@build_col110=0|$PY miss561_real.py --mode=ident --out=$OUT
+ident_wrongstar@ident=0|$PY miss561_real.py --mode=ident --mutate=wrongstar --out=$OUT
+RC_own@ident=0|$PY miss561_real.py --mode=ctrl --star=own --out=$OUT
+RC_col@ident=0|$PY miss561_real.py --mode=ctrl --star=col --out=$OUT
+RC_own_cshift@RC_own=0|$PY miss561_real.py --mode=ctrl --star=own --mutate=c_shift --out=$OUT
+RC_col_cshift@RC_col=0|$PY miss561_real.py --mode=ctrl --star=col --mutate=c_shift --out=$OUT
+conv_col110@build_col110=0|$PY miss561_build.py --mode=conv
+conv_col110_coarse@conv_col110=0|$PY miss561_build.py --mode=conv --mutate=coarse
+conv_col110_tail@conv_col110=0|$PY miss561_build.py --mode=conv --mutate=tail
+build_col110_dx@build_col110=0|$PY miss561_build.py --mode=build --mutate=dx --out=$R/stars/mut/col110_dx.npz
+herm_col110_dx@build_col110_dx=0|$PY miss561_build.py --mode=herm --out=$R/stars/mut/col110_dx.npz
+build_col110_alpha@build_col110=0|$PY miss561_build.py --mode=build --mutate=alpha --out=$R/stars/mut/col110_alpha.npz
+ident_alpha@build_col110_alpha=0|$PY miss561_real.py --mode=ident --colfile=$R/stars/mut/col110_alpha.npz --out=$OUT
+R1_own_L2b@ident=0|$PY miss561_real.py --mode=cand --star=own --cand=L2b --out=$OUT
+R1_col_L2b@ident=0|$PY miss561_real.py --mode=cand --star=col --cand=L2b --out=$OUT
+ES_snap_L2b|$PY miss561_real.py --mode=cand --star=snap --cand=L2b --mutate=eta_shift --out=$OUT
+ES_snap_L2a|$PY miss561_real.py --mode=cand --star=snap --cand=L2a --mutate=eta_shift --out=$OUT
+R1_own_L2a@ident=0|$PY miss561_real.py --mode=cand --star=own --cand=L2a --out=$OUT
+R1_col_L2a@ident=0|$PY miss561_real.py --mode=cand --star=col --cand=L2a --out=$OUT
+ES_own_L2b@R1_own_L2b|$PY miss561_real.py --mode=cand --star=own --cand=L2b --mutate=eta_shift --out=$OUT
+ES_col_L2b@R1_col_L2b|$PY miss561_real.py --mode=cand --star=col --cand=L2b --mutate=eta_shift --out=$OUT
+R1_own_L2c@ident=0|$PY miss561_real.py --mode=cand --star=own --cand=L2c --out=$OUT
+R1_col_L2c@ident=0|$PY miss561_real.py --mode=cand --star=col --cand=L2c --out=$OUT
+R1_own_L2d@ident=0|$PY miss561_real.py --mode=cand --star=own --cand=L2d --out=$OUT
+R1_col_L2d@ident=0|$PY miss561_real.py --mode=cand --star=col --cand=L2d --out=$OUT
