@@ -263,3 +263,11 @@ closing report as a gap: the declared tail check does not hold at c04.
 (d) `runs/PRED.json` (REG of #556, which gates `cand` and the energy code when `E.PRED_ELLS` contains 3) is a registration of #558's predictions for its own stars.
 #559 registers no prediction (H is reported with no bar), so `chain559_lib.register_modes` sets `E.PRED_ELLS = ()`; the REG check and its mutation `reg_missing` are not
 part of #559. The first dev `cand` stopped at this gate with exit 3.
+
+**A5 (2026-12-16, after `K3_none`, `K3_same`, `K3c04_*` and `K3e_*` ended rc 1 with `ModuleNotFoundError: No module named 'numpy'`; before any rerun).**
+Cause: the K3 lines of `make_lists.py` call `python3` (the system interpreter, no numpy) where every other job calls `$PY` (the venv). `SUM`, which `stage_s2` uses for
+`ladder_keys`, has the same fault and would have emptied the `c03_s2` and `c04_s2` lists. No K3 check ran in the six jobs: they stop at the import, and `K3_same` rc 1
+equals its declared value by accident. Their logs stay (`logs/K3_none.log` and five more) and the report lists them as a launcher fault, not as K3 results.
+Change: `make_lists.py` calls `$PY` for K3 and for `SUM`. The six K3 jobs rerun under new names with the same commands and the same K2 inputs (`K3b_none`, `K3b_same`;
+`K3c04b_none`, `K3c04b_same`; `K3eb_none`, `K3eb_same`), inserted ahead of `sgate` in the live `c03_s1` list. `expected_s.json` takes `K3b_none` 0 and `K3b_same` 1 in place of
+`K3_none` and `K3_same`; `expected_stage.json` takes null entries for the other four. Bars, mutations and declared exit codes are unchanged.

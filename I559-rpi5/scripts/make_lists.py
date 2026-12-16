@@ -22,7 +22,7 @@ ANCHOR = {'c03': 1.15, 'c04': 1.30}
 TRACKS = {'c03': ['c03_down', 'c03_anchor'], 'c04': ['c04_down', 'c04_up', 'c04_anchor']}
 out_dir = '$R559/runs'
 RC = '$PY -u chain559_real.py'
-SUM = ['python3', os.path.join(NR, 'chain559_summary.py')]
+SUM = [os.environ.get('PY', sys.executable), os.path.join(NR, 'chain559_summary.py')]
 
 
 def run(cmd):
@@ -89,17 +89,17 @@ def stage_s1(fam):
         c03 = 'c03_1.1500'
         j(f'K2_none|after:S0_anchors $PY chain559_star.py kappa --k2 --keys={c03} --out={out_dir}/K2_none.json')
         j(f'K2_kappa|after:S0_anchors $PY chain559_star.py kappa --k2 --mutate=kappa --keys={c03} --out={out_dir}/K2_kappa.json')
-        j(f'K3_none|after:K2_none,K2_kappa python3 chain559_summary.py k3 --out={out_dir}/K3_none.json')
-        j(f'K3_same|after:K2_none,K2_kappa python3 chain559_summary.py k3 --mutate=same --out={out_dir}/K3_same.json')
+        j(f'K3b_none|after:K2_none,K2_kappa $PY chain559_summary.py k3 --out={out_dir}/K3b_none.json')
+        j(f'K3b_same|after:K2_none,K2_kappa $PY chain559_summary.py k3 --mutate=same --out={out_dir}/K3b_same.json')
         c04 = 'c04_1.3000'                                                       # README A4: reported, not gated
         j(f'K2c04_none|after:S0_anchors $PY chain559_star.py kappa --k2 --keys={c04} --out={out_dir}/K2c04_none.json')
         j(f'K2c04_kappa|after:S0_anchors $PY chain559_star.py kappa --k2 --mutate=kappa --keys={c04} --out={out_dir}/K2c04_kappa.json')
-        j(f'K3c04_none|after:K2c04_none,K2c04_kappa python3 chain559_summary.py k3 --base=K2c04 --out={out_dir}/K3c04_none.json')
-        j(f'K3c04_same|after:K2c04_none,K2c04_kappa python3 chain559_summary.py k3 --base=K2c04 --mutate=same --out={out_dir}/K3c04_same.json')
+        j(f'K3c04b_none|after:K2c04_none,K2c04_kappa $PY chain559_summary.py k3 --base=K2c04 --out={out_dir}/K3c04b_none.json')
+        j(f'K3c04b_same|after:K2c04_none,K2c04_kappa $PY chain559_summary.py k3 --base=K2c04 --mutate=same --out={out_dir}/K3c04b_same.json')
         j(f'K2e_none|after:S0_anchors $PY chain559_star.py kappa_e --keys={c04} --out={out_dir}/K2e_none.json')
         j(f'K2e_kappa|after:S0_anchors $PY chain559_star.py kappa_e --mutate=kappa --keys={c04} --out={out_dir}/K2e_kappa.json')
-        j(f'K3e_none|after:K2e_none,K2e_kappa python3 chain559_summary.py k3 --base=K2e --out={out_dir}/K3e_none.json')
-        j(f'K3e_same|after:K2e_none,K2e_kappa python3 chain559_summary.py k3 --base=K2e --mutate=same --out={out_dir}/K3e_same.json')
+        j(f'K3eb_none|after:K2e_none,K2e_kappa $PY chain559_summary.py k3 --base=K2e --out={out_dir}/K3eb_none.json')
+        j(f'K3eb_same|after:K2e_none,K2e_kappa $PY chain559_summary.py k3 --base=K2e --mutate=same --out={out_dir}/K3eb_same.json')
         for m in ('none', 'rate2', 'conj', 'noise'):
             mm = '' if m == 'none' else f' --mutate={m}'
             j(f'PL_{m}|$PY realaxis554_pl.py{mm} --out={out_dir}/pl_{m}.json')

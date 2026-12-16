@@ -1,0 +1,38 @@
+S0_anchors|$PY chain559_star.py build --keys=c04_1.3000,c03_1.1500 --out=$R559/runs/S0_anchors.json
+S0_star_off|after:S0_anchors $PY chain559_star.py build --mutate=star_off --keys=c04_1.3000 --out=$R559/runs/S0_star_off.json
+K2_none|after:S0_anchors $PY chain559_star.py kappa --k2 --keys=c03_1.1500 --out=$R559/runs/K2_none.json
+K2_kappa|after:S0_anchors $PY chain559_star.py kappa --k2 --mutate=kappa --keys=c03_1.1500 --out=$R559/runs/K2_kappa.json
+K3_none|after:K2_none,K2_kappa python3 chain559_summary.py k3 --out=$R559/runs/K3_none.json
+K3_same|after:K2_none,K2_kappa python3 chain559_summary.py k3 --mutate=same --out=$R559/runs/K3_same.json
+K2c04_none|after:S0_anchors $PY chain559_star.py kappa --k2 --keys=c04_1.3000 --out=$R559/runs/K2c04_none.json
+K2c04_kappa|after:S0_anchors $PY chain559_star.py kappa --k2 --mutate=kappa --keys=c04_1.3000 --out=$R559/runs/K2c04_kappa.json
+K3c04_none|after:K2c04_none,K2c04_kappa python3 chain559_summary.py k3 --base=K2c04 --out=$R559/runs/K3c04_none.json
+K3c04_same|after:K2c04_none,K2c04_kappa python3 chain559_summary.py k3 --base=K2c04 --mutate=same --out=$R559/runs/K3c04_same.json
+K2e_none|after:S0_anchors $PY chain559_star.py kappa_e --keys=c04_1.3000 --out=$R559/runs/K2e_none.json
+K2e_kappa|after:S0_anchors $PY chain559_star.py kappa_e --mutate=kappa --keys=c04_1.3000 --out=$R559/runs/K2e_kappa.json
+K3e_none|after:K2e_none,K2e_kappa python3 chain559_summary.py k3 --base=K2e --out=$R559/runs/K3e_none.json
+K3e_same|after:K2e_none,K2e_kappa python3 chain559_summary.py k3 --base=K2e --mutate=same --out=$R559/runs/K3e_same.json
+PL_none|$PY realaxis554_pl.py --out=$R559/runs/pl_none.json
+PL_rate2|$PY realaxis554_pl.py --mutate=rate2 --out=$R559/runs/pl_rate2.json
+PL_conj|$PY realaxis554_pl.py --mutate=conj --out=$R559/runs/pl_conj.json
+PL_noise|$PY realaxis554_pl.py --mutate=noise --out=$R559/runs/pl_noise.json
+P2_none|$PY -u chain559_real.py plant --keys=c04_1.3000,c03_1.1500 --out=$R559/runs/P2_none.json
+P2_rate2|$PY -u chain559_real.py plant --keys=c04_1.3000,c03_1.1500 --mutate=rate2 --out=$R559/runs/P2_rate2.json
+P2L_none|after:P2_none $PY ellscale556_rpl.py --src=P2_none --out=$R559/runs/P2L_none.json
+P2L_dropagree|after:P2_none $PY ellscale556_rpl.py --src=P2_none --mutate=dropagree --out=$R559/runs/P2L_dropagree.json
+P2L_rate2|after:P2_rate2 $PY ellscale556_rpl.py --src=P2_rate2 --out=$R559/runs/P2L_rate2.json
+P5_none|$PY energy557_plant.py --cache=$R559/cache --out=$R559/runs/P5_none.json
+P5_drop_cross|$PY energy557_plant.py --mutate=drop_cross --cache=$R559/cache --out=$R559/runs/P5_drop_cross.json
+P5_inL|$PY energy557_plant.py --mutate=inL --cache=$R559/cache --out=$R559/runs/P5_inL.json
+P5_noBW|$PY energy557_plant.py --mutate=noBW --cache=$R559/cache --out=$R559/runs/P5_noBW.json
+K3b_none|after:K2_none,K2_kappa $PY chain559_summary.py k3 --out=$R559/runs/K3b_none.json
+K3b_same|after:K2_none,K2_kappa $PY chain559_summary.py k3 --mutate=same --out=$R559/runs/K3b_same.json
+K3c04b_none|after:K2c04_none,K2c04_kappa $PY chain559_summary.py k3 --base=K2c04 --out=$R559/runs/K3c04b_none.json
+K3c04b_same|after:K2c04_none,K2c04_kappa $PY chain559_summary.py k3 --base=K2c04 --mutate=same --out=$R559/runs/K3c04b_same.json
+K3eb_none|after:K2e_none,K2e_kappa $PY chain559_summary.py k3 --base=K2e --out=$R559/runs/K3eb_none.json
+K3eb_same|after:K2e_none,K2e_kappa $PY chain559_summary.py k3 --base=K2e --mutate=same --out=$R559/runs/K3eb_same.json
+sgate|after:S0_star_off,K2_none,K2_kappa,K3b_none,K3b_same,PL_none,PL_rate2,PL_conj,PL_noise,P2L_none,P2L_dropagree,P2L_rate2,P5_none,P5_drop_cross,P5_inL,P5_noBW $PY chain559.py gate --expect=$R559/lists/expected_s.json
+S0_c03|after:sgate $PY chain559_star.py build --keys=c03_1.1500,c03_1.1344,c03_1.1375 --out=$R559/runs/S0_c03.json
+T_c03_1.1500|afterok:sgate $PY -u chain559_real.py run554 --key=c03_1.1500
+T_c03_1.1344|afterok:sgate $PY -u chain559_real.py run554 --key=c03_1.1344
+T_c03_1.1375|afterok:sgate $PY -u chain559_real.py run554 --key=c03_1.1375

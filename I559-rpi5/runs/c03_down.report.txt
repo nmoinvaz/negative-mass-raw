@@ -1,0 +1,33 @@
+== c03_115 down (plant None, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.1500 +8.897915910e-09   +0.523803131654  1.9e-10  0.00e+00    nan     4     start       growing  1.08e-12
+  1.1375 +2.149609112e-08   +0.546979860107  1.6e-09  2.32e-02    0.8    17  accepted       growing  1.40e-12
+  1.1250 +2.985052931e-03   +0.573631857545      inf  2.68e-02    1.2     0    window             -         -
+  1.1250 +2.985052931e-03   +0.573631857545      inf  2.68e-02    1.2     0    window             -         -
+  1.1313 +2.985042593e-03   +0.559953253276      inf  1.33e-02    0.6     0    window             -         -
+  1.1344 +2.608557516e-08   +0.553302651417  8.9e-12  6.32e-03    0.3     4  accepted       growing  1.25e-12
+  1.1313 +2.985043753e-03   +0.560153453776      inf  7.47e-03    1.2     0    window             -         -
+  1.1313 +2.985043753e-03   +0.560153453776      inf  7.47e-03    1.2     0    window             -         -
+lost at 1.1313; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) None
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.1375  |z0 - root| 7.89e-04  stage-1 r 1.0e-03  ratio  0.79  rms1 0.2099 deg
+    1.1344  |z0 - root| 1.75e-07  stage-1 r 4.3e-04  ratio  0.00  rms1 0.0879 deg
+PASS  F3 c03_115 window rule holds on every accepted step: 2 accepted steps
+FAIL  F4 c03_115 reaches 1.1 (down): reached 1.1344; lost at 1.1313: window
+PASS  P8 c03_115 predictor starts nearer to the root than the previous root: 2 accepted stars, worst start_err/move 0.026 at 1.1375, max start_err 5.96e-04
+PASS  F5 c03_115 no star given up at the limit: no star passed the limit
+PASS  F6 c03_115 star identity at every star: dac max 0.0e+00, dw max 1.5e-10
+PASS  F8 c03_115 window guard at every attempt: 8 attempts, all equal
+PASS  C1 c03_115 compass estimate equals the secant root: 2 stars with both, max |z_compass - z_secant| 1.97e-13 (bar 1e-09)
+PASS  C2 c03_115 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 2 accepted stars fail; 0 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 c03_115 stage-1 phase fit rms <= 0.20 deg: 1 of 2 attempts fail; max 0.2099 deg
+PASS  T1' c03_115 start root equals the source value: |s - source| = 1.89e-15 (bar 1e-11)
+PASS  F7 c03_115 1.1500 variants: spread 1.08e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c03_115 1.1375 variants: spread 1.40e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c03_115 1.1344 variants: spread 1.25e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F9 c03_115 window parameters are the declared ones: WIN_FRAC 0.97, WIN_CAP 0.58, WIN_RING 0.97
+PASS  F10 c03_115 ring radius is the declared rule (RING_FIT 0.8): 7 attempts
+FAIL  F11 c03_115 the stage-0 ring stays inside the ring guard: 1.1250: ring top 0.5763 > wring 0.5574; 1.1250: ring top 0.5763 > wring 0.5574; 1.1313: ring top 0.5627 > wring 0.5582; 1.1313: ring top 0.5629 > wring 0.5582; 1.1313: ring top 0.5629 > wring 0.5582
+PASS  F13 c03_115 the compass gate is the declared one (COMPASS_A5 True): 2 verification rings, 0 started from the ring centre under A5
+PASS  F14 c03_115 the smallest step is the declared one (A6 True): HMIN 0.003125
+15 of 18 checks pass

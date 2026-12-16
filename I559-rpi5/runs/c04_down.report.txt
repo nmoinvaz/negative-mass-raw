@@ -1,0 +1,45 @@
+== c04 down (plant None, mutate None), l = 3
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread
+  1.3000 +2.424485012e-09   +0.512637132104  3.2e-09  0.00e+00    nan     4     start       growing  1.61e-13
+  1.2875 -3.583596661e-08   +0.520823970595      inf  8.19e-03    1.2     0   nonconv             -         -
+  1.2938 +2.836718256e-09   +0.516613406252  2.1e-09  3.98e-03    0.6     4  accepted       growing  1.89e-13
+  1.2875 +3.306345252e-09   +0.520823938926  6.7e-09  4.21e-03    1.1     4  accepted       growing  2.49e-13
+  1.2750 +4.410469476e-09   +0.529727471610  2.3e-09  8.90e-03    2.1     4  accepted       growing  2.20e-13
+  1.2500 +7.495370127e-09   +0.550068761238  4.9e-10  2.03e-02    2.3     4  accepted       growing  2.21e-13
+  1.2000 +2.985029668e-03   +0.601187737780      inf  5.12e-02    2.5     0    window             -         -
+  1.2250 +2.985024245e-03   +0.574088516794      inf  2.42e-02    1.2     0    window             -         -
+  1.2375 +2.985021972e-03   +0.561806018431      inf  1.21e-02    0.6     0    window             -         -
+  1.2438 +1.898952361e-03   +0.557958803998      inf  8.12e-03    0.4     0    window             -         -
+  1.2469 +7.980369697e-09   +0.552861042249  7.2e-10  2.79e-03    0.1     4  accepted       growing  1.85e-13
+  1.2438 +1.898952408e-03   +0.558035388865      inf  5.51e-03    2.0     0    window             -         -
+  1.2438 +1.898952408e-03   +0.558035388865      inf  5.51e-03    2.0     0    window             -         -
+lost at 1.2438; given up at None (window); bracket (alpha_lo, alpha_hi, growing side) None
+stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms
+    1.2875  |z0 - root| 5.42e-03  stage-1 r 2.0e-03  ratio  2.71  rms1 0.0987 deg
+    1.2938  |z0 - root| 1.81e-03  stage-1 r 2.0e-03  ratio  0.91  rms1 0.2607 deg
+    1.2875  |z0 - root| 1.05e-07  stage-1 r 4.0e-04  ratio  0.00  rms1 0.0140 deg
+    1.2750  |z0 - root| 3.26e-07  stage-1 r 8.9e-04  ratio  0.00  rms1 0.0912 deg
+    1.2500  |z0 - root| 9.00e-07  stage-1 r 4.9e-04  ratio  0.00  rms1 0.0793 deg
+    1.2469  |z0 - root| 2.26e-08  stage-1 r 3.0e-04  ratio  0.00  rms1 0.0359 deg
+PASS  F3 c04 window rule holds on every accepted step: 5 accepted steps
+FAIL  F4 c04 reaches 1.1 (down): reached 1.2469; lost at 1.2438: window
+PASS  P8 c04 predictor starts nearer to the root than the previous root: 4 accepted stars, worst start_err/move 0.040 at 1.2875, max start_err 3.43e-04
+PASS  F5 c04 no star given up at the limit: no star passed the limit
+PASS  F6 c04 star identity at every star: dac max 0.0e+00, dw max 5.3e-10
+PASS  F8 c04 window guard at every attempt: 13 attempts, all equal
+PASS  C1 c04 compass estimate equals the secant root: 5 stars with both, max |z_compass - z_secant| 8.65e-14 (bar 1e-09)
+PASS  C2 c04 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 5 accepted stars fail; 1 attempts stopped by the verification ring (rejected, step halved)
+FAIL  C3 c04 stage-1 phase fit rms <= 0.20 deg: 1 of 6 attempts fail; max 0.2607 deg
+PASS  T1' c04 start root equals the source value: |s - source| = 2.15e-13 (bar 1e-11)
+PASS  F7 c04 1.3000 variants: spread 1.61e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c04 1.2938 variants: spread 1.89e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+FAIL  F7 c04 1.2875 variants: spread 2.49e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c04 1.2750 variants: spread 2.20e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c04 1.2500 variants: spread 2.21e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F7 c04 1.2469 variants: spread 1.85e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+PASS  F9 c04 window parameters are the declared ones: WIN_FRAC 0.97, WIN_CAP 0.58, WIN_RING 0.97
+PASS  F10 c04 ring radius is the declared rule (RING_FIT 0.8): 12 attempts
+FAIL  F11 c04 the stage-0 ring stays inside the ring guard: 1.2000: ring top 0.6039 > wring 0.5597; 1.2250: ring top 0.5768 > wring 0.5581; 1.2375: ring top 0.5645 > wring 0.5571; 1.2438: ring top 0.5586 > wring 0.5565; 1.2438: ring top 0.5587 > wring 0.5565; 1.2438: ring top 0.5587 > wring 0.5565
+PASS  F13 c04 the compass gate is the declared one (COMPASS_A5 True): 6 verification rings, 0 started from the ring centre under A5
+PASS  F14 c04 the smallest step is the declared one (A6 True): HMIN 0.003125
+17 of 21 checks pass
