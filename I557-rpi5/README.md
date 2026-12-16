@@ -143,3 +143,5 @@ an hour.  Exit codes of every run are in `logs/exit_codes.txt`, each log in `log
   and moves at R_E + 3, R_E + 6 where the outward carry degrades.
 * `real/table_none.txt` (parts of E, flux constant 1/(512 pi) to 4e-10 at 21 modes, rate = 2 f Q), `real/collect.txt` (all check
   values and mutation outcomes), `real/summary_*.json`.
+
+Closing comment as posted: issuecomment-7757558832 (`logs/closing_comment.md`).
