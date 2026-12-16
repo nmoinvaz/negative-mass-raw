@@ -130,3 +130,14 @@ because of its memory use. Raw output stays in this folder; logs in `logs/`, exi
 
 - `selftest`, `steps` and their mutations were run once in `dev/` before this declaration (rc 0, 1, 1 and 0, 1): `smoke_selftest*.log`, `smoke_steps*.log`.
 - The step sequence of P9 above comes from #518's `simulate` (no D evaluations), run before the declaration.
+
+## Amendments (each written before the run it governs; the failure that prompted it stays in `logs/`)
+
+**A1 (2026-12-15, after `p3_c03`, `p3_c03_shift`, `p3_c04`, `p3_c04_shift`; before their reruns).** All four exited 1 with status `window` at 0 evaluations
+(`logs/p3_*.log`, `done/p3_*.rc` = 1). The two mutated runs therefore fired for the wrong reason: the unmutated run did not run. Cause (a defect of my wrapper,
+found from the log): `p3` calls #502's `secant_fine`, whose window guard `F.WIN_IM` is the module default 0.5, and the roots at c03 1.15 (Im s 0.5238) and
+c04 1.30 (Im s 0.5126) lie above it. #552's `p3` ran at stars with Im s <= 0.46. The chains set the guard at each star to min(0.58, 0.97 (1 - w)) themselves
+(`attempt`); `parts` takes the root from the track record and evaluates D on rings and boxes without the secant guard, so neither path is affected.
+Change (in `chain559.py`, imported code untouched): `p3` sets that same guard after it builds each star. Reruns `p3_c03_w`, `p3_c03_shift_w`, `p3_c04_w`,
+`p3_c04_shift_w` with the declared bars (error <= 1e-12, last step <= 1e-10) and the same mutation. The first four runs stay as superseded
+(`lists/expected_superseded.json`); the gate reads the `_w` names (`lists/expected.json`). Bars and mutations are unchanged.
