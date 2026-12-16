@@ -175,6 +175,129 @@ FAIL as it must. Reported by that run (all four stars together, 32 ladders per w
 The jobs are `P2L_none`, `P2L_dropagree` (before the D jobs in the second queue) and `P2L_conj`, `P2L_rate2`, `P2L_noise`
 (at its end, after the planted S-side mutations they read).
 
+**A5 (K2 fired on 2 of 5 rows; K3 added).** `K2_none` (exit 0, all five rows meet 28: 1e-4, 30: 1e-5, 34: 1e-7; G0 at 28 is
+9.3e-5 against 1e-4) and `K2_kappa` (exit 1, `logs/K2_kappa.log`): the `kappa` mutation fails a bar at G0 (1.3e-2 at 28) and at the 1.1812
+reference row (1.3e-2), and fails none at U1, U0, U2 (3.5e-6, 7.8e-6, 1.1e-6 at r_far 28, below the bar 1e-4 that G0's sensitivity
+set). The brief's requirement ("a check at a smaller r_far that fires") is therefore met by K2 on the c03 family only; K2 is
+reported as on target at 2 of 5 rows. Added after seeing these numbers, and said so: **K3**, the contrast of the mutated
+against the unmutated deviation at r_far 28, read from the stored K2 rows (`gzero558_summary.py k3`): the mutated deviation is
+at least 100 times the unmutated one on every row (contrasts in the K2 data: U1 3.7e4, U0 2.4e3, U2 2.3e3, G0 137, 1.1812
+135). The bar 100 is a round number below the smallest contrast, chosen after the data; the check still can fail:
+`--mutate=same` takes the unmutated rows in both roles (contrast 1) and must exit 1 (`K3_same`). Jobs `K3_none`, `K3_same`.
+K stays reported as failed, K2 as 2 of 5.
+
+**A6 (the first D jobs ran #520's ray D; G1 added, the D side rerun).** `D_U1` (first run, exit 1, log
+`logs/aborted/D_U1.ray_d_11_variants.log`, record `runs/aborted/star_1.0781.ray_d.json`) failed R2 with 11 variants where #551's rule
+requires 8. Cause, a defect of `gzero558_cls.py`: it imported `compact_polar_cross527` for its five-decimal labels, and that module
+imports `compact_polar_branch520`, which sets `CP.problem` to #520's ray D and `T.run_variants` to its 11-variant list. The D jobs
+(`P4_none_r2`, `P4_p3_shift_r2`, `D_U1`, and `D_U0` until stopped, `logs/aborted/D_U0.ray_d_stopped.log`) therefore did not run #6's D
+with #551's variants as the brief says. The synthetic planted checks (`P3_*`) call no D and are unaffected; the star-side scripts use
+cross527 for star building only. Fix: the four label functions are copied into `gzero558_cls.py` (no branch520 import). New check
+**G1**, run at the start of every `star` and `p4` job (exit 3 if it fails) and as the job `G1_none` (`gzero558_cls.py guard`): `CP.problem`
+is defined in `compact_polar`, `T.run_variants` in `compact_polar_track502`, `T.VAR_LIST` has 8 entries, `compact_polar_branch520` is not in
+`sys.modules`, and the labels equal #527's on 7 alphas (compared in a subprocess that imports cross527). Mutation `--mutate=ray_import`
+imports cross527 first and must exit 1 (`G1_ray_import`). Reruns (list `lists/B3.txt`, same job names for the D jobs so that worker A's
+`after:D_<key>` still holds): `P4_none_r3`, `P4_p3_shift_r3`, `D_U1`, `D_U0`, `D_U2`, `D_G0`, then the V and M jobs. The ray-D rows
+stay in the raw folder as a record, and are not used for a class. Bars are unchanged.
+
 ## Results
 
-(written after the runs)
+All numbers are numerical evidence. They come from `runs/STARS.md`, `S.md`, `ENERGY.md`, `CLAIMS.json`, `CHECKS.md` (one row
+per job, 135 jobs, every one with an exit code in `done/`) and the logs, produced by `gzero558_summary.py`
+(`checks`, `stars`, `s`, `energy`, `claims`, `k3`). No bar was changed after seeing data; the two additions made after data
+are K3 (A5) and the P2-L gate (A4), both declared as such. `lists/B.txt` is the first worker-B list, stopped at A2 and
+A6; its P3 jobs are the P3 jobs of record, its D jobs were not used.
+
+### Stars
+
+| star | alpha_0 | D class (#6, route 3, R1 to R5) | Re s (D) | Re s (S, -eta) | g | eta/g^2 | delay sign | outcome |
+|---|---|---|---|---|---|---|---|---|
+| U2 | 1.0719 | growing | +3.5033e-08 | +3.5033e-08 | -3.3227e-04 | -0.317 | -1 valid | O1 TOUCH |
+| U0 | 1.0771 | growing | +7.9699e-11 | +7.9701e-11 | +1.5076e-05 | -0.351 | -1 valid | O1 TOUCH |
+| U1 | 1.0781 | growing | +1.7324e-09 | +1.7324e-09 | +6.7585e-05 | -0.379 | -1 valid | O1 TOUCH |
+| G0 | 1.18088 | undetermined (R2, R4) | +2.83e-16 | +2.1731e-16 | +2.4322e-08 | -0.367 | -1 valid | O1 TOUCH |
+
+- No star is decaying and no sign of Re s changes: **no bracket**, in either family (`V_up`, `V_c03`: the box counts at
+  every star are (1, 0) at rtol 1e-10 and 1e-12, the winding is +1 on every ring; at G0 R4 still fails on the step size of
+  the box walk, below).
+- U0 (1.0771) is the minimum of Re s on the upper family (6 stars: 1.0875 to 1.0688), 7.97e-11, spread over the ten S
+  variants 1.2e-24. It is not at g = 0: g = +1.51e-05 there, and the interpolated zero of g is 1.07682 (linear and
+  polynomial interpolation through the stars, not a star; no bar). So 7.97e-11 is an upper bound for the minimum.
+- G0 (1.18088): g = +2.43e-08 (the neighbor minimum is 1.29e-06 at 1.1812), the interpolated zero is 1.18089. S resolves
+  Re s = +2.1731e-16 (ten-variant range 3.8e-20, so |eta| exceeds 3 times it by a wide margin). D does not: R2 fails (spread
+  1.27e-08 against the bar 1e-08, and the eight variants lie on both sides), R4 fails (max step 3.118 rad), so G0 is
+  *undetermined* under #551's rules. D's own Re s there (+2.83e-16) is below D's floor 1e-13 and is not used. The S and D
+  values differ by 23 %, both below that floor.
+- Gap stars U1 (1.0781) and U2 (1.0719) are growing on both codes. The relative differences of S's Re s to D's are 5.2e-06 (U1),
+  2.4e-05 (U0) and 1.2e-07 (U2).
+
+### What H predicted and what was seen
+
+H predictions were registered in `runs/PRED.json` (rho = -0.3666 on c03 and -0.3633 on the upper family, the median of
+eta/g^2 over the neighbors; range from the neighbor spread and from g interpolated by two methods) before any new-star run.
+
+| claim | outcome |
+|---|---|
+| PR: Re s inside the registered range | met at all four stars (U1 1.73e-09 in [9.6e-11, 7.7e-09]; U0 7.97e-11 in [2.9e-11, 7.5e-10]; U2 3.50e-08 in [1.4e-08, 1.4e-07]; G0 2.17e-16 in [1.1e-17, 3.0e-15], the G0 range excludes zero) |
+| H1: Re s >= 0 on both sides of g = 0 (no star classed decaying, no resolved S pole with eta > 0; no mutation, a refutation is the result) | not refuted: no decaying star, no S pole with eta > 0, no sign change, no bracket |
+| H2: width near g = 0 is small | holds: |g| at G0 2.43e-08 against 1.29e-06 (ratio 0.019), at U0 1.51e-05 against 1.07e-04 (0.14); bar 1/3 |
+| H3: delay sign unchanged | holds: -1 and valid on all four stars and on every neighbor |
+| CX: D and S agree on every star where both classify | met at U1, U0, U2 (largest Im difference 1.0e-08 at U0, bar 2.2e-08); not applicable at G0 (D has no class) |
+
+eta/g^2 is -0.317 to -0.379 on the upper stars and -0.367 at G0, inside the neighbor spread (half-range over median 0.197 on
+the upper family and 0.057 on c03). g and eta both come from #554's S code, so this agreement is not independent evidence for
+H; it shows that the S code's own eta follows g^2 at G0 down to eta = 2e-16.
+
+### Energy (#557, `runs/ENERGY.md`)
+
+| star | E | L_out | Re s (S) | predicted 4 L_out / (2 |E|) over Re s (S) | E0 | E1 |
+|---|---|---|---|---|---|---|
+| U2 | -6.2343e-04 | +1.0920e-11 | +3.5033e-08 | 1.0000 | ok | pass |
+| U0 | -7.7773e-04 | +3.0993e-14 | +7.9701e-11 | 1.0000 | ok | pass |
+| U1 | -8.0649e-04 | +6.9860e-13 | +1.7324e-09 | 1.0000 | ok | pass |
+| G0 | -5.7909e-03 | +2.6422e-16 | +2.1731e-16 | 419.9 | **FAIL** (R0 = 1.0156e-06 > 1e-06) | E < 0 yes; ratio reported, no bar |
+
+E < 0 at all four stars (phantom scalar). At the three upper stars the golden rule holds to four digits. At G0 the E0 check
+fails (the declared bar R0 <= 1e-06 is missed by 1.6 %), so E and L_out at G0 are not validated. What they say, with that
+caveat: L_out = 2.64e-16 is 420 times the value the measured Re s implies (6.3e-19), and L_out / g^2 = 0.447 against
+1.0e-04 to 1.5e-04 on the upper stars. The leading-order rate did not vanish at G0 in this code. A likely cause, not
+tested, is that L_out at G0 sits at the arithmetic floor (|L_out|/|E| = 4.6e-14) or at the snapshot tolerance 1e-8; the
+brief's expectation (leading order vanishes, measured Re s is the next order) is therefore neither confirmed nor refuted for
+the energy side at G0.
+
+### Checks that failed or did not fire (reported, not repaired)
+
+| check | outcome |
+|---|---|
+| K (declared kappa check, A3) | FAILED: unmutated code meets its bars on 3 of 5 rows (G0 at r_far 34: 2.8e-07 against 1e-07; the 1.1812 reference row at both radii); `K_kappa` fires on 4 of 5 rows |
+| K2 (r_far 28, A3/A5) | unmutated passes 5 of 5; the `kappa` mutation fires a bar on 2 of 5 rows (G0 and 1.1812; not U1, U0, U2) |
+| K3 (A5, bar chosen after the K2 data) | contrast mutated / unmutated at r_far 28 is 135 to 3.7e04, bar 100, passes 5 of 5; `K3_same` fires. The brief's kappa check (fires at a smaller r_far) is met by K3 on all five rows and by K2 on c03 only |
+| P2 (#556 plant at the new sigma_T) | FAILED as declared: 8 of 384 barred cases (width 1e-13, variant `neighbor`, guess 1e-6); the gate is P2-L, which passes (`P2L_none` 0; `P2L_dropagree`, `P2L_conj`, `P2L_rate2`, `P2L_noise` exit 1) |
+| P3 `synth_noisyroot` | MISSED (exit 0, "S4 did not fire"), as in #551's own run; S4 is fired by `synth_offsetroot` (exit 1) |
+| S0 first run | FAILED by a sign defect (A1); `S0_build_r2` passes 8 of 8 |
+| E0 at G0 | FAILED (above) |
+| E mutations `drop_H0F` (ratio 1.0003), `Ecut3` (ratio 1.0429, inside the 5 % bar) | MISSED by E0 and E1; the other six U1 mutations fire (swapab, csign by E0; c2, noH0p, noi by E0 and E1; noBW by E1) |
+| M `r2_nocenter` at U0 | MISSED: #551's `recenter` (route 2) is not reached at U0, so the mutation changes nothing there |
+| D at G0 | undetermined (above) |
+
+Passed with their mutations firing (exit 1; unmutated exit 0): P1 (`rate2`, `conj`, `noise`), P3 (`synth_mirror`,
+`synth_jitter`, `synth_nospread`, `synth_offsetroot`, `p3_registered`; `P3_synth` and `P3_plant3` exit 0), P4_r3
+(`p3_shift`), P5 (`drop_cross`, `inL`, `noBW`), G1 (`ray_import`), S0/S0b (`star_off`), the rules at U0 (`ring_shift`,
+`ring_conj`, `box_shift`, `box_conj`, `box_coarse`; `r2_nocenter` missed), BR at both families (`root_last`, `root_far`,
+`variant_shift`, `cls_flip`, `sign_flip`, `count_split`), C-S (`ell`), the delay sign H3 (`qsign`), REG (`reg_missing`,
+exit 3), CX (`d_shift`), PR (`pred_shift`), H2 (`g_scale`). H1 has no mutation, as declared. The remaining rows of
+`CHECKS.md` are the ten-variant T jobs, which pass. `D_G0` exits 1 because its class is undetermined.
+
+### What the codes share
+
+D (#6/#551) and S (#554/#556) share the star snapshot, `SnapBG`, `tail_coef` and the coefficient matrix (README
+"Independence record"). The CX agreement and the S/D relative differences are therefore checks of the solvers and of the
+match condition, not of the background. g and eta are both outputs of the S code. #557's E and L_out take the S pole as
+input. The G0 star (alpha_0 = 1.18088) exists only as a 1e-8 snapshot plus a 1e-10 re-solve; the D2-type check of
+the snapshot tolerance (#529, #541) was not repeated here.
+
+### Compute
+
+Summed job wall time from `queue.log` is 5.35 h (D 2.35 h, P2 1.29 h, M 0.82 h, C 0.33 h, T 0.28 h, P4 0.19 h), including
+the aborted ray-D runs and the superseded first runs; at most 2 jobs at once, `nice 10`, one BLAS thread each, under the
+8 h cap. Memory was never a stop condition.

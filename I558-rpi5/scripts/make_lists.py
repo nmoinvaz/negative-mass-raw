@@ -57,7 +57,26 @@ for m, part in (('ring_shift', 'ring'), ('ring_conj', 'ring'), ('box_shift', 'bo
     j(B, f'M_U0_{m}', f'after:D_U0 {GZ % "cls"} star --key=U0 --record-in={out}/star_1.0771.json --parts={part} --mutate={m} --out={out}/star_1.0771__m_{m}.json')
 for m in ('conj', 'rate2', 'noise'):
     j(B, f'P2L_{m}', f'after:P2_{m} $PY ellscale556_rpl.py --src=P2_{m} --out={out}/P2L_{m}.json')
+# A5: K2 fired on 2 of 5 rows only; K3 contrast check from the stored K2 rows
+j(B, 'K3_none', f'after:K2_none,K2_kappa $PY gzero558_summary.py k3 --out={out}/K3_none.json')
+j(B, 'K3_same', f'after:K2_none,K2_kappa $PY gzero558_summary.py k3 --mutate=same --out={out}/K3_same.json')
+# A6: B2 stopped at D_U0 (the D jobs ran #520's ray D through gzero558_cls's import of compact_polar_cross527); B3 reruns the D side behind G1
+B3 = []
+j(B3, 'G1_none', f'{GZ % "cls"} guard --out={out}/G1_none.json')
+j(B3, 'G1_ray_import', f'{GZ % "cls"} guard --mutate=ray_import --out={out}/G1_ray_import.json')
+j(B3, 'P4_none_r3', f'afterok:G1_none {GZ % "cls"} p4 --out={out}/P4_none_r3.json')
+j(B3, 'P4_p3_shift_r3', f'afterok:G1_none {GZ % "cls"} p4 --mutate=p3_shift --out={out}/P4_p3_shift_r3.json')
+for k in ORDER:
+    j(B3, f'D_{k}', f'afterok:S0_build_r2,P3_plant3,P4_none_r3,G1_none {GZ % "cls"} star --key={k} --out={out}/star_{TAG[k]}.json')
+B3 += [l for l in B if l.startswith(('V_', 'M_U0_', 'P2L_conj', 'P2L_rate2', 'P2L_noise', 'K3_'))]
+# C-X, PR, H2 and E1 from the stored records (gzero558_summary.py claims / energy) and their mutations
+AFTER_ALL = 'after:' + ','.join([f'D_{k},C_{k},T_{k}' for k in ORDER] + [f'E_{k}' for k in ORDER])
+j(B3, 'X_energy_none', f'{AFTER_ALL} $PY gzero558_summary.py energy')
+j(B3, 'X_claims_none', f'{AFTER_ALL} $PY gzero558_summary.py claims')
+for m in ('d_shift', 'pred_shift', 'g_scale'):
+    j(B3, f'X_claims_{m}', f'{AFTER_ALL} $PY gzero558_summary.py claims --mutate={m}')
 os.makedirs(f'{R}/lists', exist_ok=True)
-for name, lst in (('A', A), ('B2', B)):
-    open(f'{R}/lists/{name}.txt', 'w').write('\n'.join(lst) + '\n')
+for name, lst in (('A', A), ('B2', B), ('B3', B3)):
+    open(f'{R}/lists/.{name}.tmp', 'w').write('\n'.join(lst) + '\n')
+    os.replace(f'{R}/lists/.{name}.tmp', f'{R}/lists/{name}.txt')
     print(name, len(lst), 'jobs')
