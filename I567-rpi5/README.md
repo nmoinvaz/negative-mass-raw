@@ -1,0 +1,146 @@
+# I567-rpi5: c03 followed through the branch point on the k sheet, P4 and P2 scored at the threshold
+
+Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB, shared with choptuik-large-d). Issue:
+https://github.com/nmoinvaz/negative-mass/issues/567. Code: `phase2/nonradial/ksheet567.py` on branch `wip/i567-ksheet` (worktree
+`~/Source/negative-mass-i567`, from main `38938e2`). Runner: negative-mass-rpi5-i567-me. Budget: 8 h of compute, at most 2 processes, nice 10, one BLAS
+thread each.
+
+This file is written before any run of record. Amendments go at the end, each dated and written before the run it governs. A failed check is a
+result. No bar is changed after data. Every log is kept. The development runs before this file are in `dev/` (the planted harness, two smoke runs of
+the real tracker that stopped at the first start-up errors, each listed under "Dev notes").
+
+## The question
+
+#565's tracker followed c03 (l = 3, even parity, #6's D) down to alpha_0 = 1.1281 with Im s / (1 - omega) = 0.9859 and Re s = +3.8e-8. It cannot go
+on: the ray's D is analytic in k = sqrt(1 + (s + i omega)^2) = a + i b, not in s, and s(k) = -i omega + i sqrt(1 - k^2) is even in k. The two sheets
+k and -k fold onto one s, and every root path is sqrt-singular at k = 0 (s = i (1 - omega)). A secant in s fails there.
+
+#567 follows the zero in the k plane, with k as the unknown, through the branch point (x = a^2 - b^2 = 0, expected near alpha_0 = 1.1247 to 1.1248) and
+down to about 1.115, and scores two registered statements (#553):
+
+- **P4**: c03 below 1.15 has Re s > 0 until Im s reaches 1 - omega.
+- **P2**: a sign change of Re s occurs only at or above 1 - omega.
+
+With k^2 = x + i eta: x is linear in alpha_0 (slope about 4.9), eta = 2 a b = 2 Re s (1 + O(k^2)), and Im s - (1 - omega) = -x/2 + O(k^4).
+
+| eta changes sign at | meaning | P2 |
+|---|---|---|
+| x < 0 (Im s above 1 - omega) | a changes sign at b > 0: the root leaves the Re k > 0 sheet | consistent |
+| x > 0 (Im s below 1 - omega) | b changes sign at a > 0: the root crosses the real k axis | falsified |
+| no sign change | k goes from real to imaginary through the first quadrant | P4 holds, P2 not tested |
+
+## Readings, written before the run
+
+- **Star class** (growing, decaying, undetermined) comes from the root rule only: Re s of the accepted root, with a class needing |Re s| > 10 x the
+  variant spread (`SIG_VAR`). Otherwise undetermined. Undetermined stars are not counted either way.
+- **P4**: SUPPORTED if every determinate star with Im s / (1 - omega) < 1 is growing; FALSIFIED by any decaying one; NOT SCORED if none. Stars at or
+  above 1 - omega are not part of P4.
+- **P2**: a bracket is two determinate stars of opposite class at the label resolution (1e-5 in alpha_0). R-A: both ends have ratio > 1 (consistent
+  with P2). R-B: both ends below 1 (P2 FALSIFIED). R-C: the bracket straddles 1 (at the threshold, reported as such). With no sign change down to the
+  end of the track P2 is not tested: nothing is claimed to be falsified or supported.
+- **Flip kind** (`a` or `b`) is read from the signs of a and b at the two ends (`flip_kind`).
+- **T job** (delay sign, #554's independent #501 code) at every accepted star with ratio < 1: its class is compared with the root rule's. A
+  disagreement is reported as one; P4 is scored by the root rule and the disagreement is stated beside it. Above 1 - omega the delay sign is not
+  scored: the zero there is no longer on the physical sheet, and the job's statement is reported as what it can and cannot say.
+- **E job** (#557's energy balance) at the same stars, `mut568_energy.py --settled=0.01`. A star whose nominal settled spread exceeds 0.01 is
+  *E unsettled*: no energy claim, and `Ecut3` is not scored there. Growth class still comes from the root rule and the delay sign.
+- Every table row carries Im s / (1 - omega).
+
+## Checks, bars and `--mutate=`
+
+Commands run from `phase2/nonradial` with `source $R567/scripts/env567.sh`. `selftest` needs no PDE (a synthetic D with a known zero path through the
+same tracker, `PlantedBackend`); the mutation names are in `ksheet567.py`'s header. A mutation fires if at least one of the checks listed for it
+fails; `selftest --mutate=M` exits 0 if it fired and 2 if not.
+
+### Planted truth (T1 to T6), before any real run
+
+The planted D is D = 0.03i (k - k0) / sqrt((k - k0)^2 + gamma^2) with gamma = 2.6e-5 (D's narrow doublet at the zero, measured at #565's stars),
+k the ray-selected branch, k0(alpha_0)^2 = x + i eta with x = 4.9 (alpha_0 - 1.12475).
+
+| id | case | what is planted | pass criterion |
+|---|---|---|---|
+| T1 | A | eta = 7.5e-8 + 1e-6 (alpha_0 - 1.1281) > 0 throughout: through x = 0, no sign change | reaches 1.1190, max abs(k - k0) <= 1e-8, every class = truth, a star with abs(x) < 1e-9 reached |
+| T2 | B | eta flips at x < 0 (alpha_0 = 1.12125 + 3.3e-6, off the label grid) | one bracket containing the flip, width <= 1.5e-5, kind a, ratio > 1, no LOST, classes = truth |
+| T3 | C | eta flips at x > 0 (alpha_0 = 1.12535 + 3.3e-6) | one bracket containing the flip, width <= 1.5e-5, kind b, ratio < 1, classes = truth |
+| T4 | D | as B, with eta = 60 (alpha_0 - flip): arg k reaches 2.26 rad, beyond the 2.17 that theta = 0.6 serves | as T2, no LOST, max abs(k - k0) <= 1e-8 (the ray must turn) |
+| T5 | E | D depends on nsc (k0 shifted by 2e-7 (nsc - 40) / 20) | LOST with reason `variants` |
+| T6 | A | the start check: anchor at 1.1270 re-solved against the planted root | abs(s - s_planted) <= `BAR_START` = 1e-8 |
+
+| mutation | what it breaks | must fire |
+|---|---|---|
+| `--mutate=eta_sign` | class from -Re s | T1 T2 T3 T4 |
+| `--mutate=swap_ab` | the flip kind with a and b exchanged | T2 T3 T4 |
+| `--mutate=no_theta` | the ray fixed at theta = 0.6 | T4 |
+| `--mutate=s_plane` | the zero by a secant in s with the principal k(s), as #565 | T2 T4 |
+| `--mutate=start_shift` | the stored root moved by 3e-8 | T6 |
+| `--mutate=variant_noop` | the variants repeat the base | T5 |
+
+### Control (s1, l = 2): #520's crossing
+
+| id | check | bar | `--mutate=` |
+|---|---|---|---|
+| C1 | the tracker's root at 1.0128, 1.0125, 1.0122 against #520's `refine_track.json` roots (+2.10203e-04, -5.96590e-05, -8.75135e-04 in Re s) | abs(s - s_stored) <= 1e-7 and the same sign of Re s | `ctrl_offset` (stored roots moved by 3e-6) fires C1 |
+| C2 | the bracket (growing to decaying) found by bisection between 1.0128 and 1.0125 | inside [1.0125, 1.0126], width <= 2e-5 | none: C1 and C3 cover the same code |
+| C3 | flip kind and side | flip of a, ratio > 1 at both ends (#520: 1.0080 and 1.0383) | `ctrl --mutate=swap_ab` (the stored kind exchanged before the check) fires C3 |
+
+The control starts from #520's stored roots at 1.0175, 1.0150, 1.0137, 1.0131 (`seed --kind=s1`), uses `CP_SNAP=$R567/stars567/snap_s1`, and the tracker
+sees only the star list `--alphas=1.0128,1.0125,1.0122` (the bisection stars are added by the tracker). A failed C1 stops the c03 work until the
+cause is known.
+
+### Real tracker, every star
+
+| id | check | bar |
+|---|---|---|
+| R0 | start: the anchor (1.1281) re-solved against #565's stored root | abs(s - s_stored) <= 1e-8 (`BAR_START`) |
+| R1 | accepted root | abs(D) <= 1e-8 (`BAR_D`), last step in k <= 1e-9 (`BAR_DK`), last step in s <= 1e-10 (`BAR_STEP`) |
+| R2 | variants (base: theta +0.3, nsc 60; full: also zscale x2, theta -0.3, rtol 1e-12, phi_cut 1e-12, R x1.25, r0 = 3e-3) | every variant converged, abs(s_variant - s_base) <= 1e-9 (`BAR_VAR`) |
+| R3 | class | abs(Re s) > 10 x the variant spread of Re s |
+| R4 | star identity (#502 `star_identity`: mass, omega, snapshot) | ok |
+| R5 | the stopping rule | the track stops (LOST) at the first star that fails R1, R2 or R4, or whose D time exceeds `--limit=900` s; nothing is skipped past |
+
+The full variants run at every 4th star and at every other star within abs(x) < 7.5e-4. The base variants run at every star. An error bar on s here is a
+spread over numerical choices (the variants), not a rigorous enclosure.
+
+### Sheet and star bookkeeping
+
+Stars are built at 5 decimals from the nearest snapshot above (`F.ensure_star`, #565's code). The next star is chosen by the tracker: steps of x/2 while
+x > 3e-4, one label (1e-5) in abs(x) < 1.5e-4, doubling beyond to at most 1.6e-3. The ray's angle theta is 0.6 while Re(e^{-i theta} k) >= 0.15 |k| and
+turns with arg k beyond 1.6 and below -0.3 (quantized to 0.05, `theta_of_k`).
+
+## The pilot and the runs
+
+The development runs `dev/smoke*` are the pilot: the real tracker from 1.1281 with `--limit=900`. The hardest star (smallest |k|, narrowest doublet,
+near x = 0) is only reachable through the chain, because the prediction of k at a star needs the four stars before it. The stop conditions are R5
+and the 8 h compute guard of `scripts/launch_I567.sh`.
+
+Order (queue `scripts/launch_I567.sh`, lists in `lists/`):
+
+1. `selftest` clean and every mutation (done before this file, outputs in `runs/selftest_*`).
+2. A: control `track --fam=s1`, `ctrl`, `ctrl --mutate=ctrl_offset`, `ctrl` on a `--mutate=swap_ab` track.
+3. A: c03 `track --fam=c03 --end=1.115 --limit=900`.
+4. B: T jobs (`chain559_real.py run554 --key=c03_<alpha>`) at each key of `keys_k567.json` (`C559_KEYS`).
+5. C: E jobs (`mut568_energy.py --key=c03_<alpha> --settled=0.01`) at the same keys.
+6. Box counts on both sides of a crossing bracket, only if one appears: the same ring and box code as #565's stars, in the k plane. If a bracket
+   appears and the k-plane box code is not ready, "not run" is the result, with the reason.
+
+## What the codes share
+
+| job | shares with the tracker | independent of it |
+|---|---|---|
+| c03 root (D ray, `RayProblem2` through `compact_polar_cross527`) | the star snapshots of #565 (#6's background), the interior solve, #502's identity | nothing: this is the code under test; #565 used the same D in the s plane |
+| T (delay sign, #501 code through #554) | the star snapshot (the background), the root s as the delay's input and width guess | the exterior solve and the delay computation |
+| E (#557 energy through `mut568_energy.py`) | the star snapshot, the root s | the energy functional |
+| the control (s1) | the D code and the tracker | the star family, the snapshots (l = 2, `snap_s1`), #520's stored roots |
+
+The k-plane tracker, `selftest` and the `--mutate=` set are new code. Everything else is imported unchanged.
+
+## Dev notes (before any run of record)
+
+- Planted B and C first had their flip exactly on the 1e-5 label grid: the middle star was then undetermined and the bisection stopped at width
+  5e-5. A flaw of the planted case, not of the tracker; the flips moved off the grid by 3.3e-6. The width bar (1.5e-5) was kept.
+- Planted D first had a gentler eta and did not make `no_theta` fire (arg k stayed below 2.17). The eta slope was raised so that arg k reaches 2.26.
+  Written as a planted-case fix, not a threshold change.
+- `s_plane` was first expected to fire T1. It fires T2 and T4 (the cases with a flip) and not T1 (a path through x = 0 with no flip, on which a secant
+  in s still works for this planted D). The expectation in `EXPECT` was corrected to T2 T4 after the run; this is a mistaken prediction, recorded as one.
+- Smoke 1 stopped at `FileNotFoundError` for `stars559/mid/a1.1328/follow.jsonl`: this folder had a partial copy of #565's `mid/`. The missing folders
+  were copied; the code did not change. Smoke 2 is the next.

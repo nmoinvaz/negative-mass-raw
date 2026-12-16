@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 781, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 776, in main
+    sys.exit({"track": lambda a: (cmd_track(a), 0)[1], "seed": lambda a: cmd_seed(a) or 0, "report": lambda a: (cmd_report(a), 0)[1], "keys": lambda a: cmd_keys(a) or 0,
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+              "ctrl": cmd_ctrl, "selftest": cmd_selftest}[a.cmd](a))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 776, in <lambda>
+    sys.exit({"track": lambda a: (cmd_track(a), 0)[1], "seed": lambda a: cmd_seed(a) or 0, "report": lambda a: (cmd_report(a), 0)[1], "keys": lambda a: cmd_keys(a) or 0,
+                                  ~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 492, in cmd_track
+    hist = hist_stars(be, fam, alphas0, [v["s"] for v in seeds])
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 413, in hist_stars
+    w = be.star(al)["w"]
+        ~~~~~~~^^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 234, in star
+    ident = self.T.star_identity(alpha, st, ac)
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/compact_polar_track502.py", line 94, in star_identity
+    rows = [json.loads(x) for x in open(FOLLOW)]
+                                   ~~~~^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I567-rpi5/stars559/mid/a1.1328/follow.jsonl'
