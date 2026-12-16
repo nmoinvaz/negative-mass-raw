@@ -1,0 +1,5 @@
+track_s1_v2|env CP_SNAP=$R567/stars567/snap_s1 $PY -u ksheet567.py track --fam=s1 --seeds=$R567/runs/seed_s1.json --alphas=1.0128,1.0125,1.0122 --limit=1500 --out=$R567/runs/track_s1.json
+ctrl_s1_v2|afterok:track_s1_v2 $PY -u ksheet567.py ctrl --track=$R567/runs/track_s1.json --stored=$R567/runs/seed_s1_stored.json --out=$R567/runs/ctrl_s1.json
+ctrl_s1_offset_v2|afterok:track_s1_v2 $PY -u ksheet567.py ctrl --track=$R567/runs/track_s1.json --stored=$R567/runs/seed_s1_stored.json --mutate=ctrl_offset --out=$R567/runs/ctrl_s1_m_offset.json
+ctrl_s1_swapab_v2|afterok:track_s1_v2 $PY -u ksheet567.py ctrl --track=$R567/runs/track_s1.json --stored=$R567/runs/seed_s1_stored.json --mutate=swap_ab --out=$R567/runs/ctrl_s1_m_swapab.json
+track_c03_v2|afterok:ctrl_s1_v2,ctrl_s1_offset_v2,ctrl_s1_swapab_v2 $PY -u ksheet567.py track --fam=c03 --seeds=$R567/runs/seed_c03.json --end=1.115 --limit=1500 --out=$R567/runs/track_c03.json

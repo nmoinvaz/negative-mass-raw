@@ -144,3 +144,54 @@ The k-plane tracker, `selftest` and the `--mutate=` set are new code. Everything
   in s still works for this planted D). The expectation in `EXPECT` was corrected to T2 T4 after the run; this is a mistaken prediction, recorded as one.
 - Smoke 1 stopped at `FileNotFoundError` for `stars559/mid/a1.1328/follow.jsonl`: this folder had a partial copy of #565's `mid/`. The missing folders
   were copied; the code did not change. Smoke 2 is the next.
+- First launch of lane A (`dev/attempt1_s1_missing_mid/`) ended in 1 s: the s1 control needs `stars567/follow.jsonl` and `stars567/mid/` (#520's
+  `stars520/follow.jsonl` and `mid/`), which this folder lacked (`FileNotFoundError` on `stars567/mid/a1.0175/follow.jsonl`). Both were copied from
+  I520 (read-only source, byte copy); the dependent jobs were blocked with rc 4 and their blocked logs are kept. The code did not change. An earlier
+  `systemd-run` of the launcher with a relative path never started (no output).
+
+## Amendment 1 (2026-12-16 12:10, before lanes B and C): the per-star jobs
+
+Found by the dev test at alpha_0 = 1.12720 (`dev/te_*`, keys `dev/keys_smoke2.json`, outputs `dev/te_runs*`): the E job reads an R1 record that the T job does
+not write, so each star has three jobs, all from `phase2/nonradial` with `C559_KEYS=$R567/runs/keys_k567.json`:
+
+| job | command | result | bar |
+|---|---|---|---|
+| `T_<key>` | `chain559_real.py run554 --key=<key>` | eta, spread, delay sign tau; class growing iff eta < 0 and tau = -1, valid, abs(eta) > 3 spread (#565's rule); the `below_thr` flag | its own validity; agreement with the root rule's class |
+| `C_<key>` | `chain559_real.py cand --key=<key> --out=$R567/runs/R1_<key>.json` | #556's R1 record (ladder 1e-6, 1e-9, 1e-12 and the ten variants) | PASS of the job |
+| `E_<key>` | `mut568_energy.py --key=<key> --settled=0.01 --out=$R567/runs/E_<key>` | E, golden-rule ratio (E1), settled spread | E1: abs(ratio - 1) <= 0.05; settled spread <= 0.01 |
+
+The `keys` command writes every star with a determinate class, with its side of 1 - omega. T runs at every key (above 1 - omega its output is reported as
+what it can and cannot say, not scored). C and E run at the keys below 1 - omega only. An E exit 1 whose log has E1 `ok` and a `SETTLED ... FAILS` line is
+the declared result *E unsettled* (no energy claim, `Ecut3` not scored), not a crash; exit 2 is a crash. The dev test at 1.12720 gave T eta = -4.002185e-08,
+tau = -1 (19 s); C PASS (54 s); E E1 ratio 0.9998 and settled spread 12.9, so E unsettled there.
+
+## Amendment 2 (2026-12-16 13:05, before the second run of the control and of c03): the cone stage
+
+Found by the first run of record of lane A (`dev/attempt2_s1_timeout/`, kept): `track_s1` re-solved its anchor 1.0131 (within 1.3e-15 of the stored root) and
+then hit the 900 s star limit at the first forced star 1.0128 (67 evaluations at 13.4 s each, no root). The control checks C1 and C2 and C3 therefore
+read NOT RUN / FAIL (`dev/attempt2_s1_timeout/logs/ctrl_s1*.log`); that is a failure of the tracker's locate stage, not a physics result, and `track_c03` was
+correctly blocked by it (rc 4). Causes, from three dev runs on one star each (`dev/trace_s1_1.0128.log`, `dev/profile_s1_1.0128.log`, `dev/profile_c03_1.1281.log`):
+
+| star | D at the stored root | profile of abs(D) about the root | phase of D |
+|---|---|---|---|
+| s1, alpha_0 = 1.0128 (k = 2.96e-3 + 7.11e-2 i) | 2.1e-16 | a cone, abs(D) = 0.2667 abs(k - k0), 1e-6 to 1e-4, no saturation; about 14 % anisotropy at 4e-3 | turns by about 1.1 rad per 1e-4 in k with abs(D) unchanged |
+| c03, alpha_0 = 1.1281 (k = 0.1272) | 6.5e-10 | 1.08e-3 at 1e-6, 1e-2 at 1e-5, saturates at 0.03 by 1e-4 (the doublet, gamma = 2.6e-5) | turns by 0.1 rad per 1e-3 |
+
+The sign bracket of `find_zero` assumes the second profile. On the first it found a flip of Re(D conj(D(-W))) that is the turning phase, 4e-3 from the root, and the
+secant crawled. The predictor's own error estimate (4.1e-4) was also 7 times too small: the predicted k was 2.9e-3 from the stored root.
+
+Change (`ksheet567.py`, commit named in the report): `cone_locate` runs before the bracket. It fits abs(D)^2 = A + B x + C y + c (x^2 + y^2) to four points (centre, +h, -h, +ih;
+h = W0 at first, then 0.3 of the last step, at least 2e-7), moves to the apex, and repeats until the step is below 3e-6 (at most 6 rounds); a round must lower abs(D)
+by half and give c > 0 and a step below 4h, otherwise the stage returns nothing and the bracket stage runs as before (a saturated doublet costs 5 wasted evaluations).
+The secant polish and every bar are unchanged (BAR_D 1e-8, BAR_STEP 1e-10, BAR_DK 1e-9, BAR_VAR, BAR_START, BAR_CTRL, C1 to C3, the readings). The star record
+gains `stage` (cone or bracket).
+
+New checks, written before the run: planted case F (the B geometry, flip of a at x < 0, with D = 0.267 z (1 + 35 Im z) exp(i (1.1e4 Re z + 0.8e4 Im z)), z = k - k0:
+the s1 profile) and T7 (one bracket around the flip, kind a, above 1 - omega, no LOST, k error <= 1e-8, classes = truth); mutation `no_cone` (the stage off) must fire T7.
+Result: the selftest passes T1 to T7 and the seven mutations fire (`runs/selftest_*.log`, exit codes in `runs/selftest_exits.txt`; `no_cone` fires T7 only; `eta_sign`,
+`swap_ab` and `s_plane` fire T7 as well as their listed checks, `start_shift` fires all). Dev run of the cone stage on the real star (`dev/trace_s1_1.0128_cone.log`): 24
+evaluations (the bracket took 67 without converging), abs(D) 4.2e-16, abs(s - stored) = 1.6e-15, about 5.5 min.
+
+Also changed, not checks: the star limit is 1500 s (from 900 s: a stop condition on one solve; the cone stage needs about 24 solves of D, 13 s each at s1's hardest star);
+the launcher's dev allowance is 2.0 h (from 1.5 h; the dev runs of this amendment are counted in it); the jobs are `lists/A2.txt` with suffix `_v2`.
+The expected cost of the control is about 1.2 h; if abs(s - stored) at a control star exceeds BAR_CTRL (1e-7) the c03 job is blocked and the cause is looked for first.

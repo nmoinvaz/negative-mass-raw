@@ -45,8 +45,8 @@ while job=$(next); [ -n "$job" ]; do
   case $name in
   verdict_*|keys_*|gate*|sgate*|final_*) ;;                      # closing jobs of seconds are not starved by the budget
   *) used=$(python3 "$R567/scripts/compute_used.py" "$R567/queue.log" | tail -1 | awk '{print $3}')
-     if awk -v u="$used" 'BEGIN{exit !(u+1.5>=8.0)}'; then
-       echo "budget: counted compute $used h + 1.5 h dev bound >= 8.0 h; job not started" > "$R567/logs/$name.log"; echo 5 > "$R567/done/$name.rc"
+     if awk -v u="$used" 'BEGIN{exit !(u+2.0>=8.0)}'; then
+       echo "budget: counted compute $used h + 2.0 h dev bound >= 8.0 h; job not started" > "$R567/logs/$name.log"; echo 5 > "$R567/done/$name.rc"
        echo "$(date -Is) budget-skip $name (counted $used h)" >> "$R567/queue.log"; continue
      fi;;
   esac
