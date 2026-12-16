@@ -1,0 +1,30 @@
+--- cmd_star (#551)
++++ cmd_star (#558)
+@@ -2 +2 @@
+-    al = round(a.alpha, 4)
++    al = round(a.alpha, 5)
+@@ -22 +22 @@
+-            say(f"alpha_0 = {al:.4f}: start from #518's stored root {s0.real:+.10e} {s0.imag:+.12e}i")
++            say(f"alpha_0 = {al:.5f}: start from #518's stored root {s0.real:+.10e} {s0.imag:+.12e}i")
+@@ -33 +33 @@
+-            say(f"alpha_0 = {al:.4f}: start from {hist[-1][0]:.4f}'s root, predicted {s0.real:+.10e} {s0.imag:+.12e}i, compass r1 {r1:.1e}")
++            say(f"alpha_0 = {al:.5f}: start from {hist[-1][0]:.5f}'s root, predicted {s0.real:+.10e} {s0.imag:+.12e}i, compass r1 {r1:.1e}")
+@@ -50 +50 @@
+-        say(f"alpha_0 = {al:.4f}: route 2 from the rejected candidate {s0c.real:+.10e} {s0c.imag:+.12e}i")
++        say(f"alpha_0 = {al:.5f}: route 2 from the rejected candidate {s0c.real:+.10e} {s0c.imag:+.12e}i")
+@@ -93 +93 @@
+-    say(f"alpha_0 = {al:.4f}: class {rec['class']}  ({time.time() - t_all:.0f} s)")
++    say(f"alpha_0 = {al:.5f}: class {rec['class']}  ({time.time() - t_all:.0f} s)")
+--- hist_from (#551)
++++ hist_from (#558)
+@@ -8 +8 @@
+-        out.append((round(r["alpha"], 4), cx(r["root"]["s"])))
++        out.append((round(r["alpha"], 5), cx(r["root"]["s"])))
+--- cmd_verdict (#551)
++++ cmd_verdict (#558)
+@@ -8 +8 @@
+-        say(f"alpha_0 = {r['alpha']:.4f}: Re s {z.real:+.4e}  Im s {z.imag:.10f}  class {cls}" + ("" if cls != "undetermined" else "  (failed: " + ", ".join(c[0] for c in ck if not c[1]) + ")"))
++        say(f"alpha_0 = {r['alpha']:.5f}: Re s {z.real:+.4e}  Im s {z.imag:.10f}  class {cls}" + ("" if cls != "undetermined" else "  (failed: " + ", ".join(c[0] for c in ck if not c[1]) + ")"))
+@@ -18 +18 @@
+-        say(f"BRACKET ({b['lo']:.4f}, {b['hi']:.4f}) Re s changes sign; box counts {json.dumps(b['counts'])}; undetermined between: {b['between_undetermined']}")
++        say(f"BRACKET ({b['lo']:.5f}, {b['hi']:.5f}) Re s changes sign; box counts {json.dumps(b['counts'])}; undetermined between: {b['between_undetermined']}")

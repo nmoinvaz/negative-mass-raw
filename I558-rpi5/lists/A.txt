@@ -1,0 +1,79 @@
+S0_build|$PY gzero558_star.py build --out=$R558/runs/S0.json
+S0_star_off|after:S0_build $PY gzero558_star.py build --mutate=star_off --keys=U0 --out=$R558/runs/S0_star_off.json
+K_none|after:S0_build $PY gzero558_star.py kappa --out=$R558/runs/K_none.json
+K_kappa|after:S0_build $PY gzero558_star.py kappa --mutate=kappa --out=$R558/runs/K_kappa.json
+P1_none|$PY realaxis554_pl.py --out=$R558/runs/pl_none.json
+P1_rate2|$PY realaxis554_pl.py --mutate=rate2 --out=$R558/runs/pl_rate2.json
+P1_conj|$PY realaxis554_pl.py --mutate=conj --out=$R558/runs/pl_conj.json
+P1_noise|$PY realaxis554_pl.py --mutate=noise --out=$R558/runs/pl_noise.json
+P2_none|$PY gzero558_real.py plant --out=$R558/runs/P2_none.json
+P2_rate2|$PY gzero558_real.py plant --mutate=rate2 --out=$R558/runs/P2_rate2.json
+P2_conj|$PY gzero558_real.py plant --mutate=conj --out=$R558/runs/P2_conj.json
+P2_noise|$PY gzero558_real.py plant --mutate=noise --out=$R558/runs/P2_noise.json
+P5_none|$PY energy557_plant.py --cache=$R558/cache --out=$R558/runs/P5_none.json
+P5_drop_cross|$PY energy557_plant.py --mutate=drop_cross --cache=$R558/cache --out=$R558/runs/P5_drop_cross.json
+P5_inL|$PY energy557_plant.py --mutate=inL --cache=$R558/cache --out=$R558/runs/P5_inL.json
+P5_noBW|$PY energy557_plant.py --mutate=noBW --cache=$R558/cache --out=$R558/runs/P5_noBW.json
+C_U1|after:D_U1 $PY gzero558_real.py cand --key=U1 --out=$R558/runs/R1_U1.json
+T_U1|after:C_U1 $PY gzero558_real.py run554 --key=U1
+T_U1_rm20|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=rm20
+T_U1_rm28|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=rm28
+T_U1_rm44|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=rm44
+T_U1_rfar80|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=rfar80
+T_U1_rfar150|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=rfar150
+T_U1_gauss6|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=gauss6
+T_U1_gauss10|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=gauss10
+T_U1_mesh_half|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=mesh_half
+T_U1_r00_1e-3|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=r00_1e-3
+T_U1_r00_5e-3|after:C_U1 $PY gzero558_real.py run554 --key=U1 --variant=r00_5e-3
+E_U1|after:C_U1 $PY gzero558_energy.py --key=U1
+C_U0|after:D_U0 $PY gzero558_real.py cand --key=U0 --out=$R558/runs/R1_U0.json
+T_U0|after:C_U0 $PY gzero558_real.py run554 --key=U0
+T_U0_rm20|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=rm20
+T_U0_rm28|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=rm28
+T_U0_rm44|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=rm44
+T_U0_rfar80|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=rfar80
+T_U0_rfar150|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=rfar150
+T_U0_gauss6|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=gauss6
+T_U0_gauss10|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=gauss10
+T_U0_mesh_half|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=mesh_half
+T_U0_r00_1e-3|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=r00_1e-3
+T_U0_r00_5e-3|after:C_U0 $PY gzero558_real.py run554 --key=U0 --variant=r00_5e-3
+E_U0|after:C_U0 $PY gzero558_energy.py --key=U0
+C_U2|after:D_U2 $PY gzero558_real.py cand --key=U2 --out=$R558/runs/R1_U2.json
+T_U2|after:C_U2 $PY gzero558_real.py run554 --key=U2
+T_U2_rm20|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=rm20
+T_U2_rm28|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=rm28
+T_U2_rm44|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=rm44
+T_U2_rfar80|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=rfar80
+T_U2_rfar150|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=rfar150
+T_U2_gauss6|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=gauss6
+T_U2_gauss10|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=gauss10
+T_U2_mesh_half|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=mesh_half
+T_U2_r00_1e-3|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=r00_1e-3
+T_U2_r00_5e-3|after:C_U2 $PY gzero558_real.py run554 --key=U2 --variant=r00_5e-3
+E_U2|after:C_U2 $PY gzero558_energy.py --key=U2
+C_G0|after:D_G0 $PY gzero558_real.py cand --key=G0 --out=$R558/runs/R1_G0.json
+T_G0|after:C_G0 $PY gzero558_real.py run554 --key=G0
+T_G0_rm20|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=rm20
+T_G0_rm28|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=rm28
+T_G0_rm44|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=rm44
+T_G0_rfar80|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=rfar80
+T_G0_rfar150|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=rfar150
+T_G0_gauss6|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=gauss6
+T_G0_gauss10|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=gauss10
+T_G0_mesh_half|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=mesh_half
+T_G0_r00_1e-3|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=r00_1e-3
+T_G0_r00_5e-3|after:C_G0 $PY gzero558_real.py run554 --key=G0 --variant=r00_5e-3
+E_G0|after:C_G0 $PY gzero558_energy.py --key=G0
+C_U1_ell|after:C_U1 $PY gzero558_real.py cand --key=U1 --mutate=ell --out=$R558/runs/R1_U1__m_ell.json
+C_U1_qsign|after:C_U1 $PY gzero558_real.py cand --key=U1 --mutate=qsign --out=$R558/runs/R1_U1__m_qsign.json
+C_U1_reg_missing|after:C_U1 $PY gzero558_real.py cand --key=U1 --mutate=reg_missing --out=$R558/runs/R1_U1__m_reg_missing.json
+E_U1_swapab|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=swapab
+E_U1_c2|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=c2
+E_U1_noH0p|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=noH0p
+E_U1_noi|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=noi
+E_U1_csign|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=csign
+E_U1_drop_H0F|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=drop_H0F
+E_U1_Ecut3|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=Ecut3
+E_U1_noBW|after:E_U1 $PY gzero558_energy.py --key=U1 --mutate=noBW
