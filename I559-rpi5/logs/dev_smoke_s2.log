@@ -1,0 +1,32 @@
+{'c04_1.3000': {'alpha': 1.3, 'fam': 'c04', 's': [2.4244850154455852e-09, 0.5126371321042369], 'track': 'stored'}, 'c03_1.1500': {'alpha': 1.15, 'fam': 'c03', 's': [8.897915906071575e-09, 0.5238031316539458], 'track': 'stored'}}
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_star.py build --keys=c04_1.3000,c03_1.1500 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/S0.json
+c04_1.3000 S0 w 0.4328271213 cubic 0.4328269063 (2.15e-07), M -6.5015399843 cubic -6.5015385944 (2.14e-07 rel), |alpha_c - label| 0.00e+00, cubic through [1.275, 1.2875, 1.3125, 1.325] (two each side, barred)  PASS S0
+c04_1.3000 S0b |w snapshot - w re-solve 1e-10| 1.92e-10  PASS (bar 1e-08)  (1 s)
+c03_1.1500 S0 w 0.4228383219 cubic 0.4228323825 (5.94e-06), M -1.9321615351 cubic -1.9321525429 (4.65e-06 rel), |alpha_c - label| 0.00e+00, cubic through [1.125, 1.1375, 1.1625, 1.175] (two each side, barred)  PASS S0
+c03_1.1500 S0b |w snapshot - w re-solve 1e-10| 1.70e-11  PASS (bar 1e-08)  (1 s)
+4 of 4 star checks pass
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_star.py kappa --k2 --keys=c04_1.3000,c03_1.1500 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/K2.json
+K2558 c04_1.3000 alpha_0 1.3 sigma [0.15, 0.3, 0.42, 0.492637]: r_far 28: 9.51e-01 (bar 0.0001), r_far 30: 4.52e-01 (bar 1e-05), r_far 34: 2.20e-02 (bar 1e-07)  a bar FAILS  (1 s)
+K2558 c03_1.1500 alpha_0 1.15 sigma [0.15, 0.3, 0.42, 0.503803]: r_far 28: 7.28e-07 (bar 0.0001), r_far 30: 3.72e-08 (bar 1e-05), r_far 34: 5.00e-09 (bar 1e-07)  both bars met  (1 s)
+K2558 ref1.1812 alpha_0 1.1812 sigma [0.15, 0.3, 0.42, 0.458551]: r_far 28: 9.66e-05 (bar 0.0001), r_far 30: 3.35e-06 (bar 1e-05), r_far 34: 9.23e-09 (bar 1e-07)  both bars met  (1 s)
+FAIL  K2558 unmutated code meets both bars on 2 of 3 stars
+rc 1 for /home/nathan/Source/negative-mass-venv314/bin/python chain559_star.py kappa --k2 --keys=c04_1.3000,c03_1.1500 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/K2.json
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_real.py run554 --key=c04_1.3000
+run554 c04_1.3000: sigma 0.5126371321042369 (root), eta guess 2.424485e-09 (root)
+T_a1.3000_c04 eta -2.424488e-09 spread 1.8e-17 sig0 0.512637131291 tau -1 valid True below_thr True (24s, 276 S)
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_real.py run554 --key=c03_1.1500
+run554 c03_1.1500: sigma 0.5238031316539458 (root), eta guess 8.897916e-09 (root)
+T_a1.1500_c03 eta -8.897902e-09 spread 1.9e-18 sig0 0.523803131673 tau -1 valid True below_thr True (14s, 168 S)
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_real.py cand --key=c04_1.3000 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/R1_c04_1.3000.json
+REG: /home/nathan/Source/negative-mass-raw/I559-rpi5/runs/PRED.json missing; the l = 4, 5 analyses do not start
+rc 3 for /home/nathan/Source/negative-mass-venv314/bin/python chain559_real.py cand --key=c04_1.3000 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/R1_c04_1.3000.json
+=== /home/nathan/Source/negative-mass-venv314/bin/python chain559_energy.py --key=c04_1.3000 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/E_c04_1.3000
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i559/phase2/nonradial/energy557_real.py", line 257, in main
+    o = measure(arg['id'], mut, arg.get('ej'), arg.get('out'))
+  File "/home/nathan/Source/negative-mass-i559/phase2/nonradial/energy557_real.py", line 131, in measure
+    d = json.load(open(os.path.join(R556, 'R1_%s.json' % mid)))
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/R1_c04_1.3000.json'
+rc 2 for /home/nathan/Source/negative-mass-venv314/bin/python chain559_energy.py --key=c04_1.3000 --out=/home/nathan/Source/negative-mass-raw/I559-rpi5/dev/smoke559/runs/E_c04_1.3000
+dev_smoke_s2 exit 1

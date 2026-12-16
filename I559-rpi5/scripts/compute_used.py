@@ -12,6 +12,8 @@ for line in open(path):
     if not m:
         continue
     t, kind, name = datetime.fromisoformat(m.group(1)), m.group(2), m.group(3)
+    if re.fullmatch(r"c0[34]_(pass2|s1|s2)", name):    # a wrapper job runs a nested list; its jobs are counted, the wrapper is not
+        continue
     if kind == "start":
         start[name] = t
     elif name in start:

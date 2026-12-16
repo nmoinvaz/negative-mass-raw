@@ -13,7 +13,7 @@ dated and written before the run it governs. A failed check is a result. No bar 
 Zeros of #6's determinant D for the even-parity l = 3 perturbation of the compact phantom star, s = Re s + i Im s, growing iff Re s > 0.
 The branch point of k is at Im s = 1 - omega.
 
-1. c04 (2.42447e-09 + 0.51264 i at alpha_0 = 1.30, #518's source value) followed down and up from 1.30 with #552's chain rules and its A6 step.
+1. c04 (2.42447e-09 + 0.51264 i at alpha_0 = 1.30, #518's source value [A3: this was #549's fit estimate; the reference is now #549's D root, 2.4244850154e-09 + 0.5126371321042 i]) followed down and up from 1.30 with #552's chain rules and its A6 step.
 2. c03 (stored root at 1.15, 8.8979e-09 + 0.52380 i, #518's `track_c03_down.json`) followed down from 1.15 until the chain is lost or stops
    at the window guard.
 3. At every accepted star: 1 - omega beside Im s, the class from the root rule (#551 R1 to R5 as #552 runs them) and the class from the sign of
@@ -96,7 +96,7 @@ code of every control (0 unmutated, 1 mutated, 2 a crash); the job `gate` (`chai
 | Q1/Q2 | `qcheck --alpha=1.30` and `--alpha=1.15`: Q1 the compass's reference `q_ref` does not depend on the start; Q2 #6's `q` equals `q_ref` for Re s >= -2e-3 (22 points) | Q1 <= 1e-9, Q2 relative difference <= 1e-4 (as #552) | `--mutate=q_short` (Q1), `--mutate=no_V` (Q2), both at 1.30 |
 | A6s | `steps`: the A6 step snapping equals #518's where #518's makes progress, and makes progress at h = 0.00625, 0.003125 | S1 to S3 PASS | `--mutate=no_progress` |
 | S1-S4 | `synth`: 120 planted zeros (holomorphic and cone D, both signs, |Re p| 1e-6 to 1e-13) through the ring, the scaled box and `decide`; S1 never the wrong sign; S2 the planted sign at |Re p| >= 1e-11; S3 undetermined at |Re p| <= 3e-13; S4 root to 1e-12 where |Re p| >= 1e-11 | all 120 | `synth_mirror` (S1), `synth_jitter` (S2), `synth_nospread` (S3), `synth_offsetroot` (S4), `box_shift`, `box_conj`, `box_coarse`, `box_w_fixed` (S2) |
-| P3b | `p3 --fam=c03 --alphas=1.15,1.1625` and `p3 --fam=c04 --alphas=1.30`: route 3 from 1e-11 offsets (+Re, -Im) returns the stored root (c04: #518's source value) | error <= 1e-12, last step <= 1e-10 | `--mutate=p3_shift` (known root moved 1e-9) |
+| P3b | `p3 --fam=c03 --alphas=1.15,1.1625` and `p3 --fam=c04 --alphas=1.30`: route 3 from 1e-11 offsets (+Re, -Im) returns the stored root (c04: #518's source value [A3: replaced by #549's D root]) | error <= 1e-12, last step <= 1e-10 | `--mutate=p3_shift` (known root moved 1e-9) |
 | P5a6 | `track --zero=c03_115 --plant=P5 --dir=down --start-alpha=1.10 --end=1.0875 --ref0=0.006 --r1-first=0.02 --variants=none --refine --ring-fit=0.8 --compass-a5 --a6`, then `report`: P5's checks F1 to F6, F8, P8, C1, C2, C3, F9 to F11, F14 (A6 on c03_115 down) | all pass | `--amut=a6_hmin_default` (A6 asked, the default step used: F14 fails) |
 | P7b | `track --zero=c04 --plant=P7b --seed=1.325,1.3125 --dir=down --start-alpha=1.30 --end=1.2625 --ref0=0.04 --r1-first=0.03 --hmax=0.0125 --variants=none --refine --win-ring=0.39 --ring-fit=0.8` (#552's `p7b` call; `zero` is only a label for a plant), then `report`: the ring clamp A2 is needed and works (F10, F11, F12) | all pass | `--rmut=ring_off` (F12/F11 fail) |
 | P9 | `track --zero=c04 --plant=P9 --dir=up --start-alpha=1.30 --end=1.46 --ref0=0.004 --r1-first=0.02 --variants=none --refine --ring-fit=0.8 --compass-a5 --a6`, then `report`: a planted zero whose Re crosses 0 at 1.42 going up is followed through the crossing and the bracket is refined; F1 recovered with the declared sequence (simulation: 1.30, 1.3125, 1.325, 1.35, 1.40, 1.45, 1.46, then the refine stars 1.425, 1.4125; bracket [1.4125, 1.425]), F2 bracket, planted error <= 1e-9 | all pass | `--mutate=sign_flip` (the class read with Re s negated: F2 fails) |
@@ -204,3 +204,62 @@ pole. g and eta are S outputs. The energy code takes the S pole and the same sna
 family, into `lists/<fam>_pass2.txt`, and a wrapper job `<fam>_pass2` runs that list. The wrapper's own wall time is not counted (its
 jobs are). Order: c03 first (anchor, chain, pass 2, S, E), c04 chains on the other lane, c04 pass 2 and S after. Dev runs of the S wrappers on
 the two anchors run in `dev/` (counted in the 1.0 h dev bound).
+
+## Amendments to Part B (2026-12-16, each before the S or E job it governs; no S or E job of record has run)
+
+**A2 (staging, gate and readings).** The S side needs the accepted stars, which exist only after the chains. Three wrapper jobs per family run nested lists
+that `scripts/make_lists.py` writes from the records at that moment (`scripts/stage.sh`, nested worker `scripts/launch_I559_budget.sh`). The wrapper is not
+counted as compute (its jobs are) and its exit status is not a check. The nested worker adds one rule to the queue worker: before a job starts it reads the
+counted compute (`compute_used.py`) and, if counted + 1.0 h dev bound >= 7.5 h, does not start the job (rc 5, log `budget: ...`); a skipped job is listed in
+the results. The chain jobs themselves run on the unchanged workers.
+
+| wrapper | list | content |
+|---|---|---|
+| `c0X_pass2` | `lists/c0X_pass2_jobs.txt` | `keys`, `plan`, `parts` per accepted star (box stars first), `verdict_<fam>`; c04 adds the six star mutations and six verdict mutations on the anchor 1.30 (`--record-in` its record; ring mutations `--box=no`, box mutations `--box=yes`) |
+| `c0X_s1` | `lists/c0X_s1_jobs.txt` | c03 only: the S controls (S0 pair, K2 pair, K3 pair, PL x4, P2 pair, P2-L x3, P5 x4) and `sgate`; then `S0_<fam>` and `T_<key>` per accepted star, anchor, ends and sign-change stars first, then by distance from the anchor |
+| `c0X_s2` | `lists/c0X_s2_jobs.txt` | ladder stars: `C_<key>` and ten `T_<key>_<variant>`; E stars: `E_<key>`; c03: the eight E mutations at its lowest accepted star; c04: `--mutate=ell`, `qsign` of `cand` at 1.30 |
+
+`sgate` is `chain559.py gate --expect=lists/expected_s.json`: exit 0 only if every S control ended as declared there (PL none 0, rate2/conj/noise 1; P2-L none 0,
+dropagree 1, `--src=P2_rate2` 1; P5 none 0, drop_cross/inL/noBW 1; K2 none 0, kappa 1; K3 none 0, same 1; S0 star_off 1). Every `T_`, `C_` job starts
+`afterok:sgate`, so a failed control blocks the S side (rc 4) and is reported. P2 itself and `S0_anchors` are reported, not gated (P2 as in Part B; S0 is a
+property of each star and is listed per star). The c04 wrappers read the same `sgate`.
+
+Readings fixed here, before any S result: (1) "all ten variants give the same class" at a ladder star means the ten variants of `cand` and the ten `T_<key>_<variant>`
+runs together (a conservative reading: it can only make a class `undetermined`); (2) P2 is run at the two anchors only (`--keys=c04_1.3000,c03_1.1500`);
+(3) the eight E mutations run once, at c03's lowest accepted star (c03's last star); each is a check that must fire by E0 or E1, read from `ENERGY.md`;
+(4) the star and verdict mutations of D run on `c04_1.3000` at the end of `c04_pass2` and are the first jobs the budget rule may skip; (5) `K2` and `P2` need
+both anchors' keys, so a job `keys_c04_anchor` follows `c04_anchor`. `lists/expected_stage.json` holds the declared exit codes of the jobs outside the gates
+(`null` = reported, read from a table); `claims_d_shift` is run by hand at the end through the queue.
+
+**A3 (2026-12-16, after `p3_c04_w` and `start_offset_c04`; before their replacements).** `p3_c04_w` failed as declared (0 of 2: both offsets converged, root error
+6.04e-10, last step 2e-15; `logs/p3_c04_w.log`), and `start_offset_c04` reported `|s - source| = 6.12e-10` (bar 1e-11), so the mutation `start_offset`
+(a 1e-10 shift) fired on a miss that was already there. The premise was wrong, not the evaluation: `M.ZEROS["c04"]`, which I took for #518's source value, is
+#549's fit estimate C04 (`compact_polar_follow518.py`: "I549-rpi5 needle c04"), and #549's README (lines 102 and 143) places the zero of #6's D "about 6e-10
+above C04". #549's polished root of #6's D (`I549-rpi5/data/c04p/Z.json`, `variants[0].s` = 2.4244850154455852e-09 + 0.5126371321042369 i, rtol 1e-12, tol 1e-14,
+last step 2.2e-16; copied to `hist/Z549_c04.json`, sha256 a4492815...f003) lies 6.039e-10 above C04 in Im s, which is the miss route 3 returned.
+Change: `chain559.py` takes that root as the c04 reference of `stored()` (P3b) and of T1', and as the start guess of `track --zero=c04`. Bars (P3b error <= 1e-12,
+last step <= 1e-10; T1' <= 1e-11) and mutations (`p3_shift` 1e-9, `start_offset` 1e-10) are unchanged. Reruns: `p3_c04_z`, `p3_c04_shift_z`, `start_offset_c04_z`;
+`p3_c04_w`, `p3_c04_shift_w`, `start_offset_c04` move to `lists/expected_superseded.json` and the closing report lists `p3_c04_w` as a FAIL of the declared check with this
+cause. What the new reference shares with the check: both run #6's D at rtol 1e-12; #549's polish used its own secant script (`vcell.py`), this one #502's `secant_fine`,
+so agreement to 1e-12 tests the secant routine and the noise floor, not D. The 8-variant root spread at c04 (#549 `C4V.json`) is the scale of the reference's own error.
+The c03 reference (#518's accepted star, `p3_c03_w` error 1.4e-15) is unchanged.
+
+**A4 (2026-12-16, after the dev smoke `dev_smoke_s2` and a K2 diagnostic in `dev/k2diag/`; before any S control of record).** Two findings, both from development runs
+(not results of record, logs kept).
+(a) K2 at `c04_1.3000` fails its bars (r_far 28, 30, 34: 0.95, 0.45, 2.2e-2 against 1e-4, 1e-5, 1e-7; `logs/dev_smoke_s2.log`) while `c03_1.1500` (7.3e-7, 3.7e-8,
+5.0e-9) and the reference row 1.1812 (9.7e-5, 3.4e-6, 9.2e-9) meet them. Cause: K2's r_m = 20 and r_far = 28 to 34 were set on stars whose `r_edge` is 19.8 (c03
+anchor) and 22.5 (reference row); the c04 anchor has `r_edge` 31.47, so those radii lie inside the star's matching region (production uses r_m = r_edge + 3 = 34.5 and
+r_far = 110). With r_m = 20 the deviation at c04 is 2e-7 to 2e-6 at r_far 40, 1e-9 at 50 and 1e-12 at r_far 70, 80, 150 (`dev/k2diag/k2diag.log`; no bar attached).
+K2 and K3 stay as declared and are run of record on `c04_1.3000`: they fail, and that is the result (K3 on the c04 row: contrast 0.77 against 100).
+(b) New controls, declared here before they run: `K2e` = `chain559_star.py kappa_e`, K2 with r_m and the three r_far moved outward by `r_edge` of the star minus that of
+the reference row (c04: 9.003), bars and the reference S(110) as K2; `K3e` = K3 (contrast >= 100 at the nominal r_far 28) on K2e's rows, mutation `kappa` for K2e and
+`--mutate=same` for K3e. A dev run gives K2e at c04 r_far 37, 39, 43: 1.9e-4, 1.3e-5, 8.8e-9 (bars 1e-4, 1e-5, 1e-7) and K3e contrast 93 (bar 100): both are
+expected to fail; they are run of record and reported. No bar is changed.
+(c) Gating. Every K job on `c04_1.3000` (K2c04, K3c04, K2e, K3e) is reported and not gated (like P2). The gated K2_none, K2_kappa, K3_none, K3_same run on
+`--keys=c03_1.1500` (rows c03_1.1500 and 1.1812), which is the geometry K2 was built for and which holds for every c03 star (`r_edge` rises with alpha_0: 19.8 at
+1.15, 22.5 at 1.1812, 31.5 at 1.30); declared exit codes unchanged (0, 1, 0, 1). The S side at c04 therefore rests on three things, none of them K2: the ten T variants
+(rfar80 and rfar150 among them) and the ten `cand` variants agreeing, CX (D against S at each ladder star), and the r_far convergence above. This is stated in the
+closing report as a gap: the declared tail check does not hold at c04.
+(d) `runs/PRED.json` (REG of #556, which gates `cand` and the energy code when `E.PRED_ELLS` contains 3) is a registration of #558's predictions for its own stars.
+#559 registers no prediction (H is reported with no bar), so `chain559_lib.register_modes` sets `E.PRED_ELLS = ()`; the REG check and its mutation `reg_missing` are not
+part of #559. The first dev `cand` stopped at this gate with exit 3.

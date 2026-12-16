@@ -27,7 +27,14 @@ p3_c03_w|$PY -u chain559.py p3 --fam=c03 --alphas=1.15,1.1625 --out=$R559/runs/p
 p3_c03_shift_w|$PY -u chain559.py p3 --fam=c03 --alphas=1.15 --mutate=p3_shift --out=$R559/runs/p3_c03_shift_w.json
 p3_c04_w|$PY -u chain559.py p3 --fam=c04 --alphas=1.30 --out=$R559/runs/p3_c04_w.json
 p3_c04_shift_w|$PY -u chain559.py p3 --fam=c04 --alphas=1.30 --mutate=p3_shift --out=$R559/runs/p3_c04_shift_w.json
-gate|after:selftest,selftest_waive_all,selftest_no_waive,steps,steps_no_progress,qcheck_130,qcheck_130_q_short,qcheck_130_no_V,qcheck_115,synth,synth_synth_mirror,synth_synth_jitter,synth_synth_nospread,synth_synth_offsetroot,synth_box_shift,synth_box_conj,synth_box_coarse,synth_box_w_fixed,p5_a6,p5_a6_hmin_default,start_offset_c04,p7b,p7b_ring_off,p9,p9_sign_flip,p3_c03_w,p3_c03_shift_w,p3_c04_w,p3_c04_shift_w $PY -u chain559.py gate --expect=$R559/lists/expected.json
+dev_smoke_s|bash $R559/scripts/dev_smoke.sh
+p3_c04_z|$PY -u chain559.py p3 --fam=c04 --alphas=1.30 --out=$R559/runs/p3_c04_z.json
+p3_c04_shift_z|$PY -u chain559.py p3 --fam=c04 --alphas=1.30 --mutate=p3_shift --out=$R559/runs/p3_c04_shift_z.json
+start_offset_c04_z|bash $R559/scripts/run_track.sh start_offset_c04_z --zero=c04 --dir=down --start-alpha=1.30 --end=1.30 --ref0=0.007 --r1-first=0.02 --variants=none --mutate=start_offset
+dev_smoke_s2|bash $R559/scripts/dev_smoke.sh
+gate|after:selftest,selftest_waive_all,selftest_no_waive,steps,steps_no_progress,qcheck_130,qcheck_130_q_short,qcheck_130_no_V,qcheck_115,synth,synth_synth_mirror,synth_synth_jitter,synth_synth_nospread,synth_synth_offsetroot,synth_box_shift,synth_box_conj,synth_box_coarse,synth_box_w_fixed,p5_a6,p5_a6_hmin_default,start_offset_c04,p7b,p7b_ring_off,p9,p9_sign_flip,p3_c03_w,p3_c03_shift_w,p3_c04_w,p3_c04_shift_w,p3_c04_z,p3_c04_shift_z,start_offset_c04_z $PY -u chain559.py gate --expect=$R559/lists/expected.json
 c03_anchor|afterok:gate bash $R559/scripts/run_track.sh c03_anchor --zero=c03_115 --dir=down --start-alpha=1.15 --seed=1.175,1.1625 --end=1.15 --ref0=0.03 --r1-first=0.02 --ring-fit=0.8 --compass-a5 --a6 --win-frac=0.97 --win-cap=0.58 --win-ring=0.97
 c03_down|afterok:c03_anchor bash $R559/scripts/run_track.sh c03_down --zero=c03_115 --dir=down --start-alpha=1.15 --seed=1.175,1.1625 --end=1.10 --ref0=0.03 --r1-first=0.02 --start-json=$R559/runs/c03_anchor.json --ring-fit=0.8 --compass-a5 --a6 --win-frac=0.97 --win-cap=0.58 --win-ring=0.97 --refine
-c04_up|afterok:c04_anchor bash $R559/scripts/run_track.sh c04_up --zero=c04 --dir=up --start-alpha=1.30 --end=1.51 --ref0=0.007 --r1-first=0.02 --start-json=$R559/runs/c04_anchor.json --ring-fit=0.8 --compass-a5 --a6 --win-frac=0.97 --win-cap=0.58 --win-ring=0.97 --refine
+c03_pass2|after:c03_down bash $R559/scripts/stage.sh pass2 c03
+c03_s1|after:keys_c04_anchor,c03_pass2 bash $R559/scripts/stage.sh s1 c03
+c03_s2|after:c03_s1 bash $R559/scripts/stage.sh s2 c03
