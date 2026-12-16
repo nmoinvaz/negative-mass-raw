@@ -1,0 +1,36 @@
+selftest|$PY -u thresh565.py selftest
+selftest_waive_all|$PY -u thresh565.py selftest --mutate=waive_all
+selftest_no_waive|$PY -u thresh565.py selftest --mutate=no_waive
+guard|$PY -u thresh565.py guard
+guard_win_old|$PY -u thresh565.py guard --mutate=win_old
+guard_no_progress|$PY -u thresh565.py guard --mutate=no_progress
+guard_ab_swap|$PY -u thresh565.py guard --mutate=ab_swap
+qcheck_1344|$PY -u thresh565.py qcheck --alpha=1.1344 --out=$R565/runs/qcheck_1344.json
+qcheck_1344_q_short|$PY -u thresh565.py qcheck --alpha=1.1344 --mutate=q_short --out=$R565/runs/qcheck_1344_q_short.json
+qcheck_1344_no_V|$PY -u thresh565.py qcheck --alpha=1.1344 --mutate=no_V --out=$R565/runs/qcheck_1344_no_V.json
+sgate_inherited|$PY -u thresh565.py sgate --expect=$R565/lists/expected_s.json
+sgate_inherited_flip|$PY -u thresh565.py sgate --expect=$R565/lists/expected_s.json --mutate=flip
+synth|$PY -u thresh565.py synth --out=$R565/runs/synth.json
+synth_synth_mirror|$PY -u thresh565.py synth --mutate=synth_mirror --out=$R565/runs/synth_synth_mirror.json
+synth_synth_jitter|$PY -u thresh565.py synth --mutate=synth_jitter --out=$R565/runs/synth_synth_jitter.json
+synth_synth_nospread|$PY -u thresh565.py synth --mutate=synth_nospread --out=$R565/runs/synth_synth_nospread.json
+synth_synth_offsetroot|$PY -u thresh565.py synth --mutate=synth_offsetroot --out=$R565/runs/synth_synth_offsetroot.json
+synth_box_shift|$PY -u thresh565.py synth --mutate=box_shift --out=$R565/runs/synth_box_shift.json
+synth_box_conj|$PY -u thresh565.py synth --mutate=box_conj --out=$R565/runs/synth_box_conj.json
+synth_box_coarse|$PY -u thresh565.py synth --mutate=box_coarse --out=$R565/runs/synth_box_coarse.json
+synth_box_w_fixed|$PY -u thresh565.py synth --mutate=box_w_fixed --out=$R565/runs/synth_box_w_fixed.json
+synth_box_w_tight|$PY -u thresh565.py synth --mutate=box_w_tight --out=$R565/runs/synth_box_w_tight.json
+gate_fast|after:selftest,selftest_waive_all,selftest_no_waive,guard,guard_win_old,guard_no_progress,guard_ab_swap,qcheck_1344,qcheck_1344_q_short,qcheck_1344_no_V,sgate_inherited,sgate_inherited_flip,synth,synth_synth_mirror,synth_synth_jitter,synth_synth_nospread,synth_synth_offsetroot,synth_box_shift,synth_box_conj,synth_box_coarse,synth_box_w_fixed,synth_box_w_tight $PY -u thresh565.py gate --expect=$R565/lists/expected_fast.json
+p3_c03|$PY -u thresh565.py p3 --alphas=1.1375,1.1344 --out=$R565/runs/p3_c03.json
+p3_c03_shift|$PY -u thresh565.py p3 --alphas=1.1344 --mutate=p3_shift --out=$R565/runs/p3_c03_shift.json
+p10|bash $R565/scripts/import_dev.sh p10 1.1281
+p10_old_guard|bash $R565/scripts/run_track.sh p10_old_guard --zero=c03_1344 --plant=P10 --dir=down --start-alpha=1.1344 --ref0=0.0232 --r1-first=0.0043 --hmax=0.0015625 --h0=0.0015625 --variants=none --refine --ring-fit=0.8 --compass-a5 --a6 --end=1.1313 --win-frac=0.97 --win-cap=0.58 --win-ring=0.97
+p10_hmin_default|bash $R565/scripts/run_track.sh p10_hmin_default --zero=c03_1344 --plant=P10 --dir=down --start-alpha=1.1344 --ref0=0.0232 --r1-first=0.0043 --hmax=0.0015625 --h0=0.0015625 --variants=none --refine --ring-fit=0.8 --compass-a5 --a6 --end=1.1328 --amut=a6_hmin_default
+p10_stop|bash $R565/scripts/import_dev.sh p10_stop 1.1250
+start_offset_c03|bash $R565/scripts/run_track.sh start_offset_c03 --zero=c03_1344 --dir=down --start-alpha=1.1344 --end=1.1344 --seed=1.15,1.1375 --ref0=0.0232 --r1-first=0.0043 --variants=none --mutate=start_offset
+gate|after:selftest,selftest_waive_all,selftest_no_waive,guard,guard_win_old,guard_no_progress,guard_ab_swap,qcheck_1344,qcheck_1344_q_short,qcheck_1344_no_V,sgate_inherited,sgate_inherited_flip,synth,synth_synth_mirror,synth_synth_jitter,synth_synth_nospread,synth_synth_offsetroot,synth_box_shift,synth_box_conj,synth_box_coarse,synth_box_w_fixed,synth_box_w_tight,p3_c03,p3_c03_shift,p10,p10_old_guard,p10_hmin_default,p10_stop,start_offset_c03 $PY -u thresh565.py gate --expect=$R565/lists/expected.json
+c03_anchor|afterok:gate bash $R565/scripts/run_track.sh c03_anchor --zero=c03_1344 --ref0=0.0232 --r1-first=0.0043 --hmax=0.0015625 --h0=0.0015625 --ring-fit=0.8 --compass-a5 --a6 --dir=down --start-alpha=1.1344 --end=1.1344 --seed=1.15,1.1375
+c03_down|afterok:c03_anchor bash $R565/scripts/run_track.sh c03_down --zero=c03_1344 --ref0=0.0232 --r1-first=0.0043 --hmax=0.0015625 --h0=0.0015625 --ring-fit=0.8 --compass-a5 --a6 --dir=down --start-alpha=1.1344 --end=1.10 --seed=1.15,1.1375 --start-json=$R565/runs/c03_anchor.json --refine
+c03_pass2|after:c03_down,gate_mut bash $R565/scripts/stage.sh pass2
+c03_s1|after:c03_pass2 bash $R565/scripts/stage.sh s1
+c03_s2|after:c03_s1 bash $R565/scripts/stage.sh s2
