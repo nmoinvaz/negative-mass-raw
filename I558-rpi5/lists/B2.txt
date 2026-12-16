@@ -1,0 +1,35 @@
+S0_build_r2|$PY gzero558_star.py build --out=$R558/runs/S0_r2.json
+S0_star_off_r2|afterok:S0_build_r2 $PY gzero558_star.py build --mutate=star_off --keys=U0 --out=$R558/runs/S0_star_off_r2.json
+K2_none|afterok:S0_build_r2 $PY gzero558_star.py kappa --k2 --out=$R558/runs/K2_none.json
+K2_kappa|afterok:S0_build_r2 $PY gzero558_star.py kappa --k2 --mutate=kappa --out=$R558/runs/K2_kappa.json
+P4_none_r2|$PY gzero558_cls.py p4 --out=$R558/runs/P4_none_r2.json
+P4_p3_shift_r2|$PY gzero558_cls.py p4 --mutate=p3_shift --out=$R558/runs/P4_p3_shift_r2.json
+P2L_none|after:P2_none $PY ellscale556_rpl.py --src=P2_none --out=$R558/runs/P2L_none.json
+P2L_dropagree|after:P2_none $PY ellscale556_rpl.py --src=P2_none --mutate=dropagree --out=$R558/runs/P2L_dropagree.json
+D_U1|afterok:S0_build_r2,P3_plant3,P4_none_r2 $PY gzero558_cls.py star --key=U1 --out=$R558/runs/star_1.0781.json
+D_U0|afterok:S0_build_r2,P3_plant3,P4_none_r2 $PY gzero558_cls.py star --key=U0 --out=$R558/runs/star_1.0771.json
+D_U2|afterok:S0_build_r2,P3_plant3,P4_none_r2 $PY gzero558_cls.py star --key=U2 --out=$R558/runs/star_1.0719.json
+D_G0|afterok:S0_build_r2,P3_plant3,P4_none_r2 $PY gzero558_cls.py star --key=G0 --out=$R558/runs/star_1.18088.json
+V_up|after:D_U1,D_U0,D_U2 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --out=$R558/runs/verdict_up.json
+V_up_root_last|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=root_last --out=$R558/runs/verdict_up__m_root_last.json
+V_up_root_far|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=root_far --out=$R558/runs/verdict_up__m_root_far.json
+V_up_variant_shift|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=variant_shift --out=$R558/runs/verdict_up__m_variant_shift.json
+V_up_cls_flip|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=cls_flip --out=$R558/runs/verdict_up__m_cls_flip.json
+V_up_sign_flip|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=sign_flip --out=$R558/runs/verdict_up__m_sign_flip.json
+V_up_count_split|after:V_up $PY gzero558_cls.py verdict --records=$R558/hist/star_1.0875.json,$R558/runs/star_1.0781.json,$R558/runs/star_1.0771.json,$R558/hist/star_1.0750.json,$R558/runs/star_1.0719.json,$R558/hist/star_1.0688.json --mutate=count_split --out=$R558/runs/verdict_up__m_count_split.json
+V_c03|after:D_G0 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --out=$R558/runs/verdict_c03.json
+V_c03_root_last|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=root_last --out=$R558/runs/verdict_c03__m_root_last.json
+V_c03_root_far|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=root_far --out=$R558/runs/verdict_c03__m_root_far.json
+V_c03_variant_shift|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=variant_shift --out=$R558/runs/verdict_c03__m_variant_shift.json
+V_c03_cls_flip|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=cls_flip --out=$R558/runs/verdict_c03__m_cls_flip.json
+V_c03_sign_flip|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=sign_flip --out=$R558/runs/verdict_c03__m_sign_flip.json
+V_c03_count_split|after:V_c03 $PY gzero558_cls.py verdict --records=$R558/hist/star_1.1750.json,$R558/hist/star_1.1781.json,$R558/runs/star_1.18088.json,$R558/hist/star_1.1812.json,$R558/hist/star_1.1875.json --mutate=count_split --out=$R558/runs/verdict_c03__m_count_split.json
+M_U0_ring_shift|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=ring --mutate=ring_shift --out=$R558/runs/star_1.0771__m_ring_shift.json
+M_U0_ring_conj|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=ring --mutate=ring_conj --out=$R558/runs/star_1.0771__m_ring_conj.json
+M_U0_box_shift|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=box --mutate=box_shift --out=$R558/runs/star_1.0771__m_box_shift.json
+M_U0_box_conj|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=box --mutate=box_conj --out=$R558/runs/star_1.0771__m_box_conj.json
+M_U0_box_coarse|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=box --mutate=box_coarse --out=$R558/runs/star_1.0771__m_box_coarse.json
+M_U0_r2_nocenter|after:D_U0 $PY gzero558_cls.py star --key=U0 --record-in=$R558/runs/star_1.0771.json --parts=ring --mutate=r2_nocenter --out=$R558/runs/star_1.0771__m_r2_nocenter.json
+P2L_conj|after:P2_conj $PY ellscale556_rpl.py --src=P2_conj --out=$R558/runs/P2L_conj.json
+P2L_rate2|after:P2_rate2 $PY ellscale556_rpl.py --src=P2_rate2 --out=$R558/runs/P2L_rate2.json
+P2L_noise|after:P2_noise $PY ellscale556_rpl.py --src=P2_noise --out=$R558/runs/P2L_noise.json

@@ -7,7 +7,7 @@ VARS = ('rm20', 'rm28', 'rm44', 'rfar80', 'rfar150', 'gauss6', 'gauss10', 'mesh_
 TAG = dict(G0='1.18088', U0='1.0771', U1='1.0781', U2='1.0719')
 ORDER = ('U1', 'U0', 'U2', 'G0')
 out = '$R558/runs'
-A, B = [], []
+A, B = [], []                    # A.txt: first and only list of worker A; B.txt (first list of worker B, stopped, see README A2) is kept as it ran; B2.txt is written here
 j = lambda lst, name, cmd: lst.append(f'{name}|{cmd}')
 # worker A: stars, kappa, planted S side, then per star the S and E side
 j(A, 'S0_build', f'{GZ % "star"} build --out={out}/S0.json')
@@ -34,26 +34,30 @@ for m in ('ell', 'qsign', 'reg_missing'):
 for m in ('swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3', 'noBW'):
     j(A, f'E_U1_{m}', f'after:E_U1 {GZ % "energy"} --key=U1 --mutate={m}')
 # worker B: planted D side, the four stars, verdicts and their mutations
-j(B, 'P3_synth', f'{GZ % "cls"} synth --out={out}/P3_synth.json')
-for m in ('synth_mirror', 'synth_jitter', 'synth_nospread', 'synth_noisyroot', 'synth_offsetroot'):
-    j(B, f'P3_{m}', f'{GZ % "cls"} synth --mutate={m} --out={out}/P3_{m}.json')
-j(B, 'P3_plant3', f'{GZ % "cls"} plant3 --out={out}/P3_plant3.json')
-j(B, 'P3_p3_registered', f'{GZ % "cls"} plant3 --mutate=p3_registered --out={out}/P3_p3_registered.json')
-j(B, 'P4_none', f'{GZ % "cls"} p4 --out={out}/P4_none.json')
-j(B, 'P4_p3_shift', f'{GZ % "cls"} p4 --mutate=p3_shift --out={out}/P4_p3_shift.json')
+j(B, 'S0_build_r2', f'{GZ % "star"} build --out={out}/S0_r2.json')
+j(B, 'S0_star_off_r2', f'afterok:S0_build_r2 {GZ % "star"} build --mutate=star_off --keys=U0 --out={out}/S0_star_off_r2.json')
+j(B, 'K2_none', f'afterok:S0_build_r2 {GZ % "star"} kappa --k2 --out={out}/K2_none.json')
+j(B, 'K2_kappa', f'afterok:S0_build_r2 {GZ % "star"} kappa --k2 --mutate=kappa --out={out}/K2_kappa.json')
+j(B, 'P4_none_r2', f'{GZ % "cls"} p4 --out={out}/P4_none_r2.json')
+j(B, 'P4_p3_shift_r2', f'{GZ % "cls"} p4 --mutate=p3_shift --out={out}/P4_p3_shift_r2.json')
+# A4: P2 failed as declared; RP-L of #556 (ladder verdict on the planted rows) added as the gate, run before the D jobs for none and dropagree
+j(B, 'P2L_none', f'after:P2_none $PY ellscale556_rpl.py --src=P2_none --out={out}/P2L_none.json')
+j(B, 'P2L_dropagree', f'after:P2_none $PY ellscale556_rpl.py --src=P2_none --mutate=dropagree --out={out}/P2L_dropagree.json')
 for n, k in enumerate(ORDER):
-    j(B, f'D_{k}', f'after:S0_build,P3_plant3,P4_none {GZ % "cls"} star --key={k} --out={out}/star_{TAG[k]}.json')
+    j(B, f'D_{k}', f'afterok:S0_build_r2,P3_plant3,P4_none_r2 {GZ % "cls"} star --key={k} --out={out}/star_{TAG[k]}.json')
 FAMREC = dict(up=['hist/star_1.0875.json', 'runs/star_1.0781.json', 'runs/star_1.0771.json', 'hist/star_1.0750.json', 'runs/star_1.0719.json', 'hist/star_1.0688.json'],
               c03=['hist/star_1.1750.json', 'hist/star_1.1781.json', 'runs/star_1.18088.json', 'hist/star_1.1812.json', 'hist/star_1.1875.json'])
 for fam, recs in FAMREC.items():
-    dep = 'after:D_G0' if fam == 'c03' else 'after:D_U2'
+    dep = 'after:D_G0' if fam == 'c03' else 'after:D_U1,D_U0,D_U2'     # a D job exits 1 for class undetermined; the verdict reads the records
     arg = ','.join('$R558/' + r for r in recs)
     j(B, f'V_{fam}', f'{dep} {GZ % "cls"} verdict --records={arg} --out={out}/verdict_{fam}.json')
     for m in ('root_last', 'root_far', 'variant_shift', 'cls_flip', 'sign_flip', 'count_split'):
         j(B, f'V_{fam}_{m}', f'after:V_{fam} {GZ % "cls"} verdict --records={arg} --mutate={m} --out={out}/verdict_{fam}__m_{m}.json')
 for m, part in (('ring_shift', 'ring'), ('ring_conj', 'ring'), ('box_shift', 'box'), ('box_conj', 'box'), ('box_coarse', 'box'), ('r2_nocenter', 'ring')):
     j(B, f'M_U0_{m}', f'after:D_U0 {GZ % "cls"} star --key=U0 --record-in={out}/star_1.0771.json --parts={part} --mutate={m} --out={out}/star_1.0771__m_{m}.json')
+for m in ('conj', 'rate2', 'noise'):
+    j(B, f'P2L_{m}', f'after:P2_{m} $PY ellscale556_rpl.py --src=P2_{m} --out={out}/P2L_{m}.json')
 os.makedirs(f'{R}/lists', exist_ok=True)
-for name, lst in (('A', A), ('B', B)):
+for name, lst in (('A', A), ('B2', B)):
     open(f'{R}/lists/{name}.txt', 'w').write('\n'.join(lst) + '\n')
     print(name, len(lst), 'jobs')

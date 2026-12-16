@@ -119,7 +119,61 @@ process because of its memory use. Raw output stays in this folder.
 
 ## Amendments
 
-(none yet)
+No bar is loosened. Amendments add a check, fix a defect in my own script, or gate a run; each is dated by the first run it
+precedes.
+
+**A1 (S0 sign).** `S0_build` (first run, `logs/S0_build.log`, exit 1) failed S0 on every star because the bar `S0_BAR M`
+used the signed M, which is negative on these stars (M = -0.61 at 1.0781): the declared bar `|M - M_L| <= 1e-5 |M|` was
+never evaluated. The script now uses `abs(M)`; the bars are the declared ones. The first run's w differences (U1 5.7e-6,
+U0 3.6e-6, U2 1.4e-6, G0 8.4e-10) meet the bar 1e-5. `S0_build_r2` and `S0_star_off_r2` are the runs of record; the first
+logs stay (`logs/S0_build.log`, `logs/S0_star_off.log`).
+
+**A2 (P4 inputs, gate).** `P4_none` and `P4_p3_shift` (first runs, exit 1) crashed before any root: #551's `star_identity`
+reads `stars558/mid/a<tag>/follow.jsonl`, absent for the input stars 1.1875 and 1.1750. The files are byte copies of
+I551-rpi5 `stars551/mid/a<tag>/follow.jsonl` (`stars558/SHA256SUMS_follow_in`). The first worker B had started `D_U1` while
+`P4_none` had exited 1 (the `after:` of `launch_I558.sh` waits for an exit status, not a zero); I stopped worker B, moved
+that log to `logs/aborted/D_U1.gated_before_P4_fix.log` (no result came from it) and use `launch_I558_v2.sh`, whose
+`afterok:` runs a job only when every dependency exited 0 (otherwise the job gets exit 4 and a log saying so). Every D job
+is `afterok` of `S0_build_r2`, `P3_plant3` and `P4_none_r2`. `P4_none_r2` and `P4_p3_shift_r2` are the runs of record.
+
+**A3 (K as declared FAILED; K2 added).** `K_none` (exit 1) and `K_kappa` (exit 1) of record, with the declared sigma list
+and bars (30: 1e-5, 34: 1e-7), reported as a failed check:
+
+| row | unmutated r_far 30 | unmutated r_far 34 | `kappa` r_far 30 | `kappa` r_far 34 |
+|---|---|---|---|---|
+| U1 1.0781 | 1.3e-10 | 2.2e-11 | 1.1e-5 (fires) | 9.3e-7 (fires) |
+| U0 1.0771 | 2.1e-9 | 1.4e-9 | 2.8e-6 | 6.8e-8 (no bar fails: not fired) |
+| U2 1.0719 | 5.1e-8 | 2.2e-9 | 1.1e-2 (fires) | 2.9e-4 (fires) |
+| G0 1.18088 | 2.7e-6 | 2.8e-7 (bar 1e-7 FAILS) | 6.3e-3 (fires) | 5.3e-6 (fires) |
+| ref 1.1812 | 9.1e-4 (FAILS) | 7.9e-4 (FAILS) | 5.3e-3 (fires) | 8.9e-4 (fires) |
+
+Cause of the two unmutated failures (`dev/kappa_dev2.txt`, not of record): the fourth sigma is the star's own sigma_0, a
+resonance of width eta (6e-13 at 1.1812, below 1e-15 at G0). |S| = 1 on the real axis, so |S(30) - S(110)| at sigma_0 is the
+phase shift from a displacement of the pole of order eta, and the Robin tail moves the pole by more than eta; the row cannot
+test r_far independence at 1e-7. `K2` (declared here, before its first run) replaces sigma_0 by sigma_0 - 0.02 (outside
+every width), keeps (0.15, 0.30, 0.42), and bars max_sigma |S(r_far) - S(110)| at r_far = 28: 1e-4, 30: 1e-5, 34: 1e-7 (the
+28 bar is new, the other two are K's). The unmutated code must meet all three on each star and the `kappa` mutation must
+fail at least one on each star. `gzero558_star.py kappa --k2`; `K2_none` and `K2_kappa` are the runs. K stays reported
+as failed whatever K2 gives.
+
+**A4 (P2 failed as declared; RP-L added as the gate).** `P2_none` (exit 1, `logs/P2_none.log`, `runs/P2_none.json`) failed
+8 of 384 barred cases (96 per star; 2 per star). Every failure has width 1e-13, variant `neighbor` and ladder guess 1e-6: the
+1e-6 member fits the planted neighbor pole at +-5e-5 of the PL1 variant (or, once, garbage with spread 4e-5), the 1e-9 and
+1e-12 members find the plant. The same 18-of-864 pattern failed #556's RP (I556-rpi5 README A3); I took the width set
+and the three-guess requirement from that plant without carrying its remedy into this declaration. The failed check stays
+failed in the table. What it bounds: at widths 1e-5, 1e-8, 1e-11 every case (288 of 288) is recovered, so an S-side eta
+>= 1e-11 is covered by P2; at 1e-13 only 88 of 96 single members are. Added, as in #556 and before the S side of any star
+runs (the C-S ladder already rejects a ladder whose members disagree by more than 1 %): **P2-L** (`ellscale556_rpl.py`,
+unchanged, `--src=P2_<mut>`), the ladder verdict applied to the planted rows. Bars: no accepted ladder is wrong at the barred
+widths, and no ladder is rejected at 1e-5, 1e-8, 1e-11; rejections at 1e-13 and everything at 1e-4 and 1e-15 are reported
+without a bar. Mutations: `P2L_dropagree` (accepts on the first member alone) must exit 1, and `P2L_conj`, `P2L_rate2`,
+`P2L_noise` (the ladder verdict on the mutated planted rows) must exit 1. A mutation of P2 itself exits 1 trivially while
+`P2_none` fails, so those three exits do not count as the firing of P2; the firing is read off P2-L. Test run of P2-L on
+`P2_none.json` (scratch, before the jobs of record): PASS, 0 accepted-and-wrong, 0 rejected at >= 1e-11, and `dropagree`
+FAIL as it must. Reported by that run (all four stars together, 32 ladders per width): at 1e-13 the ladder rejects 8 and accepts 24 right; at
+1e-15 (reported, below the floor) it accepts 6 wrong ladders, so ladder agreement does not protect a width at the floor.
+The jobs are `P2L_none`, `P2L_dropagree` (before the D jobs in the second queue) and `P2L_conj`, `P2L_rate2`, `P2L_noise`
+(at its end, after the planted S-side mutations they read).
 
 ## Results
 
