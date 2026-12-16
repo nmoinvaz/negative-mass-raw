@@ -141,3 +141,66 @@ c04 1.30 (Im s 0.5126) lie above it. #552's `p3` ran at stars with Im s <= 0.46.
 Change (in `chain559.py`, imported code untouched): `p3` sets that same guard after it builds each star. Reruns `p3_c03_w`, `p3_c03_shift_w`, `p3_c04_w`,
 `p3_c04_shift_w` with the declared bars (error <= 1e-12, last step <= 1e-10) and the same mutation. The first four runs stay as superseded
 (`lists/expected_superseded.json`); the gate reads the `_w` names (`lists/expected.json`). Bars and mutations are unchanged.
+
+## Part B: the S side and the energy (declared 2026-12-16, before the first S or E job)
+
+Keys are `<fam>_<alpha>` (`c03_1.1500`, `c04_1.3000`), one per accepted star, from `runs/keys_<fam>.json` (`chain559.py keys`). The S
+code is #554's real-axis scattering (`realaxis554_*`) through #558's `gzero558_*` scripts, which read their stars, D roots and
+paths from `gzero558_lib`. `chain559_lib.py` repoints that module (keys, snapshot folder, D root = the track's accepted root,
+`reg_gate` a no-op: no prediction file exists for this task, so #558's REG and PR do not apply). The wrappers `chain559_real.py`,
+`chain559_star.py`, `chain559_energy.py` call #558's `main` unchanged after that; `chain559_summary.py` writes the tables.
+The `hist/star_1.1812.json` is #558's stored record of the star 1.1812 (the K2 reference row), copied from `I558-rpi5/hist`.
+
+### Tiers of S work
+
+| tier | stars | jobs |
+|---|---|---|
+| S1 | every accepted star | `S0_<fam>` (S0, S0b), `T_<key>` (#554 T run: eta, spread, delay sign) |
+| S2 | the ladder stars: both anchors (`c03_1.1500`, `c04_1.3000`), c03's last three accepted stars, c04's lowest and highest accepted star, both stars of every sign change of the D class or the S class | `C_<key>` (#556 `cand`: ladder, ten variants), `T_<key>_<variant>` (ten variants), `E_<key>` |
+| E | c03's last three accepted stars (all below 1 - omega by the window guard), c04's two ends | `E_<key>` (#557 `energy557_real`) |
+
+### Classes
+
+D class: #551's `decide` as in Part A (R1 to R5). S class from the T run of the star: `growing` iff eta < 0, delay sign -1, valid
+and |eta| > 3 spread; `decaying` iff eta > 0, delay sign +1, valid and |eta| > 3 spread; otherwise `undetermined`. At a ladder star the
+class is that of the ladder's middle member and it counts only when the ladder is resolved (C-S) and all ten variants give the same class.
+Class of a star: both codes determined and equal gives that class; both determined and different gives `DISAGREE`; one determined gives
+that class marked single-code; none gives `undetermined`. Re s = -eta; growing is Re s > 0.
+
+### Checks (S and E side), bars and mutations
+
+Every mutation must exit 1 (a check that does not fire is reported as failed, not repaired). Lessons of #558's amendments are declared
+here at the start (its P2 failed at width 1e-13, its K fired on 2 of 5 rows): P2 is gated by its ladder verdict P2-L, and K is read
+through K2 and K3.
+
+| id | what | bar | mutation (fires) |
+|---|---|---|---|
+| PL | #554 `realaxis554_pl.py` (planted PL1/PL2, no star) unchanged | exit 0: every row within 1 % of the planted eta, signs, delay valid | `--mutate=rate2`, `conj`, `noise` |
+| P2 | #556 `plant` at the sigma of `c03_1.1500` and `c04_1.3000`: widths 1e-5, 1e-8, 1e-11, 1e-13 barred, 1e-4 and 1e-15 reported, 2 signs, 4 variants, 3 ladder guesses. Its own exit is reported, not gated (at 1e-13 it failed 8 of 384 in #558; the declared gate is P2-L) | reported | `--mutate=rate2` |
+| P2-L | #556 `ellscale556_rpl.py --src=P2_none` (ladder verdict on the planted rows) | no accepted ladder is wrong at the barred widths; none is rejected at 1e-5, 1e-8, 1e-11 | `--mutate=dropagree`; `--src=P2_rate2` |
+| P5 | #557 `energy557_plant.py` P1 to P3 unchanged | as #557 | `drop_cross`, `inL`, `noBW` |
+| S0 | each key: `|alpha_c - label| < 1e-9`; `|w - w_L| <= 1e-5` and `|M - M_L| <= 1e-5 M`, `w_L`, `M_L` the cubic through the four nearest other snapshot stars. The cubic bar applies when two of the four lie on each side, else it is reported | as stated | `star_off` (built at label + 1e-3, filed under the label) |
+| S0b | snapshot (tolerance 1e-8) against the re-solve at 1e-10 (the star D uses): `|w - w_10| <= 1e-8` | as stated | `star_off` |
+| K2 | `kappa` check of #558 A1: sigma in (0.15, 0.30, 0.42, sigma_0 - 0.02), r_m = 20, max over sigma of `|S(r_far) - S(110)|` <= 1e-4 (28), 1e-5 (30), 1e-7 (34), on `c03_1.1500`, `c04_1.3000` and the reference row 1.1812 | as stated | `--mutate=kappa` (must fail a bar) |
+| K3 | the mutated deviation at r_far 28 is at least 100 times the unmutated one on every row (#558 A5) | as stated | `--mutate=same` |
+| C-S | `cand` at each ladder star: guesses 1e-6, 1e-9, 1e-12; members `member_ok` (eta < 0 for growing, tau_sign, valid, |eta| > 3 spread), members agree to 1 %, sigma0 within 20 |eta| + 2e-8 of the D start, ten variants (rm20, rm28, rm44, rfar80, rfar150, gauss6, gauss10, mesh_half, r00_1e-3, r00_5e-3) all `member_ok`, resolved iff |eta| > 3 x variant range | as #558 | `--mutate=ell`, `qsign` (on `c04_1.3000`) |
+| CX | D and S agree at each star where both are determined: `|sigma0 - Im s| <= 20 |eta| + 2e-8` and `|-eta - Re s| <= max(2 % of Re s, 3 spread)` (T run default estimator; ladder middle member at ladder stars) | as stated; a miss is reported, not repaired | `chain559_summary.py claims --mutate=d_shift` (Re s of D x 1.1) |
+| E0 | #557 checks on the mode: R0 <= 1e-6, R1 <= 1e-10, R2 <= 1e-6, RM <= 1e-6, split <= 1e-12 | as #557 | `swapab`, `c2`, `noH0p`, `noi`, `csign`, `drop_H0F`, `Ecut3`, `noBW` (first E star) |
+| E1 | E < 0 and golden rule `|pred / measured - 1| <= 0.05` at each E star where C-S is resolved | as stated | `noBW` |
+
+Reported with no bar and no registered prediction: g and eta / g^2 per family (#554 `classify_family`, reference 0), 1 - omega beside Im s
+at every star, brackets with counts, compute, what the two codes share. H (Re s = L_GW / (2|E|) is proportional to g^2) is a conjecture
+of #553; its use here is the P4 reading in Part A and these reported numbers.
+
+### What D and S share
+
+Background snapshots (`star_a<label>.npz`, `SnapBG`) and `tail_coef`, the coefficient matrix of the perturbation equations, the star's
+`r_edge` rule. D integrates for complex s from the origin and counts zeros by winding and boxes; S scatters at real sigma and fits the
+pole. g and eta are S outputs. The energy code takes the S pole and the same snapshot as input, so E1 is not independent of the S pole.
+
+### Jobs and order
+
+`scripts/make_lists.py` writes the job lines from the tracks after each chain ends: pass 2 (`parts_*`, `verdict_*`), S1, S2 and E jobs for a
+family, into `lists/<fam>_pass2.txt`, and a wrapper job `<fam>_pass2` runs that list. The wrapper's own wall time is not counted (its
+jobs are). Order: c03 first (anchor, chain, pass 2, S, E), c04 chains on the other lane, c04 pass 2 and S after. Dev runs of the S wrappers on
+the two anchors run in `dev/` (counted in the 1.0 h dev bound).
