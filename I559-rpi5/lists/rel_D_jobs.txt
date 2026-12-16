@@ -1,0 +1,10 @@
+parts_c04_1.3000_rel|$PY -u chain559.py parts --track=$R559/runs/c04_down.json --alpha=1.3000 --box=yes --out=$R559/runs/star_c04_1.3000.json
+verdict_c04_rel|after:parts_c04_1.3000_rel bash $R559/scripts/run_verdict.sh c04
+V_c04_root_last_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 root_last
+V_c04_root_far_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 root_far
+V_c04_variant_shift_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 variant_shift
+V_c04_cls_flip_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 cls_flip
+V_c04_sign_flip_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 sign_flip
+V_c04_count_split_rel|after:verdict_c04_rel bash $R559/scripts/run_verdict.sh c04 count_split
+M_c04_1.3000_ring_shift_rel|after:parts_c04_1.3000_rel $PY -u chain559.py parts --track=/home/nathan/Source/negative-mass-raw/I559-rpi5/runs/c04_anchor.json --alpha=1.3000 --box=no --record-in=$R559/runs/star_c04_1.3000.json --mutate=ring_shift --out=$R559/runs/star_c04_1.3000__m_ring_shift.json
+M_c04_1.3000_ring_conj_rel|after:parts_c04_1.3000_rel $PY -u chain559.py parts --track=/home/nathan/Source/negative-mass-raw/I559-rpi5/runs/c04_anchor.json --alpha=1.3000 --box=no --record-in=$R559/runs/star_c04_1.3000.json --mutate=ring_conj --out=$R559/runs/star_c04_1.3000__m_ring_conj.json

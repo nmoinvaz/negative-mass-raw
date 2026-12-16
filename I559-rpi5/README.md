@@ -271,3 +271,41 @@ equals its declared value by accident. Their logs stay (`logs/K3_none.log` and f
 Change: `make_lists.py` calls `$PY` for K3 and for `SUM`. The six K3 jobs rerun under new names with the same commands and the same K2 inputs (`K3b_none`, `K3b_same`;
 `K3c04b_none`, `K3c04b_same`; `K3eb_none`, `K3eb_same`), inserted ahead of `sgate` in the live `c03_s1` list. `expected_s.json` takes `K3b_none` 0 and `K3b_same` 1 in place of
 `K3_none` and `K3_same`; `expected_stage.json` takes null entries for the other four. Bars, mutations and declared exit codes are unchanged.
+
+**A6 (2026-12-16, after `c04_up` and `c04_down` ended and the counted compute stood at 5.9 h; before any job named here ran).** The budget rule of Part A is unchanged
+(no new job once counted compute plus the 1.0 h dev bound reaches 7.5 h, that is at 6.5 h counted). The declared work no longer fits in the 0.6 h left. From #558's
+durations: the rest of `c03_s1` about 9 min, `c03_s2` about 28 min (3 ladder stars: `cand` 5 min and ten T variants 4 min each; `E_` about 0 from the cache), `c04_s1`
+about 4 min, `c04_s2` about 28 min, and `parts` with a box count 17 to 20 min each (three on c04: anchor and both ends). The task says to finish c03 (P4) first, so the
+order changes and nothing else: no bar, check, mutation or declared exit code is touched.
+(1) The lines of `lists/c04_pass2_jobs.txt` not yet taken move to a new list `lists/c04_pass3_jobs.txt`, run by a wrapper `c04_pass3` that follows `c04_s2` in `B.txt`.
+(2) The running `parts_c04_1.3000` (started 03:33:27, stopped about 4 min in) is stopped. Its log and its rc (143) stay and the report lists it as stopped for the budget, not as a
+result; it reruns first in `c04_pass3` as `parts_c04_1.3000b` with the same command, and every `after:parts_c04_1.3000` in that list names `parts_c04_1.3000b`.
+(3) `c04_s2` waits for `c03_s2`; `c04_s1` is unchanged (its T jobs are short).
+Stated before the runs: jobs the rule skips get rc 5 and are listed in the report with what they leave open. A c04 star without `parts` has no root-rule class and no box
+count, so its final class is "(S only)" from the T variants and the delay sign; with `parts` missing at all c04 stars the c04 root-rule column is empty.
+
+**A7 (2026-12-16, after `c03_s2` and `chain559_summary.py stars --fam=c03` read "C-S resolved: no" at all three c03 stars; before the rule below was computed on any star).**
+Cause: the ladder verdict `rv` of #556's `cand` (|eta of the middle member| > 3 x the eta range over ten variants, all members growing) is built inside `cand` only when
+`ell in E.PRED_ELLS`; A4(d) emptied that tuple to drop the REG gate, which also dropped `rv`. So `R1_<key>.json` has no `rv`, `ladder_of` reads "not resolved", and every
+ladder class is "undetermined" whatever the ladder holds. That is a gap of my own wiring, not a data result.
+Change (`chain559_summary.py`, `rv_of`): when `R1_<key>.json` has no `rv`, rebuild it from the ten separate T jobs `T_<key>_<variant>` of the same star, with #556's rule:
+`ok` = the ladder middle member and all ten T variants carry the same class (growing: eta < 0, delay sign -1, valid, |eta| > 3 spread; decaying: the mirror), `eta_range` =
+max - min of eta over those eleven, `resolved` = `ok` and |eta of the middle member| > 3 eta_range. #556's `member_ok` is the growing half of this; no bar changes. The ten T
+variants are the same ten as `cand`'s, run through `run554` instead of inside `cand`, so the substitute is not an independent check of `rv`: it is the same estimator in
+another process. Used by `stars` (ladder class) and `energy` (E1's "C-S resolved"). Mutation, declared: `stars --mutate=rv_shift` adds 3 |eta_mid| to the eta of one
+T variant (`rm20`) before the range is taken; it must turn "resolved" to false at every star that has ten T variants, and the S ladder class to "undetermined".
+
+**A8 (2026-12-16 04:03; before any job named below was started).** `c04_s2` and `c04_pass3` ended with 27 jobs skipped by A6's budget rule at 6.50 h counted
+(`budget-skip` lines in `queue.log`, rc 5, logs kept). The task's own cap is 8 h of compute, and the rule's 1.0 h development bound exists for jobs of unknown
+length. Every job released below has a measured length from this folder (T about 0.2-0.6 min, C about 0.7 min, E at 1.2469 about 4 min, `parts` with box counts 17-20 min at
+c03), so I release exactly this subset, under a stricter rule than A6's: a released job starts only while counted compute is below 7.3 h, otherwise it gets rc 5 again.
+No bar, check, mutation or declared exit code changes. The jobs are rerun under the name plus `_rel` (the skipped logs stay):
+- S lane (`lists/rel_S_jobs.txt`): `T_c04_1.3031_{gauss10,mesh_half,r00_1e-3,r00_5e-3}_rel` (these four variants of the ladder star 1.3031 were skipped; the other six ran),
+  `E_c04_1.3031_rel` (the acceptance asks for #557's energy at both c04 ends; 1.2469 ran), `C_c04_1.3000_ell_rel`, `C_c04_1.3000_qsign_rel` (declared mutations, fire = rc 1).
+- D lane (`lists/rel_D_jobs.txt`): `parts_c04_1.3000_rel` (c04's anchor with its box counts: the only c04 star that gets a root-rule class), `verdict_c04_rel` (R1-R5 on that
+  record; the verdict mutations act per row, `compact_polar_touch551_cls.py` lines 90-123, so one record suffices), `V_c04_{root_last,root_far,variant_shift,cls_flip,sign_flip,
+  count_split}_rel` (fire = rc 1), then `M_c04_1.3000_ring_shift_rel`, `M_c04_1.3000_ring_conj_rel` (R3, `--box=no`, fire = rc 1).
+Stay skipped and are reported as such: the other six c04 stars' `parts` (so their D class is undetermined and their final class "(S only)"), the four box-count star
+mutations `M_c04_1.3000_box_*` (about 18 min each; no box-count mutation has run for #559 at any family: README line 113 mutates the c04 anchor only), and the c04 bracket
+statement of D. The partial record of the stopped `parts_c04_1.3000` is copied to `hist/stopped_star_c04_1.3000.json` before `parts_c04_1.3000_rel` overwrites its output.
+`lists/expected_rel.json` holds the declared exit codes of the `_rel` jobs (same as the originals); `chain559_summary.py checks` reports rc 5 as "budget-skipped (A6)".

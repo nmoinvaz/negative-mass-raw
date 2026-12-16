@@ -8,4 +8,5 @@ c04_down|afterok:c04_anchor bash $R559/scripts/run_track.sh c04_down --zero=c04 
 c04_up|afterok:c04_anchor bash $R559/scripts/run_track.sh c04_up --zero=c04 --dir=up --start-alpha=1.30 --end=1.51 --ref0=0.007 --r1-first=0.02 --start-json=$R559/runs/c04_anchor.json --ring-fit=0.8 --compass-a5 --a6 --win-frac=0.97 --win-cap=0.58 --win-ring=0.97 --refine
 c04_pass2|after:c04_down,c04_up bash $R559/scripts/stage.sh pass2 c04
 c04_s1|after:c04_pass2,sgate bash $R559/scripts/stage.sh s1 c04
-c04_s2|after:c04_s1 bash $R559/scripts/stage.sh s2 c04
+c04_s2|after:c04_s1,c03_s2 bash $R559/scripts/stage.sh s2 c04
+c04_pass3|after:c04_s2 bash $R559/scripts/launch_I559_budget.sh c04_pass3_jobs.txt
