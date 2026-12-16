@@ -195,3 +195,23 @@ evaluations (the bracket took 67 without converging), abs(D) 4.2e-16, abs(s - st
 Also changed, not checks: the star limit is 1500 s (from 900 s: a stop condition on one solve; the cone stage needs about 24 solves of D, 13 s each at s1's hardest star);
 the launcher's dev allowance is 2.0 h (from 1.5 h; the dev runs of this amendment are counted in it); the jobs are `lists/A2.txt` with suffix `_v2`.
 The expected cost of the control is about 1.2 h; if abs(s - stored) at a control star exceeds BAR_CTRL (1e-7) the c03 job is blocked and the cause is looked for first.
+
+## Amendment 3 (2026-12-16 13:50, before the third run of the control and of c03): the neighbour build of a star
+
+Found by the second run of lane A (`logs/track_s1_v2.log`, exit 1): the cone stage converged at 1.0128 and 1.0125, the bisection at 1.01265 converged, and the next
+bisection star, alpha_0 = 1.01258 (the five-decimal label of the midpoint 1.012575), could not be built: `CP.make_star(spec, 1e-10)` re-solves #6's tol 1e-8 BVP
+star on its own 1501-point mesh and the solve ran out of mesh nodes (167083 nodes at the 200000 cap, `RuntimeError: bvp(alpha_c) failed ... maximum number of mesh nodes`).
+The crash lost no star (the track file is saved per star) but the bracket was not written. This is a build failure, not a physics result. Dev probes (`dev/star_probe.py`,
+`dev/star_probe2.py`): the same BVP at alpha_c = 1.01258 and tol 1e-10 solved from the tol 1e-10 solutions of 1.01265 (w 0.6875465640525193) or of #538's 1.012575
+(w 0.6875465640525047) in 0.2 s; they agree to 1.5e-13, and with the tol 1e-8 w (0.6875465641511) to 9.9e-11. The failure is the initial guess, not the star.
+
+Change (`ksheet567.py`, `RealBackend.star10`): where the own-mesh build raises a `bvp` RuntimeError, the star is re-solved with `PF.solve_lapse(ac, EPS, nb, nb.R * rfac, tol=1e-10)`
+from the tol 1e-10 star `nb` of the nearest other snapshot (up to 6 tried). The R x1.25 variant uses the same route. The star record gains `build` (`own` or `neighbor <alpha_0>`).
+`refine_bracket` ends the refinement with a note, keeping the bracket found so far, if a star cannot be built at all. No bar, reading or check of the tracker changes.
+
+New check S1 (`ksheet567.py starcheck --alpha=A`, forces the neighbour route): `star_identity` ok (w against #6's follow row within BAR_W 1e-6, alpha_c equals the label) and, where the
+own build works, |w(neighbour route) - w(own)| <= 1e-8. Mutation `--mutate=build_wrong` returns the neighbour's star unsolved; it must make S1 exit 1. Cases: A = 1.01258 (own build fails,
+identity only) and B = 1.01265 (own build works, both parts). Expected: A, B exit 0 and A, B with `build_wrong` exit 1. The labels have five decimals, so the bisection
+midpoint 1.012575 is the label 1.01258 (the bracket, if it closes, is stated in these labels; #538's 1.012575 is not reused).
+Cost: 4 starcheck runs of about 1 min. The planted selftest is not re-run for the build route (the planted backend builds no star); it is re-run once clean for the `refine_bracket` edit.
+Result: `runs/starcheck_exits.txt` reads A clean 0, A build_wrong 1, B clean 0, B build_wrong 1 (`runs/starcheck_*.log`); the clean planted selftest passes (`runs/selftest_clean_v3.log`). The jobs are `lists/A3.txt` with suffix `_v3`; the earlier attempts' logs stay in `dev/attempt3_s1_buildfail/`.

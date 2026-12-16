@@ -1,0 +1,51 @@
+    theta +0.3    : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 1.1e-14  |ds| 1.22e-15  (33 s)
+    nsc 60        : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 9.1e-15  |ds| 1.00e-15  (36 s)
+    zscale x2     : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 2.2e-14  |ds| 2.66e-15  (27 s)
+    theta -0.3    : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 1.7e-15  |ds| 1.30e-16  (24 s)
+    rtol 1e-12    : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 2.3e-15  |ds| 2.89e-14  (43 s)
+    phi_cut 1e-12 : k = +1.1943204443e-01 +1.8554918155e-03i  |D| 6.5e-15  |ds| 1.70e-11  (27 s)
+    R x1.25       : k = +1.1943204457e-01 +1.8554918335e-03i  |D| 2.3e-15  |ds| 3.36e-14  (29 s)
+    r0 = 3e-3     : k = +1.1943204457e-01 +1.8554918334e-03i  |D| 2.6e-16  |ds| 1.02e-13  (26 s)
+alpha_0 = 1.01310 (start): k = +1.1943204457e-01 +1.8554918335e-03i  s = +2.2320238919e-04 +3.153800792328e-01i  |D| 1.5e-14  evals 20  |s - stored| 1.33e-15 (bar 1e-08)  growing  ratio 0.977814  (380 s)
+    theta +0.3    : k = +2.9647111422e-03 +7.1080407265e-02i  |D| 4.9e-15  |ds| 1.33e-15  (53 s)
+    nsc 60        : k = +2.9647111422e-03 +7.1080407265e-02i  |D| 8.3e-15  |ds| 1.55e-15  (84 s)
+alpha_0 = 1.01280 (h 0.00030): k = +2.96471114e-03 +7.10804073e-02i  x -5.0436e-03 eta +4.2147e-04  Re s +2.10203e-04  Im s/(1-w) 1.0079504  |D| 4.2e-16  evals 24  kerr 2.9e-03  converged  growing  (490 s)
+    theta +0.3    : k = -3.9010312884e-04 +1.5475178801e-01i  |D| 2.7e-16  |ds| 2.37e-16  (27 s)
+    nsc 60        : k = -3.9010312884e-04 +1.5475178801e-01i  |D| 2.8e-15  |ds| 8.91e-16  (44 s)
+alpha_0 = 1.01250 (h 0.00030): k = -3.90103129e-04 +1.54751788e-01i  x -2.3948e-02 eta -1.2074e-04  Re s -5.96590e-05  Im s/(1-w) 1.0382928  |D| 6.7e-17  evals 20  kerr 2.0e-03  converged  decaying  (230 s)
+  class change between 1.01280 (growing) and 1.01250 (decaying): bisecting at the label resolution
+  building the star alpha_0 = 1.01265 in /home/nathan/Source/negative-mass-raw/I567-rpi5/stars567/mid/a1.01265, walking down from 1.0128
+  alpha_c = 1.012650: w = 0.686152, N = 0.027242, M = -0.022840, R = 60, step 0.0001, 0 s
+    theta +0.3    : k = +1.1336005412e-03 +1.2056462575e-01i  |D| 2.9e-15  |ds| 4.58e-17  (32 s)
+    nsc 60        : k = +1.1336005412e-03 +1.2056462575e-01i  |D| 4.8e-15  |ds| 2.66e-15  (53 s)
+  bisect alpha_0 = 1.01265: a +1.133601e-03 b +1.205646e-01  x -1.4535e-02 eta +2.7334e-04  Re s +1.35690e-04  Im s/(1-w) 1.0230719  |D| 1.6e-15  converged  growing  (247 s)
+  building the star alpha_0 = 1.01258 in /home/nathan/Source/negative-mass-raw/I567-rpi5/stars567/mid/a1.01258, walking down from 1.0127
+  alpha_c = 1.012580: w = 0.687547, N = 0.026928, M = -0.022624, R = 60, step 0.0001, 0 s
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 830, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 825, in main
+    sys.exit({"track": lambda a: (cmd_track(a), 0)[1], "seed": lambda a: cmd_seed(a) or 0, "report": lambda a: (cmd_report(a), 0)[1], "keys": lambda a: cmd_keys(a) or 0,
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+              "ctrl": cmd_ctrl, "selftest": cmd_selftest}[a.cmd](a))
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 825, in <lambda>
+    sys.exit({"track": lambda a: (cmd_track(a), 0)[1], "seed": lambda a: cmd_seed(a) or 0, "report": lambda a: (cmd_report(a), 0)[1], "keys": lambda a: cmd_keys(a) or 0,
+                                  ~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 590, in cmd_track
+    r_up, r_dn, steps = refine_bracket(be, res, allst, last_det, rec, mut, a.limit)
+                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 492, in refine_bracket
+    rec = star_attempt(be, mid, kp, max(W0_MIN, 8 * err), mut, VARIANTS_BASE, limit)
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 365, in star_attempt
+    info = be.star(alpha)
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/ksheet567.py", line 269, in star
+    st, ac = self.CP.make_star(spec, 1e-10)
+             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/compact_polar.py", line 121, in make_star
+    st = PF.solve_lapse(ac, EPS, st8, st8.R * rfac, tol=tol)
+  File "/home/nathan/Source/negative-mass-i567/phase2/nonradial/../radial/phantom_follow.py", line 127, in solve_lapse
+    raise err
+RuntimeError: bvp(alpha_c) failed alpha_c=1.01258 R=60.0: The maximum number of mesh nodes is exceeded.
+track_s1_v2 exit 1
