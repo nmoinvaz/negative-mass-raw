@@ -1,0 +1,631 @@
+%\documentstyle{report}
+%\begin{document}
+%-------------------------------------------metrika dolni
+\def \gab {g_{\a \b }}
+\def \gmn {g_{\m \n }}
+\def \gma {g_{\m \a }}
+\def \gnn {g_{00}}
+\def \gnj {g_{01}}
+\def \gnd {g_{02}}
+\def \gnt {g_{03}}
+\def \gjn {g_{10}}
+\def \gjj {g_{11}}
+\def \gjd {g_{12}}
+\def \gjt {g_{13}}
+\def \gdn {g_{20}}
+\def \gdj {g_{21}}
+\def \gdd {g_{22}}
+\def \gdt {g_{23}}
+\def \gtn {g_{30}}
+\def \gtj {g_{31}}
+\def \gtd {g_{32}}
+\def \gtt {g_{33}}
+%--------------------------------------metrika horn¡
+\def \guab {g^{\a \b }}
+\def \guae {g^{\a \ep }}
+\def \gumn {g^{\m \n }}
+\def \gunn {g^{00}}
+\def \gunj {g^{01}}
+\def \gund {g^{02}}
+\def \gunt {g^{03}}
+\def \gujn {g^{10}}
+\def \gujj {g^{11}}
+\def \gujd {g^{12}}
+\def \gujt {g^{13}}
+\def \gudn {g^{20}}
+\def \gudj {g^{21}}
+\def \gudd {g^{22}}
+\def \gudt {g^{23}}
+\def \gutn {g^{30}}
+\def \gutj {g^{31}}
+\def \gutd {g^{32}}
+\def \gutt {g^{33}}
+%--------------------------------------derivace metriky podle u
+\def \gabu {\gab,_u}
+\def \gmnu {\gmn,_u}
+\def \gnnu {\gnn,_u}
+\def \gnju {\gnj,_u}
+\def \gndu {\gnd,_u}
+\def \gntu {\gnt,_u}
+\def \gjnu {\gjn,_u}
+\def \gjju {\gjj,_u}
+\def \gjdu {\gjd,_u}
+\def \gjtu {\gjt,_u}
+\def \gdnu {\gdn,_u}
+\def \gdju {\gdj,_u}
+\def \gddu {\gdd,_u}
+\def \gdtu {\gdt,_u}
+\def \gtnu {\gtn,_u}
+\def \gtju {\gtj,_u}
+\def \gtdu {\gtd,_u}
+\def \gttu {\gtt,_u}
+%------------------------------------derivace metriky horn¡ podle u
+\def \guabu {\guab,_u}
+\def \gumnu {\gumn,_u}
+\def \gunnu {\gunn,_u}
+\def \gunju {\gunj,_u}
+\def \gundu {\gund,_u}
+\def \guntu {\gunt,_u}
+\def \gujnu {\gujn,_u}
+\def \gujju {\gujj,_u}
+\def \gujdu {\gujd,_u}
+\def \gujtu {\gujt,_u}
+\def \gudnu {\gudn,_u}
+\def \gudju {\gudj,_u}
+\def \guddu {\gudd,_u}
+\def \gudtu {\gudt,_u}
+\def \gutnu {\gutn,_u}
+\def \gutju {\gutj,_u}
+\def \gutdu {\gutd,_u}
+\def \guttu {\gutt,_u}
+%----------------------------------derivace metriky podle r
+\def \gabr {\gab,_r}
+\def \gmnr {\gmn,_r}
+\def \gnnr {\gnn,_r}
+\def \gnjr {\gnj,_r}
+\def \gndr {\gnd,_r}
+\def \gntr {\gnt,_r}
+\def \gjnr {\gjn,_r}
+\def \gjjr {\gjj,_r}
+\def \gjdr {\gjd,_r}
+\def \gjtr {\gjt,_r}
+\def \gdnr {\gdn,_r}
+\def \gdjr {\gdj,_r}
+\def \gddr {\gdd,_r}
+\def \gdtr {\gdt,_r}
+\def \gtnr {\gtn,_r}
+\def \gtjr {\gtj,_r}
+\def \gtdr {\gtd,_r}
+\def \gttr {\gtt,_r}
+%--------------------------------derivace metriky horn¡ podle r
+\def \guabr {\guab,_r}
+\def \gumnr {\gumn,_r}
+\def \gunnr {\gunn,_r}
+\def \gunjr {\gunj,_r}
+\def \gundr {\gund,_r}
+\def \guntr {\gunt,_r}
+\def \gujnr {\gujn,_r}
+\def \gujjr {\gujj,_r}
+\def \gujdr {\gujd,_r}
+\def \gujtr {\gujt,_r}
+\def \gudnr {\gudn,_r}
+\def \gudjr {\gudj,_r}
+\def \guddr {\gudd,_r}
+\def \gudtr {\gudt,_r}
+\def \gutnr {\gutn,_r}
+\def \gutjr {\gutj,_r}
+\def \gutdr {\gutd,_r}
+\def \guttr {\gutt,_r}
+%----------------------------------derivace metriky podle theta
+\def \gabt {\gab,_\th }
+\def \gmnt {\gmn,_\th }
+\def \gnnt {\gnn,_\th }
+\def \gnjt {\gnj,_\th }
+\def \gndt {\gnd,_\th }
+\def \gntt {\gnt,_\th }
+\def \gjnt {\gjn,_\th }
+\def \gjjt {\gjj,_\th }
+\def \gjdt {\gjd,_\th }
+\def \gjtt {\gjt,_\th }
+\def \gdnt {\gdn,_\th }
+\def \gdjt {\gdj,_\th }
+\def \gddt {\gdd,_\th }
+\def \gdtt {\gdt,_\th }
+\def \gtnt {\gtn,_\th }
+\def \gtjt {\gtj,_\th }
+\def \gtdt {\gtd,_\th }
+\def \gttt {\gtt,_\th }
+%----------------------------derivace metriky horn¡ podle theta
+\def \guabt {\guab,_\th }
+\def \gumnt {\gumn,_\th }
+\def \gunnt {\gunn,_\th }
+\def \gunjt {\gunj,_\th }
+\def \gundt {\gund,_\th }
+\def \guntt {\gunt,_\th }
+\def \gujnt {\gujn,_\th }
+\def \gujjt {\gujj,_\th }
+\def \gujdt {\gujd,_\th }
+\def \gujtt {\gujt,_\th }
+\def \gudnt {\gudn,_\th }
+\def \gudjt {\gudj,_\th }
+\def \guddt {\gudd,_\th }
+\def \gudtt {\gudt,_\th }
+\def \gutnt {\gutn,_\th }
+\def \gutjt {\gutj,_\th }
+\def \gutdt {\gutd,_\th }
+\def \guttt {\gutt,_\th }
+%----------------------------------------mezery
+\def \mm {\mbox{\quad }}
+\def \mv {\mbox{\qquad }}
+%\def \mvv {\qquad \qquad }
+\def \msip {\rightarrow}
+\def \vsip {\longrightarrow}
+%--------------------------------------------elmg doln¡
+\def \Fab {F_{\a \b }}
+\def \Fmn {F_{\m \n }}
+\def \Fgb {F_{\g \b }}
+\def \Fag {F_{\a \g }}
+\def \Fnn {F_{00}}
+\def \Fnj {F_{01}}
+\def \Fnd {F_{02}}
+\def \Fnt {F_{03}}
+\def \Fjn {F_{10}}
+\def \Fjj {F_{11}}
+\def \Fjd {F_{12}}
+\def \Fjt {F_{13}}
+\def \Fdn {F_{20}}
+\def \Fdj {F_{21}}
+\def \Fdd {F_{22}}
+\def \Fdt {F_{23}}
+\def \Ftn {F_{30}}
+\def \Ftj {F_{31}}
+\def \Ftd {F_{32}}
+\def \Ftt {F_{33}}
+%-------------------------------------------------elmg horn¡
+\def \Fuab {F^{\a \b }}
+\def \Fumn {F^{\m \n }}
+\def \Funn {F^{00}}
+\def \Funj {F^{01}}
+\def \Fund {F^{02}}
+\def \Funt {F^{03}}
+\def \Fujn {F^{10}}
+\def \Fujj {F^{11}}
+\def \Fujd {F^{12}}
+\def \Fujt {F^{13}}
+\def \Fudn {F^{20}}
+\def \Fudj {F^{21}}
+\def \Fudd {F^{22}}
+\def \Fudt {F^{23}}
+\def \Futn {F^{30}}
+\def \Futj {F^{31}}
+\def \Futd {F^{32}}
+\def \Futt {F^{33}}
+%-----------------------------------derivace podle u elmg doln¡
+\def \Fabu {F_{\a \b },_u}
+\def \Fmnu {F_{\m \n },_u}
+\def \Fnnu {F_{00},_u}
+\def \Fnju {F_{01},_u}
+\def \Fndu {F_{02},_u}
+\def \Fntu {F_{03},_u}
+\def \Fjnu {F_{10},_u}
+\def \Fjju {F_{11},_u}
+\def \Fjdu {F_{12},_u}
+\def \Fjtu {F_{13},_u}
+\def \Fdnu {F_{20},_u}
+\def \Fdju {F_{21},_u}
+\def \Fddu {F_{22},_u}
+\def \Fdtu {F_{23},_u}
+\def \Ftnu {F_{30},_u}
+\def \Ftju {F_{31},_u}
+\def \Ftdu {F_{32},_u}
+\def \Fttu {F_{33},_u}
+%--------------------------------derivace podle u elmg horn¡
+\def \Fuabu {F^{\a \b },_u}
+\def \Fumnu {F^{\m \n },_u}
+\def \Funnu {F^{00},_u}
+\def \Funju {F^{01},_u}
+\def \Fundu {F^{02},_u}
+\def \Funtu {F^{03},_u}
+\def \Fujnu {F^{10},_u}
+\def \Fujju {F^{11},_u}
+\def \Fujdu {F^{12},_u}
+\def \Fujtu {F^{13},_u}
+\def \Fudnu {F^{20},_u}
+\def \Fudju {F^{21},_u}
+\def \Fuddu {F^{22},_u}
+\def \Fudtu {F^{23},_u}
+\def \Futnu {F^{30},_u}
+\def \Futju {F^{31},_u}
+\def \Futdu {F^{32},_u}
+\def \Futtu {F^{33},_u}
+%-----------------------------------derivace podle r elmg doln¡
+\def \Fabr {F_{\a \b },_r}
+\def \Fmnr {F_{\m \n },_r}
+\def \Fnnr {F_{00},_r}
+\def \Fnjr {F_{01},_r}
+\def \Fndr {F_{02},_r}
+\def \Fntr {F_{03},_r}
+\def \Fjnr {F_{10},_r}
+\def \Fjjr {F_{11},_r}
+\def \Fjdr {F_{12},_r}
+\def \Fjtr {F_{13},_r}
+\def \Fdnr {F_{20},_r}
+\def \Fdjr {F_{21},_r}
+\def \Fddr {F_{22},_r}
+\def \Fdtr {F_{23},_r}
+\def \Ftnr {F_{30},_r}
+\def \Ftjr {F_{31},_r}
+\def \Ftdr {F_{32},_r}
+\def \Fttr {F_{33},_r}
+%-------------------------------------derivace podle r elmg horn¡
+\def \Fuabr {F^{\a \b },_r}
+\def \Fumnr {F^{\m \n },_r}
+\def \Funnr {F^{00},_r}
+\def \Funjr {F^{01},_r}
+\def \Fundr {F^{02},_r}
+\def \Funtr {F^{03},_r}
+\def \Fujnr {F^{10},_r}
+\def \Fujjr {F^{11},_r}
+\def \Fujdr {F^{12},_r}
+\def \Fujtr {F^{13},_r}
+\def \Fudnr {F^{20},_r}
+\def \Fudjr {F^{21},_r}
+\def \Fuddr {F^{22},_r}
+\def \Fudtr {F^{23},_r}
+\def \Futnr {F^{30},_r}
+\def \Futjr {F^{31},_r}
+\def \Futdr {F^{32},_r}
+\def \Futtr {F^{33},_r}
+%-----------------------------------derivace podle theta elmg doln¡
+\def \Fabt {F_{\a \b },_\th }
+\def \Fmnt {F_{\m \n },_\th }
+\def \Fnnt {F_{00},_\th }
+\def \Fnjt {F_{01},_\th }
+\def \Fndt {F_{02},_\th }
+\def \Fntt {F_{03},_\th }
+\def \Fjnt {F_{10},_\th }
+\def \Fjjt {F_{11},_\th }
+\def \Fjdt {F_{12},_\th }
+\def \Fjtt {F_{13},_\th }
+\def \Fdnt {F_{20},_\th }
+\def \Fdjt {F_{21},_\th }
+\def \Fddt {F_{22},_\th }
+\def \Fdtt {F_{23},_\th }
+\def \Ftnt {F_{30},_\th }
+\def \Ftjt {F_{31},_\th }
+\def \Ftdt {F_{32},_\th }
+\def \Fttt {F_{33},_\th }
+%--------------------------------derivace podle theta elmg  horn¡
+\def \Fuabt {F^{\a \b },_\th }
+\def \Fumnt {F^{\m \n },_\th }
+\def \Funnt {F^{00},_\th }
+\def \Funjt {F^{01},_\th }
+\def \Fundt {F^{02},_\th }
+\def \Funtt {F^{03},_\th }
+\def \Fujnt {F^{10},_\th }
+\def \Fujjt {F^{11},_\th }
+\def \Fujdt {F^{12},_\th }
+\def \Fujtt {F^{13},_\th }
+\def \Fudnt {F^{20},_\th }
+\def \Fudjt {F^{21},_\th }
+\def \Fuddt {F^{22},_\th }
+\def \Fudtt {F^{23},_\th }
+\def \Futnt {F^{30},_\th }
+\def \Futjt {F^{31},_\th }
+\def \Futdt {F^{32},_\th }
+\def \Futtt {F^{33},_\th }
+%---------------------------------------Emn
+\def \Emn {E_{\m\n}}
+\def \Eab {E_{\a \b }}
+\def \Egb {E_{\g \b }}
+\def \Eag {E_{\a \g }}
+\def \Enn {E_{00}}
+\def \Enj {E_{01}}
+\def \End {E_{02}}
+\def \Ent {E_{03}}
+\def \Ejn {E_{10}}
+\def \Ejj {E_{11}}
+\def \Ejd {E_{12}}
+\def \Ejt {E_{13}}
+\def \Edn {E_{20}}
+\def \Edj {E_{21}}
+\def \Edd {E_{22}}
+\def \Edt {E_{23}}
+\def \Etn {E_{30}}
+\def \Etj {E_{31}}
+\def \Etd {E_{32}}
+\def \Ett {E_{33}}
+%-------------------------------------------------Emn elmg horn¡
+\def \Euab {E^{\a \b }}
+\def \Eumn {E^{\m \n }}
+\def \Eunn {E^{00}}
+\def \Eunj {E^{01}}
+\def \Eund {E^{02}}
+\def \Eunt {E^{03}}
+\def \Eujn {E^{10}}
+\def \Eujj {E^{11}}
+\def \Eujd {E^{12}}
+\def \Eujt {E^{13}}
+\def \Eudn {E^{20}}
+\def \Eudj {E^{21}}
+\def \Eudd {E^{22}}
+\def \Eudt {E^{23}}
+\def \Eutn {E^{30}}
+\def \Eutj {E^{31}}
+\def \Eutd {E^{32}}
+\def \Eutt {E^{33}}
+%-----------------------------------derivace podle u Emn doln¡
+\def \Eabu {E_{\a \b },_u}
+\def \Emnu {E_{\m \n },_u}
+\def \Ennu {E_{00},_u}
+\def \Enju {E_{01},_u}
+\def \Endu {E_{02},_u}
+\def \Entu {E_{03},_u}
+\def \Ejnu {E_{10},_u}
+\def \Ejju {E_{11},_u}
+\def \Ejdu {E_{12},_u}
+\def \Ejtu {E_{13},_u}
+\def \Ednu {E_{20},_u}
+\def \Edju {E_{21},_u}
+\def \Eddu {E_{22},_u}
+\def \Edtu {E_{23},_u}
+\def \Etnu {E_{30},_u}
+\def \Etju {E_{31},_u}
+\def \Etdu {E_{32},_u}
+\def \Ettu {E_{33},_u}
+%-------------------------------derivace podle u Emn  horn¡
+\def \Euabu {E^{\a \b },_u}
+\def \Eumnu {E^{\m \n },_u}
+\def \Eunnu {E^{00},_u}
+\def \Eunju {E^{01},_u}
+\def \Eundu {E^{02},_u}
+\def \Euntu {E^{03},_u}
+\def \Eujnu {E^{10},_u}
+\def \Eujju {E^{11},_u}
+\def \Eujdu {E^{12},_u}
+\def \Eujtu {E^{13},_u}
+\def \Eudnu {E^{20},_u}
+\def \Eudju {E^{21},_u}
+\def \Euddu {E^{22},_u}
+\def \Eudtu {E^{23},_u}
+\def \Eutnu {E^{30},_u}
+\def \Eutju {E^{31},_u}
+\def \Eutdu {E^{32},_u}
+\def \Euttu {E^{33},_u}
+%-----------------------------------derivace podle r Emn doln¡
+\def \Eabr {E_{\a \b },_r}
+\def \Emnr {E_{\m \n },_r}
+\def \Ennr {E_{00},_r}
+\def \Enjr {E_{01},_r}
+\def \Endr {E_{02},_r}
+\def \Entr {E_{03},_r}
+\def \Ejnr {E_{10},_r}
+\def \Ejjr {E_{11},_r}
+\def \Ejdr {E_{12},_r}
+\def \Ejtr {E_{13},_r}
+\def \Ednr {E_{20},_r}
+\def \Edjr {E_{21},_r}
+\def \Eddr {E_{22},_r}
+\def \Edtr {E_{23},_r}
+\def \Etnr {E_{30},_r}
+\def \Etjr {E_{31},_r}
+\def \Etdr {E_{32},_r}
+\def \Ettr {E_{33},_r}
+%-------------------------------------derivace podle r Emn horn¡
+\def \Euabr {E^{\a \b },_r}
+\def \Eumnr {E^{\m \n },_r}
+\def \Eunnr {E^{00},_r}
+\def \Eunjr {E^{01},_r}
+\def \Eundr {E^{02},_r}
+\def \Euntr {E^{03},_r}
+\def \Eujnr {E^{10},_r}
+\def \Eujjr {E^{11},_r}
+\def \Eujdr {E^{12},_r}
+\def \Eujtr {E^{13},_r}
+\def \Eudnr {E^{20},_r}
+\def \Eudjr {E^{21},_r}
+\def \Euddr {E^{22},_r}
+\def \Eudtr {E^{23},_r}
+\def \Eutnr {E^{30},_r}
+\def \Eutjr {E^{31},_r}
+\def \Eutdr {E^{32},_r}
+\def \Euttr {E^{33},_r}
+%-----------------------------------derivace podle theta Emn doln¡
+\def \Eabt {E_{\a \b },_\th }
+\def \Emnt {E_{\m \n },_\th }
+\def \Ennt {E_{00},_\th }
+\def \Enjt {E_{01},_\th }
+\def \Endt {E_{02},_\th }
+\def \Entt {E_{03},_\th }
+\def \Ejnt {E_{10},_\th }
+\def \Ejjt {E_{11},_\th }
+\def \Ejdt {E_{12},_\th }
+\def \Ejtt {E_{13},_\th }
+\def \Ednt {E_{20},_\th }
+\def \Edjt {E_{21},_\th }
+\def \Eddt {E_{22},_\th }
+\def \Edtt {E_{23},_\th }
+\def \Etnt {E_{30},_\th }
+\def \Etjt {E_{31},_\th }
+\def \Etdt {E_{32},_\th }
+\def \Ettt {E_{33},_\th }
+%--------------------------------derivace podle theta Emn  horn¡
+\def \Euabt {E^{\a \b },_\th }
+\def \Eumnt {E^{\m \n },_\th }
+\def \Eunnt {E^{00},_\th }
+\def \Eunjt {E^{01},_\th }
+\def \Eundt {E^{02},_\th }
+\def \Euntt {E^{03},_\th }
+\def \Eujnt {E^{10},_\th }
+\def \Eujjt {E^{11},_\th }
+\def \Eujdt {E^{12},_\th }
+\def \Eujtt {E^{13},_\th }
+\def \Eudnt {E^{20},_\th }
+\def \Eudjt {E^{21},_\th }
+\def \Euddt {E^{22},_\th }
+\def \Eudtt {E^{23},_\th }
+\def \Eutnt {E^{30},_\th }
+\def \Eutjt {E^{31},_\th }
+\def \Eutdt {E^{32},_\th }
+\def \Euttt {E^{33},_\th }
+%---------------------------------------Tmn
+\def \Tmn {T_{\m\n}}
+\def \Tab {T_{\a \b }}
+\def \Tgb {T_{\g \b }}
+\def \Tag {T_{\a \g }}
+\def \Tnn {T_{00}}
+\def \Tnj {T_{01}}
+\def \Tnd {T_{02}}
+\def \Tnt {T_{03}}
+\def \Tjn {T_{10}}
+\def \Tjj {T_{11}}
+\def \Tjd {T_{12}}
+\def \Tjt {T_{13}}
+\def \Tdn {T_{20}}
+\def \Tdj {T_{21}}
+\def \Tdd {T_{22}}
+\def \Tdt {T_{23}}
+\def \Ttn {T_{30}}
+\def \Ttj {T_{31}}
+\def \Ttd {T_{32}}
+\def \Ttt {T_{33}}
+%-------------------------------------------------Tmn elmg horn¡
+\def \Tuab {T^{\a \b }}
+\def \Tumn {T^{\m \n }}
+\def \Tunn {T^{00}}
+\def \Tunj {T^{01}}
+\def \Tund {T^{02}}
+\def \Tunt {T^{03}}
+\def \Tujn {T^{10}}
+\def \Tujj {T^{11}}
+\def \Tujd {T^{12}}
+\def \Tujt {T^{13}}
+\def \Tudn {T^{20}}
+\def \Tudj {T^{21}}
+\def \Tudd {T^{22}}
+\def \Tudt {T^{23}}
+\def \Tutn {T^{30}}
+\def \Tutj {T^{31}}
+\def \Tutd {T^{32}}
+\def \Tutt {T^{33}}
+%----------------------------------derivace podle u Tmn doln¡
+\def \Tabu {T_{\a \b },_u}
+\def \Tmnu {T_{\m \n },_u}
+\def \Tnnu {T_{00},_u}
+\def \Tnju {T_{01},_u}
+\def \Tndu {T_{02},_u}
+\def \Tntu {T_{03},_u}
+\def \Tjnu {T_{10},_u}
+\def \Tjju {T_{11},_u}
+\def \Tjdu {T_{12},_u}
+\def \Tjtu {T_{13},_u}
+\def \Tdnu {T_{20},_u}
+\def \Tdju {T_{21},_u}
+\def \Tddu {T_{22},_u}
+\def \Tdtu {T_{23},_u}
+\def \Ttnu {T_{30},_u}
+\def \Ttju {T_{31},_u}
+\def \Ttdu {T_{32},_u}
+\def \Tttu {T_{33},_u}
+%-------------------------------derivace podle u Tmn  horn¡
+\def \Tuabu {T^{\a \b },_u}
+\def \Tumnu {T^{\m \n },_u}
+\def \Tunnu {T^{00},_u}
+\def \Tunju {T^{01},_u}
+\def \Tundu {T^{02},_u}
+\def \Tuntu {T^{03},_u}
+\def \Tujnu {T^{10},_u}
+\def \Tujju {T^{11},_u}
+\def \Tujdu {T^{12},_u}
+\def \Tujtu {T^{13},_u}
+\def \Tudnu {T^{20},_u}
+\def \Tudju {T^{21},_u}
+\def \Tuddu {T^{22},_u}
+\def \Tudtu {T^{23},_u}
+\def \Tutnu {T^{30},_u}
+\def \Tutju {T^{31},_u}
+\def \Tutdu {T^{32},_u}
+\def \Tuttu {T^{33},_u}
+%-----------------------------------derivace podle r Tmn doln¡
+\def \Tabr {T_{\a \b },_r}
+\def \Tmnr {T_{\m \n },_r}
+\def \Tnnr {T_{00},_r}
+\def \Tnjr {T_{01},_r}
+\def \Tndr {T_{02},_r}
+\def \Tntr {T_{03},_r}
+\def \Tjnr {T_{10},_r}
+\def \Tjjr {T_{11},_r}
+\def \Tjdr {T_{12},_r}
+\def \Tjtr {T_{13},_r}
+\def \Tdnr {T_{20},_r}
+\def \Tdjr {T_{21},_r}
+\def \Tddr {T_{22},_r}
+\def \Tdtr {T_{23},_r}
+\def \Ttnr {T_{30},_r}
+\def \Ttjr {T_{31},_r}
+\def \Ttdr {T_{32},_r}
+\def \Tttr {T_{33},_r}
+%-------------------------------------derivace podle r Tmn horn¡
+\def \Tuabr {T^{\a \b },_r}
+\def \Tumnr {T^{\m \n },_r}
+\def \Tunnr {T^{00},_r}
+\def \Tunjr {T^{01},_r}
+\def \Tundr {T^{02},_r}
+\def \Tuntr {T^{03},_r}
+\def \Tujnr {T^{10},_r}
+\def \Tujjr {T^{11},_r}
+\def \Tujdr {T^{12},_r}
+\def \Tujtr {T^{13},_r}
+\def \Tudnr {T^{20},_r}
+\def \Tudjr {T^{21},_r}
+\def \Tuddr {T^{22},_r}
+\def \Tudtr {T^{23},_r}
+\def \Tutnr {T^{30},_r}
+\def \Tutjr {T^{31},_r}
+\def \Tutdr {T^{32},_r}
+\def \Tuttr {T^{33},_r}
+%-----------------------------------derivace podle theta Tmn doln¡
+\def \Tabt {T_{\a \b },_\th }
+\def \Tmnt {T_{\m \n },_\th }
+\def \Tnnt {T_{00},_\th }
+\def \Tnjt {T_{01},_\th }
+\def \Tndt {T_{02},_\th }
+\def \Tntt {T_{03},_\th }
+\def \Tjnt {T_{10},_\th }
+\def \Tjjt {T_{11},_\th }
+\def \Tjdt {T_{12},_\th }
+\def \Tjtt {T_{13},_\th }
+\def \Tdnt {T_{20},_\th }
+\def \Tdjt {T_{21},_\th }
+\def \Tddt {T_{22},_\th }
+\def \Tdtt {T_{23},_\th }
+\def \Ttnt {T_{30},_\th }
+\def \Ttjt {T_{31},_\th }
+\def \Ttdt {T_{32},_\th }
+\def \Tttt {T_{33},_\th }
+%--------------------------------derivace podle theta Tmn  horn¡
+\def \Tuabt {T^{\a \b },_\th }
+\def \Tumnt {T^{\m \n },_\th }
+\def \Tunnt {T^{00},_\th }
+\def \Tunjt {T^{01},_\th }
+\def \Tundt {T^{02},_\th }
+\def \Tuntt {T^{03},_\th }
+\def \Tujnt {T^{10},_\th }
+\def \Tujjt {T^{11},_\th }
+\def \Tujdt {T^{12},_\th }
+\def \Tujtt {T^{13},_\th }
+\def \Tudnt {T^{20},_\th }
+\def \Tudjt {T^{21},_\th }
+\def \Tuddt {T^{22},_\th }
+\def \Tudtt {T^{23},_\th }
+\def \Tutnt {T^{30},_\th }
+\def \Tutjt {T^{31},_\th }
+\def \Tutdt {T^{32},_\th }
+\def \Tuttt {T^{33},_\th }
+%--------------------------------------
+%\begin{math}
+%\vsip \mv \msip
+%F_\m ,_\n\\
+%\Fabu
+%\end{math}
+%\end{document}

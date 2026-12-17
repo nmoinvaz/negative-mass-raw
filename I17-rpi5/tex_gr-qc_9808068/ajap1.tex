@@ -1,0 +1,396 @@
+In our convention (see the~end of Introduction)
+the~Einstein-Maxwell equations read
+\BE
+K_{\m\n}  \rov\Rmn+8\p\Tmn=0\ ,\label{Einrce}
+\EE
+where the~electromagnetic stress tensor is given by
+\BE
+\Tmn=\frac{1}{4\p}(F_{\m\s}F_\n^{\ \s}
+       -\frac{1}{4}\gmn F_{\s\r}F^{\s\r})\ ,
+\EE
+and $T^\m_\m=R=0$; the~Maxwell equations are
+\BEA
+G_{\m\n\l}&\rov&F_{[\m\n,\l]\text{cykl.}}=0\ ,\label{G}\\
+J^\m      &\rov&\Fumn_{\mm;\n}=0\ .  \label{J}
+\EEA
+In paper \cite{burg} the~tensor $\Emn =4\p\Tmn$ is introduced;
+however, the~field equations (\ref{Einrce}) are erroneously
+written without the~factor $2$ at $\Emn$.
+This can be "cured" by considering
+$F_{\m\n\text{(Burg)}}=\sqrt{2} F_{\m\n\text{(real)}}$.
+Following \cite{burg}, eighteen equations (\ref{Einrce}),
+(\ref{G}) and (\ref{J}) can be
+divided into twelve main equations, one trivial equation, and
+five supplementary conditions. The~main equations are
+\BEA
+&\ &\Kjj  =\Kjd=\Kjt=\Kdd=\Kdt=\Ktt=0\ ,\\  %\label{BhlrK}\\
+&\ &\GGjdt=\GGnjd=\GGnjt=0\ ,\ \Jn=\Jd=\Jt=0\ . \nn  %\label{BhlrGJ}
+\EEA
+If these are satisfied, then also
+\BE  \Knj=0 \ .\EE
+The~only further equations to be satisfied are
+the~supplementary conditions
+\BEA
+(r^2\Knn),_r&=&(r^2\Knd),_r=(r^2\Knt),_r=0
+        \label{Budodpod}\ ,\\  %\label{BdodpK}\\
+\GGndt,_r   &=&0\ ,\mm\Jj,_r=0\ ,\nn      %\label{BdodpGJ}
+\EEA
+which imply that $r^2(\Knn, \Knd, \Knt )$, $\GGndt$, and
+$\Jj$ are functions of $u$, $\th$, $\f$ only.
+
+Since in \cite{burg} all Einstein equations contain errors
+due to the~factor $2$ mentioned above, and equations
+(5), (6), (7), (14), (15), (17), (18), (19) in \cite{burg}
+contain additional errors, we write all field equations explicitly
+here (we checked them by using MAPLE V).
+Starting from the~metric of the~form (\ref{ds}) we find that
+the~main field equations are (denoting $ch=\chd$, $sh=\shd$)
+\BEA
+&\  &\frac{r}{4}\Kjj=0\ :\\
+&\  &\mm\br=\frac{r}{2}\lvkz\gr^2 ch^2+\dr^2\pvkz
+      +\frac{1}{2r}\lvkz\emdg ch\Fjd^2+\edg ch\Fjt^2\dcsec
+            -2sh\Fjd\Fjt\csec\pvkz\ ,\nn\\
+&\  &2r^2\Kjd=0\ :\\
+&\  &\mm  \lvsz r^4\emdb(\edg\Ur ch +\Wr sh)\pvsz,_r=\nn\\
+&\  &\mv\mv\mm =2r^2\lvsz\brt-\frac{2}{r}\bth+2\dr\dth
+                -4\gr\dth sh ch
+               -(\grt+2\gr\ctg-2\gr\gth)ch^2\pvsz\nn\\
+&\  &\mv\mv\mm +2r^2\edg\csec\lvsz  -\drf-2\dr\gf
+             +2\gr\df(1+2sh^2)+(\grf+2\gr\gf)sh ch\pvsz\nn\\
+&\  &\mv\mv\mm -4r^2\emdb\FUW\Fjd
+             -4(sh \Fjd-\edg ch\Fjt\csec)\Fdt\csec\ ,
+               \nn\\
+&\  &\frac{2r^2}{\sn}\Kjt=0\ :\\
+&\  &\mm\lvsz r^4\emdb(\emdg\Wr ch+\Ur sh)\pvsz,_r =
+            2r^2\emdg\lvsz -\drt+2\dr\gth-2\dr\ctg\nn\\
+&\  &\mv\mv\mm  -(\grt+2\gr\ctg-2\gr\gth)sh ch
+            -2\gr\dth (1+2 sh^2)\pvsz\nn\\
+&\  &\mv\mv\mm +2r^2\csec\lvsz \brf -\frac{2}{r}\bfi+2\dr\df
+            +4\gr\df sh ch+(\grf +2\gr\gf)ch^2\pvsz\nn\\
+&\  &\mv\mv\mm -4r^2\emdb\FUW\Fjt\csec
+          -4(\emdg ch\Fjd-sh\Fjt\csec)\Fdt\csec\ ,\nn\\
+&\  &\frac{1}{2}\edb\lvsz (\emdg\Kdd +\edg\dcsec\Ktt)ch
+                 -2\csec \Kdt sh\pvsz=0\ :\\
+&\  &\mm   \Vr =2\edb\csec\lvsz (\btf +\bth\bfi+2\dth\df)sh
+                     +(\dtf+\df\ctg+\dth\gf-\gth\df
+                      +\dth\bfi+\bth\df)ch\pvsz  \nn\\
+&\  &\mv\mv\mm -\edbmg\lvsz(\bthth+\bth^2+\bth\ctg
+              +2\gth^2+2\dth^2%\nn\\
+%&\  &\mv\mv\mm
+               -1-\gthth-3\gth\ctg-2\bth\gth)ch\nn\\
+&\  &\mv\mv\mm +(\dthth+3\dth\ctg+2\bth\dth-4\gth\dth)sh\pvsz\nn\\
+&\  &\mv\mv\mm -\edbg\lvsz(\bff+\bfi^2+2\gf^2+2\df^2
+              +\gff+2\bfi\gf)ch
+                +(\dff+2\bfi\df+4\gf\df)sh\pvsz\dcsec\nn\\
+&\  &\mv\mv\mm  -\frac{r^4}{4}
+                  \emdb\lvsz(\edg\Ur^2+\emdg\Wr^2)ch
+                     +2\Ur\Wr sh\pvsz \nn\\
+&\  &\mv\mv\mm +\frac{r}{2}(r\Urt+r\Ur\ctg+4\Uth+4U\ctg)
+                 +\frac{r}{2}\csec(r\Wrf+4\Wf)\nn\\
+&\  &\mv\mv\mm -\frac{1}{r^2}\edb
+           \lvsz [r^2\emdb\FUW ]^2+(\Fdt\csec)^2\pvsz\ ,
+                 \nn\\
+&\  &\frac{1}{4r}\edb(\emdg\Kdd-\edg\Ktt\dcsec)=0\ :\\
+&\  &\mm (r\g),_{ur}ch +2r(\gu\dr+\du\gr)sh
+           =\pul(\gr\Vr+\grr V+\frac{1}{r}\gr V)ch
+               + 2\gr\dr V sh\nn\\
+&\  &\mv\mv\mm +\frac{r^3}{8}\emdb (\edg\Ur^2-\emdg\Wr^2)
+              +\frac{1}{2r}\edbmg(\bthth+\bth^2-\bth\ctg)\nn\\
+&\  &\mv\mv\mm -\frac{1}{2r}\edbg(\bff+\bfi^2)\dcsec
+                +\frac{1}{r}\edb(\bth\df-\bfi\dth)\csec\nn\\
+&\  &\mv\mv\mm  +\frac{r}{4}\edg\csec
+                  \lvsz (\Urf+\frac{2}{r}\Ufi )sh
+                  +4\dr\Ufi ch\pvsz\nn\\
+&\  &\mv\mv\mm -\frac{r}{4}\emdg\lvsz
+                (\Wrt-\Wr\ctg+\frac{2}{r}\Wth
+                -\frac{2}{r}W\ctg)sh
+              +4\dr(\Wth-W\ctg)ch\pvsz\nn\\
+&\  &\mv\mv\mm -\frac{1}{4}(r\Urt+2\Uth-r\Ur\ctg-2U\ctg+4\gth U
+                  \nn\\
+&\  &\mv\mv\mm +4r\grt U+2r\gth\Ur
+               +2r\gr\Uth+2r\gr U\ctg)ch\nn\\
+&\  &\mv\mv\mm -r(\dr\Uth+2\gr\dth U+2\dr\gth U
+                -\dr U\ctg)sh\nn\\
+&\  &\mv\mv\mm +\frac{1}{4}\csec(r\Wrf+2\Wf-4\gf W
+               -4r\grf W-2r\gf\Wr-2r\gr\Wf)ch\nn\\
+&\  &\mv\mv\mm +r\csec(\dr\Wf-2\dr\gf W-2\gr\df W)sh\nn\\
+&\  &\mv\mv\mm -\frac{1}{2r}\lvsz 2
+                  (\emdg\Fnd\Fjd-\edg\Fnt\Fjt\dcsec)
+                  -\frac{1}{r}V (\emdg\Fjd^2-\edg\Fjt^2\dcsec)\nn\\
+&\  &\mv\mv\mm  -2(\emdg W\Fjd+\edg U\Fjt\csec)\Fdt\csec
+                 \pvsz\ ,\nn\\
+&\  &\frac{1}{4r}\edb\lvsz
+           (\emdg\Kdd+\edg\csec\Ktt)sh
+          -2\csec\Kdt ch\pvsz =0\ :\\
+&\  &\mm (r\d),_{ur}-2r\gu\gr sh ch =
+              \pul(\dr\Vr+\drr V
+              +\frac{1}{r}\dr V-2\gr^2 V sh ch)\nn\\
+&\  &\mv\mv\mm +\frac{r^3}{8}\emdb\lvsz
+                (\edg\Ur^2+\emdg\Wr^2)sh
+                   +2\Ur\Wr ch\pvsz\nn\\
+&\  &\mv\mv\mm -\frac{1}{2r}\edbmg
+                 (\bthth+\bth^2-\bth\ctg) sh
+                 -\frac{1}{2r}\edbg
+                  (\bff+\bfi^2) sh\dcsec\nn\\
+&\  &\mv\mv\mm -\frac{1}{r}\edb
+                (-\btf-\bth\bfi+\bfi\ctg
+                +\bth\gf-\bfi\gth) ch\csec\nn\\
+&\  &\mv\mv\mm -\frac{r}{2}\lvsz
+                   2\drt U+\frac{2}{r}\dth U
+                  +\dr\Uth+\dth\Ur+\dr U\ctg
+                -2\gr(\Uth-U\ctg+2\gth U)sh ch\pvsz\nn\\
+&\  &\mv\mv\mm -\frac{r}{2}\csec\lvsz
+                2\drf W+\frac{2}{r}\df W+\dr\Wf
+                +\df\Wr+2\gr(\Wf-2\gf W)sh ch\pvsz\nn\\
+&\  &\mv\mv\mm -\frac{r}{4}\emdg\lvsz
+                 \Wrt-\Wr\ctg+\frac{2}{r}\Wth
+                  -\frac{2}{r}W\ctg-4\gr(\Wth-W\ctg)ch^2\pvsz\nn\\
+&\  &\mv\mv\mm
+                -\frac{r}{4}\edg\csec
+                 (\Urf+\frac{2}{r}\Ufi+4\gr\Ufi ch^2)\nn\\
+&\  &\mv\mv\mm -\frac{1}{2r}\lvsz
+               2(ch\Fnd-\edg sh\Fnt\csec)\Fjt\csec
+                  -2(\emdg sh\Fnd-ch\Fnt\csec)\Fjd\nn\\
+&\  &\mv\mv\mm +\frac{1}{r}V(\emdg sh\Fjd^2+
+             \edg sh\Fjt^2\dcsec-2ch\Fjd\Fjt\csec)\nn\\
+&\  &\mv\mv\mm +2[U(ch\Fjd-\edg sh\Fjt\csec)
+                +W(\emdg sh\Fjd-ch\Fjt\csec)]\Fdt\csec\pvsz\ ,\nn\\
+&\  &\GGjdt=0\ :\\
+&\  &\mm       \Fdt,_r=\Fjt,_\th-\Fjd,_\f\ ,\nn\\
+&\  &\GGnjd=0\ :\\
+&\  &\mm       \Fnj,_\th=\Fnd,_r-\Fjd,_u\ ,\nn\\
+&\  &\GGnjt=0\ :\\
+&\  &\mm       \Fnj,_\f=\Fnt,_r-\Fjt,_u\ ,\nn\\
+&\  &r^2\edb\Jn=0\ :\\
+&\  &\mm       \lvsz r^2\emdb\FUW\pvsz,_r=\nn\\
+&\  &\mv\mv\mm  =-\csec\lvsz\sn
+             (\emdg ch\Fjd-sh\Fjt\csec)\pvsz,_\th
+           +\csec(sh\Fjd-\edg ch\Fjt\csec),_\f\ ,\nn\\
+&\  &r^2\edb\Jd=0\ :\\
+&\  &\mm      (\emdg ch\Fjd-sh\Fjt\csec),_u
+              +(\emdg ch\Fnd-sh\Fnt\csec),_r=\nn\\
+&\  &\mv\mv\mm=\lvsz r^2\emdb U\FUW\nn\\
+&\  &\mv\mv\mm+\V(\emdg ch\Fjd-sh\Fjt\csec)
+               +(\emdg ch W+sh U)\Fdt\csec\pvsz,_r\nn\\
+&\  &\mv\mv\mm -\csec\lvsz W(\emdg ch\Fjd -sh\Fjt\csec)
+               +U(sh\Fjd-\edg ch\Fjt\csec)
+           +\frac{1}{r^2}\edb\Fdt\csec\pvsz,_\f\ ,\nn\\
+&\  &r^2\sn\edb\Jt=0\ :\\
+&\  &\mm       (sh\Fjd-\edg ch\Fjt\csec),_u
+              +(sh\Fnd-\edg ch\Fnt\csec),_r=\nn\\
+&\  &\mv\mv\mm =-\lvsz r^2\emdb W\FUW\nn\\
+&\  &\mv\mv\mm -\V(sh\Fjd-\edg ch\Fjt\csec)
+                -(\edg ch U+sh W)\Fdt\csec\pvsz,_r\nn\\
+&\  &\mv\mv\mm  -\lvsz W(\emdg ch\Fjd-sh\Fjt\csec)
+                  +U(sh\Fjd-\edg ch\Fjt\csec)
+             +\frac{1}{r^2}\edb\Fdt\csec\pvsz,_\th\ .\nn
+\EEA
+Since we assume the~axial symmetry, hereafter we put all derivatives
+$\der /\der\f$ equal to zero.
+
+Now following \cite{burg}, we assume functions $\g$, $\d$, $\Fjd$
+and $\Fjt$ to have the~expansions at large $r$ on a hypersurface
+$u=u_0$ of the~form
+\BEA
+\g  &=&\frac{c}{r}+\lvkz C-\frac{1}{6}c^3-\frac{3}{2}cd^2\pvkz
+           \frac{1}{r^3}+\frac{D}{r^4}
+         +O(r^{-5})\ ,\\  %\label{gama}\\
+\d  &=&\frac{d}{r}+
+           \lvkz H-\frac{1}{6}d^3+\frac{1}{2}c^2 d\pvkz\frac{1}{r^3}
+                  +\frac{K}{r^4}+O(r^{-5})\ ,\label{HRN}\\
+\Fjd&=&\frac{e}{r^2}+\lvkz 2E+ec+fd\pvkz \frac{1}{r^3}
+             +O(r^{-4})\ ,\\  %\label{Fjd}
+\Fjt&=&\lvvkz\frac{f}{r^2}+\lvkz 2F+ed-fc\pvkz \frac{1}{r^3}
+              +O(r^{-4})\pvvkz\sn\ ,
+\EEA
+where  $c$, $C$, $d$, ... are prescribed functions
+of $\th$ on $u=u_0$. This corresponds to the~outgoing
+radiation condition and the~absence of logarithmic terms.
+(We thus do not consider polyhomogeneous null infinity of
+Ref.~\cite{polyhom}.)
+Then twelve main equations determine the~other eight
+functions $\b$, $U$, $V$, $W$, $\Fnj$, $\Fnd$, $\Fnt$
+and $u$-derivatives
+of the~four prescribed functions
+$\g$, $\d$, $\Fjd$ and $\Fjt$ on the~hypersurface $u=u_0$.
+Denoting by $N$, $P$, $M$, $\ep$, $\m$, $X$ and $Y$
+arbitrary functions of $\th$ on $u=u_0$, we find
+\BEA
+\b  &= & -\frac{1}{4}(c^2+d^2)\frac{1}{r^2}+O(r^{-4})\ ,
+                \\  %\label{beta}\\
+U   &= &-\cc\frac{1}{r^2}
+        +\lvkz 2N+3(cc,_\th+dd,_\th)+4(c^2+d^2)\ctg\pvkz
+           \frac{1}{r^3}\nn\\  %\label{U}\\
+    &\ &+\pul\lvkz 3(C,_\th+2C\ctg)-6(cN+dP)
+            -4(2c^2c,_\th+cdd,_\th+c,_\th d^2)\pvkz\frac{1}{r^4}\\
+    &\ &+\pul\lvkz -8c(c^2+d^2)\ctg
+          +2(\ep e-f\m)\pvkz\frac{1}{r^4}+O(r^{-5})\ ,\nn\\
+W   &= &-\dd\frac{1}{r^2}
+        +\lvkz 2P+2(c,_\th d-cd,_\th)\pvkz\frac{1}{r^3}\nn\\
+    &\ &+\pul\lvkz 3(H,_\th+2H\ctg)+(cP-dN)
+                 -4(2d^2d,_\th+cdc,_\th+c^2d,_\th)\pvkz\frac{1}{r^4}\\
+    &\ &+\pul\lvkz -8d(c^2+d^2)\ctg+2(\m e+\ep f)\pvkz\frac{1}{r^4}
+                          +O(r^{-5})\ ,\nn\\
+V   &= &r-2M
+        -\lvkz N,_\th+N\ctg-\pul (c^2+d^2)\pvkz\frac{1}{r}\nn\\
+    &\ &-\lvkz -\cc^2-\dd^2 -(\ep^2+\m^2)\pvkz\frac{1}{r}\nn\\
+    &\ &-\pul
+         \lvkz C,_{\th\th}+3C,_\th\ctg-2C+6N\cc
+                                 +6P\dd\pvkz\frac{1}{r^2}\\
+    &\ &-\pul
+         \lvkz 4(2cc,_\th^2+3c,_\th dd,_\th-cd,_\th^2)
+           +8(2c,_\th d^2+3c^2c,_\th+cdd,_\th)\ctg\pvkz
+                  \frac{1}{r^2}\nn\\
+%\label{HRF}\\
+    &\ &-\pul
+         \lvkz 16c(c^2+d^2)\dctg
+             +2\ep\ee-2\m (f,_\th+f\ctg)\pvkz\frac{1}{r^2}
+                +O(r^{-3})\ ,\nn\\    %\label{V}\\
+\Fnj&=&-\frac{\ep}{r^2}+\lvkz e,_\th+e\ctg\pvkz\frac{1}{r^3}
+          +O(r^{-4})\ ,\\   %\label{Fnj}\\
+\Fdt&=&\lvvkz -\m-\lvkz f,_\th+f\ctg\pvkz\frac{1}{r}+O(r^{-2})\pvvkz\sn\ ,\\
+\Fnd&=&X+\lvkz \ep,_\th-e,_u\pvkz\frac{1}{r}
+        -\lvkz [E+\pul (ec+fd)],_u
+              +\pul\ee,_\th\pvkz\frac{1}{r^2}
+                  +O(r^{-3})\ ,\\    %\label{Fnd}
+\Fnt&=&\lvvkz Y-\frac{f,_u}{r}
+        -\lvkz [F+\pul(ed-fc)],_u\pvkz\frac{1}{r^2}
+                   +O(r^{-3})\pvvkz\sn\ ,
+\EEA
+and
+\BEA
+2e,_u &=&\ep,_\th-2(cX+dY)\ ,\label{Bueu}\\
+2f,_u &=&-\m,_\th-2(-cY+dX)\ ,\\
+4E,_u &=&-\lvkz\frac{\der}{\der\th}+2\ctg\pvkz
+        \lvhz\lvkz\frac{\der}{\der\th}-\ctg\pvkz e
+                +2(c\ep+d\m)\pvhz\ ,\\
+4F,_u &=&-\lvkz\frac{\der}{\der\th}+2\ctg\pvkz
+        \lvhz\lvkz\frac{\der}{\der\th}-\ctg\pvkz f
+                +2(d\ep-c\m)\pvhz\ ,\\
+4C,_u &=&2(c^2-d^2)c,_u+4dcd,_u+2cM
+           +d\lvkz\frac{\der}{\der\th}+\ctg\pvkz\dd\nn\\
+      & &\ -\lvkz\frac{\der}{\der\th}-\ctg\pvkz N+2(eX-fY)
+           \ ,\\  %\label{HRU}\\
+4H,_u &=&-2(c^2-d^2)d,_u+4dcc,_u+2dM
+           -c\lvkz\frac{\der}{\der\th}+\ctg\pvkz\dd\nn\\
+      & &\  -\lvkz\frac{\der}{\der\th}-\ctg\pvkz P+2(eY+fX)\ ,\\
+4D,_u &=&\lvkz\frac{\der}{\der\th}+3\ctg\pvkz
+         \lvhz-\lvkz\frac{\der}{\der\th}-2\ctg\pvkz C
+                    +2(cN-dP)\pvhz\nn\\
+      & &\ -\frac{2}{3}\ep\lvkz\frac{\der}{\der\th}-\ctg\pvkz e
+           +\frac{2}{3}\m \lvkz\frac{\der}{\der\th}-\ctg\pvkz f\\
+      & &\ -\frac{4}{3}c(\ep^2+\m^2)+\frac{8}{3}(EX-YF)\ ,\nn\\
+4K,_u &=&\lvkz\frac{\der}{\der\th}+3\ctg\pvkz
+        \lvhz-\lvkz\frac{\der}{\der\th}-2\ctg\pvkz H
+                   +2(cP+dN)\pvhz\nn\\
+     & &\ -\frac{2}{3}\ep\lvkz\frac{\der}{\der\th}-\ctg\pvkz f
+          -\frac{2}{3}\m \lvkz\frac{\der}{\der\th}-\ctg\pvkz e
+         \label{BuKu}\\
+     & &\ -\frac{4}{3}d(\ep^2+\m^2)+\frac{8}{3}(FX+YE)\ .\nn
+\EEA
+In order to simplify the~last equations one can, following
+\cite{burg},  introduce ten new quantities
+\BE
+\begin{array}{ccc}
+c^*=c+id\ ,\ \mv\mv\mv\mv\mv\mm&  X^*  =X  +iY \ ,&\ \\[1mm]
+C^*=C+iH\ ,  \mv\mv\mv\mv\mv\mm&  e^*  =e  +if \ ,&\ \\[1mm]
+D^*=D+iK\ ,  \mv\mv\mv\mv\mv\mm&  E^*  =E  +iF \ ,&\ \\[1mm]
+N^*=N+iP\ ,  \mv\mv\mv\mv\mv\mm&  \ep^*=\ep+i\m\ ,&\ \\[1mm]
+M^*=M
+  +i\pul\lvkz\frac{\der}{\der\th}
+  +\ctg\pvkz\dd\ , &   \  &\ \\[1mm]
+{\cal L}_p=-\lvkz\frac{\der}{\der\th}-p\ctg\pvkz\ ,\ p=-3, -2...\ 2
+                    \ ,&   \  &\ \\
+\end{array}  \\
+\label{komplexnic}
+\EE
+in terms of which equations (\ref{Bueu})-(\ref{BuKu})
+become
+\BEA
+2e^*,_u  &=&-{\cal L}_0\bar\ep^* -2c^* \bar X^*\ ,\\
+4E^*,_u  &=&-{\cal L}_{-2}({\cal L}_1 e^*-2c^*\bar\ep^*)\ ,
+                \label{komplrce}\\
+4C^*,_u  &=&2c^{*2}\bar c^*,_u+2c^*\bar M^*
+           +{\cal L}_1 N^*+2e^*X^*\ ,\\
+4D^*,_u  &=&-{\cal L}_{-3}({\cal L}_2 C^*+2c^*N^*)
+           +\frac{2}{3}\ep^*{\cal L}_1e^*
+        -\frac{4}{3}c^*\ep^*\bar\ep^*+\frac{8}{3}E^*X^*\ .
+\EEA
+The~supplementary conditions (\ref{Budodpod}) have the~form
+\BEA
+M,_u  &=&-(c,_u^2+d,_u^2)-(X^2+Y^2)
+         +\pul(c,_{\th\th}+3c,_\th\ctg-2c),_u\ ,\\
+%     & &\ +\frac{1}{2}\lvkz\frac{\der}{\der\th}+\ctg\pvkz
+%           \lvkz\frac{\der}{\der\th}+2\ctg\pvkz c_0\\
+3N,_u &=&-M,_\th-2c\lvkz\frac{\der}{\der\th}+2\ctg\pvkz c,_u
+             -2d\lvkz\frac{\der}{\der\th}+2\ctg\pvkz d,_u\label{Nu}\\
+      & &\ -(cc,_u),_\th-(dd,_u),_\th
+           -2(\ep X+\m Y)\ ,\nn\\   %\label{dodat}\\
+3P,_u &=&\pul\frac{\der}{\der\th}
+          \lvkz\frac{\der}{\der\th}+\ctg\pvkz\dd
+           +2c\lvkz\frac{\der}{\der\th}+2\ctg\pvkz d,_u
+           -2d\lvkz\frac{\der}{\der\th}+2\ctg\pvkz c,_u\\
+      & &\ +(cd,_u),_\th-(dc,_u),_\th -2(\ep Y-\m X)\ ,\nn\\
+\ep,_u&=&-X,_\th-X\ctg\ ,\\
+%         \lvkz\frac{\der}{\der\th}+\ctg\pvkz X\\
+\m,_u &=&-Y,_\th-Y\ctg\ ,
+\EEA
+which in terms of quantities (\ref{komplexnic}) simplify to
+\BEA
+M^*,_u  &=&-c^*,_u\bar c^*,_u-X^*\bar X^*
+           +\pul\L_{-1}\L_{-2}c^*,_u\ ,\\
+3N^*,_u &=& \L_0\bar M^*+2c^*\L_{-2}\bar c^*,_u
+          +\L_0(c^*\bar c^*,_u)
+          -2\bar\ep^* X^*\ ,\label{kompldodat}\\
+\ep^*,_u&=&{\cal L}_{-1}X^*\ .
+\EEA
+
+The~structure of the~field equations is thus  following.
+Nine functions $\g$, $\d$, $\Fjd$, $\Fjt$,
+$M$, $N$, $P$, $\ep$ and $\m$ are  prescribed on
+an "initial" hypersurface
+$u=u_0$, and four functions $c,_u$, $d,_u$, $X$ and $Y$
+have to be prescribed
+for all $u$. Then the~time evolution of
+gravitational and electromagnetic  fields is fully determined.
+Functions $c,_u$ and $d,_u$ are the~well-known {\it gravitational
+news  functions}, functions $X$ and $Y$ -- the~{\it electromagnetic
+news functions}. Non-vanishing news functions $d,_u$ and $Y$
+correspond to a "rotation" of a radiating source. In vacuum
+spacetimes with hypersurface orthogonal Killing vector $\der /\der\f$
+we find $d=0$.
+
+The~total  mass of the~system at a given retarded time $u$
+is defined by
+\BE
+m(u)=\pul\int_{0}^{\p} M(u,\th)\sn d\th\ .\label{hmota}
+\EE
+(Notice that the~definition  of the~total mass given in
+\cite{burg} is different;
+for example, in the~Schwarzschild case it gives $4\p m_{Schw.}$.)
+The~time derivative of the~total mass is equal to
+\BEA
+m,_u &=&-\pul\int_{0}^{\p}
+                (c^*,_u\bar c^*,_u+X^*\bar X^*)\sn d\th
+                      \label{klhmota}\\
+     &=&-\pul\int_{0}^{\p} (c,_u^2+d,_u^2+X^2+Y^2)\sn d\th
+               \leq 0\ . \nn
+\EEA
+Hence, if any of the~news functions is non-vanishing,
+the~waves are radiated out and
+the~mass of the~system necessarily decreases.
+
+There exist two quantities which are always conserved:
+\BE
+\frac{\der}{\der u}\int_{0}^{\p}\pul\ep^*\sn d\th =0\ .
+\label{zachnab}
+\EE
+These  are "the~electric" and "magnetic" charges of the~source.
+
+The~rate of loss of the~electromagnetic energy
+radiated out from the~system is given by
+\BE
+\pul\frac{\der}{\der u}\int_{0}^{\p} X^*\bar X^*\sn d\th\ ,
+\label{tokelmgen}
+\EE
+which also implies the~loss of mass as seen from Eq.~(\ref{klhmota}).
