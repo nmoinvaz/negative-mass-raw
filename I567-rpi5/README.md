@@ -239,3 +239,32 @@ Run of record (the extension): `track_c03_ext` = `ksheet567.py track --fam=c03 -
 (a miss ends the extension and is reported). The table of the track is `track_c03.json` to 1.11741 and `track_c03_ext.json` below it. T runs at each new key and is reported (above 1 - omega,
 not scored); C and E are not run at keys above 1 - omega (Amendment 1). If 1.11581 is lost again the track stops there, there is no further amendment, and P2 stays untested.
 Expected cost: 10 to 60 min counted.
+
+Run note on Amendment 4 (2026-12-16 17:05, written while the extension runs, before any star below the anchor has a root): `cmd_track` starts every run with the step memory
+`d_prev = 2 LABEL`, so the extension's stars are 1.11737, 1.11729, 1.11713, ... (steps doubling from 4e-5 to the 1.6e-3 cap), not the 1.11581 of the earlier run; 1.11581 is
+attempted only if the schedule lands on it. This is the unchanged `next_alpha` rule, not a choice. The anchor passed: 1.11741 re-solved by the new route in 14 evaluations (the old
+route took 20), abs(s - stored) = 3.2e-14 against the bar 1e-8.
+
+## Amendment 5 (2026-12-16 17:35, written while the bisection of the bracket runs, before any ring of D is evaluated): box counts in the k plane
+
+At 1.11500 the zero has a = -6.2e-7, b = 0.2308, eta = -2.9e-7, Re s = -1.40e-7, Im s/(1-w) = 1.0459 (class decaying); at 1.11617 a = +2.5e-7 and Re s = +5.3e-8 (growing). So a bracket
+exists and item 6 of the order applies. The k-plane box code was not ready; `ksheet567_box.py` is it (code `ksheet567_box.py`, no change to `ksheet567.py`).
+
+What is counted: the winding number of D on the boundary of a square of half-width H = 5e-4 in the k plane about the root of a star (20 gamma of the c03 doublet), by #565's `box_winding`
+(`compact_polar_follow518_compass`, imported unchanged: 8 nodes per side at first, refined until neighboring phases differ by at most pi/3, at most 600 samples). D is analytic in k near the
+b axis (arg k = 1.571 +- 2e-3 < 1.6 on the ring, so theta = 0.6 at every node), so the winding is (zeros) - (poles) of D in the box. Run at the two stars that end the bracket:
+`ksheet567_box.py box --track=runs/track_c03_ext.json --alpha=A --out=runs/box_<A>.json`. Reading: N = 1 at both ends says the zero that crosses a = 0 is the only zero of D in the box at both ends
+(none enters, none leaves, no swap); N = 0 would be a zero beside a pole, or none; N >= 2 another zero. Bars: the count within 1e-6 of an integer and the largest phase step <= pi/3
+(resolved); verdict B1 = PASS iff N = 1 at both ends, resolved. Any other result is reported as it is.
+
+Deviation from item 6, which says "the same ring and box code as #565's stars": #565's R and L boxes are the two halves of a box split at Re s = 0. In the k plane the split would be
+the line a = 0 and the roots lie 3e-7 to 6e-7 from it, so an edge of the half box passes within 6e-7 of the zero and the refinement would need nodes down to 1e-7 spacing (about 4 times the
+D evaluations, 15 s each). One ring about the root answers the question that the halves answer for #565 (no zero created or lost across the crossing); it does not give the counts of the two
+halves. The halves are not run.
+
+Planted truth (`ksheet567_box.py selftest`, written before the run of record; analytic functions, since the tracker's planted doublet is not analytic and has winding 0 about its own zero):
+N1a, N1b, N1c: D = 0.267 (k - k0) exp(i 1.1e4 (k - k0)) (a simple zero with s1's phase rate), ring centered on k0, off-center by 0.57 H, and centered 3e-7 to the left of it: count 1.
+N2: two zeros 2.8e-4 apart inside the ring: count 2. N0: the ring 4 H from the zero: count 0. NP: a zero beside a pole 2.6e-5 away, both inside: count 0 (so a 0 on the real star is not read as
+"no zero"). Mutations: `box_shift` (the box moved 2 H along Re k) must fire N1a, N1b, N1c and N2; `box_coarse` (1 node per side, no refinement) must fire N2. The first form of `box_coarse`
+(2 nodes per side) did not fire at this phase rate (`dev/amend5/`: steps of 2.75 rad do not alias), and was replaced by 1 node per side before any run of record. Cost: two jobs, each 50 to 100
+evaluations at about 15 s after the star build, in parallel, expected 20 to 40 min. T is run at each new key and reported (above 1 - omega: not scored; C and E are not run there).
