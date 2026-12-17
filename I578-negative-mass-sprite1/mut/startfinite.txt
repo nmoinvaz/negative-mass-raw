@@ -1,0 +1,113 @@
+MUTATIONS: ['startfinite']
+PASS PL1 planted Lambda(x1) >= true : Lambda = 5.0018741  true = 4.9962322
+PASS PL2 planted gap <= 0.25 : gap = 0.00564193
+PASS PL3a planted u <= G_k at every grid point : min(G - u) = 0.000939745
+PASS PL3b planted rightward Lemma R at x1 = 2 : cost = 0.068476891 <= 0.5
+PASS S1 Y, ln phi increasing in a, G; Y monotone in d toward a (4000 samples) : 0 violations
+
+=== D1: the note's printed ln D' against the formula of Theorem O' ===
+PASS D1 l=2: printed ln D' = ln int h e^(-Q_*(x - max(x1, x_c))+) (x1 <= x_c: the two forms agree) : printed -3.507, formula -3.5066
+PASS D1 l=3: printed ln D' = ln int h e^(-Q_*(x - max(x1, x_c))+) (x1 <= x_c: the two forms agree) : printed -3.507, formula -3.5066
+PASS D1 l=4: printed ln D' = ln int h e^(-Q_*(x - max(x1, x_c))+) (x1 <= x_c: the two forms agree) : printed -4.049, formula -4.0488
+PASS D1 l=5: printed ln D' differs from the formula by exactly the decay term Q_*(x1 - x_c) (it uses x_c as the origin) : printed -6.645, formula -5.1531, from x_c -6.6442, decay term 1.491
+   -> with the formula's D' the l = 5 bound would be -4.966 (printed -6.457); the printed bound is valid, 1.49 nats weaker
+
+=== l = 2 (reviewer form) ===
+PASS F1 l=2: psi'' = (Vhat + omega^2) psi : max rel residual 8.41e-40
+PASS F1s l=2: u_x + u^2 = Vhat + omega^2 as an exact rational identity (sympy cancel)
+PASS V1 l=2: Lemma V of the note, W/(r^4 chi^2) with (c r - 6) W = ..., equals my Vhat (exact)
+PASS F2a l=2: den = r^4 * q with q > 0 on [0, oo); B has exactly 2 roots in [0, oo) : roots of q: 0, roots of B: 2
+   r_low = 1.54499421742  x_low = 0.400215520961   r_neg = 2.67407148392  x_neg = 0.976304785139
+PASS F2b l=2: Vhat > 0 on (0, r_a], r_a = 1.543449
+PASS F2c l=2: Vhat > 0 on [r_e, oo), r_e = 2.67409822
+   grid: 1254 steps, x1-index 152, r_start 0.01482
+PASS F3a l=2: psi > 0 on a scan of 800 points
+PASS F3b l=2: x_a < x_m < x_e : x_a=0.39954227 x_m=0.67620968 x_e=0.97632008
+FAIL R1 l=2: G_k >= true u at every grid point : min relative slack -0.9788
+PASS R2 l=2: Lambda(y_j) >= ln psi_max - ln psi(y_j) : min slack 0.0031578 nats
+   R_a = sup_(x >= x_a) Vhat+ <= 5.021659  (= 1.2554 omega^2)   Q_* = 3.0036077
+PASS R4a l=2: R_a >= sampled sup of Vhat on [r_a, 80 r_a] : R_a = 5.02166, sample max = 4.3144
+PASS R4b l=2: true w = -psi'/psi <= Q_* at samples beyond x_a : max w = 2.8333, Q_* = 3.00361
+   support [x1, x2] vs x_a = 0.399542, x_m = 0.67621: Q-term used in some cell: False
+PASS R4c l=2: psi(x) >= psi_max e^(-cost) on every data cell
+PASS R3 l=2: lower bound <= ln a_l : bound = -8.3475525, ln a = -7.8819653, gap = 0.46559
+   Lambda(x1) = 5.6564437  true Lambda = 5.6299584  -1/2 ln(x_e + 1/2w) = -0.10200894  ln psi_max = 0.3399191
+   crude bound (ln of the length times e^-Lambda(x1)) = -9.2650106
+
+=== l = 2 (note-form) ===
+PASS F1 l=2: psi'' = (Vhat + omega^2) psi : max rel residual 8.41e-40
+PASS F1s l=2: u_x + u^2 = Vhat + omega^2 as an exact rational identity (sympy cancel)
+PASS V1 l=2: Lemma V of the note, W/(r^4 chi^2) with (c r - 6) W = ..., equals my Vhat (exact)
+PASS F2a l=2: den = r^4 * q with q > 0 on [0, oo); B has exactly 2 roots in [0, oo) : roots of q: 0, roots of B: 2
+   r_low = 1.54499421742  x_low = 0.400215520961   r_neg = 2.67407148392  x_neg = 0.976304785139
+PASS F2b l=2: Vhat > 0 on (0, r_a], r_a = 1.543449
+PASS F2c l=2: Vhat > 0 on [r_e, oo), r_e = 2.67409822
+   grid: 2255 steps, x1-index 1153, r_start 0.02963
+PASS F3a l=2: psi > 0 on a scan of 800 points
+PASS F3b l=2: x_a < x_m < x_e : x_a=0.39954227 x_m=0.67620968 x_e=0.97632008
+FAIL R1 l=2: G_k >= true u at every grid point : min relative slack -0.99782
+PASS R2 l=2: Lambda(y_j) >= ln psi_max - ln psi(y_j) : min slack 0.14886 nats
+   R_a = sup_(x >= x_a) Vhat+ <= 5.021659  (= 1.2554 omega^2)   Q_* = 3.0036077
+PASS R4a l=2: R_a >= sampled sup of Vhat on [r_a, 80 r_a] : R_a = 5.02166, sample max = 4.3144
+PASS R4b l=2: true w = -psi'/psi <= Q_* at samples beyond x_a : max w = 2.8333, Q_* = 3.00361
+   support [x1, x2] vs x_a = 0.399542, x_m = 0.67621: Q-term used in some cell: False
+PASS R4c l=2: psi(x) >= psi_max e^(-cost) on every data cell
+PASS R3 l=2: lower bound <= ln a_l : bound = -8.9963573, ln a = -7.8819653, gap = 1.1144
+   Lambda(x1) = 6.3002901  true Lambda = 5.6299584  -1/2 ln(x_e + 1/2w) = -0.10200894  ln psi_max = 0.3399191
+   crude bound (ln of the length times e^-Lambda(x1)) = -9.908857
+PASS N1 l=2: reviewer's staircase in the note's form: Lambda <= the note's 6.312 (reproduced or stronger) : mine 6.30029, note - mine = 0.01171
+PASS N1b l=2: ... and not more than 0.05 stronger (a larger difference would point at a different construction)
+PASS N2 l=2: the note's bound -9.920 is reproduced or beaten in the note's form (crude data term) : mine -9.90886, mine - note = 0.01114
+
+=== l = 4 (reviewer form) ===
+PASS F1 l=4: psi'' = (Vhat + omega^2) psi : max rel residual 5.66e-40
+PASS F1s l=4: u_x + u^2 = Vhat + omega^2 as an exact rational identity (sympy cancel)
+PASS V1 l=4: Lemma V of the note, W/(r^4 chi^2) with (c r - 6) W = ..., equals my Vhat (exact)
+PASS F2a l=4: den = r^4 * q with q > 0 on [0, oo); B has exactly 2 roots in [0, oo) : roots of q: 0, roots of B: 2
+   r_low = 0.343115520011  x_low = 0.0264469558796   r_neg = 0.551965452816  x_neg = 0.0645321577497
+PASS F2b l=4: Vhat > 0 on (0, r_a], r_a = 0.342772
+PASS F2c l=4: Vhat > 0 on [r_e, oo), r_e = 0.55197097
+   grid: 464 steps, x1-index 152, r_start 0.01482
+PASS F3a l=4: psi > 0 on a scan of 800 points
+PASS F3b l=4: x_a < x_m < x_e : x_a=0.026396674 x_m=0.044714042 x_e=0.064533351
+FAIL R1 l=4: G_k >= true u at every grid point : min relative slack -0.97823
+PASS R2 l=4: Lambda(y_j) >= ln psi_max - ln psi(y_j) : min slack 0.0017779 nats
+   R_a = sup_(x >= x_a) Vhat+ <= 1112.4741  (= 1.2361 omega^2)   Q_* = 44.860607
+PASS R4a l=4: R_a >= sampled sup of Vhat on [r_a, 80 r_a] : R_a = 1112.47, sample max = 985.312
+PASS R4b l=4: true w = -psi'/psi <= Q_* at samples beyond x_a : max w = 42.7133, Q_* = 44.8606
+   support [x1, x2] vs x_a = 0.0263967, x_m = 0.044714: Q-term used in some cell: True
+PASS R4c l=4: psi(x) >= psi_max e^(-cost) on every data cell
+PASS R3 l=4: lower bound <= ln a_l : bound = -2.8927123, ln a = -2.0698059, gap = 0.82291
+   Lambda(x1) = 1.1350934  true Lambda = 1.1118639  -1/2 ln(x_e + 1/2w) = 1.2554199  ln psi_max = 1.6968844
+   crude bound (ln of the length times e^-Lambda(x1)) = -3.3862314
+
+=== l = 4 (note-form) ===
+PASS F1 l=4: psi'' = (Vhat + omega^2) psi : max rel residual 5.66e-40
+PASS F1s l=4: u_x + u^2 = Vhat + omega^2 as an exact rational identity (sympy cancel)
+PASS V1 l=4: Lemma V of the note, W/(r^4 chi^2) with (c r - 6) W = ..., equals my Vhat (exact)
+PASS F2a l=4: den = r^4 * q with q > 0 on [0, oo); B has exactly 2 roots in [0, oo) : roots of q: 0, roots of B: 2
+   r_low = 0.343115520011  x_low = 0.0264469558796   r_neg = 0.551965452816  x_neg = 0.0645321577497
+PASS F2b l=4: Vhat > 0 on (0, r_a], r_a = 0.342772
+PASS F2c l=4: Vhat > 0 on [r_e, oo), r_e = 0.55197097
+   grid: 1465 steps, x1-index 1153, r_start 0.02963
+PASS F3a l=4: psi > 0 on a scan of 800 points
+PASS F3b l=4: x_a < x_m < x_e : x_a=0.026396674 x_m=0.044714042 x_e=0.064533351
+FAIL R1 l=4: G_k >= true u at every grid point : min relative slack -0.99771
+PASS R2 l=4: Lambda(y_j) >= ln psi_max - ln psi(y_j) : min slack 0.11077 nats
+   R_a = sup_(x >= x_a) Vhat+ <= 1112.4741  (= 1.2361 omega^2)   Q_* = 44.860607
+PASS R4a l=4: R_a >= sampled sup of Vhat on [r_a, 80 r_a] : R_a = 1112.47, sample max = 985.312
+PASS R4b l=4: true w = -psi'/psi <= Q_* at samples beyond x_a : max w = 42.7133, Q_* = 44.8606
+   support [x1, x2] vs x_a = 0.0263967, x_m = 0.044714: Q-term used in some cell: True
+PASS R4c l=4: psi(x) >= psi_max e^(-cost) on every data cell
+PASS R3 l=4: lower bound <= ln a_l : bound = -3.2284816, ln a = -2.0698059, gap = 1.1587
+   Lambda(x1) = 1.7760689  true Lambda = 1.1118639  -1/2 ln(x_e + 1/2w) = 1.2554199  ln psi_max = 1.6968844
+   crude bound (ln of the length times e^-Lambda(x1)) = -4.0272069
+PASS N1 l=4: reviewer's staircase in the note's form: Lambda <= the note's 1.78 (reproduced or stronger) : mine 1.77607, note - mine = 0.003931
+PASS N1b l=4: ... and not more than 0.05 stronger (a larger difference would point at a different construction)
+
+SUMMARY
+  l=2 [reviewer form]: bound -8.347552  ln a_l -7.881965  gap 0.4656  Lambda(x1) 5.65644  x_low 0.40022 x_m 0.67621 x_neg 0.9763 x_e 0.97632
+  l=2 [note-form]: bound -8.996357  ln a_l -7.881965  gap 1.114  Lambda(x1) 6.30029  x_low 0.40022 x_m 0.67621 x_neg 0.9763 x_e 0.97632
+  l=4 [reviewer form]: bound -2.892712  ln a_l -2.069806  gap 0.8229  Lambda(x1) 1.13509  x_low 0.026447 x_m 0.044714 x_neg 0.064532 x_e 0.064533
+  l=4 [note-form]: bound -3.228482  ln a_l -2.069806  gap 1.159  Lambda(x1) 1.77607  x_low 0.026447 x_m 0.044714 x_neg 0.064532 x_e 0.064533
+FAILED: ['R1 l=2: G_k >= true u at every grid point', 'R1 l=2: G_k >= true u at every grid point', 'R1 l=4: G_k >= true u at every grid point', 'R1 l=4: G_k >= true u at every grid point']
