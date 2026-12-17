@@ -9,7 +9,7 @@ Scripts: phase4/weight14_alg.py, weight14_sph.py, weight14_axi.py (outputs: phas
 Files here are the raw logs of those runs, one per script and part, named <script>_<part>[_mutate-<name>].log.
 cache/: star profiles (rA, a, rho, M) of witten_bound.py's star_profile for weight14_sph.py --cache (canonical w=0.750, phantom w=0.7603, 0.9050).
 
-Axisymmetric run (2026-12-17): weight14_axi_selftest.log is the output of record (base exit 0, 13 mutation/part pairs each exit 1 with a FAIL line,
+Axisymmetric run (2026-12-17): weight14_axi_selftest.log is the output of record (base exit 0, 14 mutation/part pairs (the first version of this line said 13; the count was wrong) each exit 1 with a FAIL line,
 no crash), the same file as phase4/weight14_axi_output.txt at the branch commit 018c93b.
 Earlier logs, kept because their failures are part of the record in phase4/weight14.md sections 6 and 8:
 - *_partial_before_C0_fix.log: first full selftest, `robin` crashed the control part (brentq) and the real part (a missing lambda_c was formatted).
