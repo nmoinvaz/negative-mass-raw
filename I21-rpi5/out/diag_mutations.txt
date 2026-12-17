@@ -1,0 +1,44 @@
+### unchecked21_diag.py --mutate=scale_ham
+  control FAIL: planted L2_Ham first row read back (got 3.120150e-04, planted 2.080100e-04)
+  control FAIL: planted L2_Ham last row read back (got 1.500000e-05, planted 1.000000e-05)
+CONTROL FAIL (2): planted L2_Ham first row read back; planted L2_Ham last row read back
+exit 1
+
+### unchecked21_diag.py --mutate=flip_nec
+  control FAIL: planted NEC minimum is -2.20e-4 with the right sign (got 2.2000e-04)
+CONTROL FAIL (1): planted NEC minimum is -2.20e-4 with the right sign
+exit 1
+
+### unchecked21_diag.py --mutate=rho0_zero
+  control FAIL: planted merger time recovered within 0.5 (got None, planted 31.0)
+CONTROL FAIL (1): planted merger time recovered within 0.5
+exit 1
+
+### unchecked21_diag.py --mutate=scale_ham --skip-controls --out <scratch> (real-data rows under the mutation)
+  DISCREPANCY  t=0 violation, original N=128                              quoted   2.02e-4  got 3.0337e-04  [first row, one step in; v1 App. 'Constrai
+  DISCREPANCY  t=0 violation, deep-solve twin                             quoted   2.00e-4  got 2.9986e-04  [first row, one step in; v1 App.; campaign
+  DISCREPANCY  t=0 violation, original N=128 (4 digits)                   quoted  2.022e-4  got 3.0337e-04  [first row, one step in; campaign/README.m
+  DISCREPANCY  t=0 violation, deep-solve twin (4 digits)                  quoted  1.999e-4  got 2.9986e-04  [first row, one step in; campaign/README.m
+  DISCREPANCY  t=0 violation ladder N=128                                 quoted    1.1e-4  got 1.5947e-04  [second row (t=0.51); campaign/README.md l
+  DISCREPANCY  t=0 violation ladder N=192                                 quoted    1.5e-4  got 2.1848e-04  [second row (t=0.51); campaign/README.md l
+  DISCREPANCY  t=0 violation ladder N=256                                 quoted    1.8e-4  got 2.7050e-04  [second row (t=0.51); campaign/README.md l
+  DISCREPANCY  late-time L2(H) N=128                                      quoted    1.0e-5  got 1.5064e-05  [mean 150..200 (closest of the declared de
+  DISCREPANCY  late-time L2(H) N=128                                      quoted    1.1e-5  got 1.5064e-05  [mean 150..200 (closest of the declared de
+  DISCREPANCY  late-time L2(H) N=192                                      quoted    6.3e-6  got 9.4169e-06  [mean 150..200 (closest of the declared de
+  DISCREPANCY  late-time L2(H) N=192                                      quoted    6.6e-6  got 9.4169e-06  [mean 150..200 (closest of the declared de
+  DISCREPANCY  late-time L2(H) N=256                                      quoted    5.4e-6  got 8.1160e-06  [mean 150..200 (closest of the declared de
+  DISCREPANCY  late-time L2(H) N=256                                      quoted    5.6e-6  got 8.1160e-06  [mean 150..200 (closest of the declared de
+  DISCREPANCY  lone phantom to t=1000: L2(H) at the start                 quoted    7.5e-4  got 1.1277e-03  [first row; campaign/README.md l.89]  (37.
+  DISCREPANCY  lone phantom to t=1000: L2(H) at the end                   quoted    1.7e-5  got 2.5996e-05  [last row; campaign/README.md l.89]  (9.0 
+  near miss    lone phantom to t=1000: L2(H) falls 44-fold                quoted        44  got 4.3381e+01  [first / last row; v1 'The phantom was als
+  DISCREPANCY  tagger threshold over the largest |chi-1| (min chi side)   quoted         4  got 1.8006e+00  [amrcheck cell, min chi; v1 sec. convergen
+exit 2
+
+### unchecked21_diag.py --mutate=flip_nec --skip-controls --out <scratch> (real-data rows under the mutation)
+  DISCREPANCY  NEC at t=0, reference cell                                 quoted  -2.19e-4  got 2.1919e-04  [first row; pack README l.128-129]  (438.2
+  DISCREPANCY  NEC at the end, reference cell                             quoted  -2.19e-4  got 2.1888e-04  [last row; pack README l.128-129]  (437.9 
+  DISCREPANCY  NEC, lone canonical star                                   quoted   7.5e-42  got -1.9031e-21  [min over rows; pack README l.130]  (1903
+  near miss    lone phantom to t=1000: L2(H) falls 44-fold                quoted        44  got 4.3381e+01  [first / last row; v1 'The phantom was als
+  DISCREPANCY  tagger threshold over the largest |chi-1| (min chi side)   quoted         4  got 1.8006e+00  [amrcheck cell, min chi; v1 sec. convergen
+exit 2
+
