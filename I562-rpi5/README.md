@@ -126,3 +126,17 @@ no per-run number) and `ell4slow562_d6.py --mode=cand` before DP3 existed (exit 
 
 Reading: the issue says #556's real-axis eta + i sigma0 start. I use #556's own `starts()` (S1 to S6 above), which build on
 the same R1 numbers.
+
+## Amendment 1 (2026-12-16 18:45 PST, after DP3, before any D1 or DS run)
+
+DP3 ran first (`runs/DP3*.json`, `logs/DP3*.log`, 0.2 s each). Result: PB1 holds (0 of 768 barred runs fail), **PB2 fails: 32
+of 768 barred runs fail**, so DP3 exits 1. All 32 are at w = 5e-8 with step 1e-12 (24 runs: 2 w and 5 w, +-Re) or 1e-11 (8
+runs: 5 w, +-Re); each hit the 40-step cap with last step above 1e-10. At the registered step 1e-10 no barred run fails. The
+three mutations each exit 1 (PB1 fails 660, 480 and 572 of 768), so they fire on the barred cells. Prediction 1 holds for the
+registered step and fails for the fallback steps at the widest needle. The bar is unchanged and DP3 stays FAIL.
+
+The gate then blocked every D1 and DS job (exit 3, or 99 for the DS jobs that required DP3 exit 0; their `.rc`, `.start` and
+logs are in `runs/gated_exit3` and `logs/gated_exit3`, kept). By the rule written above, the real roots now run with
+`I562_UNGATED=1` from `scripts/jobs_ungated.txt` (the same jobs; DS waits for DP3 whatever its exit). Every D1 output says
+"gate WAIVED". Results are *numerical evidence* without a passing plant. A1 and A2 are read with that label, and the closing
+comment says DP3 failed.
