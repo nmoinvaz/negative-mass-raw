@@ -81,3 +81,14 @@ Stop condition: a single run not finished after 15 min of wall time is stopped a
 - `record/run_controls.sh`: the 8 controls, `ctl_NAME.log`, all rc 1, each failing its target (margin-sigma also fails `planted_tangent`,
   which shares the margin code).
 - `dev/S_near_z_dev.log`: S at 40 digits near eta_z on (0.5, -1) plus, finite (-173.54 at eta_z (1 +- 1e-6)), Sigma ~ delta^2. Not of record.
+
+## Amendment A4 (after the checks of record, before its first run)
+
+A ninth check, `sample_n0`, a numerical test of Theorem 1 that does not use its proof: 200000 random real (eta, F, F') with eta, F, F' =
++-10^U, U uniform on [-3, 2], [-3, 2], [-3, 3] (seed 422); every real root F'' of the cubic N = 0 in F'' (numpy roots, |Im| <= 1e-9 |root|,
+|N|/scale(N) <= 1e-10); Sigma/scale at each. Criterion: max Sigma/scale <= 1e-9 over the roots, and at least 100 roots with
+Sigma/scale > -1e-3 (the test reaches the boundary). Control `samp-sig`: #374's SIGMA_BAD in place of Sigma (must fail). The checks of
+record are then rerun as `checks_02.log` on the same records.
+- After A4: `record/checks_02.log`, the checks on the same records with `sample_n0`: 8 of 9 pass, rc 1 (`members_A` as above; the other 8
+  check lines equal `checks_01.log`). `sample_n0` passes: 481996 real roots, max Sigma/scale -4.0e-15, 51156 roots above -1e-3.
+  Control `ctl_samp-sig.log` rc 1, `sample_n0` fails (max 1.00).
