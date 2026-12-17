@@ -17,7 +17,7 @@ Contents:
   D = 12, 16, 20 roots that were noise).
 - `jobs_a.txt` to `jobs_d.txt`, `run_jobs.sh`, `queue.log`: the job lists, the load-gated launcher and its log.
 - `committed_logs/`: copies of the logs this task committed in `notes/wormhole_largeD/general/` (branch
-  `wip/i28-wormhole-general`, 26aa2b9), including `rerun_compare.log`, `rerun_times.log` and `mutations.log`.
+  `wip/i28-wormhole-general`, ce5d549), including `rerun_compare.log`, `rerun_times.log` and `mutations.log`.
 - `rerun_compare.sh`, `rerun_times.py`, `mutations.sh`, `check_results.py`: copies of the scripts (the committed ones are
   the record).
 - `mutations.log`: the output of `mutations.sh` (every control and `--mutate=` flag, expected and observed exit codes).

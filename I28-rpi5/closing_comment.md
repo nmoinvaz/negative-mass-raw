@@ -47,7 +47,7 @@ Checks that still lack a control that can fail (listed in section 5): `master_ge
 3. GGS09c (arXiv 0906.0420 v2) gives ν* = 0.55 (Cauchy evolution, Fig. 1); our D = 4 merge gives ν = 0.4362 (ε₂ = ν² is my identification). No agreement claimed; cause open.
 4. The γ₁ = 3 slope is confirmed to about 5e-6 only (−5.4e-06 committed, +2.9e-08 regenerated).
 5. The committed cloud and scan windows are unrecorded; `charged_cloud_D10.log` is all nan; the D = 4, ε₂ = 0.05 partner root lies below the 0.1 window.
-6. Old-branch commit messages carry `Co-Authored-By` and `Claude-Session` lines; nothing was merged from it, and these commits carry none.
+6. Old-branch commit messages carry attribution and session-link trailers, which AGENTS.md rules out; nothing was merged from it, and these commits carry none.
 
 **Paper III.** 9df51d5 edits `paper/3-wormhole-largeD/main.tex`: 7 lines differ (3 removed, 4 added) in the abstract and the critical-solution sentence ("a theorem in four dimensions and a numerical finding in higher ones"). Main's wording from #24 (eb1451c) supersedes both. Not applied.
 
