@@ -1,0 +1,27 @@
+### unchecked21_reader.py --mutate=shift
+  MISS Q3 order        grtresna-matter.diff:28                    1D table: the hunk opens inside qball_table_interp
+  MISS Q3 order        grtresna-matter.diff:29                    1D table: the last statement of qball_table_interp is a linear blend
+  MISS Q3 order        grtresna-matter.diff:136                   2D table: bilinear, announced in the comment
+  MISS Q3 order        grtresna-matter.diff:163-164               2D table: bilinear formula
+  MISS Q4 past the end grtresna-matter.diff:137                   2D table: returns 0 outside the table (comment)
+  MISS Q4 past the end grtresna-matter.diff:144-146               2D table: returns 0 outside the table (code)
+  MISS Q4 past the end grtresna-matter.diff:20-22                 profile 3 is the 1D table, profile 4 the 2D one
+  MISS Q2 sign         grtresna-matter.diff:216                   the C++ reads a per-lump `exotic` flag, default 0
+exit 1
+
+### unchecked21_reader.py --mutate=div2
+  bound / measured maximum absolute error = 4.0002 (pass: within 5 % of 1)  FAIL
+FAIL (1): planted interpolation control: bound/measured = 4.0002
+exit 1
+
+### unchecked21_reader.py --mutate=flip_sector
+  bound / measured maximum absolute error = 1.0001 (pass: within 5 % of 1)  PASS
+     canonical_omega0.550.dat   [canonical] M=+0.0639510 m=1.0 alpha(0)=0.977338 r_last=80 |alpha_last - Schwarzschild|=4.2e-11 columns=True  NOT MET
+     canonical_omega0.750.dat   [canonical] M=+0.0143500 m=1.0 alpha(0)=0.990354 r_last=80 |alpha_last - Schwarzschild|=3.2e-11 columns=True  NOT MET
+     phantom_omega0.550.dat     [exotic   ] M=-0.0769624 m=1.0 alpha(0)=1.024925 r_last=80 |alpha_last - Schwarzschild|=1.3e-10 columns=True  NOT MET
+     phantom_omega0.566.dat     [exotic   ] M=-0.0639495 m=1.0 alpha(0)=1.022543 r_last=80 |alpha_last - Schwarzschild|=3.8e-10 columns=True  NOT MET
+     phantom_omega0.750.dat     [exotic   ] M=-0.0151311 m=1.0 alpha(0)=1.009938 r_last=80 |alpha_last - Schwarzschild|=1.9e-10 columns=True  NOT MET
+     phantom_omega0.7603.dat    [exotic   ] M=-0.0142947 m=1.0 alpha(0)=1.009573 r_last=80 |alpha_last - Schwarzschild|=3.9e-10 columns=True  NOT MET
+     -> NOT MET
+exit 1
+

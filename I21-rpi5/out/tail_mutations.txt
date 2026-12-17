@@ -1,0 +1,69 @@
+real exit 2
+=== --mutate=one_shell
+MUTATION: one_shell
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  offset a = 1.0037: M = +0.0146265, M_hat = +0.073826500, relative error 4.05e+00 (<= 1e-9)  FIRES
+  offset a = 0.9921: M = +0.0146265, M_hat = -0.111773500, relative error 8.64e+00 (<= 1e-9)  FIRES
+  offset a = 1.0003: M = -0.0145803, M_hat = -0.009780300, relative error 3.29e-01 (<= 1e-9)  FIRES
+  classifier, M_hat = M_true: PASS (want PASS)  ok
+  classifier, M_hat = M_paper: FAIL (want FAIL)  ok
+  classifier, M_hat = 1.008 M_true: NOT DECIDED (want NOT DECIDED)  ok
+  planted bias, tie_up: -1.052e-01 (bound 0.002)  NOT MET
+  planted bias, tie_down: -1.052e-01 (bound 0.002)  NOT MET
+  VERDICT by the pre-written rule: FAIL
+MUTATION one_shell FIRED: planted_offset flipped
+exit 1
+=== --mutate=swap_shells
+MUTATION: swap_shells
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  offset a = 1.0037: M = +0.0146265, M_hat = -0.014626500, relative error 2.00e+00 (<= 1e-9)  FIRES
+  offset a = 0.9921: M = +0.0146265, M_hat = -0.014626500, relative error 2.00e+00 (<= 1e-9)  FIRES
+  offset a = 1.0003: M = -0.0145803, M_hat = +0.014580300, relative error 2.00e+00 (<= 1e-9)  FIRES
+  classifier, M_hat = M_true: PASS (want PASS)  ok
+  classifier, M_hat = M_paper: FAIL (want FAIL)  ok
+  classifier, M_hat = 1.008 M_true: NOT DECIDED (want NOT DECIDED)  ok
+  planted bias, tie_up: +3.888e-03 (bound 0.002)  NOT MET
+  planted bias, tie_down: +3.645e-03 (bound 0.002)  NOT MET
+  VERDICT by the pre-written rule: PASS
+MUTATION swap_shells FIRED: planted_offset flipped
+exit 1
+=== --mutate=swap_ref
+MUTATION: swap_ref
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  classifier, M_hat = M_true: FAIL (want PASS)  FIRES
+  classifier, M_hat = M_paper: PASS (want FAIL)  FIRES
+  classifier, M_hat = 1.008 M_true: FAIL (want NOT DECIDED)  FIRES
+  planted bias, tie_up: +3.888e-03 (bound 0.002)  NOT MET
+  planted bias, tie_down: +3.645e-03 (bound 0.002)  NOT MET
+  VERDICT by the pre-written rule: FAIL
+MUTATION swap_ref FIRED: planted_classifier flipped
+exit 1
+=== --mutate=coarse_dx
+MUTATION: coarse_dx
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  classifier, M_hat = M_true: PASS (want PASS)  ok
+  classifier, M_hat = M_paper: FAIL (want FAIL)  ok
+  classifier, M_hat = 1.008 M_true: NOT DECIDED (want NOT DECIDED)  ok
+  planted bias, tie_up: +4.965e-02 (bound 0.002)  NOT MET
+  planted bias, tie_down: +4.864e-02 (bound 0.002)  NOT MET
+  VERDICT by the pre-written rule: PASS
+  like-for-like (tie_up): planted M_hat at M_true = +0.0153528, at M_paper = +0.0150625; real - planted(M_true) = -4.551% of M_true (bound 0.2%), real - planted(M_paper) = -2.616% of M_paper  NOT MET
+  like-for-like (tie_down): planted M_hat at M_true = +0.0153379, at M_paper = +0.0150480; real - planted(M_true) = -4.450% of M_true (bound 0.2%), real - planted(M_paper) = -2.515% of M_paper  NOT ME
+MUTATION coarse_dx FIRED: spread_canonical flipped
+exit 1
+=== --mutate=bump16
+MUTATION: bump16
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  classifier, M_hat = M_true: PASS (want PASS)  ok
+  classifier, M_hat = M_paper: FAIL (want FAIL)  ok
+  classifier, M_hat = 1.008 M_true: NOT DECIDED (want NOT DECIDED)  ok
+  planted bias, tie_up: +3.888e-03 (bound 0.002)  NOT MET
+  planted bias, tie_down: +3.645e-03 (bound 0.002)  NOT MET
+  VERDICT by the pre-written rule: NOT DECIDED
+  like-for-like (tie_up): planted M_hat at M_true = +0.0146834, at M_paper = +0.0144058; real - planted(M_true) = +5.497% of M_true (bound 0.2%), real - planted(M_paper) = +7.537% of M_paper  NOT MET
+  like-for-like (tie_down): planted M_hat at M_true = +0.0146798, at M_paper = +0.0144023; real - planted(M_true) = +5.521% of M_true (bound 0.2%), real - planted(M_paper) = +7.561% of M_paper  NOT ME
+MUTATION bump16 FIRED: verdict_canonical, like_canonical flipped
+exit 1
+=== --mutate=bogus
+unknown mutation 'bogus'
+exit 3
