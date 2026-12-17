@@ -1,0 +1,8 @@
+roots_a|$PY largeD_roots.py $RAW/csv/largeD_roots_a.csv 5 7 9 11 13 15 17 19 24 40 --far
+roots_b|$PY largeD_roots.py $RAW/csv/largeD_roots_b.csv 4 6 8 10 12 14 16 18 20 28 32 --far
+roots_g05|$PY largeD_roots.py $RAW/csv/largeD_roots_g05.csv 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 24 28 32 40 --far --g1=0.5 --slope=0.7674931664
+roots_g3|$PY largeD_roots.py $RAW/csv/largeD_roots_g3.csv 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 24 28 32 40 --far --g1=3 --slope=1.2625718658
+fit_g1_regen|$PY fit_largeD.py $RAW/csv/largeD_roots_a.csv $RAW/csv/largeD_roots_b.csv
+fit_g05_regen|$PY fit_largeD.py $RAW/csv/largeD_roots_g05.csv --slope=0.7674931664
+fit_g3_regen|$PY fit_largeD.py $RAW/csv/largeD_roots_g3.csv --slope=1.2625718658
+fit_g1_mutate_slope|$PY fit_largeD.py largeD_roots_a.csv largeD_roots_b.csv --mutate=slope; echo "mutated run exit $?"
