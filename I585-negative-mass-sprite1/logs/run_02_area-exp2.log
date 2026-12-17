@@ -1,0 +1,19 @@
+review_planar435.py  mutate=area-exp2
+/home/sprite/w585/notes/warp/review_planar435.py:457: RuntimeWarning: overflow encountered in exp
+  e = np.exp(2 * H0 * Jq - 2 * l)
+/home/sprite/w585/notes/warp/review_planar435.py:460: RuntimeWarning: invalid value encountered in multiply
+  return np.concatenate([e, 2 * H1 * Jq * e, e * inner, 2 * Jq * e * (H2 * dP + H1 * inner)])
+/home/sprite/w585/notes/warp/review_planar435.py:459: RuntimeWarning: invalid value encountered in multiply
+  inner = 2 * H1 * Jq * dP - fac * dl
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+[FAIL] area: Proposition H on set N, amplitude 0.8 (dH != 0: right side nonzero; focusing)
+    variational dP/dp0 against a central difference (h = 1e-5): max rel 4.3e-10 (<= 1e-6)
+    q_f = 0.7: rhs = -0.1897004143; B(300 panels) = -0.3217372402, B(500) = -0.3217372402; |B - rhs|/scale = 4.1e-01, 4.1e-01 (scale 0.32); min dP/dp0 on the nodes 0.53; p0 from -2.00
+    q_f = 1.5: rhs = -0.7644502694; B(300 panels) = -0.9211224755, B(500) = -0.9211224755; |B - rhs|/scale = 5.3e-02, 5.3e-02 (scale 2.95); min dP/dp0 on the nodes -3.21; p0 from -3.60
+    q_f = 2.5: rhs = -1.4864129690; B(300 panels) = -1.6328979646, B(500) = -1.6328979646; |B - rhs|/scale = 1.7e-02, 1.7e-02 (scale 8.45); min dP/dp0 on the nodes -9.52; p0 from -5.60
+    (area: 212.9 s)
+0/1 checks pass; failed: ['area']; total 213 s
+control area-exp2: intended target ['area']; failing ['area']

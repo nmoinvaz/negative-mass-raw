@@ -1,0 +1,15 @@
+review_planar435.py  mutate=h2-ineq
+[FAIL] h1h2: e^x - 1 >= x on the data; H2's strictness; a planted H with H1's condition and not H2's hypothesis
+  amp 0.3 set B's H: int H = +5.551e-17; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: True
+  amp 0.3 set C's H: int H = +5.551e-17; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: True
+  amp 0.3 E dJ 0.2: lhs 1.898029e-01 rhs 3.600000e-01
+  amp 0.3 E dJ 1.0: lhs 1.186927e+00 rhs 1.800000e+00
+  amp 0.3 set E's H: int H = +4.500e-01; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: False
+  amp 1.5 set B's H: int H = +0.000e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: False
+  amp 1.5 set C's H: int H = +0.000e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: False
+  amp 1.5 E dJ 0.2: lhs 1.186927e+00 rhs 1.800000e+00
+  amp 1.5 set E's H: int H = +2.250e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2x2 dJ int H held: False
+  planted: dH = -5.6e-17, dJ = 1, b2 = 0.643539: int(e^(2 dJ H) - 1) = 0.0e+00 (H1's condition holds), dJ int H = -0.6871 < 0 (H2's hypothesis fails): True
+    (h1h2: 0.8 s)
+0/1 checks pass; failed: ['h1h2']; total 1 s
+control h2-ineq: intended target ['h1h2']; failing ['h1h2']

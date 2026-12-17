@@ -1,0 +1,19 @@
+review_planar435.py  mutate=c2-flip
+/home/sprite/w585/notes/warp/review_planar435.py:313: RuntimeWarning: overflow encountered in exp
+  dq = np.exp(2 * ll - 2 * Hv * Jv)
+/home/sprite/w585/notes/warp/review_planar435.py:314: RuntimeWarning: invalid value encountered in multiply
+  return np.concatenate([dq, 2 * H1 * Jv, Hv * J1 * dq])
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+[FAIL] c2: Corollary C2's data with own steps
+  eps 0.5 live     : premises ['(i)', '(ii)', '(iii)'] (h1 = 8.0); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-1.461e-05 -2.740e-03 -4.475e-02] (all < 0: False); Phi near (8,0): [1.471e-05 2.928e-03 5.576e-02] (all > 0: False)
+  eps 0.5 corrected: premises ['(iii)'] (h1 = 8.999999999999998); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-1.461e-05 -2.740e-03 -4.475e-02] (all < 0: False); Phi near (8,0): [7.772e-05 7.679e-04 2.910e-03] (all > 0: not claimed)
+  eps 1.0 live     : premises ['(i)', '(ii)', '(iii)'] (h1 = 8.0); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-5.736e-05 -9.498e-03 -1.359e-01] (all < 0: False); Phi near (8,0): [5.885e-05 1.194e-02 2.959e-01] (all > 0: False)
+  eps 1.0 corrected: premises ['(iii)'] (h1 = 8.999999999999998); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-5.736e-05 -9.498e-03 -1.359e-01] (all < 0: False); Phi near (8,0): [-0.003 -0.029 -0.005] (all > 0: not claimed)
+    (c2: 83.3 s)
+0/1 checks pass; failed: ['c2']; total 83 s
+control c2-flip: intended target ['c2']; failing ['c2']
