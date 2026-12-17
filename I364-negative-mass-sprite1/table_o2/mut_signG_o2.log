@@ -1,0 +1,14 @@
+nice -n 10 /home/sprite/venv/bin/python /home/sprite/w364/notes/wormhole_next/parity_ell364.py --order 2 --quiet --ell 1 --mode reg --mutate signG
+exit 1
+
+l = 1, mode reg, order N = 2, mutate signG, 37.2 s
+C0: FAIL  background differs from #35 at ['S_2', 'D_2', 'G_2']; test field differs at [] (test field compared at l = 0 free only)
+C1: PASS  0 resonant term(s)
+C2: PASS  0 violation(s)
+C3: FAIL  first nonzero orders of the raw residuals: E1 2, E2 4, E3 3, E4 3, E3t 3, E4t 3; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4; S != x Q_x at orders []
+C4: FAIL  constraint residual Phi nonzero at orders [1, 2]
+CONSTRAINT Phi_1 =
+     -4*x**3*(mu0*q0(theta) + w0*Derivative(q0(theta), theta) + q0(theta))*F(theta)**2/3
+CONSTRAINT Phi_2 =
+     -2*x**3*(3*mu0**3*x**2*F(theta)*q0(theta) + 9*mu0**2*w0*x**2*F(theta)*Derivative(q0(theta), theta) + 18*mu0**2*x**2*F(theta)*q0(theta) + 9*mu0*w0**2*x**2*F(theta)*Derivative(q0(theta), (theta, 2)) + 6*mu0*w0**2*x**2*q0(theta)*Derivative(F(theta), (theta, 2)) + 36*mu0*w0*x**2*F(theta)*Derivative(q0(theta), theta) + 18*mu0*w0*x**2*q0(theta)*Derivative(F(theta), theta) - 20*mu0*x**2*F(theta)**3*q0(theta) + 45*mu0*x**2*F(theta)*q0(theta) - 20*mu0*F(theta)*q0(theta) + 10*mu0*F(theta)*q1(theta) + 10*mu0*K1(theta)*q0(theta) + 10*mu1*F(theta)*q0(theta) + 3*w0**3*x**2*F(theta)*Derivative(q0(theta), (theta, 3)) + 6*w0**3*x**2*Derivative(F(theta), (theta, 2))*Derivative(q0(theta), theta) + 18*w0**2*x**2*F(theta)*Derivative(q0(theta), (theta, 2)) + 6*w0**2*x**2*q0(theta)*Derivative(F(theta), (theta, 2)) + 18*w0**2*x**2*Derivative(F(theta), theta)*Derivative(q0(theta), theta) - 20*w0*x**2*F(theta)**3*Derivative(q0(theta), theta) + 45*w0*x**2*F(theta)*Derivative(q0(theta), theta) + 18*w0*x**2*q0(theta)*Derivative(F(theta), theta) - 20*w0*F(theta)*Derivative(q0(theta), theta) + 10*w0*F(theta)*Derivative(q1(theta), theta) + 10*w0*K1(theta)*Derivative(q0(theta), theta) + 10*w1*F(theta)*Derivative(q0(theta), theta) - 20*x**2*F(theta)**3*q0(theta) + 30*x**2*F(theta)*q0(theta) - 20*F(theta)*q0(theta) + 10*F(theta)*q1(theta) + 10*K1(theta)*q0(theta))*F(theta)/15
+FAILED: C0,C3,C4
