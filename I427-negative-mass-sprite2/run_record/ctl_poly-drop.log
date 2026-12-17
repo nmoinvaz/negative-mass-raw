@@ -1,0 +1,23 @@
+    1: binding crossing at mu = 1/2: Op side -1, eta_1 = 0.229961 (polynomial 0.22996128328658147, M - 10 0.22996128328658147, tail gauge 1.3231226123866193e-25, Pade half-range 0.0): True
+        joint minimum of max(|q+|, |q-|): polynomial (0.887137738932118, 0.3994540425441807, 1), Pade (0.8827302604652129, 0.4091968240696485, 1) disagree
+    even: binding crossing at mu = 1/2: Om side +1, eta_1 = 0.562907 (polynomial 0.562907377408894, M - 10 0.562907377408894, tail gauge 3.325238537616733e-35, Pade half-range 0.0): True
+[FAIL] eta1: for every member the binding crossing (the smallest of O+-, both sides) of mu = 1/2 is located below 0.95 of the smaller radius estimate, the polynomial (tail gauge <= 1e-4) agrees with the Pade median to 1e-3 and with the polynomial cut 10 lower to 1e-6, and the Pade half-range over n = 24..34 is <= 1e-3 of it (<= 1e-2 for every other crossing found): False
+  (0 s)
+
+  The answer: eta_1 at mu = 1/2 (the smallest |eta| at which |O - lead| = |lead|/2, over O+, O- and both signs of eta) against R:
+    member | R of #375 [lo, hi] | R, 80 terms | R(O+), R(O-) | eta_1 | by | eta_1 / R | eta_1 / R_lo | eta_1 / R, 80 terms | eta_1 / min R(O) | eta_1, whole disc | cap 0.95 min(R)
+    1 | 0.5245 [0.5235, 0.5320] | 0.5176 | 0.5149, 0.5148 | 0.2300 | Op -1 | 0.438 | 0.439 | 0.444 | 0.447 | 0.2296 | 0.4871
+    even | 0.9259 [0.9188, 0.9318] | 0.9188 | 0.9086, 0.9090 | 0.5629 | Om +1 | 0.608 | 0.613 | 0.613 | 0.620 | 0.4096 | 0.8627
+
+  eta_1(mu) by O and sign of eta (none: |O - lead| < mu |lead| on the whole interval below the cap), and the first real zero of O:
+    1 Op (eta < 0 / eta > 0): mu 1/10: 0.1032 / 0.3212; mu 1/2: 0.2300 / 0.4793; mu 9/10: 0.2812 / 0.4866; zero: 0.4377 / none
+    1 Om (eta < 0 / eta > 0): mu 1/10: 0.0719 / 0.0962; mu 1/2: 0.2341 / none; mu 9/10: 0.3129 / none; zero: 0.4741 / none
+    even Op (eta > 0): mu 1/10: 0.2746; mu 1/2: 0.7274; mu 9/10: none; zero: none
+    even Om (eta > 0): mu 1/10: 0.2147; mu 1/2: 0.5629; mu 9/10: none; zero: none
+
+  Both O+ and O- small at one eta (closure needs both zero): min over the interval below the cap of max(|O+/lead|, |O-/lead|):
+    1: up to 0.8 R_ref: polynomial 0.8871 at |eta| = 0.3995, Pade 0.8827 at 0.4092; up to the cap: Pade 0.8682 at 0.4871
+    even: up to 0.8 R_ref: polynomial 0.4465 at |eta| = 0.7907, Pade 0.4465 at 0.7907; up to the cap: Pade 0.3902 at 0.8627
+
+checks: 1 run, failed: ['eta1'] (59 s)
+mutation poly-drop: failing set ['eta1'], declared ['eta1']
