@@ -1,0 +1,14 @@
+
+checks: 0 run, failed: none (0 s)
+
+== Controls: each mutation must make its target checks fail ==
+[FIRED] --mutate=taylor-coef (a_10 of the series checked by taylor is raised by 1/1000): exit 1, failed ['taylor']
+[FIRED] --mutate=lead-coef (the printed check expects O+'s eta^2 coefficient as -g^2/2 in place of -g^2/3): exit 1, failed ['printed']
+[FIRED] --mutate=sigma-coef (the closed form of Sigma in the identity check has (F F' + F F'' eta + 5/2 F'^2 eta)^2): exit 1, failed ['identity', 'planted']
+[FIRED] --mutate=pade-scale (the Pade approximants are built from c_k 2^k (the function at 2 eta)): exit 1, failed ['routes', 'real_pair', 'sigma422', 'joint', 'ode', 'planted']
+[FIRED] --mutate=expect-flip (the expected sign of S11 is positive in place of negative): exit 1, failed ['real_pair']
+[FIRED] --mutate=samp-sig (the pointwise Sigma has #374's wrong monomial (F'^2 eta in place of 2 F'^2 eta in the second square)): exit 1, failed ['sigma422']
+[FIRED] --mutate=joint-min (the joint size is min(|q+|, |q-|) in place of max): exit 1, failed ['joint']
+[FIRED] --mutate=sign-lead (the sign of a quantity on the grid is read from its leading term only): exit 1, failed ['planted']
+[FIRED] --mutate=ode-coef (one coefficient of the integrated ODE scaled by 1 + 1e-4 (#375's ode-coef)): exit 1, failed ['ode']
+controls: all fired

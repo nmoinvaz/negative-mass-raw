@@ -1,0 +1,71 @@
+    1: N = 0 through eta^79 with 81 coefficients: True
+    even: N = 0 through eta^120 with 161 coefficients: True
+[PASS] taylor: the series of #375 regenerated from the cache solve N = 0 exactly through the order they reach (sr.nser): True
+  (2 s)
+    1 Op eta^2: -1/3 (printed -1/3): True
+    1 Op eta^3: 11/54 (printed 11/54): True
+    1 Om eta^0: -100/3 (printed -100/3): True
+    1 Om eta^1: 1090/27 (printed 1090/27): True
+    even Op eta^6: -288/3125 (printed -288/3125): True
+    even Op eta^8: 172672/1328125 (printed 172672/1328125): True
+    even Om eta^2: -3712/125 (printed -3712/125): True
+    even Om eta^4: 3641344/53125 (printed 3641344/53125): True
+[PASS] printed: O+- of core on the cached series have #349's printed leading coefficients exactly, all members (the imported pipeline is the one of #427): True
+  (0 s)
+    1: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    even: core vs closed form, h eta^4..eta^162: equal; S11 eta^-2..eta^156: equal; w2 eta^-6..eta^152: equal
+[PASS] identity: h, S11 and w^2 of #349's core (the pair of #172) equal the closed forms of F, F', F'' (h = eta^2 F'^2/2, S11 = Sigma/(4h), w^2 = -S11/h) coefficient by coefficient as exact rationals, over 60 or more orders: True
+  (2 s)
+    1:
+        F1 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.28936, 0.295206], series [0.28936, 0.295206], Pade [0.28936, 0.295206], other side {'poly': 0, 'pade': 0}: True
+    even:
+        F1 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        S11 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side -: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.515022, 0.520199], series [0.515022, 0.520199], Pade [0.515022, 0.520199], other side -: True
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/sprite/w584/notes/warp/null_pair584.py", line 761, in job_plantB
+    Q = Quant(s, False, ns=ns)
+  File "/home/sprite/w584/notes/warp/null_pair584.py", line 203, in __init__
+    self.pades = {n: e4.Pade(qq, n) for n in self.ns}
+                     ~~~~~~~^^^^^^^
+  File "/home/sprite/w584/notes/warp/eta1_radius427.py", line 165, in __init__
+    sol = mp.lu_solve(A, b)
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 224, in lu_solve
+    A, p = ctx.LU_decomp(A)
+           ~~~~~~~~~~~~~^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 142, in LU_decomp
+    raise ZeroDivisionError('matrix is numerically singular')
+ZeroDivisionError: matrix is numerically singular
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/sprite/w584/notes/warp/null_pair584.py", line 882, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w584/notes/warp/null_pair584.py", line 845, in main
+    fn()
+    ~~^^
+  File "/home/sprite/w584/notes/warp/null_pair584.py", line 785, in c_planted
+    resB = p.map(job_plantB, ["window", "increasing"])
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ZeroDivisionError: matrix is numerically singular
+exit 1

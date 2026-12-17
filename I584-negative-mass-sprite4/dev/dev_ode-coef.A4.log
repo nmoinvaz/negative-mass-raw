@@ -1,0 +1,76 @@
+    1: N = 0 through eta^79 with 81 coefficients: True
+    even: N = 0 through eta^120 with 161 coefficients: True
+[PASS] taylor: the series of #375 regenerated from the cache solve N = 0 exactly through the order they reach (sr.nser): True
+  (1 s)
+    1 Op eta^2: -1/3 (printed -1/3): True
+    1 Op eta^3: 11/54 (printed 11/54): True
+    1 Om eta^0: -100/3 (printed -100/3): True
+    1 Om eta^1: 1090/27 (printed 1090/27): True
+    even Op eta^6: -288/3125 (printed -288/3125): True
+    even Op eta^8: 172672/1328125 (printed 172672/1328125): True
+    even Om eta^2: -3712/125 (printed -3712/125): True
+    even Om eta^4: 3641344/53125 (printed 3641344/53125): True
+[PASS] printed: O+- of core on the cached series have #349's printed leading coefficients exactly, all members (the imported pipeline is the one of #427): True
+  (0 s)
+    1: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    even: core vs closed form, h eta^4..eta^162: equal; S11 eta^-2..eta^156: equal; w2 eta^-6..eta^152: equal
+[PASS] identity: h, S11 and w^2 of #349's core (the pair of #172) equal the closed forms of F, F', F'' (h = eta^2 F'^2/2, S11 = Sigma/(4h), w^2 = -S11/h) coefficient by coefficient as exact rationals, over 60 or more orders: True
+  (2 s)
+    1: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.22
+    even: 4 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 9.8e-07
+[PASS] routes: the signs of F' (h), S11 and w^2 by the series polynomial and by the Pade median agree at every one of the 400 grid points per side, no Pade order [n/n], n = 24..34, has the other sign, and the values agree to 1e-9 (1 + |q|) for t <= cap/2 and to 1e-3 + 0.05 |q| on the whole grid: True
+  (0 s)
+    1: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 3, min q 4.87e-08; w2-1: bad 0, near-zero 5, min q 1.98e-08; F1+1: bad 0, near-zero 0, min q 0.745; S11+1: bad 0, near-zero 0, min q 1.01; w2+1: bad 0, near-zero 0, min q 1.01
+    even: F1+1: bad 0, near-zero 0, min q 0.585; S11+1: bad 0, near-zero 0, min q 0.987; w2+1: bad 0, near-zero 0, min q 1
+[PASS] real_pair: on both routes and both sides, F' keeps the sign of its leading term (h > 0), S11 < 0 and w^2 > 0 at every grid point; a point where either route has |q| < 1e-4 is allowed only for S11 and w^2, within 3 cells of the zero of phi2 (#422's Z2), with q >= -1e-9; the majorant of each q keeps it away from 0 on the first cell: True
+  (0 s)
+    1 side -1: max Sigma/scale -1.400e-08 (series -1.400e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.253: True; phi2 zero cells series [269] Pade [269]: True; |Sigma - 4hS11|/scale 2.8e-16 (t <= cap/2), 1.3e-07 (all): True; zero of phi2 at |eta| = 0.3287732984 (series 0.3287732984), fine-grid max Sigma/scale -5.61e-14, Sigma/scale at the zero -5.0e-25 (series 2.6e-16), q(S11), q(w^2) there 2.2e-23, 2.9e-24, order [2.0, 2.0]
+    1 side +1: max Sigma/scale -5.846e-01 (series -5.526e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.3e-16 (t <= cap/2), 3.3e-16 (all): True
+    even side +1: max Sigma/scale -1.000e+00 (series -1.000e+00): True; min (|d1| + |q|)/|F| 1.000: True; min F 1.000: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 4.8e-16 (t <= cap/2), 5.7e-16 (all): True
+[PASS] sigma422: #422's Theorem 1 on the series' own jets, both routes: Sigma/scale <= 1e-9 at every grid point; Sigma = 0 only on Z1 (d1 = q = 0: excluded, (|d1| + |q|)/|F| >= 0.1) or Z2 (phi2 = 0): where phi2 changes sign (at most once, same cell by both routes) the fine-grid maximum of Sigma/scale is within 1e-9 of 0, S11 and w^2 do not go below -1e-9 and Sigma is of order 2 (a factor 100 per decade, 1.8..2.2 in log10); Sigma of the jets equals 4 h S11 of the pair: True
+  (0 s)
+    1: side -1: min over the grid 1.0015 at |eta| = 0.0012 (Pade), 1.0015 (series, t <= 0.8 cap), agreement 7.1e-09: True; side +1: min over the grid 0.8682 at |eta| = 0.4871 (Pade), 0.8865 (series, t <= 0.8 cap), agreement 2.3e-09: True
+    even: side +1: min over the grid 0.3902 at |eta| = 0.8627 (Pade), 0.5330 (series, t <= 0.8 cap), agreement 0.0e+00: True
+[PASS] joint: O+ and O- do not vanish together: min over the grid of max(|O+/lead|, |O-/lead|) is >= 0.2 by Pade on the whole grid and by the series for t <= 0.8 cap, the two agreeing to 1e-3 (1 + |q|) there (#427's joint minimum): True
+  (0 s)
+    1 side -1: 79 points to |eta| = 0.4871, max Sigma/scale -2.532e-06: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.1e-05, max |Sigma/scale - Pade's| 6.8e-06: False; zero of phi2 0.32877135404118835 against the series' 0.32877329843337133: False; closest other root of the cubic (relative) 0.85
+    1 side +1: 79 points to |eta| = 0.4871, max Sigma/scale -5.846e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 6.8e-07, max |Sigma/scale - Pade's| 9.8e-06: False; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+    even side +1: 79 points to |eta| = 0.8627, max Sigma/scale -1.000e+00: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.3e-05, max |Sigma/scale - Pade's| 0.0e+00: False; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.22
+[FAIL] ode: N = 0 integrated from eta = +-0.01 to +-cap (DOP853, #375's route; the series enters only as the state at 0.01 and in the choice of the cubic's root): Sigma/scale <= 1e-9 at every 5th grid point, F' keeps its sign, F and Sigma/scale equal the Pade medians (1e-6, 1e-6), and the zero of phi2 equals the series' to 1e-6 (none where the series has none): False
+  (0 s)
+    1:
+        F1 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.28936, 0.295206], series [0.28936, 0.295206], Pade [0.28936, 0.295206], other side {'poly': 0, 'pade': 0}: True
+    even:
+        F1 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        S11 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side -: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.515022, 0.520199], series [0.515022, 0.520199], Pade [0.515022, 0.520199], other side -: True
+    polynomial shift through core, window: exact real roots of Sigma in (-0.9, 0.9): [0.1707236056, 0.5320424296]; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [1.744, 1.146, 1.146, 1.259, 1.259, 1.43, 1.43, 1.598, 1.598, 1.715, 1.715, 1.754, 1.754]; Pade orders 12..28
+        S11, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        S11, pade: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, pade: sign changes at [0.1707236056, 0.5320424296]: True
+    polynomial shift through core, no_window: exact real roots of Sigma in (-0.9, 0.9): []; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [0.0, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427]; Pade orders 12..17
+        S11, poly: sign changes at []: True
+        S11, pade: sign changes at []: True
+        w2, poly: sign changes at []: True
+        w2, pade: sign changes at []: True
+[PASS] planted: a known sign change is detected by both routes and placed to 1e-8: a zero planted at 0.6 cap in the F', S11 and w^2 series of each member (q times 1 - x/x*), a window of w^2 < 0 split by 1e-4 (two zeros at x*(1 +- 1/100)), the same without the split (no zero, not flagged), and the two zeros of Sigma of a polynomial shift through core (exact roots), none for an even shift with Sigma < 0: True
+  (32 s)
+
+  The answer: the null pair on (-cap, cap), cap = 0.95 min(R, R(O+), R(O-)) of #427 (|eta|; series and Pade agree on every sign):
+    member | cap | h > 0 (min F'/lead) | eta > 0: min q(S11), min q(w^2), max Sigma/scale | eta < 0: min q(S11), min q(w^2), max Sigma/scale | eta < 0: zero of phi2 (S11 = w^2 = 0, Sigma of order 2) | min over the grid of max(|O+/lead|, |O-/lead|)
+    1 | 0.4871 | yes (0.745) | 1.01, 1.01, -0.553 | 4.87e-08, 1.98e-08, -1.4e-08 | -0.328773 | 0.868
+    even | 0.8627 | yes (0.585) | 0.987, 1, -1 | (even in eta) | - | 0.390
+
+  Radius of the series of each quantity itself (#375's estimators on the q_k), against the cap (information; the series route is only claimed below these):
+    1: cap 0.4871; R(F') 0.5177, R(S11) 0.5181, R(w^2) 0.5191; cap / min = 0.941; majorant bound (q != 0 below) F' 0.40517945127025956, S11 0.204822007772435, w^2 0.13837218673124102
+    even: cap 0.8627; R(F') 0.9181, R(S11) 0.9129, R(w^2) 0.9131; cap / min = 0.945; majorant bound (q != 0 below) F' 0.757943298117558, S11 None, w^2 0.6464293418704855
+
+checks: 9 run, failed: ['ode'] (93 s)
+mutation ode-coef: failing set ['ode'], declared ['ode']

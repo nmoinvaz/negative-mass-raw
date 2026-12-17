@@ -1,0 +1,18 @@
+    1 side -1: max Sigma/scale -1.400e-08 (series -1.400e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.253: True; phi2 zero cells series [269] Pade [269]: True; |Sigma - 4hS11|/scale 2.8e-16 (t <= cap/2), 1.3e-07 (all): True; zero of phi2 at |eta| = 0.3287732984 (series 0.3287732984), fine-grid max Sigma/scale -5.61e-14, Sigma/scale at the zero -5.0e-25 (series 2.6e-16), q(S11), q(w^2) there 2.2e-23, 2.9e-24, order [2.0, 2.0]
+    1 side +1: max Sigma/scale -5.846e-01 (series -5.526e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.3e-16 (t <= cap/2), 3.3e-16 (all): True
+    4 side -1: max Sigma/scale -8.973e-08 (series -8.973e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.232: True; phi2 zero cells series [280] Pade [280]: True; |Sigma - 4hS11|/scale 3.0e-16 (t <= cap/2), 2.1e-10 (all): True; zero of phi2 at |eta| = 0.08326183245 (series 0.08326183245), fine-grid max Sigma/scale -5.00e-13, Sigma/scale at the zero -2.5e-29 (series 9.2e-15), q(S11), q(w^2) there 6.6e-30, -1.9e-30, order [2.0, 2.0]
+    4 side +1: max Sigma/scale -5.626e-01 (series -5.075e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.1e-16 (t <= cap/2), 3.1e-16 (all): True
+[PASS] sigma422: #422's Theorem 1 on the series' own jets, both routes: Sigma/scale <= 1e-9 at every grid point; Sigma = 0 only on Z1 (d1 = q = 0: excluded, (|d1| + |q|)/|F| >= 0.1) or Z2 (phi2 = 0): where phi2 changes sign (at most once, same cell by both routes) the fine-grid maximum of Sigma/scale is within 1e-9 of 0, S11 and w^2 do not go below -1e-9 and Sigma is of order 2 (a factor 100 per decade, 1.8..2.2 in log10); Sigma of the jets equals 4 h S11 of the pair: True
+  (0 s)
+    1 side -1: 79 points to |eta| = 0.4871, max Sigma/scale -1.400e-08: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 9.7e-10, max |Sigma/scale - Pade's| 7.7e-08: True; zero of phi2 0.32877329843340036 against the series' 0.32877329843337133: True; closest other root of the cubic (relative) 0.85
+    1 side +1: 79 points to |eta| = 0.4871, max Sigma/scale -5.846e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 2.0e-14, max |Sigma/scale - Pade's| 2.3e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+    4 side -1: 72 points to |eta| = 0.1186, max Sigma/scale -7.728e-06: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 3.7e-12, max |Sigma/scale - Pade's| 5.6e-10: True; zero of phi2 0.08326183244583456 against the series' 0.08326183244583618: True; closest other root of the cubic (relative) 0.85
+    4 side +1: 72 points to |eta| = 0.1186, max Sigma/scale -5.626e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.2e-14, max |Sigma/scale - Pade's| 1.3e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+[PASS] ode: N = 0 integrated from eta = +-0.01 to +-cap (DOP853, #375's route; the series enters only as the state at 0.01 and in the choice of the cubic's root): Sigma/scale <= 1e-9 at every 5th grid point, F' keeps its sign, F and Sigma/scale equal the Pade medians (1e-6, 1e-6), and the zero of phi2 equals the series' to 1e-6 (none where the series has none): True
+  (0 s)
+
+checks: 2 run, failed: none (74 s)
+
+== Controls: each mutation must make its target checks fail ==
+[FIRED] --mutate=taylor-coef (a_10 of the series checked by taylor is raised by 1/1000): exit 1, failed ['taylor']
+[FIRED] --mutate=lead-coef (the printed check expects O+'s eta^2 coefficient as -g^2/2 in place of -g^2/3): exit 1, failed ['printed']

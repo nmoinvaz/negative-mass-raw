@@ -1,0 +1,21 @@
+    1:
+        F1 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.28936, 0.295206], series [0.28936, 0.295206], Pade [0.28936, 0.295206], other side {'poly': 0, 'pade': 0}: True
+    polynomial shift through core, window: exact real roots of Sigma in (-0.9, 0.9): [0.1707236056, 0.5320424296]; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [1.744, 1.146, 1.146, 1.259, 1.259, 1.43, 1.43, 1.598, 1.598, 1.715, 1.715, 1.754, 1.754]; Pade orders 12..28
+        S11, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        S11, pade: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, pade: sign changes at [0.1707236056, 0.5320424296]: True
+    polynomial shift through core, increasing: exact real roots of Sigma in (-0.9, 0.9): []; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [0.0, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427]; Pade orders 12..17
+        S11, poly: sign changes at []: True
+        S11, pade: sign changes at []: True
+        w2, poly: sign changes at []: True
+        w2, pade: sign changes at []: True
+[PASS] planted: a known sign change is detected by both routes and placed to 1e-8: a zero planted at 0.6 cap in the F', S11 and w^2 series of each member (q times 1 - x/x*), a window of w^2 < 0 split by 1e-4 (two zeros at x*(1 +- 1/100)), the same without the split (no zero, not flagged), and the two zeros of Sigma of a polynomial shift through core (exact roots), none for a shift with F' > 0: True
+  (33 s)
+
+checks: 1 run, failed: none (33 s)
+exit 0
