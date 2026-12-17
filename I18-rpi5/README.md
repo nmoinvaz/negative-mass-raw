@@ -13,4 +13,11 @@ Contents (2026-12-17):
   B: 0.7, 0.3, 0.15, 0.05). queue.log also records two SIGSTOP / SIGCONT pauses of worker B (exact PID) made to run a
   third short process (B4 tests) within the two-process limit.
 - `scalar_shell18_a_output.txt`, `scalar_shell18_sym_output.txt`: Stage A and the symbolic static equations.
+- `search_free_0.1.jsonl`, `search_free_0.1.log`: free-profile (non-monotone V) search at target 0.1, seeded from
+  `search_0.1.jsonl` (`scalar_shell18_search_free.py`).
+- `scalar_shell18_b4_output.txt` (exit 1 by design: B4b, B4b', B4b'', B4b''' fail at depth, B4b-hi passes),
+  `scalar_shell18_b4_mutations_output.txt` (unmutated and five mutations on targets 0.9, 0.7),
+  `scalar_shell18_b4_diag_output.txt` (cutoff, resolution, start-radius and fit-resolution scans of the Lemma A'
+  residual, with the `--mutate=r0` run appended).
+- `scalar_shell18_J_vs_compression.svg`: |M|/E- against 1/psi_min, shells against the static family.
 - `lit/`: the three arXiv sources read for notes/literature.md (paper.pdf, paper.txt, meta.xml each).
