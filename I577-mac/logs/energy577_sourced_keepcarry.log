@@ -1,0 +1,40 @@
+PM planted: flat space, l = 0, psi = (e^{-kappa r} + B e^{-k0 r})/r, r_c = 30, tail from R = 40, source cut at 120
+  alpha-like om 0.20 kappa 0.9798 k0 0.90 | v: code -1.010805078103 closed -1.010805078103 rel 7.4e-15 | tail: code 9.8996738089e-35 closed 9.8996738089e-35 rel 6.8e-13
+  beta-like  om 0.65 kappa 0.7599 k0 0.90 | v: code -0.797347127196 closed -0.797347127196 rel 8.0e-15 | tail: code 3.9051414632e-27 closed 3.9051414632e-27 rel 1.2e-13
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+
+Per sideband at r_c = r_edge + 12: psi'/psi of the data against the sourced (src), free (#576) and inward (in)
+solutions; share of the metric source and of the dropped F2 terms in the row; free operator against #576's KG
+id       side  |    -v data   SH src  SH free    SH in       PI |      src       F2 |    op-KG  PI free         
+110l2n3  alpha |  1.0003402  2.0e-06  1.4e-03  2.4e-06  3.8e-07 |  1.6e-03  5.7e-07 |  4.9e-11  1.4e-03
+110l2n3  beta  |  0.3095136  2.8e-08  9.5e-06  2.3e-10  2.8e-08 |  1.2e-05  1.2e-08 |  6.9e-10  9.5e-06
+130l4n4  alpha |  0.8987697  7.2e-08  1.0e-03  1.2e-07  1.9e-07 |  8.4e-04  3.1e-07 |  5.1e-10  1.0e-03
+130l4n4  beta  |  0.4549042  1.5e-08  1.3e-05  1.4e-09  1.3e-08 |  3.6e-05  3.7e-08 |  3.0e-10  1.3e-05
+
+tau_E = E_tail(>R_E) / E(<R_E): #576 (stored), free (this code), src (sourced, scalar block), sx (src + cross part)
+id       |    tau 576   tau free  free/576 |    tau src src/576-1 |  tau cross     tau sx  sx/576-1 |   spread |       MZ       BR       MI       DX |    ratio-1  corr sx-1
+110l2n3  |  8.765e-09  8.765e-09  +2.8e-08 |  8.765e-09 +8.21e-06 |  +2.31e-21  8.765e-09 +8.21e-06 |  1.5e-07 |  4.6e-07  4.5e-05  3.8e-10  4.9e-16 | -2.648e-05 -2.649e-05
+130l4n4  |  8.087e-14  8.087e-14  +3.6e-09 |  8.087e-14 +3.96e-05 |  +1.93e-23  8.087e-14 +3.96e-05 |  2.9e-08 |  3.4e-07  1.7e-05  2.9e-10  5.7e-16 | +1.219e-05 +1.219e-05
+
+Re-read 110l2n3: R_E edge 48.12; stored E -1.45639298e-03 (ratio - 1 -2.6477e-05), rerun E -1.45638846e-03 (ratio - 1 -2.3373e-05)
+  sourced  r_c = r_edge +  9.0 (edge 23.82): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.4e-11  (data summed back 4e-16)
+  sourced  r_c = r_edge + 12.0 (edge 26.80): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.2e-11  (data summed back 4e-16)
+  sourced  r_c = r_edge + 15.0 (edge 29.77): E -1.45638846e-03, ratio - 1 -2.33731e-05 | from the stored record: E -1.45638846e-03, ratio - 1 -2.33731e-05 | RC 4.5e-11  (data summed back 3e-16)
+  inward   r_c = r_edge + 12.0 (edge 26.80): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.2e-11
+  spread of ratio - 1 over the four re-reads 1.45e-04; change from the stored ratio - 1: +1.1210e-04
+Re-read 130l4n4: R_E edge 65.26; stored E -1.91307662e-02 (ratio - 1 +1.2192e-05), rerun E -1.91307664e-02 (ratio - 1 +1.2180e-05)
+  sourced  r_c = r_edge +  9.0 (edge 40.43): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11  (data summed back 0e+00)
+  sourced  r_c = r_edge + 12.0 (edge 43.41): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11  (data summed back 0e+00)
+  sourced  r_c = r_edge + 15.0 (edge 46.39): E -1.91307664e-02, ratio - 1 +1.21798e-05 | from the stored record: E -1.91307664e-02, ratio - 1 +1.21798e-05 | RC 7.3e-11  (data summed back 0e+00)
+  inward   r_c = r_edge + 12.0 (edge 43.41): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11
+  spread of ratio - 1 over the four re-reads 2.07e-07; change from the stored ratio - 1: +1.4316e-07
+
+largest |tau| (src or sx) 8.765e-09 (110l2n3); largest |ratio - 1| 2.6477e-05, with the tail (sx) 2.6486e-05; fit residual at r_m <= 3e-13
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 4.6e-07  PASS
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 2.0e-06  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 5.7e-16  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 7.3e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 1.5e-04  FAIL  (1 of 2: 110l2n3)
+RESULT FAIL mutation=keepcarry  93s
+exit 1
