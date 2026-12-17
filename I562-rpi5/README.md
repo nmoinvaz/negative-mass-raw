@@ -140,3 +140,22 @@ logs are in `runs/gated_exit3` and `logs/gated_exit3`, kept). By the rule writte
 `I562_UNGATED=1` from `scripts/jobs_ungated.txt` (the same jobs; DS waits for DP3 whatever its exit). Every D1 output says
 "gate WAIVED". Results are *numerical evidence* without a passing plant. A1 and A2 are read with that label, and the closing
 comment says DP3 failed.
+
+## Amendment 2 (after DS_130l4n3, before any refit run; DS_130l4n4 and the D1 mutations were still running)
+
+DS_130l4n3 exits 1: the fit of #561's `needle_fit` has rms 0.683 against the bar 0.3, with w -> 3e-90 and |K| 2.0e-4. The
+registered DS bar stays FAIL. The profile is not a failed needle. |D| is linear in the offset (slope 3.6e5, from DF) out to
+1e-9, then rises to a plateau of 1.7e-2 at 1e-6 and 1e-5. K/|slope| is 4.7e-8. #561's fit starts its widths at 1e-12 to
+1e-9, so none of its starts reaches 5e-8; I read the failure as the start grid. I saw the profile before writing this.
+
+Refit (`ell4slow562_refit.py`, post hoc, reads the stored profile, no D evaluation): #561's fit with the start grid
+extended to widths 1e-11 exp(6.9, 8.5, 9.2) = 1e-8, 5e-8, 1e-7, every start's end point printed. The bar is the same rms
+0.3. The DS result of record stays the unextended one; the refit is a separate row.
+
+| id | check | bar | `--mutate=` |
+|---|---|---|---|
+| RP | planted needles on DS's own points and floor, same code path: A (w 5e-8, K 1.7e-2) and B (w 4e-10, K 5.1e-3), centre 6e-10i from DS's centre, Gaussian noise at DS's floor | the wide grid recovers w and \|K\| to 10 % and the centre to 0.05 w, rms <= 0.3, for A and B | `narrow` (#561's grid) must fail at A |
+| RF | the stored DS profile of each mode | fit rms <= 0.3 | `shuffle` must exit 1 |
+
+A planted control that fails stops the refit (the real-profile row is then reported as not trusted). The planted values A
+are read off the profile above; the closing comment says so. Jobs: `scripts/jobs_refit.txt`, run after the queue ends.

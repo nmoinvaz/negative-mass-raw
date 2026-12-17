@@ -1,0 +1,9 @@
+# Amendment 2 run list: the refit of DS's profiles, after the main queue has ended (two processes at most).
+RP_130l4n3@DS_130l4n3|$PY ell4slow562_refit.py --mode=plant --id=130l4n3 --out=$OUT
+RP_130l4n3_narrow@DS_130l4n3|$PY ell4slow562_refit.py --mode=plant --id=130l4n3 --mutate=narrow --out=$OUT
+RP_130l4n4@DS_130l4n4|$PY ell4slow562_refit.py --mode=plant --id=130l4n4 --out=$OUT
+RP_130l4n4_narrow@DS_130l4n4|$PY ell4slow562_refit.py --mode=plant --id=130l4n4 --mutate=narrow --out=$OUT
+RF_130l4n3@RP_130l4n3,RP_130l4n3_narrow|$PY ell4slow562_refit.py --mode=refit --id=130l4n3 --out=$OUT
+RF_130l4n4@RP_130l4n4,RP_130l4n4_narrow|$PY ell4slow562_refit.py --mode=refit --id=130l4n4 --out=$OUT
+RF_130l4n3_shuffle@RF_130l4n3|$PY ell4slow562_refit.py --mode=refit --id=130l4n3 --mutate=shuffle --out=$OUT
+RF_130l4n4_shuffle@RF_130l4n4|$PY ell4slow562_refit.py --mode=refit --id=130l4n4 --mutate=shuffle --out=$OUT
