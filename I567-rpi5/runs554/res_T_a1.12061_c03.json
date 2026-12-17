@@ -1,0 +1,24 @@
+{
+ "label": "T_a1.12061_c03",
+ "snap": "/home/nathan/Source/negative-mass-raw/I567-rpi5/stars559/snap/star_a1.12061.npz",
+ "sig_guess": 0.5846703089626026,
+ "eta_guess": 5.843317152131303e-08,
+ "mutation": null,
+ "variant": null,
+ "omega": 0.4261286941880705,
+ "one_minus_omega": 0.5738713058119296,
+ "r_edge": 16.99299824956239,
+ "rm": 19.99299824956239,
+ "rfar": 110.0,
+ "rrefs": [
+  8.496499124781195,
+  4.248249562390598,
+  12.744748687171793,
+  16.99299824956239
+ ],
+ "m": 8,
+ "Mext": -1.3199582853075347,
+ "error": "LinAlgError('SVD did not converge')",
+ "trace": "Traceback (most recent call last):\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_run.py\", line 41, in main\n    r = est.analyze(ev, Fs, float(a['sig']), float(a['eta']))\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_est.py\", line 176, in analyze\n    sig_c, f0 = localize(Sfun, sig_guess, eta_guess, deg=deg)\n                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_est.py\", line 93, in localize\n    S = Sfun(sig)\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_run.py\", line 38, in <lambda>\n    ev = lambda sig: np.array([get(s)['S'] for s in sig])\n                               ~~~^^^\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_run.py\", line 35, in get\n    cache[k] = st.scatter(k)\n               ~~~~~~~~~~^^^\n  File \"/home/nathan/Source/negative-mass-i567/phase2/nonradial/realaxis554_star.py\", line 312, in scatter\n    U, sv, Vt = np.linalg.svd(Mx / rs[:, None])\n                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/linalg/_linalg.py\", line 1840, in svd\n    u, s, vh = gufunc(a, signature=signature)\n               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/numpy/linalg/_linalg.py\", line 153, in _raise_linalgerror_svd_nonconvergence\n    raise LinAlgError(\"SVD did not converge\")\nnumpy.linalg.LinAlgError: SVD did not converge\n",
+ "sec": 0.08230137825012207
+}

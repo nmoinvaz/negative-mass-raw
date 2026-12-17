@@ -215,3 +215,27 @@ identity only) and B = 1.01265 (own build works, both parts). Expected: A, B exi
 midpoint 1.012575 is the label 1.01258 (the bracket, if it closes, is stated in these labels; #538's 1.012575 is not reused).
 Cost: 4 starcheck runs of about 1 min. The planted selftest is not re-run for the build route (the planted backend builds no star); it is re-run once clean for the `refine_bracket` edit.
 Result: `runs/starcheck_exits.txt` reads A clean 0, A build_wrong 1, B clean 0, B build_wrong 1 (`runs/starcheck_*.log`); the clean planted selftest passes (`runs/selftest_clean_v3.log`). The jobs are `lists/A3.txt` with suffix `_v3`; the earlier attempts' logs stay in `dev/attempt3_s1_buildfail/`.
+
+## Amendment 4 (2026-12-16 16:44, before the extension of c03 below 1.11741): a second cone probe
+
+Found by the run of record `track_c03_v3` (`logs/track_c03_v3.log`, `runs/track_c03.json`): 24 stars converged from 1.1281 to 1.11741, then the star at alpha_0 = 1.11581 hit the
+1500 s star limit (103 evaluations, status timeout). A dev trace of that star (`dev/trace_c03_1.11581.log`, 900 s, 63 evaluations) reads: the first probe of the cone stage (spacing
+W0 = 1.5e-4) returned nothing, the sign bracket then converged on k = 3.4006e-7 + 0.2204884 i with abs(D) = 7.0e-3, and the secant stalled there. abs(D) at the predicted k was
+1.0e-3 and 5e-3 to 7e-3 at every point 1.5e-4 or more away, so the profile is the saturated doublet of 1.1281 (gamma = 2.6e-5) and the predicted k lies within a few 1e-6 of the zero;
+the sign flip that the bracket found is a turn of the phase of D, not the zero. At 1.11741 the same bracket still found the zero (kerr 4.1e-6, 595 s); the predictor error grows by about 2 per star.
+
+Change (`ksheet567.py`, `find_zero`): where `cone_locate` at spacing W0 returns nothing, it is run once more at `CONE_H2 = 4e-6`, below the range where abs(D)^2 of a doublet is convex
+(gamma / sqrt 3 = 1.5e-5), and the bracket stage runs only if that returns nothing too. The secant polish and every bar are unchanged (BAR_D 1e-8, BAR_DK 1e-9, BAR_STEP 1e-10, BAR_VAR 1e-9,
+BAR_START 1e-8, the variants). The retry costs 4 to 20 evaluations per star that previously went to the bracket stage.
+
+New check T8 (planted case G: the B geometry with D = 0.03 i z / sqrt(z^2 + gamma^2) exp(i (1.1e4 Re z + 0.8e4 Im z)), z = k - k0, gamma = 2.6e-5: c03's doublet with s1's phase rate): one bracket
+around the flip of a, no LOST, k error <= 1e-8 at every star, classes = truth. Mutation `no_retry` (the second probe off) must fire T8. Dev probes before this text (`dev/amend4/G_no_retry.log`,
+`dev/amend4/G_clean.log`): without the retry the track is lost at its first star (abs(D) 3.0e-2, 119 evaluations, abs(s - stored) 1.2e-4); with it the track reaches 1.1190 with k error 1.1e-14 at the last star.
+Caveat: G's phase rate is 100 times what the profile of c03 at 1.1281 shows (0.1 rad per 1e-3), and the rate at 1.11581 was not measured, so G is a stricter control than the real star
+needs and its pass does not show that the real star is found. The retry also changes the route in the doublet cases A to E, so the whole selftest T1 to T8 and the eight mutations are re-run.
+
+Run of record (the extension): `track_c03_ext` = `ksheet567.py track --fam=c03 --seeds=runs/seed_c03_ext.json --end=1.115 --limit=1500` with the seeds the last four stars of `track_c03.json`
+(1.12221, 1.12061, 1.11901, 1.11741). It re-solves the anchor 1.11741 by the new route; abs(s - stored) <= BAR_START (1e-8) at the anchor is a check of the new stage against the old bracket path
+(a miss ends the extension and is reported). The table of the track is `track_c03.json` to 1.11741 and `track_c03_ext.json` below it. T runs at each new key and is reported (above 1 - omega,
+not scored); C and E are not run at keys above 1 - omega (Amendment 1). If 1.11581 is lost again the track stops there, there is no further amendment, and P2 stays untested.
+Expected cost: 10 to 60 min counted.
