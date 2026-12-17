@@ -1,0 +1,39 @@
+mutation: lam_linear_sign   h = 1.0   r = ['1.0e+9', '2.0e+9'] with 1/r Richardson
+N0 conversion: h from exact g - eta vs h from the linear parts of (lambda, mu), eps = 1e-20
+  u=-2.0 th=0.5  exact -0.150921289254  linear -0.150921289254  rel 1.12e-56
+  u=-0.7 th=1.0  exact 0.147353769943  linear 0.147353769943  rel 5.02e-57
+  u=0.5 th=1.5  exact 0.11057404313  linear 0.11057404313  rel 2.02e-57
+  N0 worst rel 1.121e-56  PASS
+N1 direct c,uu / eps^3 against printed c,uu / eps^3 (12 points)
+  u= -2.0 th=0.5  direct  -0.150921289254  printed -0.0286038228491  ratio     5.2762628985   (r F(r) changes by 8.1e-9 between the two radii)
+  u= -2.0 th=1.0  direct  -0.054547858958  printed -0.0418914437453  ratio     1.3021241113   (r F(r) changes by 2.8e-9 between the two radii)
+  u= -2.0 th=1.5  direct -0.0286878821705  printed -0.0397520102631  ratio   0.721671230729   (r F(r) changes by 1.7e-9 between the two radii)
+  u= -0.7 th=0.5  direct  0.0277144496084  printed  -0.619674354533  ratio -0.0447242158815   (r F(r) changes by 4.1e-8 between the two radii)
+  u= -0.7 th=1.0  direct   0.147353769943  printed -0.0604093238286  ratio   -2.43925540966   (r F(r) changes by 6.0e-10 between the two radii)
+  u= -0.7 th=1.5  direct   0.102414304612  printed 0.00186358427258  ratio     54.955553188   (r F(r) changes by 3.6e-10 between the two radii)
+  u=  0.5 th=0.5  direct   0.523622033131  printed  -0.618605148345  ratio  -0.846455989789   (r F(r) changes by 9.8e-10 between the two radii)
+  u=  0.5 th=1.0  direct   0.181639219676  printed  0.0740320358464  ratio    2.45352187872   (r F(r) changes by 6.2e-10 between the two radii)
+  u=  0.5 th=1.5  direct    0.11057404313  printed  0.0878378370035  ratio    1.25884296452   (r F(r) changes by 3.5e-10 between the two radii)
+  u=  1.5 th=0.5  direct  -0.244376040963  printed -0.0899050085063  ratio    2.71815825417   (r F(r) changes by 7.3e-9 between the two radii)
+  u=  1.5 th=1.0  direct -0.0344570932164  printed -0.0853738706897  ratio   0.403602330994   (r F(r) changes by 3.6e-9 between the two radii)
+  u=  1.5 th=1.5  direct -0.00114692193018  printed -0.0666581685253  ratio  0.0172060222408   (r F(r) changes by 2.3e-8 between the two radii)
+  N1 ratio direct/printed = 5.48137560532  relative spread 10.5  FAIL (not constant)
+N2 eps independence of c,uu/eps^3 and absence of an O(eps^2) part
+  u= -2.0 th=0.5  c,uu/eps^3 at 1e-20 -0.15092128925412  at 1e-21 -0.15092128925412  rel 1.12e-20
+  u= -0.7 th=1.5  c,uu/eps^3 at 1e-20 0.10241430461208  at 1e-21 0.10241430461208  rel 1.44e-20
+  u=  1.5 th=1.0  c,uu/eps^3 at 1e-20 -0.034457093216353  at 1e-21 -0.034457093216353  rel 2.53e-20
+  N2 worst rel 2.529e-20  PASS
+N3a contributions of the terms of (lambda, mu) to c,uu/eps^3 (printed value in the last column)
+      u    th             mu        lam_lin       lam_quad          lam_f            sum          exact        printed
+   -2.0   0.5   -0.061158733   -0.089762556 -5.1826999e-23  5.1826999e-23    -0.15092129    -0.15092129   -0.028603823
+   -0.7   0.5      0.3236944    -0.29597995 -1.8783833e-21  1.8783833e-21     0.02771445     0.02771445    -0.61967435
+    0.5   0.5     0.57111359   -0.047491558  3.2150827e-21 -3.2150827e-21     0.52362203     0.52362203    -0.61860515
+    1.5   0.5   -0.077235516    -0.16714052  1.7328903e-22 -1.7328903e-22    -0.24437604    -0.24437604   -0.089905009
+N3b one ring (a2 = 0) news per unit ring charge, n(A; u, th) = c,uu / a, a = 1e-20, and the decomposition
+  Q = a1 + a2 = 0.5 eps^3   P = a1 (A1 - A2) = 0.353553390593 eps^3
+  u= -2.0 th=0.5  n(A)= -0.3918846956  dn/dA=  0.1273387831  Q n + P dn/dA =  -0.1509212893 eps^3  two-ring (mu, lam_lin) =  -0.1509212893 eps^3  rel 3.57e-18
+  u= -0.7 th=0.5  n(A)=  -2.752945741  dn/dA=   3.971641504  Q n + P dn/dA =  0.02771444961 eps^3  two-ring (mu, lam_lin) =  0.02771444961 eps^3  rel 1.51e-15
+  u=  0.5 th=0.5  n(A)=  -3.440166295  dn/dA=   6.346156593  Q n + P dn/dA =   0.5236220331 eps^3  two-ring (mu, lam_lin) =   0.5236220331 eps^3  rel 3.57e-16
+  u=  1.5 th=0.5  n(A)=  -0.782663631  dn/dA=  0.4156536988  Q n + P dn/dA =   -0.244376041 eps^3  two-ring (mu, lam_lin) =   -0.244376041 eps^3  rel 8.56e-18
+  N3b decomposition of the linear terms: worst rel 1.51e-15  PASS
+FAILED: ['N1']
