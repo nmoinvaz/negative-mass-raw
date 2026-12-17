@@ -1,0 +1,62 @@
+== S1-S6  symbolic steps (sympy)
+PASS  S1 Y = phi'/phi solves Y' = a^2 - Y^2
+PASS  S1 Y(0) = G
+PASS  S2 d/dt ln phi = Y and phi(0) = 1 (so int_0^d Y = ln phi(d))
+PASS  S3 Y (code form) = phi'/phi, and dY/dG = a^2/(a cosh + G sinh)^2 > 0
+PASS  S3 first step: lim_{G->oo} Y = a coth(a t), decreasing in t
+PASS  S4 r^4 chi^2 (c r - 6) V-hat = F (the polynomial of wpoly), chi generic
+PASS  S5 u = psi'/psi: u' = psi''/psi - u^2 (so psi'' = P psi gives u' = P - u^2)
+PASS  S6 (sampled, 400 points) Y increases in a and in G; ln phi increases in a, G, d (by hand: cosh(ad), (G/a) sinh(ad) = G d sinh(ad)/(ad))
+
+== PL0  Lemma L on psi = x^(3/2): min_j G_j y_j/(3/2) = 1.000501, max over y_j >= 5 y_0 = 1.055848
+PASS  PL0 Lemma L is valid on psi = x^(3/2): G_j >= 3/(2 y_j) for every j >= 1
+PASS  PL0 and tight there: G_j <= 1.1 * 3/(2 y_j) for y_j >= 5 y_0 (3 y_0 failed in the first run: 1.167, the +oo start relaxes like (y/y_0)^-2)
+
+== PL1  Theorem O' on psi = xi^{3/2} e^{-xi} (1 + xi)^{-3}, omega = 1, x = xi
+   roots of the cubic: 0.073470, 1.298025; ||Phi|| = 0.06041440; R_* (sampled) = 0.58904
+   x_1 = 0.02   steps  3243  Lambda =   4.853  ln psi_max lb =  -0.294  ln D' =  -3.507  bound =   -8.654  ln a =   -5.856  gap =  2.798  (Lambda0 = 4.853, decay term 0.000, exact ln(psi_max/psi(x_1)) = 3.191)
+   x_1 = 0.05   steps  2784  Lambda =   3.598  ln psi_max lb =  -0.294  ln D' =  -3.507  bound =   -7.400  ln a =   -5.053  gap =  2.347  (Lambda0 = 3.598, decay term 0.000, exact ln(psi_max/psi(x_1)) = 1.934)
+   x_1 = 0.3    steps  1887  Lambda =   1.575  ln psi_max lb =  -0.294  ln D' =  -3.811  bound =   -5.680  ln a =   -3.570  gap =  2.110  (Lambda0 = 1.575, decay term 0.286, exact ln(psi_max/psi(x_1)) = 0.137)
+   x_1 = 0.8    steps  1396  Lambda =   0.916  ln psi_max lb =  -0.294  ln D' =  -4.441  bound =   -5.651  ln a =   -3.610  gap =  2.041  (Lambda0 = 0.551, decay term 0.916, exact ln(psi_max/psi(x_1)) = 0.142)
+   x_1 = 1.2    steps  1194  Lambda =   1.420  ln psi_max lb =  -0.294  ln D' =  -4.946  bound =   -6.660  ln a =   -4.009  gap =  2.651  (Lambda0 = 0.102, decay term 1.420, exact ln(psi_max/psi(x_1)) = 0.536)
+PASS  PL3 Lambda_eff = max(Lambda0, Q_* (x_1 - x_c)^+) >= the exact ln(psi_max/psi(x_1)) at every x_1 (x_1 = 1.2 is beyond the maximum)
+PASS  PL1 Theorem O' is valid on the planted ground state for x_1 = 0.02, 0.05, 0.3, 0.8, 1.2: bound <= ln a
+PASS  PL2 the gap ln a - bound is <= 4 at every x_1
+
+== R0  overlaps a_l (indicator of [0.02, 0.05]) with causal.py's code path
+   l = 2  m_l = 3.940983  causal_output.txt 3.940983  |diff| = 3.6e-07
+   l = 4  m_l = 0.068994  causal_output.txt 0.068994  |diff| = 4.7e-07
+PASS  R0 a_l recomputed equals causal_output.txt at its rows in the run (|m_l - stored| <= 5e-7)
+
+== R1-R7  Theorem O' per l, data = indicator of [0.02, 0.05]
+   l =  2  steps  2255  rho_e = 10.697  rho_L = 6.179  x_c = 0.40014  R_*/omega^2 = 7.724 (tail 1.8e-05)
+          Lambda =   6.312 (exact   5.630)  ln psi_max lb =   0.528 (exact   0.340)  ln D' =  -3.507 (ln 0.03 = -3.507)   bound =   -9.290  ln a_l =   -7.882  gap =  1.408   [R1 True, R2 True, R3 True, R4 False]   (2.8 s)
+   l =  3: x_1 >= x_e, Theorem O covers it (overlap109.md)
+   l =  4: x_1 >= x_e, Theorem O covers it (overlap109.md)
+   l =  5: x_1 >= x_e, Theorem O covers it (overlap109.md)
+PASS  R1 V-hat = W/(r^4 chi^2): W divisible by (c r - 6), chi > 0 on every step, the enclosure contains modes.Vhat at the sampled grid points
+PASS  R2 Lemma L against the exact u = psi_x/psi: G_k >= u at every grid point k >= 1
+PASS  R3 Lambda >= ln psi(x_m) - ln psi(x_1) with the exact psi (x_m the maximum, global over the grid)
+FAIL  R4 -1/2 ln(x_e + 1/(2 omega)) <= ln psi_max (exact psi)
+PASS  R7 certificates: Psi(rho_e) > 0 with rho_e > 9.1152, and Psi(rho_L) > 0 with 6 < rho_L < 9.6359 (exact signs)
+PASS  R5 acceptance: the bound of Theorem O' is <= ln a_l for every covered l (CA1 data), l = 2..5 included
+FAIL  R6 acceptance (weak): ln a_l - bound <= 10 nats at the CA1 rows l = 2 and 4
+
+   l      omega   ln a_l   bound    gap   omega(m_l - x_1)   bound on it   Lambda   ln D'
+   2        2.0   -7.882   -9.290  1.408          7.842        9.250    6.312  -3.507
+
+== R8  other l and x_1 (data = indicator of [x_1, x_1 + 0.003] or [x_1, 1.3 x_1]), x_1 < x_e only
+   l   x_1       x_e        ln a_l     bound      gap   Lambda0  decay   R2 R3
+   2  0.0005    0.09764    -19.533    -20.251   0.719   11.975   0.000  True  True
+   2  0.002     0.09764    -16.043    -16.759   0.716    9.869   0.000  True  True
+   2  0.01      0.09764    -11.960    -12.676   0.715    7.395   0.000  True  True
+   2  0.05      0.09764     -7.805     -8.524   0.719    4.852   0.000  True  True
+   3  0.0005    0.01939    -16.260    -16.977   0.716    9.506   0.000  True  True
+   3  0.002     0.01939    -12.742    -13.458   0.715    7.373   0.000  True  True
+   3  0.01      0.01939     -8.589     -9.308   0.719    4.832   0.000  True  True
+   4  0.0005    0.00645    -14.020    -14.736   0.715    7.815   0.000  True  True
+   4  0.002     0.00645    -10.464    -11.181   0.717    5.646   0.000  True  True
+   6  0.0005    0.00138    -10.833    -11.551   0.718    5.399   0.000  True  True
+PASS  R8 the bound is <= ln a_l, and Lemma L and Lambda hold against the exact mode, at all 10 covered (l, x_1) pairs
+
+20/22 checks passed, 2 FAILED
