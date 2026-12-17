@@ -1,0 +1,14 @@
+== selftest (one process per mutation, run under its own part)
+  base             exit 0
+  mutate dfpp      exit 1  fired: P2 phantom; P2 canonical
+  mutate kJ        exit 1  fired: K1 16 pi mu - R = 6 a^2  =>  mu = mu_0 + 3 a^2/(8 pi)
+  mutate ksign     exit 1  fired: S1 M = +1, v = 0.1; S1 M = +1, v = 0.3; S1 M = +1, v = 0.6; S1 M = -1, v = 0.1; S1 M = -1, v = 0.3; S1 M = -1, v = 0.6
+  mutate kscale    exit 1  fired: P3 phantom v = 0.1; P3 phantom v = 0.3; P3 phantom v = 0.6; P3 canonical v = 0.1; P3 canonical v = 0.3; P3 canonical v = 0.6
+  mutate nsign     exit 1  fired: G1 K(4D covariant) = K(shift formula); G2 n.n = -1, n_a e_i^a = 0, gamma_ij = g_ab e e, n^t = N/h, n^x = vN/f
+  mutate volume    exit 1  fired: P4 phantom v = 0.1; P4 phantom v = 0.3; P4 phantom v = 0.6; P4 phantom v = 0.9; P4 phantom v = 0.95; P4 phantom v = 0.97; P4 phantom v = 0.98; P4 canonical v = 0.1; P4 canonical v = 0.3; P4 canonical v = 0.6
+  mutate egamma    exit 1  fired: S1 M = +1, v = 0.1; S1 M = +1, v = 0.3; S1 M = +1, v = 0.6; S1 M = -1, v = 0.1; S1 M = -1, v = 0.3; S1 M = -1, v = 0.6
+  mutate sobmin    exit 1  fired: S4 constant metrics diag(a,b,b)
+  mutate mu_sign   exit 1  fired: Q2 canonical v = 0.0; Q2 canonical v = 0.1; Q2 canonical v = 0.3; Q2 canonical v = 0.6; R0 v = 0; R0 v = 0; R1 v = 0.0; R1 v = 0.1; R1 v = 0.3; R1 v = 0.6; R1 v = 0.9; R1 v = 0.95; R1 v = 0.97; R1 v = 0.98; C2 some boosted phantom speed has kappa_K >= 1 and the formal expression is positive, above E - |P| < 0
+  mutate dropJ     exit 1  fired: R1 v = 0.1; R1 v = 0.3; R1 v = 0.6; R1 v = 0.9; R1 v = 0.95
+  mutate noden     exit 1  fired: R0 v = 0; R1 v = 0.0; C2 some boosted phantom speed has kappa_K >= 1 and the formal expression is positive, above E - |P| < 0
+selftest: base passes, every mutation exits 1
