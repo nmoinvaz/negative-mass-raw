@@ -1,0 +1,15 @@
+# Second run list (Amendment 1): same jobs; DS waits for DP3 whatever its exit. Workers run with I562_UNGATED=1. DP3 lines are skipped (their rc exist).
+DP3|$PY ell4slow562_plant.py --mode=plant --out=$OUT
+DP3_p3_registered|$PY ell4slow562_plant.py --mode=plant --mutate=p3_registered --out=$OUT
+DP3_step1e-7|$PY ell4slow562_plant.py --mode=plant --mutate=step1e-7 --out=$OUT
+DP3_noise|$PY ell4slow562_plant.py --mode=plant --mutate=noise --out=$OUT
+D1_130l4n3@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n3 --out=$OUT
+D1_130l4n4@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n4 --out=$OUT
+DS_130l4n3@DP3|$PY ell4slow562_d6.py --mode=struct --id=130l4n3 --out=$OUT
+DS_130l4n4@DP3|$PY ell4slow562_d6.py --mode=struct --id=130l4n4 --out=$OUT
+D1_130l4n3_p3_registered@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n3 --mutate=p3_registered --out=$OUT
+D1_130l4n4_p3_registered@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n4 --mutate=p3_registered --out=$OUT
+D1_130l4n3_ell@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n3 --mutate=ell --out=$OUT
+D1_130l4n4_ell@DP3,DP3_p3_registered,DP3_step1e-7,DP3_noise|$PY ell4slow562_d6.py --mode=cand --id=130l4n4 --mutate=ell --out=$OUT
+DS_130l4n3_shuffle@DS_130l4n3|$PY ell4slow562_d6.py --mode=struct --id=130l4n3 --mutate=shuffle --ds=$R/runs/DS_130l4n3.json --out=$OUT
+DS_130l4n4_shuffle@DS_130l4n4|$PY ell4slow562_d6.py --mode=struct --id=130l4n4 --mutate=shuffle --ds=$R/runs/DS_130l4n4.json --out=$OUT
