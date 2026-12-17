@@ -58,4 +58,12 @@ Order: the planted checks N1a, N1b and N2 before N3. A control that does not fir
 
 ## Runs of record
 
-(filled after the runs)
+| file | what | result |
+|---|---|---|
+| `run_01_checks.log` | `planar_phi435.py --no-controls`, script 6ffb9aa, 2026-12-17 04:07 UTC, 10 min | exit 1: 7 of 8 pass; **N1b fails** (3.56e-9 at q_f = 1.5 against 1e-9; spread 3.56e-9 against 1e-10) |
+| `run_02_controls.log` | the eight `--mutate=` runs, one at a time, script 6ffb9aa | each exit 1 with its target failing; `area-exp2` is uninformative because N1b fails without it |
+| `diag_n1b.log` | post hoc diagnosis of N1b at q_f = 1.5 (not a check; criteria unchanged) | rtol 1e-12 vs 1e-13 moves B by 6e-12; panels 800, 1000, 1200 give 3.6e-9, 1.2e-10, 5.0e-12 of the scale: quadrature in p0 where the geodesics focus |
+| `run_03_control_exp2_N1a.log` | post hoc: `--mutate=area-exp2 --only=N1a`, script 93b8b11 (check code as 6ffb9aa) | exit 1, N1a fails at 0.86 |
+
+N2 passed at 5.65e-4 (log2 ratio 2.0000), N3 with all corner signs as predicted at eps = 0.05, 0.5, 1 and the two forms
+of Phi agreeing to 3.2e-10. The note `notes/warp/planar_phi435.md` section 5 has the tables.

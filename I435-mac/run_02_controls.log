@@ -1,0 +1,65 @@
+# --mutate=metric-exp1 (script 6ffb9aa) 04:18:40 UTC
+== S1 ==
+[FAIL] S1: nonzero Christoffels as expected: False (bad [(0, 0, 0), (1, 1, 1)]); dq/dp, dl/dp, q'' from the geodesic equation, q-time form: residuals [0, -J(q)*Derivative(H(p), p), (H(p)*exp(2*ell)*Derivative(J(q), q) - J(q)*exp(2*H(p)*J(q))*Derivative(H(p), p))*exp(2*ell - 4*H(p)*J(q)), 0, 0]
+   (0.7 s)
+== 0 of 1 checks passed in 1 s ==
+exit 1
+# --mutate=ham-sigma (script 6ffb9aa) 04:18:43 UTC
+== S2 ==
+[FAIL] S2: Hamilton equations of -exp(2 sigma)/Z, flux identity, end values, dB/dq: residuals [(1 - exp(H(p)*J(q)))*exp(-2*ell + H(p)*J(q)), (1 - 2*exp(H(p)*J(q)))*J(q)*exp(-ell + H(p)*J(q))*Derivative(H(p), p), 0, (exp(DH*J(q)) - 1)*exp(DH*J(q)), 0, (1 - exp(DH*J(q)))*exp(DH*J(q))]
+   (0.9 s)
+== 0 of 1 checks passed in 1 s ==
+exit 1
+# --mutate=late-sign (script 6ffb9aa) 04:18:46 UTC
+== S3 ==
+[FAIL] S3: d(H J(Q))/dp, chain rule, late-region l, its limit, Z on the late curve: residuals [0, 0, -4*DJ*Derivative(H(p), p), 0, -2*sinh(2*DJ*H(p))]
+   (0.3 s)
+== 0 of 1 checks passed in 0 s ==
+exit 1
+# --mutate=d2-drop (script 6ffb9aa) 04:18:48 UTC
+== N0 ==
+[FAIL] N0: max |S'' - D4 S'| = 1.357e+00 on (0, 1), max |S''| = 8.565e+00 (tolerance 1e-08)
+   (0.0 s)
+== 0 of 1 checks passed in 0 s ==
+exit 1
+# --mutate=area-noflux (script 6ffb9aa) 04:18:51 UTC
+== N1a ==
+  E        q_f =  0.5: B_num = +7.350563124676e-01  B_exact = +0.000000000000e+00  rel diff 7.35e-01  spread 1.11e-16  scale 7.3506e-01  min dP/dp0 +0.9197
+  E        q_f =  1.0: B_num = +2.972417287060e+01  B_exact = +0.000000000000e+00  rel diff 1.00e+00  spread 1.16e-13  scale 2.9724e+01  min dP/dp0 +0.4374
+  E        q_f =  2.0: B_num = +1.187413041711e+02  B_exact = +0.000000000000e+00  rel diff 1.00e+00  spread 1.44e-13  scale 1.1874e+02  min dP/dp0 +0.1018
+[FAIL] N1a: area sum rule, Theorem E data: worst |B_num - B_exact| / max(1, scale) = 1.00e+00 (tolerance 1e-09), worst panel spread 1.44e-13 (tolerance 1e-10)
+   (9.6 s)
+== 0 of 1 checks passed in 10 s ==
+exit 1
+# --mutate=lin-shift (script 6ffb9aa) 04:19:02 UTC
+== N2 ==
+  eps = 0.005: max |Phi/eps^2 - Phi_2| / max |Phi_2| = 1.0238e+00  (max |Phi_2| = 9.7672e-01)
+  eps = 0.01: max |Phi/eps^2 - Phi_2| / max |Phi_2| = 1.0238e+00  (max |Phi_2| = 9.7672e-01)
+[FAIL] N2: relative error 1.024e+00 at eps = 0.005 (tolerance 0.001), log2 ratio -0.0000 (window 1.8 to 2.2)
+   (7.3 s)
+== 0 of 1 checks passed in 7 s ==
+exit 1
+# --mutate=corner-flip (script 6ffb9aa) 04:19:12 UTC
+== N3 ==
+  eps = 0.05 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-10, +1.471e-07, +4.045e-06, +1.061e-04, +5.131e-04  (* premise fails)  predicted sign -: NO
+  eps = 0.05 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-10, -1.471e-07, -4.043e-06, -1.060e-04, -5.119e-04  (* premise fails)  predicted sign +: NO
+  eps = 0.05 profile: max Phi = +2.4423e-03 at s = -4.596, min Phi = -2.4423e-03 at s = +3.889; routes (a), (b) differ by 3.17e-10 of max |Phi|
+  eps = 0.50 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-08, +1.471e-05, +4.048e-04, +1.083e-02, +5.576e-02  (* premise fails)  predicted sign -: NO
+  eps = 0.50 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-08, -1.461e-05, -3.934e-04, -9.668e-03, -4.475e-02  (* premise fails)  predicted sign +: NO
+  eps = 0.50 profile: max Phi = +2.4694e-01 at s = -4.667, min Phi = -2.4766e-01 at s = +3.748; routes (a), (b) differ by 2.26e-11 of max |Phi|
+  eps = 1.00 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +7.902e-08, +5.885e-05, +1.624e-03, +4.620e-02, +2.959e-01*  (* premise fails)  predicted sign -: NO
+  eps = 1.00 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -7.892e-08, -5.736e-05, -1.463e-03, -3.150e-02, -1.359e-01  (* premise fails)  predicted sign +: NO
+  eps = 1.00 profile: max Phi = +1.4280e+00 at s = -4.596, min Phi = -9.9959e-01 at s = +2.475; routes (a), (b) differ by 3.53e-11 of max |Phi|
+[FAIL] N3: corner signs at eps = (0.05, 0.5, 1.0), distances (0.2, 0.3, 0.4, 0.6, 0.8): as predicted where the premise holds, premise at the 3 smallest distances; routes (a), (b) agree to 3.17e-10 (tolerance 1e-09)
+   (90.7 s)
+== 0 of 1 checks passed in 91 s ==
+exit 1
+# --mutate=area-exp2 (script 6ffb9aa) 04:20:46 UTC
+== N1b ==
+  bump     q_f =  0.5: B_num = +1.101050865819e-01  B_exact = +0.000000000000e+00  rel diff 1.10e-01  spread 5.55e-17  scale 7.6188e-01  min dP/dp0 +0.4860
+  bump     q_f =  1.5: B_num = +1.047005229306e+01  B_exact = +0.000000000000e+00  rel diff 2.54e-01  spread 2.40e-09  scale 4.1236e+01  min dP/dp0 -23.2509
+  bump     q_f =  3.0: B_num = +2.206691056895e+01  B_exact = +0.000000000000e+00  rel diff 1.98e-01  spread 1.73e-11  scale 1.1127e+02  min dP/dp0 -80.0191
+[FAIL] N1b: area sum rule, bump data (focusing): worst |B_num - B_exact| / max(1, scale) = 2.54e-01 (tolerance 1e-09), worst panel spread 2.40e-09 (tolerance 1e-10)
+   (476.2 s)
+== 0 of 1 checks passed in 476 s ==
+exit 1
