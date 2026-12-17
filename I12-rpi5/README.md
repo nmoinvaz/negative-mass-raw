@@ -13,3 +13,12 @@ Contents:
 
 Logs of `pn_reaction12_checks.sh` (worktree commit a0d2944, branch wip/i12-pn-reaction): P1, P2 as written (exit 1),
 P2n, P2s and every mutation; `checks/exit_codes.txt` lists the exit codes.
+
+## checks/ctl/ (2026-12-17, worktree commit 1ed58c7)
+
+Rigid-pair control and its diagnostics (`pn_reaction12_run.py --check=pt1|ctl`, `pn_reaction12_ctl_diag.py`). The control
+FAILED (`ctl_base.txt`, exit 1); PT1 passes (`pt1_base.txt`, exit 0) and its three mutations exit 1; `schott_base.txt`
+passes and `schott_schott_coef.txt` exits 1. `ctl_run1_bell.txt` is the first run with the wrong rigid definition
+(a1 = a2), kept as a record. `diag_full.txt` is D1-D6 (same text as `pn_reaction12_ctl_diag_output.txt` in the repository
+except for one column added to D4 afterwards). `exit_codes_ctl.txt` lists the exit codes. `run_all.sh` is the queue that
+ran them.
