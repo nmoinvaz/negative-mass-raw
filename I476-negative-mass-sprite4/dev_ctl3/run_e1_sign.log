@@ -1,0 +1,205 @@
+review_g9_476.py  mutate=['e1_sign']
+OM1: closed forms of Omega_0 .. Omega_6 against the digits printed in README.md and omega6.md
+  OM1_0          pass  42.7 digits against 40 printed digits
+  OM1_1          pass  27.6 digits against 28 printed digits
+  OM1_2          pass  24.4 digits against 24 printed digits
+  OM1_3          pass  43.1 digits against 43 printed digits
+  OM1_4          pass  18.7 digits against 19 printed digits
+  OM1_5          pass  18.5 digits against 18 printed digits
+  OM1_6          pass  60.6 digits against 106 printed digits
+NT1/DERN: the numeric series tables
+  NT1 C(pi/2) = 0 pass  |value| = 4.41e-46
+  NT1 D3(pi/2) = 7 zeta(3)/4 pass  45.4 digits
+  NT1 K2(pi/2) = pi^3/24 pass  44.9 digits
+  NT1 K3(pi/2) quad pass  41.3 digits
+  NT1 N2(pi/2) quad pass  44.4 digits
+  NT1 <lt^4> = 19 pi^5/480 pass  45.2 digits
+  NT1 <lt^2 C> quad pass  44.9 digits
+  NT1 <th lt C> quad pass  44.6 digits
+  DERN           pass  worst 40.9 digits over lt, C, D3, K2, K3, N2, N3, D4
+PLANT_INT: the integrator on d(F0) for planted weight-6 elements F0
+  PLANT_INT      pass  10 planted elements recovered up to a constant
+PL264: W_4 at k = 6 and P_4 at k = 7 against identity_review.md section 4
+  PL264_W4       FAIL  W_4 at k = 6 has 15 terms
+  PL264_P4       FAIL  P_4 at k = 7 has 21 terms
+--- order k = 4: G_4 = 0 solved for Omega_2
+  E1_4@k4        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  LEFT@k4        pass  only Y0..Y3, L0..L3 remain
+  RD2@k4         pass  integrand = d(sum F) + I_final, exact in the ring: 16 primitives of 9 distinct functional monomials, I_final 10 terms in 5 functional monomials
+  SLOPE_X@k4     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 5 monomials, 0s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 0.0
+  ERR_4          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+--- order k = 5: G_5 = 0 solved for Omega_3
+  E1_5@k5        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  L4@k5          pass  P has 0 terms
+  Y4@k5          pass  W has 4 terms
+  level 4 done, 125 terms, 0s
+  LEFT@k5        pass  only Y0..Y3, L0..L3 remain
+  RD2@k5         pass  integrand = d(sum F) + I_final, exact in the ring: 67 primitives of 32 distinct functional monomials, I_final 27 terms in 15 functional monomials
+  SLOPE_X@k5     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 15 monomials, 0s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 392.600598113
+  ERR_5          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+--- order k = 6: G_6 = 0 solved for Omega_4
+  E1_6@k6        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  L5@k6          pass  P has 0 terms
+  Y5@k6          pass  W has 4 terms
+  level 5 done, 202 terms, 0s
+  L4@k6          pass  P has 8 terms
+  Y4@k6          pass  W has 15 terms
+  level 4 done, 553 terms, 0s
+  LEFT@k6        pass  only Y0..Y3, L0..L3 remain
+  RD2@k6         pass  integrand = d(sum F) + I_final, exact in the ring: 192 primitives of 71 distinct functional monomials, I_final 75 terms in 30 functional monomials
+  SLOPE_X@k6     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 30 monomials, 1s
+  boundary sum of the integrations by parts, numeric (w = o = 0): -19530.6018463
+  ERR_6          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+--- order k = 7: G_7 = 0 solved for Omega_5
+  E1_7@k7        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  L6@k7          pass  P has 0 terms
+  Y6@k7          pass  W has 4 terms
+  level 6 done, 330 terms, 0s
+  L5@k7          pass  P has 8 terms
+  Y5@k7          pass  W has 15 terms
+  level 5 done, 932 terms, 0s
+  L4@k7          pass  P has 21 terms
+  Y4@k7          pass  W has 36 terms
+  level 4 done, 1421 terms, 0s
+  LEFT@k7        pass  only Y0..Y3, L0..L3 remain
+  RD2@k7         pass  integrand = d(sum F) + I_final, exact in the ring: 431 primitives of 119 distinct functional monomials, I_final 156 terms in 43 functional monomials
+  SLOPE_X@k7     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 43 monomials, 2s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 216983.305761
+  ERR_7          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+--- order k = 8: G_8 = 0 solved for Omega_6
+  E1_8@k8        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  L7@k8          pass  P has 0 terms
+  Y7@k8          pass  W has 4 terms
+  level 7 done, 528 terms, 0s
+  L6@k8          pass  P has 8 terms
+  Y6@k8          pass  W has 15 terms
+  level 6 done, 1518 terms, 0s
+  L5@k8          pass  P has 21 terms
+  Y5@k8          pass  W has 36 terms
+  level 5 done, 2354 terms, 0s
+  L4@k8          pass  P has 39 terms
+  Y4@k8          pass  W has 94 terms
+  level 4 done, 3291 terms, 0s
+  LEFT@k8        pass  only Y0..Y3, L0..L3 remain
+  RD2@k8         pass  integrand = d(sum F) + I_final, exact in the ring: 999 primitives of 236 distinct functional monomials, I_final 349 terms in 85 functional monomials
+  SLOPE_X@k8     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 85 monomials, 4s
+  boundary sum of the integrations by parts, numeric (w = o = 0): -3574987.62291
+  ERR_8          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+--- order k = 9: G_9 = 0 solved for Omega_7
+  E1_9@k9        FAIL  integrand of G_k = E1 + d(-cot Y_k)
+  L8@k9          pass  P has 0 terms
+  Y8@k9          pass  W has 4 terms
+  level 8 done, 832 terms, 0s
+  L7@k9          pass  P has 8 terms
+  Y7@k9          pass  W has 15 terms
+  level 7 done, 2420 terms, 0s
+  L6@k9          pass  P has 21 terms
+  Y6@k9          pass  W has 36 terms
+  level 6 done, 3758 terms, 0s
+  L5@k9          pass  P has 39 terms
+  Y5@k9          pass  W has 94 terms
+  level 5 done, 5370 terms, 0s
+  L4@k9          pass  P has 109 terms
+  Y4@k9          pass  W has 230 terms
+  level 4 done, 7633 terms, 1s
+  LEFT@k9        pass  only Y0..Y3, L0..L3 remain
+  RD2@k9         pass  integrand = d(sum F) + I_final, exact in the ring: 2245 primitives of 468 distinct functional monomials, I_final 752 terms in 174 functional monomials
+  SLOPE_X@k9     FAIL  w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 174 monomials, 12s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 114596528.206
+  ERR_9          FAIL  ZeroDivisionError: 
+Traceback (most recent call last):
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1302, in part_order
+    res = solve_order(k, log=lambda *a: say(*a), mutate=mutate)
+  File "/home/sprite/w476/notes/wormhole_largeD/review_g9_476.py", line 1146, in solve_order
+    wsol = -t00 / slope
+           ~~~~~^~~~~~~
+  File "<string>", line 7, in __div__
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
+
+
+79 checks, 59 pass, 20 fail   (21s)
+FAIL PL264_W4: W_4 at k = 6 has 15 terms
+FAIL PL264_P4: P_4 at k = 7 has 21 terms
+FAIL E1_4@k4: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k4: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_4: ZeroDivisionError: 
+FAIL E1_5@k5: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k5: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_5: ZeroDivisionError: 
+FAIL E1_6@k6: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k6: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_6: ZeroDivisionError: 
+FAIL E1_7@k7: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k7: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_7: ZeroDivisionError: 
+FAIL E1_8@k8: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k8: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_8: ZeroDivisionError: 
+FAIL E1_9@k9: integrand of G_k = E1 + d(-cot Y_k)
+FAIL SLOPE_X@k9: w enters only the monomial 1 with coefficient other monomials [] and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+FAIL ERR_9: ZeroDivisionError: 

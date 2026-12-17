@@ -1,0 +1,10 @@
+# --mutate=all: each mutation in a subprocess; targets must fire, any other check that fires is listed
+map_sign         exit 1 ON TARGET    fired: M1 M2 M3 P1 P2 S1   extra: -   [the map x_pm = (r/a) s_r +- (r/alpha) s_t with the sign of the s_t term flipped (x_+ <-> x_-)]
+map_factor       exit 1 ON TARGET    fired: M1 M2 M3 P1 P2 S1   extra: -   [Y = (2 r/alpha) s_t instead of (r/alpha) s_t]
+coef             exit 1 ON TARGET    fired: L1 M1 M2 M3 S1   extra: -   [the a^2 |X_mp|^2 term of (7) typed with coefficient 3 (the real-perturbation count) in the linearization]
+drop_xmp         exit 1 ON TARGET    fired: L1 M1 M2 M3 P1 P2 S1   extra: -   [the -X_mp term of (7) dropped]
+g_inverse        exit 1 ON TARGET    fired: L1 M1 M2 M3 P2 S1   extra: -   [g = alpha/a instead of a/alpha in (7)]
+einstein_factor  exit 1 ON TARGET    fired: E1 E2 M3   extra: -   [(9) typed with a^2 (|X_+|^2 + |X_-|^2) doubled (a wrong 2 pi G)]
+mu_sign          exit 1 ON TARGET    fired: C2   extra: -   [mu_o = +mu_G (the sign of tau not flipped)]
+delta_minus      exit 1 ON TARGET    fired: C4   extra: -   [delta = (2 - mu_G) gamma]
+gamma_lambda     exit 1 ON TARGET    fired: C3 C4   extra: -   [gamma = -lambda_G instead of -1/lambda_G]

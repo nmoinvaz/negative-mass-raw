@@ -1,0 +1,15 @@
+closure_jets469.py, issue #469. sympy 1.14.0, mpmath 1.3.0, python 3.14.4. mutation: none
+== Controls: each mutation must make its target checks fail ==
+[FIRED] --mutate=jet-shift (adds 1/1000 to u3 of every jet before the residual check): exit 1, failed ['jets_exact'] (33 s)
+[FIRED] --mutate=pole-bad (multiplies the cofactor at the pole k0 u0 = 1 by (k0 - 1), which has a real zero): exit 1, failed ['count12'] (32 s)
+[FIRED] --mutate=gb-drop (drops the Btr and Cr equations (the two that carry the second factor) from the Groebner input): exit 1, failed ['jets_exact', 'count12'] (17 s)
+[FIRED] --mutate=lie-dk (drops the d K terms of L_K M in lie_numeric (three_scalars.py's own control)): exit 1, failed ['lie_independent'] (33 s)
+[FIRED] --mutate=alg-eta (gives the algebraic stage a Euclidean g in place of the Lorentz one): exit 1, failed ['algebraic'] (48 s)
+[FIRED] --mutate=lam2-drop (sets the second derivatives of lam from the implicit function to 0): exit 1, failed ['lam_derivs'] (68 s)
+[FIRED] --mutate=fd-gamma (flips the sign of the Gamma Gamma terms in the finite-difference Ricci): exit 1, failed ['ricci_planted'] (33 s)
+[FIRED] --mutate=ric-flat-sub (replaces the (xi, rho) block of the slice metric by the identity and lam by -1): exit 1, failed ['wall_ricci'] (113 s)
+[FIRED] --mutate=u4-nonlin (evaluates the third u4 point at a shifted u3): exit 1, failed ['ric_affine'] (113 s)
+[FIRED] --mutate=klam-shift (gives K a rho component of 1/100 in K(lam)): exit 1, failed ['potential'] (69 s)
+[FIRED] --mutate=ms-drop (removes the jet of smallest |k0| from the exact list before the cross-check): exit 1, failed ['multistart'] (51 s)
+controls: all fired
+exit 0

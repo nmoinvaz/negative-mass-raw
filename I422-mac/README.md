@@ -54,3 +54,41 @@ A if g' < 0, |f| < 1.
 | `routes_z2` | route C on the class A sides: the same number of phi2 zeros as route A, each within 1e-8 of route A's, and abs(Sigma)/scale <= 1e-12 at 40 digits on the crate's state there |
 
 Stop condition: a single run not finished after 15 min of wall time is stopped and split. Memory is reported, never a stop condition.
+
+## Amendments (before any run of the checks)
+
+- A1 (planted shift): the cubic shift of `planted_tangent` is replaced by F = eta^a exp(b eta + c eta^2/2), (a, b, c) =
+  (-5536/10125, 1024/10125, -8704/10125), for which Q = -eta^2 Sigma/F^4 is a polynomial with an exact double zero at eta = 1/2
+  (Q''(1/2) = 5.35 > 0): scratch scans of the cubic family found Sigma > 0 on it and no exact tangent quickly. The near miss is
+  c (1 + 1e-4), whose Q(1/2) must be > 0 (part of the check). Flow from eta = 0.05 to 1.2. Bars unchanged.
+- A2 (`members_A` sample conditions): the q and ell1 sign tests use the samples with |eta| >= 1e-4 (and abs(F'') <= 1e6): ell1 =
+  O(eta^3) near 0 falls below the state error 1e-13 |p F| for |eta| below about 1e-6.
+- A3 (after the first run of `planted_tangent`, `dev/planted_dev_01.log`, before any member run): c (1 + 1e-4) gives Q(1/2) =
+  -3.6e-6, so Sigma > 0 near 1/2 on that shift and the criterion "Q(1/2) > 0" failed: my sign choice was not computed first. The
+  margin code found +6.887570e-7 there against the exact +6.887569839e-7. The near miss is now both shifts, c (1 + 1e-4) and
+  c (1 - 1e-4): on each the margin must equal the 50-digit maximum within 1e-3 relative, with its sign, and be at least 1e-12 away
+  from 0. The exact tangent part (margin >= -1e-12 within 1e-8 of 1/2) is unchanged; it passed in that run (2.8e-16 at 9.2e-10).
+
+## What ran and the verdicts
+
+- `record/run_record.sh`: route A on the 376 sides (`A_plus.jsonl`, `A_minus.jsonl`, logs `run_A_*.log`, 1080 s of compute), then route C on
+  the 90 class A sides (`C.jsonl`, `run_C*.log`, 227 s). All rc 0.
+- `record/checks_01.log`: the checks on these records, 7 of 8 pass, rc 1. **`members_A` FAILS as declared** on 10 class A sides ((0.5, -0.01),
+  (-0.5, 0.01), (0.6, -0.03), (0.8, -0.03), (0.75, -0.01) plus side and their mirrors). There the margin's place (the argmax of a flat double
+  zero of Sigma/scale) is 4.0e-8 to 6.1e-8 from the phi2 zero, relative 1.4e-8 to 2.1e-8, against the 1e-8 bar. The margins are -2.3e-15 to
+  +1.0e-15 there. Every other `members_A` criterion is met on all 376 sides. `routes_z2` passes: 90 of 90 zeros, A against C within 1.5e-13,
+  |Sigma|/scale <= 1.4e-27 on route C.
+- `record/run_controls.sh`: the 8 controls, `ctl_NAME.log`, all rc 1, each failing its target (margin-sigma also fails `planted_tangent`,
+  which shares the margin code).
+- `dev/S_near_z_dev.log`: S at 40 digits near eta_z on (0.5, -1) plus, finite (-173.54 at eta_z (1 +- 1e-6)), Sigma ~ delta^2. Not of record.
+
+## Amendment A4 (after the checks of record, before its first run)
+
+A ninth check, `sample_n0`, a numerical test of Theorem 1 that does not use its proof: 200000 random real (eta, F, F') with eta, F, F' =
++-10^U, U uniform on [-3, 2], [-3, 2], [-3, 3] (seed 422); every real root F'' of the cubic N = 0 in F'' (numpy roots, |Im| <= 1e-9 |root|,
+|N|/scale(N) <= 1e-10); Sigma/scale at each. Criterion: max Sigma/scale <= 1e-9 over the roots, and at least 100 roots with
+Sigma/scale > -1e-3 (the test reaches the boundary). Control `samp-sig`: #374's SIGMA_BAD in place of Sigma (must fail). The checks of
+record are then rerun as `checks_02.log` on the same records.
+- After A4: `record/checks_02.log`, the checks on the same records with `sample_n0`: 8 of 9 pass, rc 1 (`members_A` as above; the other 8
+  check lines equal `checks_01.log`). `sample_n0` passes: 481996 real roots, max Sigma/scale -4.0e-15, 51156 roots above -1e-3.
+  Control `ctl_samp-sig.log` rc 1, `sample_n0` fails (max 1.00).

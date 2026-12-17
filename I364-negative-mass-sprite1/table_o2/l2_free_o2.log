@@ -1,0 +1,18 @@
+nice -n 10 /home/sprite/venv/bin/python /home/sprite/w364/notes/wormhole_next/parity_ell364.py --order 2 --quiet --ell 2 --mode free
+exit 1
+
+l = 2, mode free, order N = 2, mutate none, 38.5 s
+C0: PASS  background differs from #35 at []; test field differs at [] (test field compared at l = 0 free only)
+C1: FAIL  2 resonant term(s)
+C2: PASS  0 violation(s)
+C3: FAIL  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 1, E4t 1; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4; S != x Q_x at orders []
+C4: FAIL  constraint residual Phi nonzero at orders [0, 1, 2]
+RESONANCE B order 1 pert: x^2 term (log x in Q) :
+     2*(mu0*f(theta) + w0*Derivative(f(theta), theta) + f(theta))
+RESONANCE B order 2 pert: x^2 term (log x in Q) :
+     2*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) + 2*mu1*f(theta) + 2*w0*F(theta)**2*Derivative(f(theta), theta) + w0*Derivative(Kt1(theta), theta) + 2*w1*Derivative(f(theta), theta) + 2*F(theta)**2*f(theta) + Kt1(theta)
+CONSTRAINT Phi_0 =
+     2*f(theta)
+CONSTRAINT Phi_1 =
+     -2*F(theta)**2*f(theta) + Kt1(theta)
+FAILED: C1,C3,C4

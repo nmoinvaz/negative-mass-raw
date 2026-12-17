@@ -1,0 +1,31 @@
+    1: R_eta 0.26225 [0.26177, 0.26601] verdict L2, #375 prints 0.52449 [0.52353, 0.53201], worst relative difference 5.0e-01: False
+    even: R_eta 0.65469 [0.64971, 0.65891] verdict L2, #375 prints 0.92587 [0.91883, 0.93184], worst relative difference 2.9e-01: False
+[FAIL] reuse: #375's estimators (unchanged) on the first 61 coefficients of the exact series regenerated here equal the R_eta of conical_series_radius_output.txt to 1e-4 relative (the printed digits): False
+  (0 s)
+    (1 - x/rho)^(-1/2), rho = 3/5: radius by #375's code 0.6 (verdict L1), true 0.6: True
+        side +1 mu 1/10: closed form 0.104132231405, polynomial 0.104132231405, Pade median 0.104132231405 (11 n): True
+        side +1 mu 1/2: closed form 0.333333333333, polynomial 0.333333333333, Pade median 0.333333333333 (11 n): True
+        side -1 mu 1/10: closed form 0.140740740741, polynomial 0.140740740741, Pade median 0.140740740741 (11 n): True
+        side -1 mu 1/2: closed form has no crossing below 0.95 R; poly None, Pade None: True
+    Re (1 - x e^{i th}/R)^(-3/2), R = 1, th = atan(12/5): radius by #375's code 0.49941 (verdict L2), true 1.0: False
+        side +1 mu 1/10: closed form 0.417305408042, polynomial 0.417305408042, Pade median 0.417305408042 (11 n): True
+        side +1 mu 1/2: closed form 0.689676749966, polynomial 0.689676749968, Pade median 0.689676749966 (11 n): True
+        side -1 mu 1/10: closed form 0.138541709712, polynomial 0.138541709712, Pade median 0.138541709712 (11 n): True
+        side -1 mu 1/2: closed form 0.619743052964, polynomial 0.619743052964, Pade median 0.619743052964 (11 n): True
+    S/P S: Ts series (exact F, degree 8) leading exponent -1 (exact: -1), coefficients through eta^56 equal the exact Laurent series: True
+    S/P S: nearest pole of the exact rational function 0.35607, radius by #375's code 0.35606 (L1): True
+        S side +1 mu 1/10: closed form 0.0420530508892, polynomial 0.0420530508892, Pade median 0.0420530508892 (9 n): True
+        S side +1 mu 1/2: closed form 0.158473665084, polynomial 0.158473665084, Pade median 0.158473665084 (9 n): True
+        S side -1 mu 1/10: closed form 0.0482643381954, polynomial 0.0482643381954, Pade median 0.0482643381954 (9 n): True
+        S side -1 mu 1/2: closed form 0.239136994479, polynomial 0.239136994483, Pade median 0.239136994479 (9 n): True
+    S/P P: Ts series (exact F, degree 8) leading exponent 1 (exact: 1), coefficients through eta^56 equal the exact Laurent series: True
+    S/P P: nearest pole of the exact rational function 0.35607, radius by #375's code 0.17739 (COLLAPSED): False
+        P side +1 mu 1/10: closed form 0.0108953009511, polynomial 0.0108953009511, Pade median 0.0108953009511 (9 n): True
+        P side +1 mu 1/2: closed form 0.0545624393939, polynomial 0.0545624393939, Pade median 0.0545624393939 (9 n): True
+        P side -1 mu 1/10: closed form 0.0109143148891, polynomial 0.0109143148891, Pade median 0.0109143148891 (9 n): True
+        P side -1 mu 1/2: closed form 0.055006062688, polynomial 0.055006062688, Pade median 0.055006062688 (9 n): True
+[FAIL] planted: the dominance and radius code on (a) q = (1 - x/rho)^(-1/2), (b) a singular pair, (c) S = 4hE and P of the polynomial shift of #349's planted_series through core (exact Laurent coefficients, nearest pole, closed-form crossings at mu = 1/10, 1/2): False
+  (45 s)
+
+checks: 2 run, failed: ['reuse', 'planted'] (74 s)
+mutation pade-scale: failing set ['reuse', 'planted'], declared ['reuse', 'planted']

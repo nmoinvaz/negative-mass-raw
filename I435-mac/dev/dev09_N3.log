@@ -1,0 +1,18 @@
+== N3 ==
+  eps = 0.05 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-10, +1.471e-07, +4.045e-06, +1.061e-04, +5.131e-04  (* premise fails)  predicted sign +: ok
+  eps = 0.05 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-10, -1.471e-07, -4.043e-06, -1.060e-04, -5.119e-04  (* premise fails)  predicted sign -: ok
+  eps = 0.05 profile: max Phi = +2.4423e-03 at s = -4.596, min Phi = -2.4423e-03 at s = +3.889; routes (a), (b) differ by 2.94e-10 of max |Phi|
+  eps = 0.50 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-08, +1.471e-05, +4.048e-04, +1.083e-02, +5.576e-02  (* premise fails)  predicted sign +: ok
+  eps = 0.50 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-08, -1.461e-05, -3.934e-04, -9.668e-03, -4.475e-02  (* premise fails)  predicted sign -: ok
+  eps = 0.50 profile: max Phi = +2.4694e-01 at s = -4.667, min Phi = -2.4766e-01 at s = +3.748; routes (a), (b) differ by 1.00e-10 of max |Phi|
+  eps = 1.00 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +7.902e-08, +5.885e-05, +1.624e-03, +4.620e-02, +2.959e-01*  (* premise fails)  predicted sign +: ok
+/Users/nathan/Source/negative-mass/.claude/worktrees/agent-a1944859fb2300469/notes/warp/planar_phi435.py:188: RuntimeWarning: overflow encountered in exp
+  E = np.exp(2 * Hp * Jq - 2 * l)
+/Users/nathan/Source/negative-mass/.claude/worktrees/agent-a1944859fb2300469/notes/warp/planar_phi435.py:189: RuntimeWarning: invalid value encountered in multiply
+  out = [E, 2 * H1 * Jq * E]
+  eps = 1.00 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -7.892e-08, -5.736e-05, -1.463e-03, -3.150e-02, -1.359e-01  (* premise fails)  predicted sign -: ok
+  eps = 1.00 profile: max Phi = +1.4280e+00 at s = -4.596, min Phi = -9.9959e-01 at s = +2.475; routes (a), (b) differ by 9.74e-10 of max |Phi|
+[PASS] N3: corner signs at eps = (0.05, 0.5, 1.0), distances (0.2, 0.3, 0.4, 0.6, 0.8): as predicted where the premise holds, premise at the 3 smallest distances; routes (a), (b) agree to 9.74e-10 (tolerance 1e-09)
+   (69.3 s)
+== 1 of 1 checks passed in 69 s ==
+nice -n 10 ~/Source/negative-mass/.venv/bin/python notes/warp/planar_phi435.p  35.42s user 0.48s system 50% cpu 1:10.89 total
