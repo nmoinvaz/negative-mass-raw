@@ -159,3 +159,26 @@ extended to widths 1e-11 exp(6.9, 8.5, 9.2) = 1e-8, 5e-8, 1e-7, every start's en
 
 A planted control that fails stops the refit (the real-profile row is then reported as not trusted). The planted values A
 are read off the profile above; the closing comment says so. Jobs: `scripts/jobs_refit.txt`, run after the queue ends.
+
+## Amendment 3 (2026-12-16, after the queue and the refit ended, 21:55 PST)
+
+Correction: Amendment 1's header says 18:45 PST. The DP3 results were read at about 18:40. No run changed because of it.
+
+Results are in `ell4slow562_output.txt` (the record script over `runs/`), with the planted-start map in
+`ell4slow562_dp3_map.svg` (`ell4slow562_graph.py`; not viewed in a browser, the host has none). Verdicts against the
+registered bars:
+
+| id | verdict | numbers |
+|---|---|---|
+| DP3 | FAIL (PB1 met, PB2 not) | PB1 0/768, PB2 32/768 barred runs fail, all at steps 1e-11, 1e-12 on w 5e-8; the 3 mutations fire |
+| D1 A1 | met, gate waived | both modes class FOUND, 6 of 6 starts in the box, DV spread 7.4e-14 / 1.2e-13 |
+| D1 A2 | NOT met | `p3_registered` exits 0 at both modes (FOUND-CANDIDATE, 3 of 6 and 2 of 6 starts converge): route 3 is not exercised |
+| D1 `ell` | n3 fires (6 of 6 starts fail), n4 timed out (exit 124) | n4 control not run to completion |
+| DS | FAIL at both modes | rms 0.683 / 0.804, bar 0.3; `shuffle` exits 1 (vacuous: the unshuffled fit fails) |
+| RP | FAIL | A and B not recovered at either mode; `narrow` exits 1 (vacuous: the wide grid also fails) |
+| RF | not trusted | RP failed, so the real-profile fits are reported unmeasured; rms 0.683 / 0.797 |
+| D2 | not run | D1 FOUND at both modes |
+
+The RF jobs ran with the RP jobs in one list, before RP's verdict. Amendment 2 says a failed RP makes RF untrusted,
+and that is how the closing comment reports it. A rough width, plateau/|slope| (median |D| at offsets >= 1e-6 over the
+slope from DF; not a fit), is in the record output under "DS width from the plateau": 4.5e-8 and 3.9e-8.
