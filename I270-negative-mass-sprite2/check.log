@@ -1,0 +1,12 @@
+[pass] N0: W refined with #212's mismatch (R1, brentq) against the README table value, every tabulated member  (19 members; largest relative difference 1.2e-08 (bar 2e-6); 37 s)
+[pass] N1: rho_h > 0 iff c < -1, rho_h < 0 iff c > -1, A(0) = 1 + c, A'(0) = 2K, A increasing on rho >= 0 (S5), every member computed  (25 members; failures [])
+[pass] N2: (K^2 - W^2) N = D = int (Af u)^2 dx at every member (N the finite part for c > -1)  (largest relative difference 9.0e-05 at c = -0.9999 (bar 1e-3))
+[pass] N3: D > 0; sign N = sign (K^2 - W^2); c < -1: N > 0, W < K; c > -1: N < 0, W > K (every member, incl. those not in #212's table)  (25 members, 6 not in the table (c = -30, -5, -1.25, -0.6, -0.05, -0.005; sign changes of #212's mismatch on W in [0.02, 2]: [1, 1, 1, 1, 1, 1]); failures [])
+[pass] N4: N and D unchanged when the circle radius d is halved (the finite part is the Hadamard one)  (largest relative change 5.6e-10 (bar 1e-5))
+[pass] N5: c > -1: Im of the arc integrals, Im Y after the half circle, Y single valued on the full circle, Im Y(0): all zero  (largest 9.9e-10 (bar 1e-6))
+[pass] N6: boundary terms u Af u at the two ends of the integration, and the Y_x match at rho = 1, relative to |K^2 - W^2| N  (end terms largest 1.3e-05 (bar 1e-4); match largest 4.3e-04 (bar 2e-3; set by R1's resolution of W at |c + 1| = 1e-4))
+[pass] N7: c = -1 closed form (own quadrature, I0 = 1.014903611): D -> D0 = 2K/(I0 Y_inf(1)^2) = 3.55085 and N eps -> -1/Y_inf(1)^2 = -2.83039, from the pairs c = -1 -/+ eps  (eps = 0.001: D/Y^2 = 3.55085, N eps/Y^2 = -2.83039; eps = 0.0001: D/Y^2 = 3.55162, N eps/Y^2 = -2.83101; largest relative difference 2.2e-04 (bar 2e-3))
+[pass] N7b: own quadrature of I0 against #262's value in cminus1_mode_output.txt  (1.014903611367 against 1.014903609928)
+[pass] N8: throat term B(d) = (K^2 - W^2) N_out - D_out equals 2 (K^2 - W^2) Y(0)^2/((1 + c) d) + O(d) (Y(0) = circle mean); relative error < 2e-3 at d0/16 and shrinking by > 6 per quartering  (c = -0.9: 1.0e-03 at d = 0.25 d0, 6.5e-05 at d = 0.0625 d0; c = -0.5: 8.6e-03 at d = 0.25 d0, 5.4e-04 at d = 0.0625 d0; c = -0.1: 6.3e-03 at d = 0.25 d0, 3.9e-04 at d = 0.0625 d0)
+[pass] N9: control: the derivation with the throat term dropped (D_out/N_out on |rho| > d) gives K^2 - W^2 > 0, the wrong sign, at every c > -1 member including the tabulated c = -0.5  (wrong sign at 14 of 14 members; c = -0.5: dropped-throat K^2 - W^2 = 0.3003 (W < K), tabulated W = 0.854101 > K = 0.318310 (true K^2 - W^2 = -0.6282))
+11 of 11 pass; 39 s

@@ -1,0 +1,9 @@
+# review_fl_gaps_check.py, issue #92. negative-mass-sprite1, python 3.14.4, numpy 2.5.4, sympy 1.14.0. mutation: prop7coef
+
+== grid: Prop 7, (S3) and (comp3) on smooth psi = exp(-|x|^2)(a + x.b), Cartesian trapezoid sum, d = 3, 4, 5 ==
+   d=3 N=2 h=0.2 L=5.0 grid 51^3: planted int exp(-2x^2) rel err 2.2e-15; Prop7 7.61163762 vs 7.83258155; S3 18.96108698 vs 18.96108705; comp3 26.30948934 vs 26.30948940
+   d=4 N=4 h=0.25 L=4.5 grid 37^4: planted int exp(-2x^2) rel err 2.2e-16; Prop7 24.04254209 vs 24.26336977; S3 40.06020276 vs 40.06020271; comp3 58.08580740 vs 58.08580733
+   d=5 N=4 h=0.4 L=4.4 grid 23^5: planted int exp(-2x^2) rel err 4.0e-13; Prop7 56.05300035 vs 56.38874330; S3 71.90652746 vs 71.90654045; comp3 117.92651607 vs 117.92651585
+[FAIL] grid: relative differences (Prop 7, S3, comp3): d=3: 2.8e-02, 3.7e-09, 2.3e-09; d=4: 9.1e-03, 1.3e-09, 1.3e-09; d=5: 6.0e-03, 1.8e-07, 1.9e-09
+
+1 checks, 1 failed: ['grid']
