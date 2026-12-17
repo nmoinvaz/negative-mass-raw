@@ -22,3 +22,10 @@ passes and `schott_schott_coef.txt` exits 1. `ctl_run1_bell.txt` is the first ru
 (a1 = a2), kept as a record. `diag_full.txt` is D1-D6 (same text as `pn_reaction12_ctl_diag_output.txt` in the repository
 except for one column added to D4 afterwards). `exit_codes_ctl.txt` lists the exit codes. `run_all.sh` is the queue that
 ran them.
+
+## Closing state (2026-12-17)
+
+`checks/p2n_*.txt` were regenerated with the residual-slope test and `resid_flux` (the first P2n logs predate the slope
+test). `pn_reaction12_table.py` in the repository reads `checks/` and prints the acceptance and control tables. The
+from-rest runs were not made (coordinator ruling: the conservative offset of ~430 L0 in d'' would dominate them), so this
+folder holds no run data beyond `checks/`.
