@@ -20,3 +20,16 @@ Downloaded from the arXiv e-print endpoint; `src/` holds the unpacked TeX (data,
 
 Written beside each script's `_output.txt` in the repository; plots and fit logs that are not committed land here, in
 `out/`. The closing comment on the issue links the commit.
+
+## Develop reruns (`out/develop/`)
+
+Develop (62e84491) rewrote the pack, so the 34 flat cells are matched to its 18 cells by parameters
+(`unchecked21_develop.py`). Files:
+
+| file | what |
+|---|---|
+| `unchecked21_develop_output.txt` | the matching, key-file line changes, quoted numbers old against new, `git diff --stat` per item (exit 0) |
+| `unchecked21_develop_mutations.txt` | `--mutate=loose_tol` and `--mutate=id_only` both fire the matcher control (exit 1) |
+| `unchecked21_psi4_develop_output.txt` | `unchecked21_psi4.py` on develop's `04_runaway/PM10_L128_N256` (exit 2, 28 planted controls pass) |
+| `psi4_falloff_fits_develop.csv`, `psi4_sliding_exponents_develop.csv` | its fits |
+| `unchecked21_diag_develop_traceback.txt` | `unchecked21_diag.py` on develop (exit 3: the reference cell `runaway_pair_d10_L64_N128_lev0` is gone) |
