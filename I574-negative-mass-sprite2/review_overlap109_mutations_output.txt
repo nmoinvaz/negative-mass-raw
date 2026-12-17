@@ -1,0 +1,19 @@
+unmutated run: exit 0
+mutation exit #FAIL  expected                           what is broken  ->  first check that fired
+Vcoef       1    11  A1/A2/A3                           static Zerilli V scaled by 1.01  ->  A1 l=3: psi0_xx = V psi0 exactly at 5 rational r
+xe          1     2  C1                                 rho_e set to 9.0, below c r_neg(6)  ->  C1 Vhat_6(rho_e/c) > 0 exactly at rho_e = 9.0 and rho_e > 9.1152
+phi         1     7  E6/E7 (staircase against the real g) Phi(a,d,G) with q inverted  ->  D0 staircase hypotheses on the 1.002 grid: a_k < G_k, G_k strictly dec
+ahalf       1    14  E6/E7                              a_k = sqrt(V)/2 in the staircase  ->  D2 K(6) reproduced on the note's grid: |K - 5.972| <= 0.01
+eps0        1    14  E6/E7                              staircase built with eps0 = 0 instead of 1/c(L0)  ->  D2 K(6) reproduced on the note's grid: |K - 5.972| <= 0.01
+hump        1     3  G3a                                hump term from R_k0/100  ->  D2 K(6) reproduced on the note's grid: |K - 5.972| <= 0.01
+steps       1     1  G3b                                steps+tail term x 0.3  ->  G3b steps + tail terms of K(6) >= int_(x_neg)^inf (Q_true - omega) dz 
+xs          1     1  G3d                                omega x_s lower bound overstated x 1.1  ->  G3d omega*x_s lower bound of K(6) <= true omega*x_s at the same l
+xeterm      1     1  G3c                                1/2 ln(omega x_e + 1/2) term / 3  ->  G3c 1/2 ln(omega x_e + 1/2) term of K(6) >= true value at the same l
+tail        1     3  E8                                 tail term T / 6000  ->  D2 K(6) reproduced on the note's grid: |K - 5.972| <= 0.01
+omega       1     3  G1 at l >= 24                      bound uses 0.99 omega in the exponent  ->  G1 l=24: Corollary U with K(6) lies below the true ln a_l (gap -0.34 n
+psimax      1     4  E3                                 x_e / 10 in psi_max^2 >= 1/(x_e + 1/2w)  ->  E3 l=6: Lemma G.4
+decay       1     4  E4                                 omega x 1.05 in w >= omega beyond x_neg  ->  E4 l=6: Lemma G.3
+Pl          1     1  F4                                 P(l) / 60  ->  F4 Proposition P: P(l) >= sup_(x>=x1) Vhat at 28 (l, x1) pairs with c*
+omegaup     0     0  none: the check is one-sided       bound uses 1.01 omega in the exponent (bound gets weaker)  (expected to stay silent)
+mutations that did NOT fire: []
+exit code: 0

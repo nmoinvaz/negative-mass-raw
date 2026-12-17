@@ -1,0 +1,25 @@
+[toy] coefficients: 7 nonzero  0s
+[toy] P = P^+ : YES  (0 mismatches)  0s
+[toy] N^t, N^r antisymmetric: YES
+[toy] Noether identity d_t e + d_r j + u_t.(P u) = 0 exactly: YES  (0 nonzero jet products)  0s
+toy a = 4, V1 = 2, sg = -1 (phi energy sign -sg); symbolic current of energy557_plant: PASS
+g0     Re w           Re s        | T0      T1      | E(<a)       E_cl(>a)    E_open(>a)  tot/|E|  | T3 mirr  T3 mode  T3 unit 
+0.1000 1.2855125961   -4.9825e-03 | 0.0e+00 2.5e-13 | +6.6847e+00 +2.6995e+00 +nan nan | 2.0e-14  2.0e-14  1.8e-15
+0.0500 1.2855408496   -1.2296e-03 | 5.6e-16 2.5e-13 | +6.6449e+00 +2.7849e+00 +nan nan | 1.4e-14  1.4e-14  3.3e-16
+0.0250 1.2855546737   -3.0643e-04 | 6.4e-15 2.5e-13 | +6.6277e+00 +2.8030e+00 +nan nan | 3.1e-13  3.1e-13  4.2e-15
+0.0125 1.2855585319   -7.6546e-05 | 5.0e-14 2.5e-13 | +6.6193e+00 +2.8057e+00 +nan nan | 5.9e-13  5.8e-13  8.9e-16
+E(<a) by field (phi, chi, cross):  g0 0.1000: +6.446e+00 +2.400e-01 -9.613e-04;  g0 0.0500: +6.585e+00 +5.977e-02 -2.952e-04;  g0 0.0250: +6.613e+00 +1.491e-02 -7.701e-05;  g0 0.0125: +6.616e+00 +3.724e-03 -1.944e-05
+g0     | T4 exact (R=a; R=a+3)      | q_b - 1    q_X - 1    q_E - 1    Q - 1      | err557     tau        err_corr  
+0.1000 | -2.0e+00 +nan; -2.0e+00 +nan | +1.027e-02 +1.502e-05 +nan +nan | -1.974e+00 +8.496e-03 -1.966e+00
+0.0500 | -2.0e+00 +nan; -2.0e+00 +nan | +2.666e-03 +9.149e-07 +nan +nan | -2.000e+00 +8.686e-03 -1.991e+00
+0.0250 | -2.0e+00 +nan; -2.0e+00 +nan | +6.839e-04 +5.682e-08 +nan +nan | -2.007e+00 +8.735e-03 -1.998e+00
+0.0125 | -2.0e+00 +nan; -2.0e+00 +nan | +1.735e-04 +3.545e-09 +nan +nan | -2.008e+00 +8.747e-03 -1.999e+00
+T0 closed-form exterior energies                                                           PASS
+T1 balance 2 Re s E + F = 0                                                                PASS
+T2 zero total energy, E(<R) < 0 where F(R) > 0, positive energy in the chi train           FAIL
+T3 mirror zero of W_out, mode, unitarity                                                   PASS
+T4 exact rate and its factorization                                                        FAIL
+T5a Q(a) - 1 is O(Re s)                                                                    FAIL
+T5b tail-corrected golden rule error is O(Re s)                                            FAIL
+T5c 557 error = corrected x (1 + tau), tau the larger part at g0 0.025                     FAIL
+RESULT FAIL mutation=kinsign

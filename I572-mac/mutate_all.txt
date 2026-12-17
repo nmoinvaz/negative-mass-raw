@@ -1,0 +1,27 @@
+baseline TanhWall.lean: exit 0 (compiles)
+baseline MinimalSplit.lean: exit 0 (compiles)
+baseline Barrier105.lean: exit 0 (compiles)
+FIRED  m-plus3: m_pos with + 3 sinh w: a true claim; fails only because the proof no longer fits (issue's control); exit 1; <copy>:53:2: error: Type mismatch
+FIRED  m-minus4: m_pos with - 4 sinh w: false (about -w near 0); exit 1; <copy>:53:2: error: Type mismatch
+FIRED  profile-two: profile_cosh with 2 + cosh 2p in the numerator: false; exit 1; <copy>:113:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+FIRED  root-positive: sign_at_root claiming 0 < F + g: false; exit 1; <copy>:91:4: error: Type mismatch
+FIRED  wall-positive: tanh_wall_no_typeI claiming 0 < 1 - f r + r f' r: false; exit 1; <copy>:192:49: error: Type mismatch
+FIRED  split-58: split_attained with #58's first formula max(0, (|J| - mu)/2): false where -mu > |J|; exit 1; <copy>:62:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+FIRED  lower-nohalf: split_lower without the /2: false (mu = 0, |J| = 1 has a split with mu- = 1/2); exit 1; <copy>:33:55: error: linarith failed to find a contradiction
+FIRED  sum-plus: split_attained with mu- + |J-| = max(0, |J| + mu): false (mu = 1, J = 0); exit 1; <copy>:66:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+FIRED  least-58: minimal_split with #58's first formula as the least element: false where -mu > |J|; exit 1; <copy>:78:36: error: Type mismatch
+FIRED  four-to-two: abs_lt_four_h_cubed claiming |V'| < 2h^3: false (h = 1, V = 2, V' = 3, W = 7); exit 1; <copy>:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+FIRED  w-nonneg: barrier_up_deriv with W >= 0: false (V = 2 + 4(y - x), g = 1 + (y - x): W = 0, slope 0); exit 1; <copy>:49:79: error: Application type mismatch: The argument
+FIRED  w-neg: barrier_up_deriv with W < 0 (issue's control): false (V = 2 + 5(y - x), g = 1 + (y - x): slope -1/4); exit 1; <copy>:49:79: error: Application type mismatch: The argument
+FIRED  riccati-plus: barrier_up_deriv with g' = V + g^2: false (the slope is then 3h^2 - V'/(4h), not h^2 - V'/(4h)); exit 1; <copy>:53:2: error: ring failed, ring expressions not equal
+FIRED  down-deriv-pos: barrier_down_deriv claiming a positive slope: false (V = 2, g = -1 + (y - x): slope -1); exit 1; <copy>:65:40: error: linarith failed to find a contradiction
+FIRED  cross-d0: cross_up with d >= 0: false (F = -(y - x)^2 touches from below); exit 1; <copy>:77:47: error: Application type mismatch: The argument
+FIRED  up-flip: barrier_up crossing downward: false (V = 2, g = 1 + (y - x): g - h = y - x); exit 1; <copy>:97:2: error: Type mismatch
+FIRED  zero-off: barrier_up at g = sqrt(V) instead of a zero of g - h: false (V = 2, g = sqrt 2: g - h > 0 on both sides); exit 1; <copy>:96:55: error: Application type mismatch: The argument
+FIRED  down-flip: barrier_down crossing upward: false (V = 2, g = -1 + (y - x): -g - h = -(y - x)); exit 1; <copy>:104:2: error: Type mismatch
+FIRED  pos-left: pos_of_cross_up to the left of a: false (F = y, J = R, a = 1, F(-1) = -1); exit 1; <copy>:122:66: error: Application type mismatch: The argument
+FIRED  j-noconn: zero_unique_of_cross_down on a set with a gap: false (F = -sin(pi y), J = (-1/2, 1/2) u (3/2, 5/2): zeros 0, 2); exit 1; <copy>:149:27: error(lean.invalidField): Invalid field `out`: The environment does not contain `Exists.out`, so it is not possible to project the field `out` fr
+FIRED  start-zero: barrier_up_interval from g - h >= 0 at a: false (V = 2, g = sqrt2 tanh(sqrt2 y), a where g = 1); exit 1; <copy>:171:90: error: Application type mismatch: The argument
+FIRED  down-lt: barrier_down_interval claiming s < t: false (V = 2, g = sqrt2 tanh(sqrt2 y), s = t where g = -1); exit 1; <copy>:184:2: error: Type mismatch
+RESULT PASS
+exit 0
