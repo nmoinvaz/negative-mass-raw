@@ -1,0 +1,25 @@
+== constraint --mutate=none
+  dx 0.004 residual 4.974e-02 status 0 steps 3330
+  dx 0.002 residual 1.334e-02 status 0 steps 6665
+  dx 0.001 residual 2.970e-03 status 0 steps 13333
+PASS constraint order: observed 1.90, 2.17 band (1.6, 2.4)
+PASS constraint bound: finest residual 2.970e-03 bound 5e-03
+ok constraint (3 s)
+exit 0
+== constraint --mutate=ghostsign_ham
+  dx 0.004 residual 4.948e-01 status 0 steps 3330
+  dx 0.002 residual 4.831e-01 status 0 steps 6665
+  dx 0.001 residual 4.811e-01 status 0 steps 13333
+FAIL constraint order: observed 0.03, 0.01 band (1.6, 2.4)
+FAIL constraint bound: finest residual 4.811e-01 bound 5e-03
+FAILED constraint (3 s)
+exit 1
+== constraint --mutate=ghostsign_slice
+  dx 0.004 residual 4.889e-02 status 0 steps 3330
+  dx 0.002 residual 1.267e-02 status 0 steps 6665
+  dx 0.001 residual 1.533e-02 status 0 steps 13333
+FAIL constraint order: observed 1.95, -0.27 band (1.6, 2.4)
+FAIL constraint bound: finest residual 1.533e-02 bound 5e-03
+FAILED constraint (3 s)
+exit 1
+CHAIN DONE

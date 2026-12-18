@@ -1,0 +1,12 @@
+== cld --mutate=none
+PASS cld: n=2 A=0.18 status 0/0 t 3.000199/3.000199 max diff 0.00e+00; n=3 A=0.15 status 2/2 t 2.488098/2.488098 max diff 0.00e+00; bound 1e-13 (shared machinery, not independent)
+ok cld (5 s)
+exit 0
+== cld --mutate=lapse_coeff
+FAIL cld: n=2 A=0.18 status 0/0 t 3.000199/3.000199 max diff 4.68e-07; n=3 A=0.15 status 2/2 t 2.488097/2.488098 max diff 3.53e-05; bound 1e-13 (shared machinery, not independent)
+FAILED cld (5 s)
+exit 1
+== cld --mutate=ham_coeff
+FAIL cld: n=2 A=0.18 status 0/0 t 3.000199/3.000199 max diff 3.14e-07; n=3 A=0.15 status 2/2 t 2.488098/2.488098 max diff 1.56e-04; bound 1e-13 (shared machinery, not independent)
+FAILED cld (5 s)
+exit 1
