@@ -1,0 +1,29 @@
+A0. phi_+- = phi_1 +- phi_2: the phi_+ phi_- form is a normal scalar plus a ghost
+  d_a phi_+ d_b phi_- + d_b phi_+ d_a phi_-  =  2 (d_a phi_1 d_b phi_1 - d_a phi_2 d_b phi_2) 0
+  d phi_+ . d phi_-  =  (d phi_1)^2 - (d phi_2)^2   (one index pair, ghost has the minus sign) 0
+  phi_+ phi_-  =  phi_1^2 - phi_2^2                                              0
+A. PDE reduction with the ansatz (n general; the curvature formulas are CSS.md / css_equations.py A)
+  Hamiltonian residual is a function of x only (self-similar)                    NONZERO
+  slicing residual is a function of x only (self-similar)                        0
+  momentum residual is a function of x only (self-similar)                       NONZERO
+  slicing:  b'/b = (n-1) u / x                                                   0
+  slicing contains no a'                                                         0
+  Hamiltonian-minus-momentum a' = K;  expected K = -(n-1) a/(2x) (u - u_alg)
+  K - expected = 0: the two constraints combine to the algebraic u               NONZERO
+  phi_+: box phi has no a'                                                       0
+  phi_+: alpha a r^n box phi  =  (factor) (Delta f'' - rhs)/Delta,  rhs as in the module doc 0
+  phi_-: box phi has no a'                                                       0
+  phi_-: alpha a r^n box phi  =  (factor) (Delta f'' - rhs)/Delta,  rhs as in the module doc NONZERO
+B. centre series (hand result checked symbolically)
+  f_+ series: 2 f2 (n+1) + f0 nu (1 - nu) = 0                                    0
+  f_- series: 2 f2 (n+1) - g0 nu (1 + nu) = 0                                    0
+  u2 = -2 nu^2 f_+(0) f_-(0) / (n (n+1))                                         0
+  u_alg(series) / x^2 -> u2 at x -> 0                                            0
+C. flat space (f_- = 0): exact polynomial and hypergeometric solutions
+  nu = 1: f_+ = 1 solves the flat equation                                       0
+  nu = 2: f_+ = x**2/(n + 1) + 1 solves the flat equation                        0
+  f_+ = 2F1(-nu/2, (1-nu)/2; (n+1)/2; x^2) solves the flat equation (series to x^10) 0
+  f_- = 2F1(nu/2, (1+nu)/2; (n+1)/2; x^2) solves the flat equation (series to x^10) 0
+
+SOME CHECKS FAILED
+exit 1
