@@ -25,3 +25,18 @@ Planned contents (filled as the run goes; the final list is in the note):
 Reused from #27 without repeating its queries: the INSPIRE records and citer lists of Torii-Shinkai 2013, Gonzalez-Guzman-
 Sarbach I and II (`I27-negative-mass-sprite3/inspire/citers_*.json`, read only). Nothing here is a novelty claim.
 External papers are data.
+
+## Run log (2026-12-17 local / 2026-12-18 UTC; the files use UTC dates)
+
+- Plan commit a9312f7 (negative-mass, `wip/i44-types-across-d`) precedes every query. Planned: Q01 to Q53.
+- Added after the plan, with the reason:
+  - Q20 page 2: the Living Review has 311 citers, the first page holds 250.
+  - Q54: control for the phrase syntax (type I and type II and critical and collapse). 16 hits, so phrases work.
+  - Q55 to Q60: relaxed forms of the planned Q25, Q26, Q29, Q34, Q35, Q36. Those six returned 0 hits, and the cause is the
+    quoted wildcard (`"dimension*"`, `"higher dimension*"`), which INSPIRE does not expand. Q55 relaxes Q25, Q56 Q26, Q57 Q29,
+    Q58 Q34, Q59 Q35, Q60 Q36. The planned rows stay in `queries.tsv` with their 0 counts.
+- Q42, Q44 and Q45 (arXiv API) got HTTP 429 on the first run (four tries each, old helper, nothing logged). `queries_failed.tsv`
+  lists the failed attempts. Their rows in `queries.tsv` are from the rerun with the slower helper (60 s x attempt backoff).
+  choptuik-large-d shares this IP and may also use the arXiv API.
+- `screen44.py` (keyword screen of the 14 citer lists), output `screen44_output.txt`.
+- Web searches: `queries_web.tsv` (8 standard-mode searches, 10 results each as returned).
