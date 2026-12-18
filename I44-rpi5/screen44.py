@@ -6,8 +6,8 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 I27 = os.path.join(HERE, "..", "I27-negative-mass-sprite3", "inspire")
 LISTS = [("GCD99", ["Q14.json"]), ("BHKVO02", ["Q15.json"]), ("SO05", ["Q16.json"]), ("BPBKH05", ["Q17.json"]),
-         ("RW18", ["Q18.json"]), ("AGH12", ["Q19.json"]), ("LRR07", ["Q20.json", "Q20_p2.json"]), ("GHMG25", ["Q21.json"]),
-         ("BCG97", ["Q22.json"]), ("CCB96", ["Q23.json"]), ("SN26", ["Q24.json"]),
+         ("RW18", ["Q18.json"]), ("AGH11", ["Q19.json"]), ("LRR07", ["Q20.json", "Q20_p2.json"]), ("GHMG25", ["Q21.json"]),
+         ("BCG97", ["Q22.json"]), ("CCB96", ["Q23.json"]), ("SN26", ["Q24.json"]), ("SL05", ["Q71.json"]), ("K05", ["Q73.json"]),
          ("TS13", [I27 + "/citers_ts13.json"]), ("GGS09a", [I27 + "/citers_ggsa_p1.json", I27 + "/citers_ggsa_p2.json"]),
          ("GGS09b", [I27 + "/citers_ggsb_p1.json"])]
 TYPE1 = re.compile(r"\b[Tt]ype[- ]?I\b(?!I)")

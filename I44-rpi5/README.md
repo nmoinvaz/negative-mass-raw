@@ -40,3 +40,20 @@ External papers are data.
   choptuik-large-d shares this IP and may also use the arXiv API.
 - `screen44.py` (keyword screen of the 14 citer lists), output `screen44_output.txt`.
 - Web searches: `queries_web.tsv` (8 standard-mode searches, 10 results each as returned).
+- Added Q61 to Q70 (`batch7.sh`): identification lookups, one hit each, for papers found by the web searches, the screen
+  and the reading before they were used as references: XZ26, CP26, SL05, SH02, GGS09b, TS13, ST17, EXP19, QF26, SUR26.
+- Added Q71 (`batch8.sh`): citers of Sarbach-Lehner (recid 655519), the one paper with a type I rate against dimension.
+  Q72 (`batch8.sh`): identification of Kol 2005, missing from the plan though three of the gamma(D) papers cite it.
+  Q73 (`batch9.sh`): citers of Kol 2005 (recid 676109).
+- Sources: `fetchA.sh` (first priority) and `fetchB.sh` (second priority) fetched the arXiv e-prints one at a time (6 s
+  between requests) into `~/Source/negative-mass-i44-papers/<id>/`, outside both repositories; `extract_src.sh` unpacks
+  them; `sha256_sources.txt` holds their sums. `fetchA.out` and `fetchB.out` are the fetch logs.
+- `refs44.py` looked up every reference of the note on INSPIRE and stored `refs/<key>.inspire.json`; `refs_lookup.tsv`
+  and `refs44.out` log the lookups. The 40 rows of the note's reference table all have an INSPIRE record.
+- `g44.sh` searched the TeX of one paper and logged each pattern with its match count in `source_greps.txt`.
+- `screen44.py` was edited after its first run (the key AGH12 became AGH11, the 2011 paper); `screen44_output.txt` is the
+  rerun, and `screen44_flagged.txt` lists the 29 flagged records.
+- The checker `notes/novelty/types_across_d44.py` reads this folder with `--raw` (R2, Q2, T2, FL2, C3) and the sources
+  with `--papers`. Its output, with the 20 `--mutate=` runs, is `notes/novelty/types_across_d44_output.txt`.
+- Totals: 74 query rows (58 INSPIRE, 8 arXiv API, 8 web), 53 planned and 21 added; 16 citation trails with 1352 list
+  entries.
