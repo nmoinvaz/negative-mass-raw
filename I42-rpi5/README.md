@@ -22,4 +22,13 @@ Their scripts were kept in the session scratchpad and are not part of the record
 | `controls/` | `controls.log`, `selftest.log` (the checks and the mutations) |
 | `runs/<family>_h<h>/points.jsonl` | one line per member: A, class inputs (fate, T, row, column, status, seconds), E0 |
 | `runs/<family>_h<h>/late.jsonl` | the late-collapse check of the selected members |
-| `analyze.log`, `map.csv` | the fate map with E0 and the classes (copies of the files in the repository) |
+| `analyze.log`, `map.csv` | the fate map with E0 and the classes; `map.csv` is identical to `second_window_map.csv` in the repository |
+| `analyze_mutations.log` | the four `analyze --mutate=` runs (drop_point, drop_late, shift_event, flip_first), each firing its check |
+| `launch_I42.sh`, `launcher.out`, `logs/`, `done/` | the queue of twelve jobs (6 scans, 6 late checks) of the runs of record, 2026-12-17 19:36 to 20:31 |
+| `pilot/` | the pilot of the hardest case (S, h = 0.005 late check) before the queue |
+
+## Result (2026-12-17)
+
+No second collapse window in S, O or S1.5 for |A| from 1e-3 to 1 at h = 0.01 and 0.005: all 61 members with A < 0 collapse and all 89
+with A > 0 expand, in every family and at both h. controls 11 of 11, selftest 12 of 12 mutations fire, analyze 13 of 13 and its 4
+mutations fire. The report is `notes/wormhole_evolution/second_window.md` section 12 in the repository, branch `wip/i42-second-window`.

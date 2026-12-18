@@ -1,0 +1,22 @@
+--- drop_point
+[FAIL] A1: S: every grid member has a first-event record at both h  (149 of 150)
+[FAIL] A1: O: every grid member has a first-event record at both h  (149 of 150)
+[FAIL] A1: S15: every grid member has a first-event record at both h  (149 of 150)
+analyze: 3 checks, 3 failed: ['A1', 'A1', 'A1']
+mutation drop_point: expected to fire ['A1'], fired ['A1']
+--- drop_late
+[FAIL] A2: S: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+[FAIL] A2: O: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+[FAIL] A2: S15: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+analyze: 13 checks, 3 failed: ['A2', 'A2', 'A2']
+mutation drop_late: expected to fire ['A2'], fired ['A2']
+--- shift_event
+[FAIL] A3: S: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 186, 185], -1, 185, 185), (0.01, -0.562341, ['collapse', 193, 192], -1, 192, 192)])
+[FAIL] A3: O: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 193, 194], -1, 192, 194), (0.01, -0.562341, ['collapse', 200, 201], -1, 199, 201)])
+[FAIL] A3: S15: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 43, 42], -1, 42, 42), (0.01, -0.562341, ['collapse', 49, 48], -1, 48, 48)])
+analyze: 13 checks, 3 failed: ['A3', 'A3', 'A3']
+mutation shift_event: expected to fire ['A3'], fired ['A3']
+--- flip_first
+[FAIL] A5: S: the first threshold lies between A = -1e-3 and +1e-3 (p*_h = 1.19e-5 at h = 0.01)  (classes E, C; threshold index None)
+analyze: 13 checks, 1 failed: ['A5']
+mutation flip_first: expected to fire ['A5'], fired ['A5']
