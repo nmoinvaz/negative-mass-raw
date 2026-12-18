@@ -25,3 +25,28 @@ pushed before any run. The script is `notes/wormhole_next/d5_faster_modes.py`.
 
 Controls, tolerances, amplitude grid, windows, readings, and the outcome and "explains" rules are in the design note's
 sections 4 to 7. The run is judged against them. No threshold changes after the first run.
+
+## Files after the run
+
+| Path | What |
+|---|---|
+| `logs/checks.log` | the checks before the run (exit 0): C0 to C4, P1, P2, Z |
+| `logs/checks_dev1_R6_edges_snapped.log` | the first `checks` run, which failed for R6 (band edges snapped to the grid), kept as found |
+| `logs/mutations.log`, `logs/mutations_final.log` | the nine mutations (all fire), before the run and on the final script |
+| `logs/run.log` | the main run: checks, 15,876 fits, report (script at 6cf0c01), exit 0, 59 s, 122 MB |
+| `logs/report.log` | `report` regenerated from `results/fits.jsonl` with the final script (adds the R2 and R3 agreement line) |
+| `logs/scan.log` | the post hoc finer r0 scan (58,752 fits, 220 s, 162 MB), exit 0 |
+| `logs/graph.log` | tables printed by the graph script |
+| `logs/verdictcheck.log`, `logs/verdictcheck_swap.log` | planted check of the verdict rule, and the same with wrong expectations (must fail) |
+| `results/fits.jsonl` | the declared grid, one fit per line |
+| `results/scan.jsonl` | the post hoc scan |
+| `results/d5_faster_modes_graph.py`, `results/data_graphs.py`, `results/d5_faster_modes.svg` | the graph |
+
+Rerun, from `notes/wormhole_next` of the repository at b78b606 (the graph from this folder's `results`):
+
+```
+python d5_faster_modes.py report <raw>/I37-rpi5/results/fits.jsonl
+python d5_faster_modes.py scanreport <raw>/I37-rpi5/results/scan.jsonl
+python d5_faster_modes.py verdictcheck <raw>/I37-rpi5/results/fits.jsonl
+python -I d5_faster_modes_graph.py
+```
