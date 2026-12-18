@@ -40,8 +40,8 @@ cpu_left = sum(H[j.split("_dx")[1]] for j in pend)
 planted = ""
 pl = os.path.join(RAW, "planted", "planted.log")
 if os.path.exists(pl):
-    rows = [l for l in open(pl) if l.startswith(("PASS", "FAIL"))]
-    planted = f"planted {sum(l.startswith('PASS') for l in rows)} PASS {sum(l.startswith('FAIL') for l in rows)} FAIL"
+    rows = [l for l in open(pl) if l.startswith(("PASS planted", "FAIL planted"))]
+    planted = f"planted points {sum(l.startswith('PASS') for l in rows)} PASS {sum(l.startswith('FAIL') for l in rows)} FAIL (of 6)"
 rss = sh("ps -eo rss,args | grep -E 'python (-u )?(admix_bisect|check_admix)\\.py' | grep -v grep | awk '{s+=$1} END {print s/1024}'")
 mem = sh("free -m | awk '/Mem:/ {print $7}'")
 load = open("/proc/loadavg").read().split()[:3]
