@@ -30,6 +30,7 @@ coll = lambda s: s in (1, 2)
 out = open(o["out"], "w") if "out" in o else None
 bad = 0
 total = 0
+skipped = 0
 for f in sorted(glob.glob(os.path.join(d, "planted_*_dx0.0001_none.jsonl"))):
     name = os.path.basename(f).split("_dx")[0].replace("planted_", "")
     if name == "B0":
@@ -52,6 +53,10 @@ for f in sorted(glob.glob(os.path.join(d, "planted_*_dx0.0001_none.jsonl"))):
     for e in pair:
         B = e["B"]
         q = e["p"] ** 2 + (-eg if mut == "wrongmap" else eg) * B ** 2
+        if q <= 0.0:   # the wrong map has no normal-field amplitude here
+            skipped += 1
+            print(f"SKIP {name:<14} p={e['p']:.12f}: p'^2 = {q:.6e} <= 0", flush=True)
+            continue
         pp = math.sqrt(q)
         r0 = admix.run(pp, 0.0, **base)
         same = (r0["status"] == e["status"] and r0["nsteps"] == e["nsteps"] and abs(r0["t"] - e["t"]) <= TOL
@@ -65,5 +70,5 @@ for f in sorted(glob.glob(os.path.join(d, "planted_*_dx0.0001_none.jsonl"))):
         if out:
             out.write(json.dumps(line) + "\n")
             out.flush()
-print(f"{total - bad} of {total} pairs identical" + (f" (mutate={mut})" if mut != "none" else ""))
+print(f"{total - bad} of {total} pairs identical" + (f" (mutate={mut})" if mut != "none" else "") + (f", {skipped} skipped" if skipped else ""))
 sys.exit(1 if bad else 0)
