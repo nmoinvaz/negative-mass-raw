@@ -28,7 +28,11 @@ I46-rpi5/
     result: elapsed 203 s (p = 0.48125, F5, status 0, t_end), 188 s (0.6125, D), 130 s (0.61875, H, status 2); rc 0 for all
     three; slowest 203 s is under the 300 s stop, so the pair of record is (dx_c, dx_f) = (2e-4, 1e-4)
   map/             launch_map_gated.sh, jobs.txt (made after the pilot), one jsonl per (B, dx), queue.log, done/*.rc
-  controls/        K1-K5 of record and their mutations (written when they are run)
+  controls/        K1-K5 of record and their mutations, tree 163a0b2 plus the report scripts (code of the checks unchanged since fa4cd34)
+    launch_controls.sh, launcher.out; <name>.log and <name>.rc per control; k1_dx2e-3/, k1_dx2e-4/, k2_dx2e-4/, k2_dx1e-4/ hold the evolutions
+    plain rc 0: k1_dx2e-3, k1_dx2e-4, k2_dx2e-4, k2_dx1e-4, k3, k4, k5
+    mutated rc 1 (each fires): k1_dx2e-3_ghostsign_ham, k1_dx2e-4_ghostsign_ham, k2_dx2e-4_ghostsign_ham, k3_ham_coeff,
+      k3_lapse_coeff, k4_cls_sign (4 of 16 planted classes missed), k4_cls_status2 (1), k4_cls_filler (2), k5_ghostsign_ham
 ```
 
 This README is updated as the folders are made.

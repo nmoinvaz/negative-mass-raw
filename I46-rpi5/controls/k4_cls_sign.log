@@ -1,0 +1,20 @@
+FAIL K4 H three thresholds: class W want H (T_++ signs [-1, -1, -1] at thresholds [0.9, 0.99, 0.999])
+FAIL K4 W three thresholds: class H want W (T_++ signs [1, 1, 1] at thresholds [0.9, 0.99, 0.999])
+PASS K4 U + + -: class U want U (T_++ signs [-1, -1, 1] at thresholds [0.9, 0.99, 0.999])
+PASS K4 U - - +: class U want U (T_++ signs [1, 1, -1] at thresholds [0.9, 0.99, 0.999])
+FAIL K4 H status 2 two thresholds: class W want H (T_++ signs [-1, -1] at thresholds [0.9, 0.99])
+FAIL K4 H with a filler at 0.999: class W want H (T_++ signs [-1, -1] at thresholds [0.9, 0.99])
+PASS K4 F2 filler at 0.99: class F2 want F2 (status 1: R_h at 0.99 is the filler cell (peak 1))
+PASS K4 F1 status 2 below 0.99: class F1 want F1 (status 2: no snapshot at 0.99 (peak 0.97))
+PASS K4 F3 step cap: class F3 want F3 (status 3 (step cap))
+PASS K4 F4 non-finite: class F4 want F4 (non-finite value in the final state)
+PASS K4 F5 status 0 with a 0.99 snapshot: class F5 want F5 (status 0 but max m reached 0.99)
+PASS K4 F5 status 0 peak 0.995: class F5 want F5 (status 0 but max m reached 0.99)
+PASS K4 F5 status 0 last max m 0.5: class F5 want F5 (status 0 with last max m >= 0.3)
+PASS K4 F5 t_end with peak > 0: class F5 want F5 (ended by t_end with peak max m > 0 (not dispersed))
+PASS K4 D dispersal: class D want D (dispersed)
+PASS K4 D pure ghost to t_end: class D want D (dispersed)
+PASS K4 T_++ of a planted snapshot g=0.1: 0.030000 expected 0.030000
+PASS K4 T_++ of a planted snapshot g=0.5: -0.210000 expected -0.210000
+  4 of 16 planted classes missed under --mutate=cls_sign
+FAILED k4 (0 s)
