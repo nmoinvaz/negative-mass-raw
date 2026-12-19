@@ -1,0 +1,54 @@
+# I88-rpi5: run logs of the fns11 part and its mutations in notes/warp/frank_loss.py (#88)
+
+Machine: rpi5-ubuntu (Raspberry Pi 5, aarch64, 4 cores, shared with choptuik-large-d), one process at a time, `nice -n 10`,
+`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`.
+Issue: https://github.com/nmoinvaz/negative-mass/issues/88
+Checkout: `~/Source/negative-mass-i88`, branch `wip/i88-fns11-checks`, from origin/main 253eaaf.
+Python: `~/Source/negative-mass-venv314/bin/python` (3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0).
+
+Written 2026-12-19, before the first run of record of the port. Every command runs from the repository root of the
+checkout. The reference run of the scratch script below was started a few minutes earlier, since it is #76's script
+unchanged and does not depend on the predictions.
+
+## What is run
+
+The scratch script of #76 (`fns11_check.py`, in #76's summary comment) is folded into `notes/warp/frank_loss.py` as the
+part `fns11`: 14 checks, the scratch script's 15 without `reduction_4_to_2`, which `reduce`'s `reduction` already covers
+(it also checks the converse direction, and `--mutate=g0block` already makes it fail).
+
+    python notes/warp/frank_loss.py --part=fns11
+    python notes/warp/frank_loss.py --part=fns11 --mutate=<name>      for each mutation below, one process each
+    python notes/warp/frank_loss.py --controls
+
+## Predictions, written before the runs
+
+Pass criteria for the mutations of #76's table: the run exits 1 and the checks that FAIL are exactly the named ones. The
+unmutated run exits 0 with 14 of 14 checks passing.
+
+| mutation | what it breaks | checks that must fail, and no others |
+|---|---|---|
+| `sigma` | sigma in place of sigma-bar in Eq. (3.1) | `fns11_3_1_is_sigmabar_grad`, `fns11_3_1_paper_solution` |
+| `chisign` | -1/2 chi_F in the Pauli form | `pauli_form_equiv` |
+| `conj` | C without the complex conjugation | `conjugation_exchanges_blocks` |
+| `frame` | lambda' = L lambda_0 in place of L^-1 lambda_0 | `bent_plane_eq21` |
+| `conf` | chi_ab = -P grad t | `conformal_law`, `chi_expanding` |
+| `trk` | K = +grad n | `K_is_sym_grad_beta`, `chiF_equals_minus_trK` |
+| `lower` | one epsilon flipped in index lowering | `spin_vector_lowering` |
+
+#76's table gives no mutation for four of its checks, `spin_vector_norm`, `boost_generator`, `bent_plane_frame` and
+`bent_plane_chiF`, and AGENTS.md asks for one per new check. Three mutations are added for them, beyond the seven of the
+task. They are not in #76's table, so the pass criterion is that the named checks fail, with the others listed.
+
+| mutation | what it breaks | checks that must fail |
+|---|---|---|
+| `norm` | drops the factor 2 in V_a V^a = 2 det V^{AA'} | `spin_vector_norm` (predicted alone) |
+| `boost` | L t L^-1 in place of the congruence L t L^dagger | `boost_generator` (predicted alone) |
+| `tangent` | tangent (cosh, sinh) in place of (sinh, cosh) | `bent_plane_frame`, `bent_plane_chiF`; `bent_plane_eq21` follows because it uses chi_F of the bent plane |
+
+`--controls` must exit 0: the old seven controls and the ten new ones all fire, and the baseline of `--part=fns11` passes.
+A control fires when the mutated run exits 1, every named check fails in it, and no named check fails unmutated.
+
+## Reference
+
+`ref/` holds the scratch script of #76 as posted, run unchanged here (plain and `--controls`), to compare the port's
+check results with the original's on this machine.
