@@ -31,8 +31,12 @@ I46-rpi5/
     launch_map_gated.sh, jobs.txt, list_all.txt, queue.log, done/*.rc (24 jobs, all rc 0), no STOP_W
     B<B>_dx<dx>.jsonl one per job (the evaluations of record, 1594 lines with the headers), .log per job
     post/          checks and reports run after the map: k3map_*.log (K3 a), hc_map.log (K5 on the 24 files, 22 pass, 2 fail),
-                   hccond_*.txt (K5's post hoc reading), map_report.txt (omap_map.py map), more as they are made
-    cfl/           the CFL reruns (omap_map.py cflplan): jobs.txt, list_cfl.txt, launch_cfl_gated.sh, one jsonl per job
+                   hccond_*.txt (K5's post hoc reading), map_report.txt (omap_map.py map), selftest_plain.txt (rc 0),
+                   selftest_shift.txt and selftest_tol_x100.txt (rc 1, as the mutations must), cfl_shiftB.txt (the CFL
+                   comparison with --mutate=shiftB: rc 1, 4 F points move, 33 differ)
+    cfl/           the CFL reruns (omap_map.py cflplan): jobs.txt, list_cfl.txt, launch_cfl_gated.sh, queue.log, worker*.out,
+                   done/*.rc (48 jobs, all rc 0, no STOP_W), B<B>_dx<dx>_cfl<c>.jsonl and .log per job (274 evaluations),
+                   run 2026-12-19 07:04 to 08:39
   controls/        K1-K5 of record and their mutations, tree 163a0b2 plus the report scripts (code of the checks unchanged since fa4cd34)
     launch_controls.sh, launcher.out; <name>.log and <name>.rc per control; k1_dx2e-3/, k1_dx2e-4/, k2_dx2e-4/, k2_dx1e-4/ hold the evolutions
     plain rc 0: k1_dx2e-3, k1_dx2e-4, k2_dx2e-4, k2_dx1e-4, k3, k4, k5
@@ -40,6 +44,8 @@ I46-rpi5/
       k3_lapse_coeff, k4_cls_sign (4 of 16 planted classes missed), k4_cls_status2 (1), k4_cls_filler (2), k5_ghostsign_ham
 ```
 
-This README is updated as the folders are made.
+Results (2026-12-19): no W in 1546 evolutions of the map (H 815, D 315, F 361, U 55); 224 of 228 grid points have the same
+class at both dx; no F grid point moves with CFL (75 of 75). K5 fails on 2 of 24 map files (B = 2.0). The reading is in
+`notes/ghost_admixture/outcome_map.md` section 9 of branch `wip/i46-outcome-map`.
 Each jsonl line is one evolution (`cfg`, then `eval` lines). A restart replays finished lines. Memory use is only
 reported, nothing is stopped because of it.
