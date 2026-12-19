@@ -62,7 +62,8 @@ of the solver, so agreement shows that no pair of roots hides between the stored
 
 `--selftest` drops the lowest root of RERUN's first row that has one and must fire (exit 0 only if it does, and then the
 real comparison follows). It is run on each of the nine pairs. A second mutation, `mutate_cmp.py`, scales one rerun root
-by 1 + 1e-4 and flips one `?` flag in a copy of the rerun, and must fire on both.
+by 1 + 1e-4 and flips one `?` flag in a copy of the rerun, and must fire on both (the flag flip is skipped for
+`crossing.py` logs, which carry no flag).
 
 ## Parallelism
 
@@ -100,8 +101,9 @@ bracket brentq starts from), but differ by at most 9.2e-14 absolute, below its x
 Controls (each could fail and did):
 - `cmp_scans.py --selftest` dropped a root from the rerun and fired on all nine pairs and on the pilot pair
   (`cmp_*_5x.log`, `cmp_pilot_10x.log`).
-- `mutate_cmp.py` scaled one rerun root by 1 + 1e-4 and flipped one `?` flag: the comparer returned 1 on both, on all nine
-  pairs (`mutate_*_5x.log`, copies in `mutate_5x/`).
+- `mutate_cmp.py` scaled one rerun root by 1 + 1e-4 (the comparer returned 1 on all nine pairs) and flipped one `?` flag
+  (returned 1 on the seven tables whose rows carry a flag; `crossing.py` rows carry none, so the script skips it there)
+  (`mutate_*_5x.log`, copies in `mutate_5x/`).
 - Each stored table against itself passes with the self-test firing (`selftest_stored.log`).
 - The choptuik gate was tested with a fake process before the run; `queue.log` shows no choptuik process at any job start.
 
