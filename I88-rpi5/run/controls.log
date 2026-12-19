@@ -1,0 +1,5 @@
+== controls: each --mutate makes its target checks fail; the same run without it passes them
+  g0block  (flips the sign of the lower block of g0; --part=reduce): baseline exit 0, mutated exit 1, failed ['reduction', 'divxi', 'clifford'], 1 s -> fired
+  gamma    (scales gamma^1 and sigma_1 by 11/10; --part=reduce): baseline exit 0, mutated exit 1, failed ['clifford', 'penrose'], 1 s -> fired
+  ly       (scales the Loss-Yau vector potential by 11/10; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['loss_yau', 'loss_yau_norm'], 1 s -> fired
+  sobolev  (uses 21/20 of the sharp Sobolev constant; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['S_3', 'loss_yau_norm', 'fl_scalar_extremal', 'v_c'], 1 s -> fired
