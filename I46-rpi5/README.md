@@ -27,7 +27,12 @@ I46-rpi5/
     launch_pilot.sh, pilot.log (start and end times), B2_p*_dx1e-4.jsonl, .out, .rc
     result: elapsed 203 s (p = 0.48125, F5, status 0, t_end), 188 s (0.6125, D), 130 s (0.61875, H, status 2); rc 0 for all
     three; slowest 203 s is under the 300 s stop, so the pair of record is (dx_c, dx_f) = (2e-4, 1e-4)
-  map/             launch_map_gated.sh, jobs.txt (made after the pilot), one jsonl per (B, dx), queue.log, done/*.rc
+  map/             the map of record at dx = 2e-4 and 1e-4 (launched 2026-12-18 23:54, last job ended 2026-12-19 07:00)
+    launch_map_gated.sh, jobs.txt, list_all.txt, queue.log, done/*.rc (24 jobs, all rc 0), no STOP_W
+    B<B>_dx<dx>.jsonl one per job (the evaluations of record, 1594 lines with the headers), .log per job
+    post/          checks and reports run after the map: k3map_*.log (K3 a), hc_map.log (K5 on the 24 files, 22 pass, 2 fail),
+                   hccond_*.txt (K5's post hoc reading), map_report.txt (omap_map.py map), more as they are made
+    cfl/           the CFL reruns (omap_map.py cflplan): jobs.txt, list_cfl.txt, launch_cfl_gated.sh, one jsonl per job
   controls/        K1-K5 of record and their mutations, tree 163a0b2 plus the report scripts (code of the checks unchanged since fa4cd34)
     launch_controls.sh, launcher.out; <name>.log and <name>.rc per control; k1_dx2e-3/, k1_dx2e-4/, k2_dx2e-4/, k2_dx1e-4/ hold the evolutions
     plain rc 0: k1_dx2e-3, k1_dx2e-4, k2_dx2e-4, k2_dx1e-4, k3, k4, k5
