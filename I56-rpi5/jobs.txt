@@ -1,0 +1,10 @@
+pilot_10x|/usr/bin/time -v -o $RAW/pilot_10x.time $PY -u strongfield.py 1 0.26 --nneg=240 --npos=400 --out=$RAW/pilot_10x.json > $RAW/pilot_10x.log 2> $RAW/pilot_10x.err
+strong_p_turn_5x|$PY -u strongfield.py 1 0.28,0.279,0.278,0.277,0.276,0.275,0.274,0.273,0.272,0.271,0.27,0.269,0.268,0.267,0.266,0.265,0.264,0.263,0.262 --nneg=120 --npos=200 --out=$RAW/strong_p_turn_5x.json > $RAW/strong_p_turn_5x.log 2> $RAW/strong_p_turn_5x.err
+strong_p_5x|$PY -u strongfield.py 1 0.9,0.8,0.7,0.6,0.5,0.4,0.35,0.3,0.28,0.27,0.26 --nneg=120 --npos=200 --out=$RAW/strong_p_5x.json > $RAW/strong_p_5x.log 2> $RAW/strong_p_5x.err
+strong_m_5x|$PY -u strongfield.py -1 1.1,1.15,1.17,1.2,1.25,1.3,1.4,1.5 --nneg=120 --npos=200 --out=$RAW/strong_m_5x.json > $RAW/strong_m_5x.log 2> $RAW/strong_m_5x.err
+crossing_m_5x|$PY -u crossing.py -1 --nneg=40 --npos=40 --out=$RAW/crossing_eps-1_5x.json > $RAW/crossing_m_5x.log 2> $RAW/crossing_m_5x.err
+crossing_p_5x|$PY -u crossing.py 1 --nneg=40 --npos=40 --out=$RAW/crossing_eps+1_5x.json > $RAW/crossing_p_5x.log 2> $RAW/crossing_p_5x.err
+scan_eps+1_5x|$PY -u scan_canonical.py 1 --nneg=80 --npos=80 --out=$RAW/scan_eps+1_5x.json > $RAW/scan_eps+1_5x.log 2> $RAW/scan_eps+1_5x.err
+scan_eps-1_5x|$PY -u scan_canonical.py -1 0.75,0.7603,0.8,0.85,0.9,0.92,0.925,0.93,0.935,0.94,0.95,0.96 --nneg=80 --npos=80 --out=$RAW/scan_eps-1_5x.json > $RAW/scan_eps-1_5x.log 2> $RAW/scan_eps-1_5x.err
+fine_p_5x|$PY -u scan_canonical.py 1 0.92,0.9225,0.925,0.9275,0.93,0.9325 --nneg=80 --npos=80 --out=$RAW/fine_p_5x.json > $RAW/fine_p_5x.log 2> $RAW/fine_p_5x.err
+fine_m_5x|$PY -u scan_canonical.py -1 0.925,0.9275,0.93,0.9325,0.935 --nneg=80 --npos=80 --out=$RAW/fine_m_5x.json > $RAW/fine_m_5x.log 2> $RAW/fine_m_5x.err

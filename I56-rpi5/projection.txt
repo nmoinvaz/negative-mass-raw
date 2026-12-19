@@ -1,0 +1,14 @@
+Pilot (strongfield.py 1 0.26 --nneg=240 --npos=400), rpi5, nice 10, one thread: wall 23:40.04 (1420 s), user 1415.60 s,
+peak rss 220376 kB, exit 0, row equal to strong_p.txt's (cmp_pilot_10x.log: PASS). Mac (coordinator): 590 s.
+
+Cost per D evaluation: 1415.6 s / (641 grid points + about 25 for two roots) = 2.1 s at rm = 39.1.
+5x of one strongfield row: 321 + 25 = 346 evaluations, about 735 s at rm 39.
+Row cost taken proportional to rm (the stored rm column), in units of the pilot row's rm 39.1:
+  strong_p_turn  19 rows  19.0 units  = 3.9 h
+  strong_p       11 rows  10.2 units  = 2.1 h
+  strong_m        8 rows   7.4 units  = 1.5 h
+  strongfield total       36.6 units  = 7.5 h one process
+Measured on the Pi: crossing_m_5x 16.4 min, fine_m_5x 9.5 min (both finished, rc 0).
+Other 5x commands (crossing_p, fine_p, scan_eps+1, scan_eps-1): about 1.5 h of one process.
+Total one-process cost about 9 h; with three processes about 4 h (strong_p_turn the longest job); 
+at one process (choptuik-large-d running) about 9 h. Under the 24 h limit: the work goes on.
