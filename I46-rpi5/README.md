@@ -23,8 +23,14 @@ I46-rpi5/
       v1_stale/    K1 as first written (compared bisection pairs): fails on plain data at B = 0.5, B = 2
       v2_stale/    K1 with T++ bound 1e-8 at every point: fails at B = 1 (1.76e-8, 2.7e-5 from the edge)
       k2*.log k3*.log k5*.log   K2, K3 (plain, ham_coeff, lapse_coeff), K5 (plain and ghostsign_ham)
+  pilot/           the pilot of outcome_map.md section 8: B = 2.0 at p = 0.48125, 0.6125, 0.61875, dx = 1e-4, one process each
+    launch_pilot.sh, pilot.log (start and end times), B2_p*_dx1e-4.jsonl, .out, .rc
+    result: elapsed 203 s (p = 0.48125, F5, status 0, t_end), 188 s (0.6125, D), 130 s (0.61875, H, status 2); rc 0 for all
+    three; slowest 203 s is under the 300 s stop, so the pair of record is (dx_c, dx_f) = (2e-4, 1e-4)
+  map/             launch_map_gated.sh, jobs.txt (made after the pilot), one jsonl per (B, dx), queue.log, done/*.rc
+  controls/        K1-K5 of record and their mutations (written when they are run)
 ```
 
-More folders (controls, pilot, map) are added when they are made; this README is updated with them.
+This README is updated as the folders are made.
 Each jsonl line is one evolution (`cfg`, then `eval` lines). A restart replays finished lines. Memory use is only
 reported, nothing is stopped because of it.
