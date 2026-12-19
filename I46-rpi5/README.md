@@ -18,6 +18,11 @@ I46-rpi5/
     B*_dx2e-3.*    scan at dx = 2e-3, B = 0 ... 2, classifier of commit e995482 (readable-snapshot rule)
     v1_nofiller/   first scan at B = 0 ... 1.0 with the classifier before the readable-snapshot rule; superseded
     cfl_probe/     12 points at dx = 2e-3 at CFL 0.15, 0.3, 0.45 (cflprobe.py, cfl_probe_dx2e-3.txt)
+    controls_dev/  K1-K5 and their mutations at dx = 2e-3 (K3 at 2e-4), run while the controls were being fixed
+      k1v2/        K1 as fixed in commit fa4cd34 (k1.log passes; k1_ghostsign_ham.log fails)
+      v1_stale/    K1 as first written (compared bisection pairs): fails on plain data at B = 0.5, B = 2
+      v2_stale/    K1 with T++ bound 1e-8 at every point: fails at B = 1 (1.76e-8, 2.7e-5 from the edge)
+      k2*.log k3*.log k5*.log   K2, K3 (plain, ham_coeff, lapse_coeff), K5 (plain and ghostsign_ham)
 ```
 
 More folders (controls, pilot, map) are added when they are made; this README is updated with them.
