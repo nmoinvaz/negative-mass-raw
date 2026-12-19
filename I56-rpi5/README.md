@@ -61,8 +61,8 @@ An error bar here is a spread between two root-grid densities of the same code, 
 of the solver, so agreement shows that no pair of roots hides between the stored grid points, not that D is right.
 
 `--selftest` drops the lowest root of RERUN's first row that has one and must fire (exit 0 only if it does, and then the
-real comparison follows). It is run on each of the nine pairs. A second mutation, `mutate_cmp.sh`, scales one rerun root
-by 1 + 1e-4 and flips one `?` flag in a copy of the rerun log, and must fire on both.
+real comparison follows). It is run on each of the nine pairs. A second mutation, `mutate_cmp.py`, scales one rerun root
+by 1 + 1e-4 and flips one `?` flag in a copy of the rerun, and must fire on both.
 
 ## Parallelism
 
@@ -71,6 +71,61 @@ task's `scan_canonical|crossing|strongfield` processes run, or when fewer than t
 command line names choptuik runs (checked once a minute; the gate is logged in `queue.log`). Nothing is stopped if
 choptuik-large-d starts later. Memory is only logged (`memwatch.log`), never a stop reason.
 
+## Results (2026-12-18, all nine 5x commands rc 0, empty `.err` files)
+
+Every comparison exits 0: every row of every table agrees with its stored row, no row needed a 10x rerun, and the lowest
+root changes sign in no row. A "root difference" is |stored - rerun| / |rerun| over the roots of rows with equal root
+counts (`maxdiff.py`, `maxdiff_5x_*.log`).
+
+| table | grid stored -> 5x | rows | roots compared | rows that differ | lowest-root sign changes | max root difference | wall |
+|---|---|---|---|---|---|---|---|
+| `scan_eps+1.json` | 16 + 16 -> 80 + 80 | 13 | 9 | 0 | 0 | 3.44e-11 rel (4.2e-14 abs) | 23 min 57 s |
+| `scan_eps-1.json` | 16 + 16 -> 80 + 80 | 12 | 7 | 0 | 0 | 8.50e-11 rel (9.2e-14 abs) | 22 min 36 s |
+| `fine_p.txt` | 16 + 16 -> 80 + 80 | 6 | 6 | 0 | 0 | 0 (same printed digits) | 11 min 27 s |
+| `fine_m.txt` | 16 + 16 -> 80 + 80 | 5 | 5 | 0 | 0 | 0 | 9 min 26 s |
+| `crossing_p.txt` | 8 + 8 -> 40 + 40 | 17 | 17 | 0 | 0 | 0 | 16 min 57 s |
+| `crossing_m.txt` | 8 + 8 -> 40 + 40 | 17 | 17 | 0 | 0 | 0 | 16 min 24 s |
+| `strong_p.txt` | 24 + 40 -> 120 + 200 | 11 | 21 | 0 | 0 | 0 | 1 h 42 min |
+| `strong_m.txt` | 24 + 40 -> 120 + 200 | 8 | 15 | 0 | 0 | 0 | 44 min |
+| `strong_p_turn.txt` | 24 + 40 -> 120 + 200 | 19 | 38 | 0 | 0 | 0 | 3 h 46 min |
+
+The crossings do not move: the fitted zeros of dM/dw, dN/dw and sigma^2 are the same to the printed digits in stored and
+rerun (eps = +1: 0.92584446, 0.92584446, 0.92584444; eps = -1: 0.92890838, 0.92890838, 0.92890846;
+`cmp_crossing_p_5x.log`, `cmp_crossing_m_5x.log`). In `strong_p_turn` the lowest sigma^2 crosses zero along alpha_c between
+0.2710 (+1.6831e-07) and 0.2700 (-2.0145e-06) in the stored table and in the rerun alike (a feature of the table, not a
+change between the two). The 16 roots of the two json tables are not bit-equal to the stored ones (a denser grid changes the
+bracket brentq starts from), but differ by at most 9.2e-14 absolute, below its xtol of 1e-13. The roots of the seven
+`.txt` tables carry the same printed digits.
+
+Controls (each could fail and did):
+- `cmp_scans.py --selftest` dropped a root from the rerun and fired on all nine pairs and on the pilot pair
+  (`cmp_*_5x.log`, `cmp_pilot_10x.log`).
+- `mutate_cmp.py` scaled one rerun root by 1 + 1e-4 and flipped one `?` flag: the comparer returned 1 on both, on all nine
+  pairs (`mutate_*_5x.log`, copies in `mutate_5x/`).
+- Each stored table against itself passes with the self-test firing (`selftest_stored.log`).
+- The choptuik gate was tested with a fake process before the run; `queue.log` shows no choptuik process at any job start.
+
+Cost: pilot 23 min 40 s (rpi5, one thread, row equal to the stored one). The nine 5x commands took 7 h 52 min of one-thread
+time in total, 4 h 10 min from the pilot's start to the last job's end on up to three processes (projection: about 9 h
+and 4 h, `projection.txt`). The 1-minute load peaked at 3.62 and the 15-minute load at 3.05; the memory log (`memwatch.log`, which only reports) shows at
+least 5.3 GB available and at most 584 MB for one process.
+
 ## Files
 
-Filled in as the work goes on; see `queue.log` for start and end times.
+| file | holds |
+|---|---|
+| `jobs.txt`, `stage1.txt`, `stage2*.txt`, `qpos.*`, `launch_I56.sh`, `launcher_*.out` | job lines, the gated worker, and its output |
+| `queue.log` | start and end of every job, with the gate's load and process counts |
+| `done/<name>.rc` | exit status of each of the ten commands (pilot and nine 5x) |
+| `<name>_5x.log`, `.json`, `.err` | the nine reruns: logs and json (`crossing` json are `crossing_eps+-1_5x.json`) |
+| `pilot_10x.log`, `.json`, `.time`, `.err`, `pilot_stored_row.txt`, `cmp_pilot_10x.log` | the pilot, its `/usr/bin/time -v` output and its comparison |
+| `projection.txt` | the cost projection |
+| `cmp_<table>_5x.log` | `cmp_scans.py --selftest` output per table, exit code on the last line |
+| `compare_all.sh`, `compare_all_5x_run*.out` | the comparison driver and its three runs (the first six tables, then eight, then nine) |
+| `mutate_cmp.py`, `mutate_<table>_5x.log`, `mutate_5x/` | the value-scale and flag-flip controls and their mutated copies |
+| `maxdiff.py`, `maxdiff_5x_first6.log`, `maxdiff_5x_strong_*.log` | largest root differences |
+| `selftest_stored.log` | each stored table against itself |
+| `memwatch.sh`, `memwatch.log` | the memory reporter (stopped by its exact PID at the end) |
+| `gate.lock`, `queue.lock` | empty lock files of the launcher |
+
+No 10x rerun was needed, so there are no `*_10x` files besides the pilot.
