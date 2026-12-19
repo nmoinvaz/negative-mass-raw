@@ -52,3 +52,36 @@ A control fires when the mutated run exits 1, every named check fails in it, and
 
 `ref/` holds the scratch script of #76 as posted, run unchanged here (plain and `--controls`), to compare the port's
 check results with the original's on this machine.
+
+## Results
+
+Run 2026-12-19 on rpi5-ubuntu from the checkout at 0833517 (`run/launch.log`), by `launch_i88.sh`, one process at a time.
+`python3 compare_i88.py` (output in `run/compare.txt`) checks every log against the predictions above and exits 0.
+
+| run | exit | wall time | max RSS | result |
+|---|---|---|---|---|
+| `--part=fns11` | 0 | 41.69 s | 0.11 GiB | 14 of 14 PASS |
+| `--mutate=sigma` | 1 | 42.02 s | 0.11 GiB | fails the 2 predicted |
+| `--mutate=chisign` | 1 | 41.94 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=conj` | 1 | 41.18 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=frame` | 1 | 41.07 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=conf` | 1 | 41.54 s | 0.11 GiB | fails the 2 predicted |
+| `--mutate=trk` | 1 | 42.06 s | 0.11 GiB | fails the 2 predicted |
+| `--mutate=lower` | 1 | 41.49 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=norm` | 1 | 41.82 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=boost` | 1 | 41.53 s | 0.11 GiB | fails the 1 predicted |
+| `--mutate=tangent` | 1 | 41.17 s | 0.11 GiB | fails the 3 predicted |
+| `--controls` | 0 | 2935.05 s | 1.82 GiB | 17 of 17 fired |
+
+The seven mutations of #76's table fail the same checks as the scratch script of #76 does (`ref/ref_controls.log`).
+Unchanged scratch script on this machine: `ref/ref_plain.log`, 15 of 15 PASS, 42.89 s, 0.06 GiB; `ref/ref_controls.log`,
+8 of 8 fired, 379.08 s.
+
+In `--controls`, the old Krylov controls take longer here than on the Mac (`half` 916 s against 160 s, `vscale` 357 s and
+`Jsign` 358 s against 56 s), and each fns11 control takes 41 to 42 s. `update_output.py` writes the two sections of
+`notes/warp/frank_loss_output.txt` from `run/`, converting `/usr/bin/time -v` to the Mac file's wall time and GiB lines.
+
+Differences from the scratch script of #76: `reduction_4_to_2` is not ported (`reduce`'s `reduction` covers it, and
+`--mutate=g0block` there fails `reduction`, `divxi` and `clifford`, where the scratch script's `g0block` failed only
+`reduction_4_to_2`); the three extra mutations `norm`, `boost` and `tangent`; and the port needs 0.11 GiB where the
+scratch script needs 0.06 GiB, since `frank_loss.py` imports numpy and scipy.

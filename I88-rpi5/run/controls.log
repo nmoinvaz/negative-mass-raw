@@ -3,3 +3,19 @@
   gamma    (scales gamma^1 and sigma_1 by 11/10; --part=reduce): baseline exit 0, mutated exit 1, failed ['clifford', 'penrose'], 1 s -> fired
   ly       (scales the Loss-Yau vector potential by 11/10; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['loss_yau', 'loss_yau_norm'], 1 s -> fired
   sobolev  (uses 21/20 of the sharp Sobolev constant; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['S_3', 'loss_yau_norm', 'fl_scalar_extremal', 'v_c'], 1 s -> fired
+  half     (drops the 1/2 in B1 = (1/2) tr K g0 in the FFT operator; --part=planted,krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['planted', 'identity', 'fl_bound'], 916 s -> fired
+  vscale   (solves with 1.001 v and checks the residual with v; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['gmres'], 357 s -> fired
+  Jsign    (flips the sign of J.xi in the Witten identity; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['identity'], 358 s -> fired
+  sigma    (sigma in place of sigma-bar in FNS11 Eq. (3.1); --part=fns11): baseline exit 0, mutated exit 1, failed ['fns11_3_1_is_sigmabar_grad', 'fns11_3_1_paper_solution'], 41 s -> fired
+  chisign  (-chi_F/2 in the Pauli form of Eq. 2.1; --part=fns11): baseline exit 0, mutated exit 1, failed ['pauli_form_equiv'], 42 s -> fired
+  conj     (C without the complex conjugation; --part=fns11): baseline exit 0, mutated exit 1, failed ['conjugation_exchanges_blocks'], 42 s -> fired
+  frame    (lam' = L lam0 in place of L^-1 lam0 on the bent plane; --part=fns11): baseline exit 0, mutated exit 1, failed ['bent_plane_eq21'], 41 s -> fired
+  conf     (chi_ab = -P P grad t in the conformal law; --part=fns11): baseline exit 0, mutated exit 1, failed ['conformal_law', 'chi_expanding'], 41 s -> fired
+  trk      (K = +grad n, so tr K = +div n; --part=fns11): baseline exit 0, mutated exit 1, failed ['K_is_sym_grad_beta', 'chiF_equals_minus_trK'], 42 s -> fired
+  lower    (one epsilon flipped in the spin-index lowering; --part=fns11): baseline exit 0, mutated exit 1, failed ['spin_vector_lowering'], 42 s -> fired
+  norm     (drops the factor 2 in V_a V^a = 2 det V^{AA'}; --part=fns11): baseline exit 0, mutated exit 1, failed ['spin_vector_norm'], 42 s -> fired
+  boost    (L t L^-1 in place of the congruence L t L^dagger; --part=fns11): baseline exit 0, mutated exit 1, failed ['boost_generator'], 42 s -> fired
+  tangent  (bent-plane tangent (cosh, sinh) in place of (sinh, cosh); --part=fns11): baseline exit 0, mutated exit 1, failed ['bent_plane_frame', 'bent_plane_chiF', 'bent_plane_eq21'], 42 s -> fired
+  [PASS] controls: every control fired
+peak resident memory 0.10 GB
+all checks passed
