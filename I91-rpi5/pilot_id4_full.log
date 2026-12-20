@@ -1,0 +1,23 @@
+HEAD 43f4f00 dirty: 0
+== identity: the Witten solve on the tail-cut datum (design section 3)
+  control, Alcubierre (sigma R = 2, v = 0.5, L = 8, N = 64): #58's G = 1.613407e-02, ported 1.613407e-02, iterations 8 and 8, max relative difference 0.0e+00
+  [PASS] control: ported solver reproduces #58's
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e1: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 0.0e+00
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e+: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e-: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
+  [PASS] control: the identity on Natario's drive: worst 8.4e-12
+  |X_j gamma^j gamma^0 eps0| = |X| |eps0| for random X: True
+  first order, sigma R = 4, v = 0.01, N = 128: rms psi per component / (rms|X| / 4) = 0.9999794
+  first order, sigma R = 4, v = 0.005, N = 128: rms psi per component / (rms|X| / 4) = 0.9999951
+  [PASS] first order: psi = (1/2) X_j gamma^j gamma^0 eps0: miss 0.0000 at v = 0.01 and 0.0000 at v = 0.005
+  sigma R = 4, kappa_K = 0.9, v = 0.44292, L = 4, ra = 2, rb = 3.6, N = 128: 299 s
+    e1  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.41e-02 | G 1.848515e-02 | int T -1.848326e-02 | |G+int T|/G 1.02e-04 | /(G+int|mu|) 4.36e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+    e+  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.63e-02 | G 1.889132e-02 | int T -1.888926e-02 | |G+int T|/G 1.09e-04 | /(G+int|mu|) 4.75e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+    e-  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.20e-02 | G 1.807897e-02 | int T -1.807726e-02 | |G+int T|/G 9.48e-05 | /(G+int|mu|) 3.96e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+  [PASS] eps != eps0: iterations >= 3 and |eps - eps0| > 1e-3 |K|
+  [PASS] D~ eps residual at the solver tolerance: worst 2.0e-09
+  [PASS] Witten identity G + int T = 0: worst |G + int T| / G 1.1e-04 at the finest grid of each case
+  [PASS] grid int mu dV = 0: worst |grid E_eul| / int|mu| dV 8.2e-07
+  [PASS] grid E_- = quadrature E_-: worst 2.2e-05
+all checks passed
+exit 0

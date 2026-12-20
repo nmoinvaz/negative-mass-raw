@@ -6,3 +6,16 @@ HEAD ecbb6fb dirty: 0
     Natario sigma R = 4, v = 0.5, L = 5, N = 128, e+: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
     Natario sigma R = 4, v = 0.5, L = 5, N = 128, e-: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
   [PASS] control: the identity on Natario's drive: worst 8.4e-12
+  |X_j gamma^j gamma^0 eps0| = |X| |eps0| for random X: True
+  first order, sigma R = 4, v = 0.01, N = 128: rms psi per component / (rms|X| / 4) = 0.9999794
+  first order, sigma R = 4, v = 0.005, N = 128: rms psi per component / (rms|X| / 4) = 0.9999951
+  [PASS] first order: psi = (1/2) X_j gamma^j gamma^0 eps0: miss 0.0000 at v = 0.01 and 0.0000 at v = 0.005
+  sigma R = 8, kappa_K = 0.5, v = 0.15839, L = 3, ra = 1.5, rb = 2.7, N = 160: 130 s
+    e1  iters  11 | D~eps/|B(eps0)| 2.2e-09 | |eps-eps0|/|K| 5.41e-02 | G 4.141358e-04 | int T -4.118059e-04 | |G+int T|/G 5.63e-03 | /(G+int|mu|) 3.17e-05 | E_eul grid/int|mu| -3.7e-06 | E_- grid 3.657686e-02 vs quad 3.659041e-02
+  [PASS] eps != eps0: iterations >= 3 and |eps - eps0| > 1e-3 |K|
+  [PASS] D~ eps residual at the solver tolerance: worst 2.2e-09
+  [FAIL] Witten identity G + int T = 0: worst |G + int T| / G 5.6e-03 at the finest grid of each case
+  [PASS] grid int mu dV = 0: worst |grid E_eul| / int|mu| dV 3.7e-06
+  [PASS] grid E_- = quadrature E_-: worst 3.7e-04
+FAILED: Witten identity G + int T = 0
+exit 1
