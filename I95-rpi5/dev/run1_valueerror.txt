@@ -1,0 +1,23 @@
+== sym: the identities of the proof, checked symbolically
+  [PASS] sym_derivative: f' - sigma (sech^2 sigma(r+R) - sech^2 sigma(r-R)) / (2 tanh sigma R) simplifies to 0
+  [PASS] sym_pauli: (sigma.xi)^dagger (sigma.xi) - |xi|^2 I = 0, so |S psi|_2 = |grad psi|_2 by Plancherel
+  [PASS] sym_jz_commutes: J_z (sigma.grad psi) - sigma.grad (J_z psi) = 0 on a generic spinor
+  [PASS] sym_orbital: J_z = m puts orbital number m - 1/2 on the upper and m + 1/2 on the lower component
+  [PASS] sym_lagrange: (x^2+y^2)(|a|^2+|b|^2) - |x b - y a|^2 = |x a + y b|^2 for complex a, b
+  [PASS] sym_trig: 1/4 - sin^2 cos^2 - cos^2(2 theta)/4 simplifies to 0, and sin^2 cos^2 at pi/4 is 1/4
+  [PASS] sym_tau_rho: tau_1^2 rho^2 = f'^2 r^2 cos^2 sin^2 with tau_1 = -f' cos theta, rho = r sin theta
+== cert_A: A = max r |f'(r)| enclosed by interval branch and bound (mpmath.iv, 30 digits)
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i95/notes/warp/tanh_sector_bound.py", line 486, in <module>
+    sys.exit(controls() if args.controls else run())
+                                              ~~~^^
+  File "/home/nathan/Source/negative-mass-i95/notes/warp/tanh_sector_bound.py", line 453, in run
+    Aenc = part_A()
+  File "/home/nathan/Source/negative-mass-i95/notes/warp/tanh_sector_bound.py", line 207, in part_A
+    rel = float((hi - lo) / lo)
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/mpmath/ctx_iv.py", line 56, in __float__
+    return self.cast(float, libmp.to_float)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/mpmath/ctx_iv.py", line 50, in cast
+    raise ValueError
+ValueError

@@ -64,6 +64,42 @@ about 0.89, 0.86 at m = 41/2 for 2 and 4.
 A mutation that fires a check not on its list, or fails to fire one that is, is reported as a discrepancy and not
 adjusted away.
 
+## Added after the first run of record, before its rerun
+
+The first run of record passed 34 of 34 and all eight mutations failed. The mean-value enclosure of A uses a hand-derived
+g' (through d/dx sech^2 x = -2 sech^2 x tanh x), and no check tested that formula on its own. One check is added,
+`sym_dsech2` (sympy: d/dx sech^2 x + 2 sech^2 x (e^(2x) - 1)/(e^(2x) + 1) = 0), and one mutation, written here before it was run:
+
+| mutation | what it breaks | checks that must fail |
+|---|---|---|
+| `gprime` | the sign of d/dx sech^2 in the enclosure and in `sym_dsech2` | `sym_dsech2`; `cert_A_*` may also fire, and if it does that is reported as a discrepancy against this row |
+
+## Result of the first run of record (a05d7fa)
+
+`shift` failed the four `hardy_planted` checks and also the four `m0` checks: m* uses the unshifted constant while
+beta(m0 - 1) uses the shifted one, so beta(m0 - 1) v_c < line. The declared set was incomplete, not wrong about the
+planted checks. The script's set for `shift` was extended to all eight after the run, and this section keeps the declared
+set above as it was written.
+
+`gprime` failed `sym_dsech2` and also the four `cert_A` checks: the wrong g' makes the branch and bound exceed its cap of
+5000 boxes, so A has no finite upper bound and the run stops after the `cert_A` checks. The row above allowed that, and the
+script's set for `gprime` lists all five.
+
 ## Files
 
-Filled in at each post: logs of the unmutated run, of `--controls`, and the scratch scripts' output.
+Run of record, from the repository root on rpi5-ubuntu at nice 10 (branch wip/i95-sector-bound):
+
+| file | what it holds |
+|---|---|
+| `output_of_record_0fa755e.txt` | the unmutated run (35 of 35 checks, exit 0) and `--controls` (9 of 9 mutations as declared, exit 0), script at e3978f3. Same bytes as `notes/warp/tanh_sector_bound_output.txt` at 0fa755e |
+| `output_first_record_a05d7fa.txt` | the first run of record (34 of 34, 8 mutations), before `sym_dsech2` and `gprime`; its `shift` row differs from the declared set |
+
+Development logs in `dev/`, kept as they were written, none of them a result:
+
+| file | what it holds |
+|---|---|
+| `dev/run1_valueerror.txt` | first full run, stopped by `float()` of an `mpmath.iv` interval (ValueError) |
+| `dev/run2_34of34.txt` | a full run after the `endpoint()` fix, 34 of 34 |
+| `dev/tA.py`, `dev/tA.out` | times of `part_A` and `part_hardy`; the output shows the first `cert_A` rule (lower end at least the grid maximum) failing at sigma R = 2 and 16, which led to the containment rule |
+| `dev/controls1_partial.txt` | an early `--controls` run, exit 1, with `shift` failing against its declared set (the discrepancy of the section above) |
+| `dev/t1_sympy_scratch.py` | sympy scratch for f' and for [J_z, S] = 0 before they became checks |
