@@ -1,0 +1,23 @@
+== identity: the Witten solve on the tail-cut datum (design section 3)
+  control, Alcubierre (sigma R = 2, v = 0.5, L = 8, N = 64): #58's G = 1.613407e-02, ported 1.613407e-02, iterations 8 and 8, max relative difference 0.0e+00
+  [PASS] control: ported solver reproduces #58's
+    Natario sigma R = 4, v = 0.5, L = 5, N = 96, e1: iters 1, G 1.453027e-01, int T -1.453027e-01, |G + int T| / (G + |xi0| int|J|) 0.0e+00
+    Natario sigma R = 4, v = 0.5, L = 5, N = 96, e+: iters 1, G 1.453027e-01, int T -1.453027e-01, |G + int T| / (G + |xi0| int|J|) 2.6e-08
+    Natario sigma R = 4, v = 0.5, L = 5, N = 96, e-: iters 1, G 1.453027e-01, int T -1.453026e-01, |G + int T| / (G + |xi0| int|J|) 2.6e-08
+  [FAIL] control: the identity on Natario's drive: worst 2.6e-08
+  |X_j gamma^j gamma^0 eps0| = |X| |eps0| for random X: True
+  first order, sigma R = 4, v = 0.01, N = 64: rms psi per component / (rms|X| / 4) = 0.99790
+  first order, sigma R = 4, v = 0.005, N = 64: rms psi per component / (rms|X| / 4) = 0.99792
+  [FAIL] first order: psi = (1/2) X_j gamma^j gamma^0 eps0: miss 0.0021 at v = 0.01 and 0.0021 at v = 0.005
+  sigma R = 4, kappa_K = 0.5, v = 0.24618, L = 6, ra = 3, rb = 5.4, N = 96: 29 s
+    e1  iters  12 | D~eps/|B(eps0)| 1.7e-07 | |eps-eps0|/|K| 7.60e-02 | G 2.036847e-03 | int T -1.890468e-03 | |G+int T|/G 7.19e-02 | /(G+int|mu|) 1.14e-03 | E_eul grid/int|mu| -2.9e-04 | E_- grid 6.321551e-02 vs quad 6.312985e-02
+  [PASS] eps != eps0: iterations >= 3 and |eps - eps0| > 1e-3 |K|
+  [FAIL] D~ eps residual at the solver tolerance: worst 1.7e-07
+  [FAIL] Witten identity G + int T = 0: worst |G + int T| / G 7.2e-02 at the finest grid of each case
+  [FAIL] grid int mu dV = 0: worst |grid E_eul| / int|mu| dV 2.9e-04
+  [FAIL] grid E_- = quadrature E_-: worst 1.4e-03
+FAILED: control: the identity on Natario's drive, first order: psi = (1/2) X_j gamma^j gamma^0 eps0, D~ eps residual at the solver tolerance, Witten identity G + int T = 0, grid int mu dV = 0, grid E_- = quadrature E_-
+
+real	1m28.318s
+user	1m20.393s
+sys	0m7.690s

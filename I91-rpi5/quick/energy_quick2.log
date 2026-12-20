@@ -1,0 +1,42 @@
+== energy: controls, then E_- and E_Eulerian of the drive beside Natario's
+  control, tail of sigma R = 8, v = 0.7: quadrature 1.666920661597e-01, (3/2) v^2 c^2 R2^-5 = 1.666920661597e-01
+  [PASS] tail quadrature = (3/2) v^2 c^2 R2^-5
+  control, Natario's fields through this quadrature, 35 rows of natario_output.txt: max relative difference 3.3e-06
+  [PASS] control: this quadrature reproduces natario_output.txt
+  control, Natario sigma R = 4, v = 0.5: E_Eul -1.45302770e-01, -(1/32 pi) int |curl X|^2 = -1.45302770e-01
+  control, Natario sigma R = 16, v = 1.0: E_Eul -2.36396746e+01, -(1/32 pi) int |curl X|^2 = -2.36396746e+01
+  [PASS] control: Natario E_Eul = -(1/32 pi) int |curl X|^2: worst 1.5e-15
+  [PASS] control: finite-difference J of Natario's K = his closed-form J: worst 5.0e-12 of max |J| (the closed-form J is not zero)
+  sigma R |   v   | E_Eulerian   | E_-          | E_-/v^2      | E_- Natario  | E_- / Natario | E_Eul Natario | E_- angular  | rel diff ang | rel change doubled
+      4.0 | 0.001 |  -2.8587e-21 |  1.03955e-06 | 1.039554e+00 |  1.49635e-03 |    6.9473e-04 |  -5.81211e-07 |  1.03955e-06 |      3.1e-06 | 4.8e-07
+      4.0 | 0.010 |  -2.8460e-19 |  1.03955e-04 | 1.039552e+00 |  1.49897e-02 |    6.9351e-03 |  -5.81211e-05 |  1.03955e-04 |      6.9e-07 | 4.8e-07
+      4.0 | 0.100 |  -2.6888e-17 |  1.03955e-02 | 1.039552e+00 |  1.52514e-01 |    6.8161e-02 |  -5.81211e-03 |  1.03955e-02 |      5.1e-07 | 4.8e-07
+      4.0 | 1.000 |  -2.7756e-15 |  1.03955e+00 | 1.039552e+00 |  1.79805e+00 |    5.7815e-01 |  -5.81211e-01 |  1.03955e+00 |      5.0e-07 | 4.8e-07
+     16.0 | 0.001 |  -3.5999e-21 |  1.70680e-06 | 1.706797e+00 |  1.96809e-02 |    8.6724e-05 |  -2.36397e-05 |  1.70677e-06 |      1.4e-05 | 6.3e-07
+     16.0 | 0.010 |  -3.2526e-19 |  1.70677e-04 | 1.706774e+00 |  1.97873e-01 |    8.6256e-04 |  -2.36397e-03 |  1.70677e-04 |      5.1e-07 | 6.5e-07
+     16.0 | 0.100 |  -3.2960e-17 |  1.70677e-02 | 1.706772e+00 |  2.08801e+00 |    8.1742e-03 |  -2.36397e-01 |  1.70677e-02 |      6.3e-07 | 6.6e-07
+     16.0 | 1.000 |  -3.6637e-15 |  1.70677e+00 | 1.706772e+00 |  3.53440e+01 |    4.8290e-02 |  -2.36397e+01 |  1.70677e+00 |      7.1e-07 | 6.6e-07
+  [PASS] E_- converged (relative change < 1e-4 on doubling the nodes): worst 6.6e-07
+  [PASS] closed-form angular integral = 2D quadrature: worst 1.4e-05
+  [PASS] int mu dV = 0 (quadrature): worst |int mu dV| / int |mu| dV = 1.4e-15
+  [PASS] finite-difference J of the drive's K vanishes: worst max|J_fd| / max|dK| = 2.9e-09
+  local exponent p = d ln E_- / d ln v between successive v
+  sigma R | 0.001-0.01 | 0.01-0.1 | 0.1-1
+      4.0 | 2.00000 | 2.00000 | 2.00000
+     16.0 | 1.99999 | 2.00000 | 2.00000
+  [PASS] local exponent d ln E_- / d ln v = 2: worst |p - 2| = 5.7e-06
+  control, Natario sigma R = 4: p between 0.001-0.01 and 0.01-0.1: 1.00076, 1.00752
+  [PASS] control: the same code on Natario's fields gives exponent 1
+  at J = 0, minimal split vs (-mu)_+: max node difference 0.0e+00; E_- with the finite-difference J vs (-mu)_+: relative 2.25e-09, bound (1/2) int |J_fd| dV / E_- = 4.18e-08
+  [PASS] at J = 0 the minimal split is (-mu)_+
+  E_- of a tail-cut datum g_id = g (1 - S((r - ra)/(rb - ra))), rb = 1.8 ra, by the closed-form angular integral, relative to the uncut drive
+  sigma R | ra = 2 | ra = 3 | ra = 4 | ra = 6 | ra = 12
+      4.0 | +1.55e-02 | +2.04e-03 | +4.84e-04 | +6.37e-05 | +1.99e-06
+      8.0 | +1.16e-02 | +1.52e-03 | +3.62e-04 | +4.76e-05 | +1.49e-06
+     16.0 | +9.43e-03 | +1.24e-03 | +2.95e-04 | +3.88e-05 | +1.21e-06
+     32.0 | +8.33e-03 | +1.10e-03 | +2.60e-04 | +3.43e-05 | +1.07e-06
+all checks passed
+
+real	2m18.528s
+user	2m14.017s
+sys	0m4.266s
