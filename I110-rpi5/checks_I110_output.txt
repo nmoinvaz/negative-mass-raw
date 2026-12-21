@@ -1,0 +1,40 @@
+== planted tables, then --selftest (the reader's own mutations must fail)
+  P1 cross0: planted 2.4000e-04(+) read 2.4000e-04(+) ok
+  P1 crossc: planted 1.7734e-03(+) read 1.7734e-03(+) ok
+  P1 min(ke-kc): planted -2.875469e-03 at 1.0000e-04, read -2.875469e-03 at 1.0000e-04 ok
+  P2 cross0: planted none read none ok
+  P2 crossc: planted none read none ok
+  P2 min(ke-kc): planted +1.500000e-03 at 1.0000e-04, read +1.500000e-03 at 1.0000e-04 ok
+  P3 cross0: planted 3.9980e-03(-);2.1829e-01(+) read 3.9980e-03(-);2.1829e-01(+) ok
+  P3 crossc: planted 6.5917e-03(-);1.3240e-01(+) read 6.5917e-03(-);1.3240e-01(+) ok
+  P3 min(ke-kc): planted -3.000000e-03 at 2.9542e-02, read -3.000000e-03 at 2.9542e-02 ok
+planted PASS
+== reproduction of l = 2, 4, 5, 6 (must PASS)
+l=2: 31 rows; q_int max rel 1.01e-09 (0 rows beyond 1e-6); q_ext max rel 6.10e-12 (0 rows beyond 1e-6); kappa_eff max rel 9.59e-09 (0 rows beyond 1e-6); kappa_ext max rel 6.06e-12 (0 rows beyond 1e-6); kappa_c max rel 1.11e-16 (0 rows beyond 1e-6)
+l=4: 31 rows; q_int max rel 2.41e-10 (0 rows beyond 1e-6); q_ext max rel 1.01e-12 (0 rows beyond 1e-6); kappa_eff max rel 4.20e-08 (0 rows beyond 1e-6); kappa_ext max rel 9.95e-13 (0 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+l=5: 31 rows; q_int max rel 3.35e-11 (0 rows beyond 1e-6); q_ext max rel 2.20e-12 (0 rows beyond 1e-6); kappa_eff max rel 4.48e-08 (0 rows beyond 1e-6); kappa_ext max rel 2.19e-12 (0 rows beyond 1e-6); kappa_c max rel 1.11e-16 (0 rows beyond 1e-6)
+l=6: 31 rows; q_int max rel 6.45e-12 (0 rows beyond 1e-6); q_ext max rel 4.95e-12 (0 rows beyond 1e-6); kappa_eff max rel 1.64e-08 (0 rows beyond 1e-6); kappa_ext max rel 4.90e-12 (0 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+reproduction PASS
+== mutation qsign at l = 4, gamma rows 0, 15, 30 (reproduction must FAIL)
+l=4: 3 rows; q_int max rel 2.00e+00 (3 rows beyond 1e-6); q_ext max rel 4.44e-16 (0 rows beyond 1e-6); kappa_eff max rel 2.00e+00 (3 rows beyond 1e-6); kappa_ext max rel 2.22e-16 (0 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+reproduction FAIL
+mutation qsign: fires
+== mutation nog at l = 4, gamma rows 0, 15, 30 (reproduction must FAIL)
+l=4: 3 rows; q_int max rel 2.41e-10 (0 rows beyond 1e-6); q_ext max rel 4.44e-16 (0 rows beyond 1e-6); kappa_eff max rel 3.26e-01 (2 rows beyond 1e-6); kappa_ext max rel 3.08e-02 (2 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+reproduction FAIL
+mutation nog: fires
+== mutation qext at l = 4, gamma rows 0, 15, 30 (reproduction must FAIL)
+l=4: 3 rows; q_int max rel 2.41e-10 (0 rows beyond 1e-6); q_ext max rel 4.44e-16 (0 rows beyond 1e-6); kappa_eff max rel 2.00e+00 (3 rows beyond 1e-6); kappa_ext max rel 2.22e-16 (0 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+reproduction FAIL
+mutation qext: fires
+== mutation wrongnull at l = 4, gamma rows 0, 15, 30 (reproduction must FAIL)
+l=4: 3 rows; q_int max rel 1.21e+00 (3 rows beyond 1e-6); q_ext max rel 4.44e-16 (0 rows beyond 1e-6); kappa_eff max rel 6.09e+02 (3 rows beyond 1e-6); kappa_ext max rel 2.22e-16 (0 rows beyond 1e-6); kappa_c max rel 0.00e+00 (0 rows beyond 1e-6)
+reproduction FAIL
+mutation wrongnull: fires
+== mutation vz at l = 4, gamma rows 0, 15, 30 (reproduction must FAIL)
+l=4: FAIL no CSV in /home/nathan/Source/negative-mass-raw/I110-rpi5/mut/vz
+reproduction FAIL
+mutation vz: fires
+vz exit code of the run itself: 3 (3 = V_Z identity check fired)
+check V_Z - g^2 - g_x = 0: -2.96e-10
+FAIL: V_Z is not g^2 + g_x at R
