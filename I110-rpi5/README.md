@@ -50,3 +50,24 @@ Rows at l = 40, gamma = 1e-4 and 0.12 at rtol 1e-12 against 1e-10: q_int differs
 | the reader's mutations lininterp, argmax | both fail the planted tables |
 
 The first P3 had the wrong planted crossings of 0 (my derivation, the code was right); the planted truth was corrected before any real table was read.
+
+## Low-gamma check (added after the l = 2..8 grid rows were seen)
+
+Why: the grid minimum of kappa_eff - kappa_c sits at gamma = 1e-4 for every l, and the log-slope there is 1.61 (l = 2), 0.15 (l = 3) and
+below 0.01 for l >= 4, so the grid does not show the gamma -> 0 limit. The exact identity (`love.py`) gives kappa_eff - kappa_c = s^2/(q_int - g)
+with q_int - g = Q0 + Q2 s^2 for small s, and Q0 = static value (`phase2/nonradial/love_output.txt`, l = 2 and 3 only).
+
+Prediction, made before any gamma below 1e-4 was run (`kappa_eff_lowgamma_model.py predict`, Q0 from love_output.txt, Q2 from grid row 0):
+
+| l | Q0/g | Q2 (|M| = 1) | predicted kappa_eff = 0 at gamma |
+|---|---|---|---|
+| 2 | +1.8970e-06 | 235.59 | 2.270e-04 |
+| 3 | +1.9920e-08 | 183.52 | 3.145e-05 |
+
+The same model, with Q2 from row 0 only, already reproduces grid rows 1..3 to +1.6e-4..+6.5e-4 (l = 2) and -1.2e-5..-2.0e-5 (l = 3).
+
+Run (after the queue ends, 1 process): `kappa_eff_lowgamma.py l --gammas=1e-5,2e-5,5e-5,1e-4` for l = 2, 3, to `lowgamma/`.
+Pass criteria, fixed now: (C1) the gamma = 1e-4 row equals grid row 0 to 1e-9 relative in kappa_eff; (C2) the model's kappa_eff - kappa_c
+is within 5 % of the measured value at every row; (C3) the sign of kappa_eff agrees with the model's at every row (rows are away
+from the predicted crossings). Controls that must fail: `--mutate=signq0` and `--mutate=dropq0` of `compare`, and the planted `selftest`.
+A fail is reported as it is. l = 4 and above are not predicted (no static value exists), so their gamma -> 0 limit stays open.
