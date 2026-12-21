@@ -1,0 +1,66 @@
+# 2026-12-21 15:09:52 cwd=/home/nathan/Source/negative-mass-i116/phase2/nonradial load=2.99 3.07 3.24
+# cmd: /home/nathan/Source/negative-mass-raw/I116-rpi5/strip_job.sh A2_r1 6 ctl
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:09:53, load average 2.99, lane f64, boxes ['A2_r1'], mutate = None, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1 (l=2, Re 0.008..0.01, Im 0.23..2.5, R_s 4783.1): winding -0.0000, max step 0.40, min|D| 4.76e-04, plant +1.0000 (step 0.40); margin 1.52e-03, with plant 9.83e-04; asked 272, evaluated now 272, crate wall 409.9 s; checks INPUT=ok COUNT=ok SETUP=ok  [OK]
+SUMMARY: 1 of 1 boxes OK, 0 not OK or not run; 419 s
+features: complex
+A2_r1 dd: s = 0.008 + 2.5i  phase 2.569e-12  modulus 6.102e-13  wall 36.8 s
+A2_r1 dd: s = 0.0081 + 2.5i  phase 1.012e-12  modulus 1.852e-13  wall 36.4 s
+A2_r1 dd: s = 0.0082 + 2.5i  phase 2.739e-12  modulus 6.251e-13  wall 36.9 s
+A2_r1 dd: s = 0.008 + 0.23i  phase 4.006e-13  modulus 2.665e-15  wall 13.1 s
+A2_r1 dd: s = 0.008 + 1.76048i  phase 8.128e-13  modulus 3.959e-13  wall 27.1 s
+A2_r1 dd: s = 0.01 + 0.329313i  phase 2.439e-13  modulus 7.883e-15  wall 12.9 s
+features: complex
+A2_r1 zf: s = 0.008 + 2.5i  phase 1.259e-08  modulus 3.083e-08  wall 1.5 s
+A2_r1 zf: s = 0.0081 + 2.5i  phase 1.236e-08  modulus 3.031e-08  wall 1.6 s
+A2_r1 zf: s = 0.0082 + 2.5i  phase 1.215e-08  modulus 2.980e-08  wall 1.6 s
+A2_r1 zf: s = 0.008 + 0.23i  phase 1.224e-09  modulus 1.877e-09  wall 1.6 s
+A2_r1 zf: s = 0.008 + 1.76048i  phase 5.185e-08  modulus 8.301e-10  wall 1.5 s
+A2_r1 zf: s = 0.01 + 0.329313i  phase 4.184e-09  modulus 7.671e-11  wall 1.5 s
+EXITS count=0 evalcmp_dd=0 evalcmp_zf=0
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:20:03, load average 3.07, lane f64, boxes ['A2_r1'], mutate = reverse, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1 (l=2, Re 0.008..0.01, Im 0.23..2.5, R_s 4783.1): winding -0.0000, max step 0.40, min|D| 4.76e-04, plant -1.0000 (step 0.40); margin 1.52e-03, with plant 9.83e-04; asked 272, evaluated now 4, crate wall 409.9 s; checks INPUT=ok COUNT=FAIL SETUP=ok  [REPORT COUNT]  FIRED=True  plant difference -1.0000, winding -0.0000, expected None
+CONTROL reverse: fired on every box it applies to, as it must
+EXIT control reverse 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:20:18, load average 3.05, lane f64, boxes ['A2_r1'], mutate = wrongdouble, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1 (l=2, Re 0.008..0.01, Im 0.23..2.5, R_s 4783.1): winding -0.0000, max step 0.40, min|D| 4.76e-04, plant +2.0000 (step 0.40); margin 1.52e-03, with plant 9.83e-04; asked 272, evaluated now 0, crate wall 409.9 s; checks INPUT=ok COUNT=FAIL SETUP=ok  [REPORT COUNT]  FIRED=True  plant difference +2.0000, winding -0.0000, expected None
+CONTROL wrongdouble: fired on every box it applies to, as it must
+EXIT control wrongdouble 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:20:18, load average 3.05, lane f64, boxes ['A2_r1'], mutate = misplant, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1 (l=2, Re 0.008..0.01, Im 0.23..2.5, R_s 4783.1): winding -0.0000, max step 0.40, min|D| 4.76e-04, plant +0.0000 (step 0.40); margin 1.52e-03, with plant 3.68e-04; asked 270, evaluated now 28, crate wall 407.0 s; checks INPUT=ok COUNT=FAIL SETUP=ok  [REPORT COUNT]  FIRED=True  plant difference +0.0000, winding -0.0000, expected None
+CONTROL misplant: fired on every box it applies to, as it must
+EXIT control misplant 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:21:11, load average 3.13, lane f64, boxes ['A2_r1'], mutate = jsign, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: 8 stored points: phase 2.42e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.42e+01  [REPORT MARGIN]  FIRED=True  8 stored points: phase 2.42e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.42e+01
+CONTROL jsign: fired on every box it applies to, as it must
+EXIT control jsign 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:21:32, load average 3.09, lane f64, boxes ['A2_r1'], mutate = star_eps, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: 8 stored points: phase 2.56e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.56e+01  [REPORT MARGIN]  FIRED=True  8 stored points: phase 2.56e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.56e+01
+CONTROL star_eps: fired on every box it applies to, as it must
+EXIT control star_eps 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:21:57, load average 3.06, lane f64, boxes ['A2_r1'], mutate = rs_shift, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: 8 stored points: phase 2.47e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.47e+01  [REPORT MARGIN]  FIRED=True  8 stored points: phase 2.47e+00 rad (max); margin 0.000983485571650622 against 10 E = 2.47e+01
+CONTROL rs_shift: fired on every box it applies to, as it must
+EXIT control rs_shift 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:22:19, load average 3.04, lane f64, boxes ['A2_r1'], mutate = kmin_shift, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: R_s 4736.0 against the design's 4783.1  [REPORT INPUT]  FIRED=True  R_s 4736.0 against the design's 4783.1
+CONTROL kmin_shift: fired on every box it applies to, as it must
+EXIT control kmin_shift 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:22:19, load average 3.04, lane f64, boxes ['A2_r1'], mutate = strip_off, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: 8 stored points: phase 3.10e+00 rad (max); margin 0.000983485571650622 against 10 E = 3.10e+01  [REPORT MARGIN]  FIRED=True  8 stored points: phase 3.10e+00 rad (max); margin 0.000983485571650622 against 10 E = 3.10e+01
+CONTROL strip_off: fired on every box it applies to, as it must
+EXIT control strip_off 1 (1 = fired)
+features: complex
+# near_axis_i116.py: start 2026-12-21 15:22:41, load average 3.03, lane f64, boxes ['A2_r1'], mutate = conj_s, crate /home/nathan/Source/negative-mass-i116/phase2/nonradial/taylor_polar/target/i116/release/taylor_polar
+A2_r1: 8 stored points: phase 3.03e+00 rad (max); margin 0.000983485571650622 against 10 E = 3.03e+01  [REPORT MARGIN]  FIRED=True  8 stored points: phase 3.03e+00 rad (max); margin 0.000983485571650622 against 10 E = 3.03e+01
+CONTROL conj_s: fired on every box it applies to, as it must
+EXIT control conj_s 1 (1 = fired)
