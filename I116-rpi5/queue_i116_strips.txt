@@ -1,0 +1,36 @@
+# NN|name|title|command; I116's strip counts of record, one job per box: its count, then its two E runs. Run with poolrec.sh (several workers).
+140|mini_zeros56_scipy|secant polish of Mini zeros 5 and 6 on scipy's D (rtol 1e-8, 1e-10), with the published-mode control|$PY -u polish_zero.py --mini 0.0,0.1195 -4.8e-6,0.142188 -3.2e-6,0.143347
+130|poles_A2|poles of D (zeros of Z(r_m; s)) in strip A2, Re s 1e-4-0.01|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.01 2.5 --y0=0.23 --plant=0.001,1.2 --axis --guard=all --cachedir=$RAW/zz
+131|poles_A3|poles of D (zeros of Z(r_m; s)) in strip A3, Re s 1e-4-0.03|$PY -u zerilli_zeros.py -1 0.7603 3 1e-4 0.03 2.5 --y0=0.23 --plant=0.001,1.2 --axis --guard=all --cachedir=$RAW/zz
+132|poles_B2|poles of D (zeros of Z(r_m; s)) in strip B2, Re s 1e-4-0.03|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.03 6.0 --y0=2.5 --plant=0.001,4.1 --axis --guard=all --cachedir=$RAW/zz
+133|poles_B3|poles of D (zeros of Z(r_m; s)) in strip B3, Re s 1e-4-0.03|$PY -u zerilli_zeros.py -1 0.7603 3 1e-4 0.03 6.0 --y0=2.5 --plant=0.001,4.1 --axis --guard=all --cachedir=$RAW/zz
+134|poles_flat_A2|flat-space control of the pole count, strip A2 (must count 0)|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.01 2.5 --y0=0.23 --plant=0.001,1.2 --axis --flat --guard=all --cachedir=$RAW/zz
+135|poles_flat_A3|flat-space control of the pole count, strip A3 (must count 0)|$PY -u zerilli_zeros.py -1 0.7603 3 1e-4 0.03 2.5 --y0=0.23 --plant=0.001,1.2 --axis --flat --guard=all --cachedir=$RAW/zz
+136|poles_flat_B2|flat-space control of the pole count, strip B2 (must count 0)|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.03 6.0 --y0=2.5 --plant=0.001,4.1 --axis --flat --guard=all --cachedir=$RAW/zz
+137|poles_flat_B3|flat-space control of the pole count, strip B3 (must count 0)|$PY -u zerilli_zeros.py -1 0.7603 3 1e-4 0.03 6.0 --y0=2.5 --plant=0.001,4.1 --axis --flat --guard=all --cachedir=$RAW/zz
+138|poles_ctl_reverse|control reverse of the pole count, strip A2 (must exit 1)|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.01 2.5 --y0=0.23 --plant=0.001,1.2 --axis --guard=all --cachedir=$RAW/zz --mutate=reverse
+139|poles_ctl_principal|control principal of the pole count, strip A2 (must exit 1)|$PY -u zerilli_zeros.py -1 0.7603 2 1e-4 0.01 2.5 --y0=0.23 --plant=0.001,1.2 --axis --guard=all --cachedir=$RAW/zz --mutate=principal
+100|A2_r1|strip box A2_r1|$RAW/strip_job.sh A2_r1 6 ctl
+101|A3_r1|strip box A3_r1|$RAW/strip_job.sh A3_r1 6
+102|B2_r1|strip box B2_r1|$RAW/strip_job.sh B2_r1 6
+103|B3_r1|strip box B3_r1|$RAW/strip_job.sh B3_r1 6
+104|A2_r2|strip box A2_r2|$RAW/strip_job.sh A2_r2 6
+105|A3_r2|strip box A3_r2|$RAW/strip_job.sh A3_r2 6
+106|B2_r2|strip box B2_r2|$RAW/strip_job.sh B2_r2 6
+107|B3_r2|strip box B3_r2|$RAW/strip_job.sh B3_r2 6
+108|A2_r3|strip box A2_r3|$RAW/strip_job.sh A2_r3 6
+109|A3_r3|strip box A3_r3|$RAW/strip_job.sh A3_r3 6
+110|B2_r3|strip box B2_r3|$RAW/strip_job.sh B2_r3 6
+111|B3_r3|strip box B3_r3|$RAW/strip_job.sh B3_r3 6
+112|A2_r4|strip box A2_r4|$RAW/strip_job.sh A2_r4 4
+113|A3_r4|strip box A3_r4|$RAW/strip_job.sh A3_r4 4
+114|B2_r4|strip box B2_r4|$RAW/strip_job.sh B2_r4 4
+115|B3_r4|strip box B3_r4|$RAW/strip_job.sh B3_r4 4
+116|A2_r5|strip box A2_r5|$RAW/strip_job.sh A2_r5 4
+117|A3_r5|strip box A3_r5|$RAW/strip_job.sh A3_r5 4
+118|B2_r5|strip box B2_r5|$RAW/strip_job.sh B2_r5 4
+119|B3_r5|strip box B3_r5|$RAW/strip_job.sh B3_r5 4
+120|A2_r6|strip box A2_r6|$RAW/strip_job.sh A2_r6 3
+121|A3_r6|strip box A3_r6|$RAW/strip_job.sh A3_r6 3
+122|B2_r6|strip box B2_r6|$RAW/strip_job.sh B2_r6 3
+123|B3_r6|strip box B3_r6|$RAW/strip_job.sh B3_r6 3

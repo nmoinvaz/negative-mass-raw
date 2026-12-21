@@ -1,0 +1,17 @@
+# NN|name|title|command; I116's controls of record, queue A (Mini BS I, mutations, mirror, #188's crate runs); exit 1 of a mutation = it fired
+70|mini_rec_f64|Mini BS I boxes, f64, record|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_b,mini_c,mini_d,mini_z2,mini_z3,mini_z4,mini_all4,mini_z5,mini_z6,mini_all6
+71|mini_rec_dd|Mini BS I boxes, dd|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --lane=dd --boxes=mini_z4,mini_all4,mini_z5,mini_z6,mini_all6
+72|mirror|D(conj s) = conj D(s)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --mirror
+73|ctl_mirror_noconj|control noconj (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --mirror --mutate=noconj
+74|ctl_mini_reverse|Mini control reverse (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=reverse
+75|ctl_mini_wrongdouble|Mini control wrongdouble (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=wrongdouble
+76|ctl_mini_misplant|Mini control misplant (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=misplant
+77|ctl_mini_onesided|Mini control onesided (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=onesided
+78|ctl_mini_jsign|Mini control jsign (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=jsign
+79|ctl_mini_star_eps|Mini control star_eps (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=star_eps
+80|ctl_mini_rs_shift|Mini control rs_shift (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=rs_shift
+81|ctl_mini_kmin_shift|Mini control kmin_shift (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=kmin_shift
+82|ctl_mini_strip_off|Mini control strip_off (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=strip_off
+83|ctl_mini_conj_s|Mini control conj_s (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=mini_a,mini_z4,mini_z5 --mutate=conj_s
+84|c188_f64|c188 short strip, crate f64|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --boxes=c188_short
+85|c188_dd|c188 short strip, crate dd|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --lane=dd --boxes=c188_short

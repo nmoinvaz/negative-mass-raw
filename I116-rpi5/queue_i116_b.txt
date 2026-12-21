@@ -1,0 +1,4 @@
+# queue B: #274's comparison with scipy at rtol 1e-8, #188's scipy count, and their mutation controls
+90|cmp_274|crate against scipy at R_s 5000 and 1e4|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --cmp=c274_5000,c274_10000
+91|ctl_cmp_jsign|control jsign on the comparison (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --cmp=c274_5000 --mutate=jsign
+92|ctl_cmp_conj_s|control conj_s on the comparison (must exit 1)|$PY -u near_axis_i116.py --raw=$RAWROOT --features=complex --cmp=c274_5000 --mutate=conj_s
