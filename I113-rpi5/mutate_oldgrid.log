@@ -1,0 +1,23 @@
+alpha_c=2.0 w=0.564546 R=117 grid=old
+   n=250: lowest real FD 0.015509564407582516, shooting 0.012843064058668344, negative [], complex [], 39.6 s, rss 158.2 MB
+   n=400: lowest real FD 0.01407728812149325, shooting 0.012843064058668344, negative [], complex [], 192.3 s, rss 265.9 MB
+   n=550: lowest real FD 0.013532229984146257, shooting 0.012843064058668344, negative [], complex [], 629.9 s, rss 389.9 MB
+   F1 PASS, F2 PASS, F3 FAIL, F4 FAIL (order 1.437); rel {'extrap': 0.012920234882563669, 'rel_extrap': 0.0060087548845665795, 'converging': True, 'rel_plain': {250: 0.20762182114278524, 400: 0.09610043656146636, 550: 0.05366055345747226}, 'order': 1.437326905329705, 'extrap_fitted': 0.012593235087168394, 'rel_extrap_fitted': -0.019452442996368145, 'F3': False, 'F4': False, 'rel_extrap_fitted_crate': -0.019452442398683868}
+alpha_c=3.0 w=0.777898 R=178 grid=old
+   n=250: lowest real FD 0.022220450380352797, shooting 0.018685087546133756, negative [], complex [], 44.9 s, rss 389.9 MB
+   n=400: lowest real FD 0.02048885707668323, shooting 0.018685087546133756, negative [], complex [], 249.0 s, rss 389.9 MB
+   n=550: lowest real FD 0.019730652041539606, shooting 0.018685087546133756, negative [], complex [], 704.9 s, rss 389.9 MB
+   F1 FAIL, F2 PASS, F3 FAIL, F4 FAIL (order 1.092); rel {'extrap': 0.01887933410734326, 'rel_extrap': 0.010395806855595777, 'converging': True, 'rel_plain': {250: 0.18920772115678766, 400: 0.09653524641487171, 550: 0.055957163316700365}, 'order': 1.0924058317933465, 'extrap_fitted': 0.017908321171487312, 'rel_extrap_fitted': -0.0415714602743282, 'F3': False, 'F4': False, 'rel_extrap_fitted_crate': -0.04157145677868464}
+| α₀ | grid | n | plain FD root | vs shooting | vs #194 | seconds | rss MB |
+|---|---|---|---|---|---|---|---|
+| 2.0 | old | 250 | 1.550956441e-02 | +2.076e-01 | +2.076e-01 | 39.6 | 158.2 |
+| 2.0 | old | 400 | 1.407728812e-02 | +9.610e-02 | +9.610e-02 | 192.3 | 265.9 |
+| 2.0 | old | 550 | 1.353222998e-02 | +5.366e-02 | +5.366e-02 | 629.9 | 389.9 |
+| 3.0 | old | 250 | 2.222045038e-02 | +1.892e-01 | +1.892e-01 | 44.9 | 389.9 |
+| 3.0 | old | 400 | 2.048885708e-02 | +9.654e-02 | +9.654e-02 | 249.0 | 389.9 |
+| 3.0 | old | 550 | 1.973065204e-02 | +5.596e-02 | +5.596e-02 | 704.9 | 389.9 |
+
+| α₀ | last three n | fitted order p | Richardson, order p | vs shooting | vs #194 | Richardson, order 2 | vs shooting | F1 | F2 | F3 | F4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.0 | 250, 400, 550 | 1.437 | 1.259323509e-02 | -1.945e-02 | -1.945e-02 | 1.292023488e-02 | +6.009e-03 | PASS | PASS | FAIL | FAIL |
+| 3.0 | 250, 400, 550 | 1.092 | 1.790832117e-02 | -4.157e-02 | -4.157e-02 | 1.887933411e-02 | +1.040e-02 | FAIL | PASS | FAIL | FAIL |

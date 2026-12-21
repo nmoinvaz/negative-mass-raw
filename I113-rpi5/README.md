@@ -55,3 +55,25 @@ integration, 1e-9 or better) and with the crate value of #194 (`phantom_fd.CRATE
 | `fd_wall.jsonl` | the cache: one line per solve (star, n, grid, mutation, lowest real root, negative and complex lists, seconds, peak rss, grid summary) |
 | `pilot_a3.0_n1100.*` | the n = 1100 pilot, ended by its 2 h cap |
 | `ladder_to800.*`, `run_B.sh`, `exit_codes.txt` | the ladder n = 250..800 for α₀ = 3.0, 2.0, 1.5 (queue A) and queue B (α₀ = 1.5, the two mutations, the selftest) with the exit code of each step |
+| `final.log`, `final.json`, `final.err`, `final.time` | the verdicts and tables for α₀ = 1.5, 2.0, 3.0 at n = 250, 400, 550, 800, assembled from the cache (no solve): `python phantom_fd.py $I10/snap $I10/modes.jsonl $R/final.json --alphas 1.5,2.0,3.0 --ns 250,400,550,800 --cache=$R/fd_wall.jsonl` from `phase2/radial/`; exit 0 |
+| `ladder_1.5.*`, `ladder_to800.*` | the solves: queue B's α₀ = 1.5 (exit 0), and queue A's α₀ = 3.0, 2.0 (exit 0; 1.5 came from the cache) |
+| `mutate_eps.*`, `mutate_oldgrid.*` | `--mutate=eps` and `--mutate=oldgrid`, α₀ = 2.0, 3.0, n = 250, 400, 550; exit 1 each, as required (they must fail) |
+| `selftest.*` | `--selftest --snap $I10/snap`: planted sequences, grid smoothness (and its kinked control), α₀ = 1.5 as it is and with `eps`; exit 0 |
+| `exit_codes.txt` | exit code of each step of queue B and of `final` |
+| `graph_fd.py`, `data_graphs.py`, `fd_convergence.svg`, `fd_convergence_table.md` | the figure of plain error against n (data from `fd_wall.jsonl`, `I10-rpi5/modes.jsonl` and `I10-rpi5/fd.json`); `data_graphs.py` is the vendored drawing module of the arriba graph-data skill 1.3.5, unchanged |
+
+## Results (code at 8757a4b of `wip/i113-fd-wall`)
+
+| id | result |
+|---|---|
+| F3 | PASS: plain error at n = 800 is 5.95e-4 (α₀ = 2.0) and 5.65e-4 (3.0); 5.28e-4 at 1.5 (recorded) |
+| F4 | PASS: fitted order from n = 400, 550, 800 is 2.002 (1.5), 1.997 (2.0), 2.009 (3.0) |
+| F1 | PASS at all three stars: 9.5e-7, 3.5e-7, 1.5e-6 from shooting |
+| F2 | PASS at all four n: no negative and no complex σ² below 0.3 |
+| M1 | fires: F1 and F3 FAIL at α₀ = 2.0 (49% off) and 3.0 (59% off); selftest star 1.5 (37% off) |
+| M2 | fires: F3 and F4 FAIL; α₀ = 2.0 order 1.437, 3.0 order 1.092 (#10: 1.44, 1.09), the plain values equal `I10-rpi5/fd.json`'s |
+| S | PASS (exit 0) |
+| B | PASS: `np.array_equal` at n = 250; `fd_check.py` rerun diffs empty against `fd_check_output.txt` |
+
+The `rss` columns in `fd_wall.jsonl` and the tables are the peak of the whole process up to that solve, not of the solve.
+Timings were taken with two of my processes running, so they are upper bounds for one process alone.

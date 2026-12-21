@@ -1,0 +1,14 @@
+selftest planted (order 2, plain 9e-4 at n = 1100): F1 holds, F3 holds, F4 holds (p = 2.00, rel extrapolated 2.7e-16, plain 9.1e-04); expected (True, True, True): ok
+selftest planted (limit moved by 30 percent): F1 FIRED, F3 FIRED, F4 holds (p = 2.00, rel extrapolated 3.0e-01, plain 3.0e-01); expected (False, False, True): ok
+selftest planted (order 1.4): F1 holds, F3 holds, F4 FIRED (p = 1.40, rel extrapolated 1.8e-03, plain 4.9e-03); expected (True, True, False): ok
+selftest planted (order 2.6): F1 holds, F3 holds, F4 FIRED (p = 2.60, rel extrapolated 1.7e-04, plain 3.7e-04); expected (True, True, False): ok
+selftest planted (order 2, plain 1.07e-2 at n = 1100): F1 holds, F3 FIRED, F4 holds (p = 2.00, rel extrapolated 1.4e-16, plain 1.1e-02); expected (True, False, True): ok
+selftest grid: sech^2 map monotone, ends exact, step smoothness 0.48 (limit 2.5), 98 of 400 points in the wall; top-hat density step smoothness 25.2: FIRED
+   n=250: lowest real FD 0.012772774611806011, shooting 0.012704, negative [], complex [], 25.7 s, rss 157.1 MB
+   n=400: lowest real FD 0.012730845076238992, shooting 0.012704, negative [], complex [], 75.4 s, rss 265.5 MB
+   n=550: lowest real FD 0.012718181936659842, shooting 0.012704, negative [], complex [], 277.5 s, rss 389.6 MB
+selftest alpha_c=1.5 mutate=None: F1 holds, F2 holds, F3 holds, F4 holds ({'extrap': 0.012703963674676235, 'rel_extrap': 2.8593611275652e-06, 'converging': True, 'rel_plain': {250: 0.005413618687500865, 400: 0.0021131199810289552, 550: 0.0011163363239800035}, 'order': 1.9996857998256699, 'extrap_fitted': 0.012703960654165984, 'rel_extrap_fitted': -3.097121695231995e-06, 'F3': True, 'F4': True})
+   n=250: lowest real FD 0.008094783675683991, shooting 0.012704, negative [], complex [], 23.3 s, rss 389.6 MB
+   n=400: lowest real FD 0.008046263199768484, shooting 0.012704, negative [], complex [], 77.1 s, rss 389.6 MB
+   n=550: lowest real FD 0.008031609802612923, shooting 0.012704, negative [], complex [], 268.2 s, rss 389.6 MB
+selftest alpha_c=1.5 mutate=eps: F1 FIRED, F3 FIRED ({'extrap': 0.008015156865455803, 'rel_extrap': 0.3690839998854059, 'converging': True, 'rel_plain': {250: 0.3628161464354541, 400: 0.3666354534187276, 550: 0.3677889009278241}, 'order': 1.9997307323154259, 'extrap_fitted': 0.008015153870123781, 'rel_extrap_fitted': -0.36908423566406007, 'F3': False, 'F4': True})
