@@ -36,6 +36,10 @@ mapped grid, written to the cache that the main run reads, so it is not repeated
 fails, the ladder ends at n = 800 and the fitted order uses n = 400, 550, 800. No limit is widened. If F4 is not met,
 the order, and the cause, are reported.
 
+Outcome of the pilot (added after it ended): `pilot_a3.0_n1100.log` has only its header. `timeout 7200` ended the process
+at 2 h, which also ended `/usr/bin/time`, so `pilot_a3.0_n1100.time` is empty; the pilot's own rss was 876 MB at 64 min
+(the process table). The ladder therefore ends at n = 800 (`ladder_to800.*`, `run_B.sh` and `ladder_1.5.*`).
+
 Error bars: the Richardson values are extrapolations of the plain values (a spread over fit choices, not an
 enclosure). The plain root is compared with the shooting root of `I10-rpi5/modes.jsonl` (tolerance of that
 integration, 1e-9 or better) and with the crate value of #194 (`phantom_fd.CRATE`, 30 digits).
@@ -48,3 +52,6 @@ integration, 1e-9 or better) and with the crate value of #194 (`phantom_fd.CRATE
 | `explore_proto.py`, `explore_rule.py`, `explore_time_fd.py` | the scratch scripts of the grid design (prototype of `wall_grid`, the rule at n = 250, 400, old-solver timing). Their console output of the design session was not saved; the main run reproduces the n = 250, 400 numbers. Run from `phase2/radial/` |
 | `bitid.py` | `python bitid.py $I10/snap <main's fd_check.py> 250`: the new and the original `fd_eigs` at α₀ = 1.5, n = 250 are `np.array_equal` |
 | `fd_check_rerun.txt`, `.time` | `fd_check.py` rerun on the changed file, diffed with `fd_check_output.txt` |
+| `fd_wall.jsonl` | the cache: one line per solve (star, n, grid, mutation, lowest real root, negative and complex lists, seconds, peak rss, grid summary) |
+| `pilot_a3.0_n1100.*` | the n = 1100 pilot, ended by its 2 h cap |
+| `ladder_to800.*`, `run_B.sh`, `exit_codes.txt` | the ladder n = 250..800 for α₀ = 3.0, 2.0, 1.5 (queue A) and queue B (α₀ = 1.5, the two mutations, the selftest) with the exit code of each step |
