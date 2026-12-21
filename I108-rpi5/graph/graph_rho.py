@@ -55,7 +55,7 @@ for title, sub, yr, ylog, ylabel, series in panels:
         callout(svg, xmap(40), ymap(float(rows[-1]['rho1'])), 'rho_U1(40)/rho_U1(12) = 1.006', dx=-60, dy=75)
     else:
         callout(svg, xmap(40), ymap(float(rows[-1]['rho3'])), 'l = 40: rho_U3 = 2.8e5', dx=-30, dy=-20)
-h = footnote(svg, ['metric_transfer.py 4206b00, branch wip/i108-metric-transfer', 'rows: I108-rpi5/run/rows.jsonl, 50-digit mpmath, exact rational profiles'],
+h = footnote(svg, ['metric_transfer.py 661eb92, branch wip/i108-metric-transfer', 'rows: I108-rpi5/run/rows.jsonl, 50-digit mpmath, exact rational profiles'],
              'rpi5-ubuntu: ' + host_specs(), [], y - 20, repo_url='https://github.com/nmoinvaz/negative-mass')
 out = os.path.join(HERE, 'rho_vs_l.svg')
 open(out, 'w').write(svg.finish(h))

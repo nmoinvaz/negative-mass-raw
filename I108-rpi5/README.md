@@ -10,14 +10,15 @@ Run from that directory with `OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mas
 
 | path | what | commit of the script |
 |---|---|---|
-| `run/metric_transfer_output.txt`, `run/rows.jsonl` | run of record, exit 0 (`run/main.exit`), 133 of 133 checks, 108 s | 4206b00 |
+| `run/metric_transfer_output.txt`, `run/rows.jsonl` | run of record, exit 0 (`run/main.exit`), 133 of 133 checks, 108 s | 661eb92 |
+| `run/metric_transfer_output_4206b00.txt` | the same run before the table of C was added to the printout; only that table differs | 4206b00 |
 | `run/metric_transfer_suite_output.txt` | the unmutated run and 16 mutations, each in its own process, exit 0 (`run/suite.exit`), 17 of 17 as required, about 28 min | 4206b00 |
 | `run/rows_db5e94b.jsonl` | rows of the run before the last fix, byte-identical to `run/rows.jsonl` | db5e94b |
 | `run1/` | first run (output, rows, exit code), rows identical to `run/rows.jsonl`; it lacks the table of local exponents for every series | 70c51cd |
-| `graph/rho_vs_l.svg`, `graph/graph_rho.py`, `graph/data_graphs.py` | ρ against l from `run/rows.jsonl`; `python graph_rho.py` prints the table | 4206b00 |
+| `graph/rho_vs_l.svg`, `graph/graph_rho.py`, `graph/data_graphs.py` | ρ against l from `run/rows.jsonl`; `python graph_rho.py` prints the table | 661eb92 |
 
 `run/*.stderr` are empty. 4206b00 changed only what a mutated run does (norms are skipped on a row where C6 has failed, and a mutated run covers l = 2 and 3);
-the clean run and the rows are unchanged by it.
+661eb92 only added the table of C to the full run's printout, a branch the suite does not run. The rows are unchanged by both.
 
 ## Result in short
 
