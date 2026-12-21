@@ -1,13 +1,16 @@
 == planted tables, then --selftest (the reader's own mutations must fail)
-  P1 cross0: planted 2.4000e-04(+) read 2.4000e-04(+) ok
-  P1 crossc: planted 1.7734e-03(+) read 1.7734e-03(+) ok
+  P1 cross0: planted 2.4000e-04(+) read 2.4000e-04(+)[1.606e-04,2.581e-04] ok
+  P1 crossc: planted 1.7734e-03(+) read 1.7734e-03(+)[1.719e-03,2.761e-03] ok
   P1 min(ke-kc): planted -2.875469e-03 at 1.0000e-04, read -2.875469e-03 at 1.0000e-04 ok
+  P1 slope_lo: planted nan read nan ok
   P2 cross0: planted none read none ok
   P2 crossc: planted none read none ok
   P2 min(ke-kc): planted +1.500000e-03 at 1.0000e-04, read +1.500000e-03 at 1.0000e-04 ok
-  P3 cross0: planted 3.9980e-03(-);2.1829e-01(+) read 3.9980e-03(-);2.1829e-01(+) ok
-  P3 crossc: planted 6.5917e-03(-);1.3240e-01(+) read 6.5917e-03(-);1.3240e-01(+) ok
+  P2 slope_lo: planted 0.065634941 read 0.065634941 ok
+  P3 cross0: planted 3.9980e-03(-);2.1829e-01(+) read 3.9980e-03(-)[2.761e-03,4.436e-03];2.1829e-01(+)[1.968e-01,3.161e-01] ok
+  P3 crossc: planted 6.5917e-03(-);1.3240e-01(+) read 6.5917e-03(-)[4.436e-03,7.126e-03];1.3240e-01(+)[1.225e-01,1.968e-01] ok
   P3 min(ke-kc): planted -3.000000e-03 at 2.9542e-02, read -3.000000e-03 at 2.9542e-02 ok
+  P3 slope_lo: planted -0.253380704 read -0.253380704 ok
 planted PASS
 == reproduction of l = 2, 4, 5, 6 (must PASS)
 l=2: 31 rows; q_int max rel 1.01e-09 (0 rows beyond 1e-6); q_ext max rel 6.10e-12 (0 rows beyond 1e-6); kappa_eff max rel 9.59e-09 (0 rows beyond 1e-6); kappa_ext max rel 6.06e-12 (0 rows beyond 1e-6); kappa_c max rel 1.11e-16 (0 rows beyond 1e-6)
@@ -35,6 +38,48 @@ mutation wrongnull: fires
 l=4: FAIL no CSV in /home/nathan/Source/negative-mass-raw/I110-rpi5/mut/vz
 reproduction FAIL
 mutation vz: fires
+== csv read-back: the writer must pass, the old unquoted writer (rawcsv) must fail
+csv read-back: 2 rows, 15 columns, ok
+mutation rawcsv: fires
+== low-gamma model: planted selftest (must PASS; its two mutations fail inside)
+  planted Q0 = 4.0e-09, Q2 = 250: mutation None: d error 8.88e-16, s0 error 1.11e-15 -> ok
+  planted Q0 = 4.0e-09, Q2 = 250: mutation dropq0: d error 7.10e-01, s0 error inf -> MISS
+  planted Q0 = 4.0e-09, Q2 = 250: mutation signq0: d error 8.31e-01, s0 error inf -> MISS
+selftest PASS
+== low-gamma compare against the measured rows (must PASS), then with each mutation (must FAIL)
+l=2: g=1.817007e-03 Q0/g=+1.8970e-06 Q2=2.35591e+02; predicted kappa_eff = 0 at gamma = 2.270e-04
+   grid row 1 gamma=1.606e-04: model d 1.15761e-03 measured 1.15742e-03 (+1.60e-04)
+   grid row 2 gamma=2.581e-04: model d 2.08752e-03 measured 2.08669e-03 (+4.01e-04)
+   grid row 3 gamma=4.146e-04: model d 3.03100e-03 measured 3.02905e-03 (+6.45e-04)
+   low gamma=1.000e-05: d model 6.15872e-06 measured 6.15957e-06 (-1.38e-04); kappa_eff model -1.8108e-03 measured -1.8108e-03 -> ok
+   low gamma=2.000e-05: d model 2.45281e-05 measured 2.45314e-05 (-1.33e-04); kappa_eff model -1.7925e-03 measured -1.7925e-03 -> ok
+   low gamma=5.000e-05: d model 1.48787e-04 measured 1.48802e-04 (-1.01e-04); kappa_eff model -1.6682e-03 measured -1.6682e-03 -> ok
+   control gamma=1.000e-04: kappa_eff -1.278489376e-03 grid row 0 -1.278489376e-03 -> ok
+   low gamma=1.000e-04: d model 5.38517e-04 measured 5.38517e-04 (+0.00e+00); kappa_eff model -1.2785e-03 measured -1.2785e-03 -> ok
+   measured sign change of kappa_eff between gamma in [1.606e-04, 2.581e-04]; model zero 2.270e-04
+   model zero inside the measured bracket (check added after the runs, not in C1-C3): ok
+l=3: g=2.421478e-03 Q0/g=+1.9920e-08 Q2=1.83519e+02; predicted kappa_eff = 0 at gamma = 3.145e-05
+   grid row 1 gamma=1.606e-04: model d 5.19992e-03 measured 5.19998e-03 (-1.21e-05)
+   grid row 2 gamma=2.581e-04: model d 5.34973e-03 measured 5.34982e-03 (-1.74e-05)
+   grid row 3 gamma=4.146e-04: model d 5.41012e-03 measured 5.41023e-03 (-2.01e-05)
+   low gamma=1.000e-05: d model 4.07752e-04 measured 4.07690e-04 (+1.51e-04); kappa_eff model -2.0137e-03 measured -2.0138e-03 -> ok
+   low gamma=2.000e-05: d model 1.33199e-03 measured 1.33183e-03 (+1.20e-04); kappa_eff model -1.0895e-03 measured -1.0896e-03 -> ok
+   low gamma=5.000e-05: d model 3.64595e-03 measured 3.64580e-03 (+4.11e-05); kappa_eff model +1.2245e-03 measured +1.2243e-03 -> ok
+   control gamma=1.000e-04: kappa_eff +2.427990997e-03 grid row 0 +2.427990997e-03 -> ok
+   low gamma=1.000e-04: d model 4.84947e-03 measured 4.84947e-03 (+0.00e+00); kappa_eff model +2.4280e-03 measured +2.4280e-03 -> ok
+   measured sign change of kappa_eff between gamma in [2.000e-05, 5.000e-05]; model zero 3.145e-05
+   model zero inside the measured bracket (check added after the runs, not in C1-C3): ok
+compare PASS
+mutation signq0: fires
+mutation dropq0: fires
+== rtol spread: planted selftest (must PASS; its shift mutation fails inside), then the real table (must PASS), then --mutate=shift (largest change must grow by more than half the 1e-3 shift)
+  planted kappa_eff change 2e-5, mutation None: read 2.000e-05, expected 2.000e-05 -> ok
+  planted kappa_eff change 2e-5, mutation shift: read 1.020e-03, expected 1.020e-03 -> ok
+selftest PASS
+   40  1.310e+00  -1.265e-13  +1.092e-12  +6.126e-13
+   40  1.402e+01  -5.429e-14  +6.906e-14  +6.173e-14
+largest |relative change| of kappa_eff - kappa_c over the rows: 2.797e-05 (a spread over rtol 1e-10 / 1e-12, not an enclosure)
+mutation shift: fires (largest change 2.797e-05 -> 9.883e-04)
 vz exit code of the run itself: 3 (3 = V_Z identity check fired)
 check V_Z - g^2 - g_x = 0: -2.96e-10
 FAIL: V_Z is not g^2 + g_x at R

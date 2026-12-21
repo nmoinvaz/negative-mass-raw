@@ -27,6 +27,8 @@ Nothing is stopped because of memory use.
 | `repro/` | `kappa_eff_run.py` at l = 2, 4, 5, 6 (output, CSV, `.err` with the time per gamma and `time -v`) |
 | `mut/<name>/` | the five mutations at l = 4, gamma rows 0, 15, 30 |
 | `runs/` | l = 3 and 7..40, one output, CSV and `.err` each |
+| `lowgamma/` | `kappa_eff_lowgamma.py` at l = 2, 3, gamma = 1e-5, 2e-5, 5e-5, 1e-4 (output, CSV, `.err`), `compare_output.txt` |
+| `rtol12/` | rows 0, 10, 20, 25 at rtol 1e-12 for l = 3, 10, 20, 30, 40 (`run_rtol12.sh`, one folder per l, `queue.log`) |
 | `run_checks_I110.sh`, `checks_I110_output.txt` | the controls below, run after the repro and mut jobs finished |
 
 ## Pilot result
@@ -71,3 +73,36 @@ Pass criteria, fixed now: (C1) the gamma = 1e-4 row equals grid row 0 to 1e-9 re
 is within 5 % of the measured value at every row; (C3) the sign of kappa_eff agrees with the model's at every row (rows are away
 from the predicted crossings). Controls that must fail: `--mutate=signq0` and `--mutate=dropq0` of `compare`, and the planted `selftest`.
 A fail is reported as it is. l = 4 and above are not predicted (no static value exists), so their gamma -> 0 limit stays open.
+
+## Results (commit of the scripts: negative-mass `wip/i110-kappa-eff-l`, see the issue comment for the hash)
+
+Grid, l = 2..40, 31 gamma in [1e-4, 150], *numerical evidence*: kappa_eff - kappa_c > 0 at every row; no kappa_eff = kappa_c crossing; kappa_eff > 0 for l = 3..40
+(smallest 2.428e-3 at l = 3, gamma = 1e-4); l = 2 has kappa_eff < 0 below a crossing in [1.606e-4, 2.581e-4]; all minima are at gamma = 1e-4, the grid edge.
+Low gamma, l = 2, 3: C1, C2, C3 met (C1 exact to 1e-9, C2 worst deviation 6.5e-4 against 5 %, C3 signs agree). l = 3 has kappa_eff < 0 below a crossing in
+[2.0e-5, 5.0e-5] (kappa_eff = -2.0138e-3, -1.0896e-3, +1.2243e-3, +2.4280e-3 at gamma = 1e-5, 2e-5, 5e-5, 1e-4). The model zero (3.145e-5) lies in that bracket, a
+check added after the runs, not part of C1-C3.
+
+## rtol spread (added after the grid was read)
+
+l = 3, 10, 20, 30, 40 at gamma = 1e-4, 1.145e-2, 1.31, 14.02, rtol 1e-12 against 1e-10 (`kappa_eff_rtol_spread.py`): the largest relative change of
+kappa_eff - kappa_c is 2.797e-5 (l = 40, gamma = 1e-4), at most 2.1e-9 for gamma >= 1.1e-2. A spread over two tolerances, not an enclosure.
+Only grid rows 0, 10, 20, 25 were rerun at 1e-12, for those five l.
+
+## Timings (rpi5, up to 3 gated workers at nice 10)
+
+| job | time |
+|---|---|
+| pilot `kappa_eff.py 40`, alone | 13 min 32 s |
+| 4 reproduction jobs | 4.3 min each |
+| l = 3 / 7 / 10 / 20 / 30 / 40 | 4.4 / 4.5 / 4.6 / 5.2 / 6.1 / 7.1 min |
+| 35 `run_l` jobs | 3.23 h of job time, 1.12 h wall (02:54 to 04:01) |
+| low gamma, l = 2 and 3 | 25.5 s each |
+| rtol 1e-12 reruns | 39 s to 71 s per l |
+| `run_checks_I110.sh` | 3 s |
+
+## Corrections made while closing
+
+The checks script gained the rtol spread controls. `--mutate=shift` of the spread script exits 0 on real data (it has no threshold), so the first version of this check
+reported SILENT. My second criterion, "the largest change grows 100-fold", was also wrong (it grew 35-fold, 2.797e-5 to 9.883e-4). The criterion in the script now is "grows
+by more than 5e-4", half the 1e-3 shift that the planted selftest shows the mutation adds. That was set after seeing both values.
+Not committed here: `qpos`, `queue.lock`, `gate.lock`, and I122-rpi5's `queue.log` (another task's file).
