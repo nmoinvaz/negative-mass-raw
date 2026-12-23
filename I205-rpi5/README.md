@@ -51,3 +51,15 @@ in the table (no jump).
 - `step1_output.txt`: the report of `conical_cstar.py step1` (same file as `notes/warp/conical_cstar_step1_output.txt`).
 - `step1_walks.jsonl`: every crate call of the run of record, one JSON line each (arguments and the crate's JSON).
 - `step1_walks_mut_*.jsonl`: the same for the mutation runs.
+
+## Steps 2 to 4 (design committed before the runs of record)
+
+Design and prediction: `notes/warp/conical_cstar.md` (branch `wip/i205-cstar`), prediction output `conical_cstar_predict_output.txt`.
+Run of record (not yet run when this section was written): `conical_cstar.py controls`, then `record`, then the mutated runs
+(`--mutate=split-coeff`, `n6-scale`, `swap`, `eta-scale`, `eq-coeff`, `locator-side`, `series-coeff` at `--floors=1e-6`).
+Expected files: `controls_walks.jsonl`, `record_walks.jsonl`, `record_steps.log` (one line per bisection step), `record_output.txt`,
+`record.csv`, and `*_mut_<name>.*` for the mutated runs.
+
+- `debug_pre_commit/`: debug runs made before the design commit, at the floor 1e-4 only (the floors 1e-5 and 1e-7 were not run):
+  `controls --checks=K4,K5,K7`, `record --floors=1e-4` (planted f = 0.5, six F_inf at f = 1e-4, T4), and the same `record` under
+  `split-coeff` and `n6-scale` (files with `_mut_` in the name).
