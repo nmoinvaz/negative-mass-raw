@@ -1,0 +1,133 @@
+   Compiling multishoot v10.2.2 (/home/sprite/out229/scratch/main46)
+    Finished `release` profile [optimized] target(s) in 53.40s
+     Running tests/implicit.rs (/home/sprite/w229/target/release/deps/implicit-55fbc055e883186e)
+
+running 3 tests
+test edges_f64 ... FAILED
+test edges_dd ... FAILED
+test edges_qd ... FAILED
+
+failures:
+
+---- edges_f64 stdout ----
+[PASS] f64 None: advance without form refused true, walk to 2 off by 0.00e0, refused after set_y true, after a stop true
+[PASS] f64 None: 1 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[PASS] f64 None: stop End after 1 steps, state off by 5.55e-17, 1 crossings, the first 0.00e0 from 0
+[PASS] f64 None: stop End at 2, 1 landings, 8 steps against 8 with the checkpoint once
+[PASS] f64 None: first run Pivot with an estimate true, second run End with one false
+[PASS] f64 None: empty polynomial returns true, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[PASS] f64 None: 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 0 after a restart at 1 (none)
+[PASS] f64 None: [0, 0, 2^1023] kept about 0 true and about -0 true
+[PASS] f64 None: stop End at 1 after 1 steps, 0 crossings (none expected)
+[PASS] f64 None: stop Pivot, estimate off by 0.00e0 of -2^550 with beta 1
+[PASS] f64 None: stop Pivot, estimate None (none expected)
+[PASS] f64 None: stop Pivot, estimate None (none expected)
+[PASS] f64 None: stop End, 1 crossings, located true, 3.81e-6 from 1
+[PASS] f64 None: steps taken true, 1 crossings (one expected), in step 2 (the second)
+[PASS] f64 None: stop End, 1 crossings, located true, x = 8.98846567431158e307 for 2^1023 = 8.98846567431158e307
+[PASS] f64 None: stop End, 1 crossings, located true, 8.88e-16 from 3
+[PASS] f64 None: stop Pivot, estimate off by 0.00e0 of -2^1023 / 3 with beta 0.3333333333333333
+[PASS] f64 None: stop Pivot, estimate off by 0.00e0 of -4 with beta 4
+[PASS] f64 None: stop Pivot, estimate 0.00e0 from -1/3 with beta 0.3333333333333333
+[PASS] f64 None: stop Pivot, estimate off by 0.00e0 of -2^1023 with beta 1
+[PASS] f64 None: stop End, 1 crossings, located true, 2.66e-15 from 2.5
+[PASS] f64 None: stop End, 1 crossings, located true, 5.55e-17 from 1/3 (bar 1.1e-10)
+[FAIL] f64 None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FAIL] f64 None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FAIL] f64 None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FAIL] f64 None: stop End, 1 crossings, located true, 5.07e-1 from (sqrt 5 - 1) / 2
+[FAIL] f64 None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+
+thread 'edges_f64' (3421) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+f64 None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+f64 None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+f64 None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+f64 None: stop End, 1 crossings, located true, 5.07e-1 from (sqrt 5 - 1) / 2
+f64 None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- edges_dd stdout ----
+[PASS] dd None: advance without form refused true, walk to 2 off by 0.00e0, refused after set_y true, after a stop true
+[PASS] dd None: 1 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[PASS] dd None: stop End after 1 steps, state off by 3.08e-33, 1 crossings, the first 0.00e0 from 0
+[PASS] dd None: stop End at 2, 1 landings, 8 steps against 8 with the checkpoint once
+[PASS] dd None: first run Pivot with an estimate true, second run End with one false
+[PASS] dd None: empty polynomial returns true, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[PASS] dd None: 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 0 after a restart at 1 (none)
+[PASS] dd None: [0, 0, 2^1023] kept about 0 true and about -0 true
+[PASS] dd None: stop End at 1 after 1 steps, 0 crossings (none expected)
+[PASS] dd None: stop Pivot, estimate off by 0.00e0 of -2^550 with beta 1
+[PASS] dd None: stop Pivot, estimate None (none expected)
+[PASS] dd None: stop Pivot, estimate None (none expected)
+[PASS] dd None: stop End, 1 crossings, located true, 0.00e0 from 1
+[PASS] dd None: steps taken true, 1 crossings (one expected), in step 2 (the second)
+[PASS] dd None: stop End, 1 crossings, located true, x = 8.98846567431158e307 for 2^1023 = 8.98846567431158e307
+[PASS] dd None: stop End, 1 crossings, located true, 0.00e0 from 3
+[PASS] dd None: stop Pivot, estimate off by 0.00e0 of -2^1023 / 3 with beta 0.3333333333333333
+[PASS] dd None: stop Pivot, estimate off by 0.00e0 of -4 with beta 4
+[PASS] dd None: stop Pivot, estimate 0.00e0 from -1/3 with beta 0.3333333333333333
+[PASS] dd None: stop Pivot, estimate off by 0.00e0 of -2^1023 with beta 1
+[PASS] dd None: stop End, 1 crossings, located true, 0.00e0 from 2.5
+[PASS] dd None: stop End, 1 crossings, located true, 3.08e-33 from 1/3 (bar 1.2e-26)
+[FAIL] dd None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FAIL] dd None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FAIL] dd None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FAIL] dd None: stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+[FAIL] dd None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+
+thread 'edges_dd' (3420) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+dd None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+dd None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+dd None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+dd None: stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+dd None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+
+---- edges_qd stdout ----
+[PASS] qd None: advance without form refused true, walk to 2 off by 0.00e0, refused after set_y true, after a stop true
+[PASS] qd None: 1 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[PASS] qd None: stop End after 1 steps, state off by 9.50e-66, 1 crossings, the first 0.00e0 from 0
+[PASS] qd None: stop End at 2, 1 landings, 8 steps against 8 with the checkpoint once
+[PASS] qd None: first run Pivot with an estimate true, second run End with one false
+[PASS] qd None: empty polynomial returns true, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[PASS] qd None: 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 0 after a restart at 1 (none)
+[PASS] qd None: [0, 0, 2^1023] kept about 0 true and about -0 true
+[PASS] qd None: stop End at 1 after 1 steps, 0 crossings (none expected)
+[PASS] qd None: stop Pivot, estimate off by 0.00e0 of -2^550 with beta 1
+[PASS] qd None: stop Pivot, estimate None (none expected)
+[PASS] qd None: stop Pivot, estimate None (none expected)
+[PASS] qd None: stop End, 1 crossings, located true, 0.00e0 from 1
+[PASS] qd None: steps taken true, 1 crossings (one expected), in step 2 (the second)
+[PASS] qd None: stop End, 1 crossings, located true, x = 8.98846567431158e307 for 2^1023 = 8.98846567431158e307
+[PASS] qd None: stop End, 1 crossings, located true, 0.00e0 from 3
+[PASS] qd None: stop Pivot, estimate off by 0.00e0 of -2^1023 / 3 with beta 0.3333333333333333
+[PASS] qd None: stop Pivot, estimate off by 0.00e0 of -4 with beta 4
+[PASS] qd None: stop Pivot, estimate 0.00e0 from -1/3 with beta 0.3333333333333333
+[PASS] qd None: stop Pivot, estimate off by 0.00e0 of -2^1023 with beta 1
+[PASS] qd None: stop End, 1 crossings, located true, 0.00e0 from 2.5
+[PASS] qd None: stop End, 1 crossings, located true, 9.50e-66 from 1/3 (bar 1.5e-58)
+[FAIL] qd None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FAIL] qd None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FAIL] qd None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FAIL] qd None: stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+[FAIL] qd None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+
+thread 'edges_qd' (3422) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+qd None: stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+qd None: stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+qd None: 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+qd None: stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+qd None: [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+
+
+failures:
+    edges_dd
+    edges_f64
+    edges_qd
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.40s
+
+error: test failed, to rerun pass `--test implicit`
+exit 101
