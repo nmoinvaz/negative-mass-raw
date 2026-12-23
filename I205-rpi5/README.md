@@ -55,7 +55,7 @@ in the table (no jump).
 ## Steps 2 to 4 (design committed before the runs of record)
 
 Design and prediction: `notes/warp/conical_cstar.md` (branch `wip/i205-cstar`), prediction output `conical_cstar_predict_output.txt`.
-Run of record (branch commits 30dc3c1 controls, aa33247 results): `conical_cstar.py controls`, `record`, then the mutated runs
+Run of record (branch commits 30dc3c1 controls, 33fbf64 results): `conical_cstar.py controls`, `record`, then the mutated runs
 (`controls --mutate=...` for eq-coeff, locator-side, series-coeff, eta-scale, swap, split-coeff, n6-scale; `record --floors=1e-6
 --mutate=...` for the same seven). Every run was a detached `systemd-run --user` unit at `nice -n 10`, one process, with
 `OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1`. The launcher scripts only call the commands above with `--out`/`--csv` into this folder.
