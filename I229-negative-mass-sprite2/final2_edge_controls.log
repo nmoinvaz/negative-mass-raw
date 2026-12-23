@@ -1,0 +1,103 @@
+   Compiling multishoot v10.2.2 (/home/sprite/w229)
+    Finished `release` profile [optimized] target(s) in 58.90s
+     Running tests/implicit.rs (target/release/deps/implicit-55fbc055e883186e)
+
+running 3 tests
+[FIRED] control StaleSeries against stale: met without true, with: f64 Lib(StaleSeries): advance without form refused false, walk to 2 off by 0.00e0, refused after set_y false, after a stop false
+[FIRED] control RepeatCrossing against repeat_form: met without true, with: f64 Lib(RepeatCrossing): 2 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[FIRED] control NoEndCrossing against last_crossing: met without true, with: f64 Lib(NoEndCrossing): stop End after 1 steps, state off by 5.55e-17, 0 crossings, the first NaN from 0
+[FIRED] control RecordEnd against end_preview: met without true, with: f64 Lib(RecordEnd): 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 1 after a restart at 1 (none)
+[FIRED] control PlainRho against linear_pivot: met without true, with: f64 Lib(PlainRho): stop Pivot, estimate off by NaN of -2^550 with beta NaN
+[FIRED] control ScaledQuad against quad_small_coeff: met without true, with: f64 Lib(ScaledQuad): stop Pivot, estimate Some((-1.0715086071862673e301, 1.0)) (none expected)
+[FIRED] control NoFiniteZero against overflow_coordinate: met without true, with: f64 Lib(NoFiniteZero): stop Pivot, estimate Some((-inf, 1.0)) (none expected)
+[FIRED] control DoubleFirst against rho_fallback_overflow: met without true, with: f64 Lib(DoubleFirst): stop Pivot, estimate off by NaN of -2^1023 / 3 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_overflow: met without true, with: f64 Lib(ProductFirst): stop Pivot, estimate off by NaN of -4 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_underflow: met without true, with: f64 Lib(ProductFirst): stop Pivot, estimate 3.33e-1 from -1/3 with beta 0.3333333333333333
+[FIRED] control ProductX against coordinate_overflow: met without true, with: f64 Lib(ProductX): stop Pivot, estimate off by NaN of -2^1023 with beta NaN
+[FIRED] control LostScale against zero_restart: met without true, with: f64 Lib(LostScale): stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FIRED] control LostScale against zero_far_apart: met without true, with: f64 Lib(LostScale): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control DoubleFirst against zero_far_apart: met without true, with: f64 Lib(DoubleFirst): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control LostScale against zero_sweep: met without true, with: f64 Lib(LostScale): 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FIRED] control RawSign against bracket_sign: met without true, with: f64 Lib(RawSign): stop End, 1 crossings, located true, 5.07e-1 from (sqrt 5 - 1) / 2
+[FIRED] control NoStepCrossings against step_crossings: met without true, with: f64 Lib(NoStepCrossings): [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+[FIRED] control OpenBracket against located_far: met without true, with: f64 Lib(OpenBracket): stop End, 1 crossings, located true, 4.60e4 from 1
+[FIRED] control ZeroMid against tangent_midpoint: met without true, with: f64 Lib(ZeroMid): stop End, 1 crossings, located true, 1.00e0 from 3
+[FIRED] control ZeroMid against tangent_near_root: met without true, with: f64 Lib(ZeroMid): stop End, 1 crossings, located true, 5.00e-1 from 2.5
+[FIRED] control SumMidpoint against midpoint_overflow: met without true, with: f64 Lib(SumMidpoint): stop End, 1 crossings, located true, x = inf for 2^1023 = 8.98846567431158e307
+[FIRED] control LastSign against two_samples: met without true, with: f64 Lib(LastSign): steps taken true, 0 crossings (one expected), in step 0 (the second)
+[FIRED] control NoDedup against dup_checkpoints: met without true, with: f64 Lib(NoDedup): stop Tiny at 1, 1 landings, 4 steps against 8 with the checkpoint once
+[FIRED] control KeepZero against zero_only_pivot: met without true, with: f64 Lib(KeepZero): first run Pivot with an estimate true, second run End with one true
+
+thread 'controls::edge_controls_f64' (3655) panicked at src/implicit.rs:258:22:
+index out of bounds: the len is 0 but the index is 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[FIRED] control EmptyShift against shift_edges: met without true, with: f64 Lib(EmptyShift): empty polynomial returns false, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[FIRED] control PlainScale against underflow: met without true, with: f64 Lib(PlainScale): y''_2 = -0e0 for 2^-200 = 6.223015277861142e-61, relative error 1.00e0
+[FIRED] control PlainReciprocal against reciprocal: met without true, with: f64 Lib(PlainReciprocal): pivot 2^-1030, y''_1 = inf, worst difference from y'' = x's series NaN
+[FIRED] control PlainRho against rho_scale: met without true, with: f64 Lib(PlainRho): stop Pivot, estimate x = NaN, beta = NaN for x = 1, beta = 2
+[FIRED] control NoFiniteEnd against end_pole: met without true, with: f64 Lib(NoFiniteEnd): stop End at 1 after 1 steps, 1 crossings (none expected)
+test controls::edge_controls_f64 ... ok
+[FIRED] control StaleSeries against stale: met without true, with: dd Lib(StaleSeries): advance without form refused false, walk to 2 off by 0.00e0, refused after set_y false, after a stop false
+[FIRED] control RepeatCrossing against repeat_form: met without true, with: dd Lib(RepeatCrossing): 2 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[FIRED] control NoEndCrossing against last_crossing: met without true, with: dd Lib(NoEndCrossing): stop End after 1 steps, state off by 3.08e-33, 0 crossings, the first NaN from 0
+[FIRED] control RecordEnd against end_preview: met without true, with: dd Lib(RecordEnd): 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 1 after a restart at 1 (none)
+[FIRED] control PlainRho against linear_pivot: met without true, with: dd Lib(PlainRho): stop Pivot, estimate off by NaN of -2^550 with beta NaN
+[FIRED] control ScaledQuad against quad_small_coeff: met without true, with: dd Lib(ScaledQuad): stop Pivot, estimate Some((-1.0715086071862673e301, 1.0)) (none expected)
+[FIRED] control NoFiniteZero against overflow_coordinate: met without true, with: dd Lib(NoFiniteZero): stop Pivot, estimate Some((NaN, 1.0)) (none expected)
+[FIRED] control DoubleFirst against rho_fallback_overflow: met without true, with: dd Lib(DoubleFirst): stop Pivot, estimate off by NaN of -2^1023 / 3 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_overflow: met without true, with: dd Lib(ProductFirst): stop Pivot, estimate off by NaN of -4 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_underflow: met without true, with: dd Lib(ProductFirst): stop Pivot, estimate 3.33e-1 from -1/3 with beta 0.3333333333333333
+[FIRED] control ProductX against coordinate_overflow: met without true, with: dd Lib(ProductX): stop Pivot, estimate off by NaN of -2^1023 with beta NaN
+[FIRED] control LostScale against zero_restart: met without true, with: dd Lib(LostScale): stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FIRED] control LostScale against zero_far_apart: met without true, with: dd Lib(LostScale): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control DoubleFirst against zero_far_apart: met without true, with: dd Lib(DoubleFirst): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control LostScale against zero_sweep: met without true, with: dd Lib(LostScale): 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FIRED] control RawSign against bracket_sign: met without true, with: dd Lib(RawSign): stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+[FIRED] control NoStepCrossings against step_crossings: met without true, with: dd Lib(NoStepCrossings): [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+[FIRED] control OpenBracket against located_far: met without true, with: dd Lib(OpenBracket): stop End, 1 crossings, located true, 4.60e4 from 1
+[FIRED] control ZeroMid against tangent_midpoint: met without true, with: dd Lib(ZeroMid): stop End, 1 crossings, located true, 1.00e0 from 3
+[FIRED] control ZeroMid against tangent_near_root: met without true, with: dd Lib(ZeroMid): stop End, 1 crossings, located true, 5.00e-1 from 2.5
+[FIRED] control SumMidpoint against midpoint_overflow: met without true, with: dd Lib(SumMidpoint): stop End, 1 crossings, located true, x = NaN for 2^1023 = 8.98846567431158e307
+[FIRED] control LastSign against two_samples: met without true, with: dd Lib(LastSign): steps taken true, 0 crossings (one expected), in step 0 (the second)
+[FIRED] control NoDedup against dup_checkpoints: met without true, with: dd Lib(NoDedup): stop Tiny at 1, 1 landings, 4 steps against 8 with the checkpoint once
+[FIRED] control KeepZero against zero_only_pivot: met without true, with: dd Lib(KeepZero): first run Pivot with an estimate true, second run End with one true
+
+thread 'controls::edge_controls_dd' (3654) panicked at src/implicit.rs:258:22:
+index out of bounds: the len is 0 but the index is 0
+[FIRED] control EmptyShift against shift_edges: met without true, with: dd Lib(EmptyShift): empty polynomial returns false, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[FIRED] control BackwardBracket against backward_crossing: met without true, with: dd Lib(BackwardBracket): stop End, 1 crossings, located true, 7.40e-17 from 1/3 (bar 1.2e-26)
+test controls::edge_controls_dd ... ok
+[FIRED] control StaleSeries against stale: met without true, with: qd Lib(StaleSeries): advance without form refused false, walk to 2 off by 0.00e0, refused after set_y false, after a stop false
+[FIRED] control RepeatCrossing against repeat_form: met without true, with: qd Lib(RepeatCrossing): 2 crossings after two forms at the end of one step, the first at 0.00e0 from 0
+[FIRED] control NoEndCrossing against last_crossing: met without true, with: qd Lib(NoEndCrossing): stop End after 1 steps, state off by 9.50e-66, 0 crossings, the first NaN from 0
+[FIRED] control RecordEnd against end_preview: met without true, with: qd Lib(RecordEnd): 1 crossings after run(1) (one expected), 1 after it resumed to 2 (one), 1 after a restart at 1 (none)
+[FIRED] control PlainRho against linear_pivot: met without true, with: qd Lib(PlainRho): stop Pivot, estimate off by NaN of -2^550 with beta NaN
+[FIRED] control ScaledQuad against quad_small_coeff: met without true, with: qd Lib(ScaledQuad): stop Pivot, estimate Some((-1.0715086071862673e301, 1.0)) (none expected)
+[FIRED] control NoFiniteZero against overflow_coordinate: met without true, with: qd Lib(NoFiniteZero): stop Pivot, estimate Some((NaN, 1.0)) (none expected)
+[FIRED] control DoubleFirst against rho_fallback_overflow: met without true, with: qd Lib(DoubleFirst): stop Pivot, estimate off by NaN of -2^1023 / 3 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_overflow: met without true, with: qd Lib(ProductFirst): stop Pivot, estimate off by NaN of -4 with beta NaN
+[FIRED] control ProductFirst against zero_numerator_underflow: met without true, with: qd Lib(ProductFirst): stop Pivot, estimate 3.33e-1 from -1/3 with beta 0.3333333333333333
+[FIRED] control ProductX against coordinate_overflow: met without true, with: qd Lib(ProductX): stop Pivot, estimate off by NaN of -2^1023 with beta NaN
+[FIRED] control LostScale against zero_restart: met without true, with: qd Lib(LostScale): stop Pivot, estimate off by 1.00e0 of -2^-1000 with beta 1
+[FIRED] control LostScale against zero_far_apart: met without true, with: qd Lib(LostScale): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control DoubleFirst against zero_far_apart: met without true, with: qd Lib(DoubleFirst): stop Pivot, estimate off by NaN of -beta 2^925 with beta NaN
+[FIRED] control LostScale against zero_sweep: met without true, with: qd Lib(LostScale): 276 cells, 240 estimates, 11 wrong (e0 -1000, e1 -600, k 900, quad false: 0e0 for -3.8725919148493183e-121) (e0 -1000, e1 -100, k 500, quad false: 0e0 for -1.1830521861667747e-271) (e0 -1000, e1 -100, k 900, quad false: 0e0 for -1.1830521861667747e-271)
+[FIRED] control RawSign against bracket_sign: met without true, with: qd Lib(RawSign): stop End, 1 crossings, located false, 6.18e-1 from (sqrt 5 - 1) / 2
+[FIRED] control NoStepCrossings against step_crossings: met without true, with: qd Lib(NoStepCrossings): [-2 to 2: 0 crossings of 2 at [], 1 steps, not met] [2 to -2: 0 crossings of 2 at [], 1 steps, not met] [-2 to 2: 1 crossings of 3 at [-2.0], 1 steps, not met] [-2 to 2: 0 crossings of 0 at [], 1 steps, met] [-1 to 2: 0 crossings of 0 at [], 1 steps, met]
+[FIRED] control OpenBracket against located_far: met without true, with: qd Lib(OpenBracket): stop End, 1 crossings, located true, 4.60e4 from 1
+[FIRED] control ZeroMid against tangent_midpoint: met without true, with: qd Lib(ZeroMid): stop End, 1 crossings, located true, 1.00e0 from 3
+[FIRED] control ZeroMid against tangent_near_root: met without true, with: qd Lib(ZeroMid): stop End, 1 crossings, located true, 5.00e-1 from 2.5
+[FIRED] control SumMidpoint against midpoint_overflow: met without true, with: qd Lib(SumMidpoint): stop End, 1 crossings, located true, x = NaN for 2^1023 = 8.98846567431158e307
+[FIRED] control LastSign against two_samples: met without true, with: qd Lib(LastSign): steps taken true, 0 crossings (one expected), in step 0 (the second)
+[FIRED] control NoDedup against dup_checkpoints: met without true, with: qd Lib(NoDedup): stop Tiny at 1, 1 landings, 4 steps against 8 with the checkpoint once
+[FIRED] control KeepZero against zero_only_pivot: met without true, with: qd Lib(KeepZero): first run Pivot with an estimate true, second run End with one true
+
+thread 'controls::edge_controls_qd' (3656) panicked at src/implicit.rs:258:22:
+index out of bounds: the len is 0 but the index is 0
+[FIRED] control EmptyShift against shift_edges: met without true, with: qd Lib(EmptyShift): empty polynomial returns false, constant kept true, 1 + 2x + 3x^2 about 2 exact true
+[FIRED] control BackwardBracket against backward_crossing: met without true, with: qd Lib(BackwardBracket): stop End, 1 crossings, located true, 7.40e-17 from 1/3 (bar 1.5e-58)
+test controls::edge_controls_qd ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 33 filtered out; finished in 0.69s
+
+exit 0
