@@ -1,0 +1,50 @@
+=== mutation cross-root only=b
+control b1:planted-crossing: FAIL  class=other fail=['no_sign_change'] yinf/A-1=2.65e+03 F2/F2_plant-1=1.00e+00(tol 1e-05) ratio=0 eta_k-eta_c=2.44e-11 gate=1.63e-11
+control b2:planted-log-end: ok  class=other fail=['y0'] |y_end|/(c sqrt|kappa|)=0 F2/F2_plant-1=3.57e-17
+controls failing: 1: b1:planted-crossing  (mutation cross-root)
+exit 1
+=== mutation pred-scale only=a,b
+control a1:(1.5,3000):185-walk: FAIL  class=other fail=['ratio'] yinf=5.13e-07(tol 1e-05) ratio=2.99e-03(tol 2e-05) F2=1.07e-08(tol 1e-06) d_eta=8.48e-06(tol 1e-04) eta_k-eta*=3.62375e-9 yinf=1.950639e-5 ratio=0.997178 F2=-5607.753482
+control a1o:(1.5,3000):offgrid-walk: FAIL  class=other fail=['ratio'] yinf=5.08e-07(tol 1e-05) ratio=2.99e-03(tol 2e-05) F2=5.46e-09(tol 1e-06) d_eta=3.62e-11(tol 1e-08) eta_k-eta*=3.58388e-9 yinf=1.950639e-5 ratio=0.997176 F2=-5607.753453
+control a2:(2,3000):185-walk: FAIL  class=other fail=['ratio'] yinf=9.78e-07(tol 1e-05) ratio=3.00e-03(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=4.391874e-5 ratio=0.997218 F2=-4547.849292
+control a2o:(2,3000):offgrid-walk: FAIL  class=other fail=['ratio'] yinf=9.79e-07(tol 1e-05) ratio=3.00e-03(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=4.391874e-5 ratio=0.997217 F2=-4547.849288
+control a3:(-2,-3000):185-walk: FAIL  class=other fail=['ratio'] yinf=9.78e-07(tol 1e-05) ratio=3.00e-03(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=-4.391874e-5 ratio=0.997218 F2=4547.849292
+control a3o:(-2,-3000):offgrid-walk: FAIL  class=other fail=['ratio'] yinf=9.79e-07(tol 1e-05) ratio=3.00e-03(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=-4.391874e-5 ratio=0.997217 F2=4547.849288
+control b1:planted-crossing: FAIL  class=other fail=['ratio'] yinf/A-1=1.78e-18 F2/F2_plant-1=2.40e-11(tol 1e-05) ratio=0.997015 eta_k-eta_c=1.64e-21 gate=1.09e-21
+control b2:planted-log-end: ok  class=other fail=['y0'] |y_end|/(c sqrt|kappa|)=0 F2/F2_plant-1=6.80e-28
+controls failing: 7: a1:(1.5,3000):185-walk, a1o:(1.5,3000):offgrid-walk, a2:(2,3000):185-walk, a2o:(2,3000):offgrid-walk, a3:(-2,-3000):185-walk, a3o:(-2,-3000):offgrid-walk, b1:planted-crossing  (mutation pred-scale)
+exit 1
+=== mutation gate-shift only=a,b
+control a1:(1.5,3000):185-walk: FAIL  class=other fail=['gate'] yinf=5.13e-07(tol 1e-05) ratio=4.87e-07(tol 2e-05) F2=1.07e-08(tol 1e-06) d_eta=8.48e-06(tol 1e-04) eta_k-eta*=3.62375e-9 yinf=1.950639e-5 ratio=1.00017 F2=-5607.753482
+control a1o:(1.5,3000):offgrid-walk: FAIL  class=other fail=['gate'] yinf=5.08e-07(tol 1e-05) ratio=2.32e-06(tol 2e-05) F2=5.46e-09(tol 1e-06) d_eta=3.62e-11(tol 1e-08) eta_k-eta*=3.58388e-9 yinf=1.950639e-5 ratio=1.00017 F2=-5607.753453
+control a2:(2,3000):185-walk: FAIL  class=other fail=['gate'] yinf=9.78e-07(tol 1e-05) ratio=1.01e-05(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=4.391874e-5 ratio=1.00021 F2=-4547.849292
+control a2o:(2,3000):offgrid-walk: FAIL  class=other fail=['gate'] yinf=9.79e-07(tol 1e-05) ratio=1.12e-05(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=4.391874e-5 ratio=1.00021 F2=-4547.849288
+control a3:(-2,-3000):185-walk: FAIL  class=other fail=['gate'] yinf=9.78e-07(tol 1e-05) ratio=1.01e-05(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=-4.391874e-5 ratio=1.00021 F2=4547.849292
+control a3o:(-2,-3000):offgrid-walk: FAIL  class=other fail=['gate'] yinf=9.79e-07(tol 1e-05) ratio=1.12e-05(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=-4.391874e-5 ratio=1.00021 F2=4547.849288
+control b1:planted-crossing: FAIL  class=other fail=['gate'] yinf/A-1=1.78e-18 F2/F2_plant-1=2.40e-11(tol 1e-05) ratio=1.00001 eta_k-eta_c=1.64e-21 gate=6.67e-7
+control b2:planted-log-end: FAIL  class=other fail=['gate', 'y0'] |y_end|/(c sqrt|kappa|)=0 F2/F2_plant-1=6.80e-28
+controls failing: 8: a1:(1.5,3000):185-walk, a1o:(1.5,3000):offgrid-walk, a2:(2,3000):185-walk, a2o:(2,3000):offgrid-walk, a3:(-2,-3000):185-walk, a3o:(-2,-3000):offgrid-walk, b1:planted-crossing, b2:planted-log-end  (mutation gate-shift)
+exit 1
+=== mutation old-root only=c
+control c1:planted-tangency: FAIL  label=STEPLIMIT eta_end=-1.01323 max|F,F',F''-exact|=6.60e-03(tol 1e-09) min_root_gap=1.23e-9 at eta=-1.0 rej=1404 complex=3
+controls failing: 1: c1:planted-tangency  (mutation old-root)
+exit 1
+=== mutation floor-p only=d
+control d1:planted-regular-crossing: FAIL  label=floor p_ratio=0.999703 p={0.01: '0.34333333', 0.0001: '0.33343333', 1e-06: '0.33333433'}
+control d2:planted-log-floor: FAIL  label=floor? p_ratio=100.0 p={0.01: '200.0', 0.0001: '20000.0', 1e-06: '2000000.0'}
+control d3:planted-turn-on-curve: ok  label=a3->0 sub=vertical kappa_e=4.98406e-7 |eta_e-1|=6.0e-14 |F_e-F1|=6.9e-14 p=3.0
+control d4:planted-turn-off-curve: ok  label=turn sub=vertical kappa_e=7.0 |eta_e-1|=6.0e-14 |F_e-F1|=6.8e-14 p=3.0
+control d5:planted-F->0: ok  label=F->0 eta_zero=-0.227924077994 exact=-0.22792408
+control d6:planted-fold: ok  label=fold eta_end=0.99985600337532613 roots_rel=['6.0', '0.006', '0.006']
+controls failing: 2: d1:planted-regular-crossing, d2:planted-log-floor  (mutation floor-p)
+exit 1
+=== mutation fold-blind only=d
+control d1:planted-regular-crossing: ok  label=regular p_ratio=0.00999703 p={0.01: '0.0034333333', 0.0001: '3.3343333e-5', 1e-06: '3.3333433e-7'}
+control d2:planted-log-floor: ok  label=floor p_ratio=1.0 p={0.01: '2.0', 0.0001: '2.0', 1e-06: '2.0'}
+control d3:planted-turn-on-curve: ok  label=a3->0 sub=vertical kappa_e=4.98406e-7 |eta_e-1|=6.0e-14 |F_e-F1|=6.9e-14 p=3.0
+control d4:planted-turn-off-curve: ok  label=turn sub=vertical kappa_e=7.0 |eta_e-1|=6.0e-14 |F_e-F1|=6.8e-14 p=3.0
+control d5:planted-F->0: ok  label=F->0 eta_zero=-0.227924077994 exact=-0.22792408
+control d6:planted-fold: FAIL  label=other:ETASTOP eta_end=0.5 roots_rel=None
+controls failing: 1: d6:planted-fold  (mutation fold-blind)
+exit 1
+ALLDONE
