@@ -1,0 +1,8 @@
+# 2026-12-23T19:43:55Z bounce_complex.py fd S_m0.6 --mutate=fd_vhat
+# S_m0.6: x_h = 0.663325, A1 = 0.460642, self-adjoint; n1 = 814, box K = 30 (X = 30000); COUNTED
+  all FD modes W in [3e-4, 0.1] at n = [814, 1628, 3256] : [['0.0084622435'], ['0.0084570915'], ['0.0084558038']] (0 s)
+PASS  S_m0.6 B4 one mode in [3e-4, 0.1]: counts [1, 1, 1]
+FAIL  S_m0.6 B1 against the shooting: reference 0.0023933649; unextrapolated ['0.0084622435', '0.0084570915', '0.0084558038'] (['+2.5e+00', '+2.5e+00', '+2.5e+00']); Richardson (n1,n2) 0.0084553734 (+2.53e+00, abs +6.06e-03), (n2,n3) 0.0084553746 (+2.53e+00, abs +6.06e-03); declared |rel| <= 1e-3
+PASS  S_m0.6 B2 pairs agree: 1.40e-07, declared <= 3e-4
+PASS  S_m0.6 B3 box K = 30 against 40: 0.00845537458 against 0.0084553745: 9.26e-09, declared <= 1e-4
+exit 1
