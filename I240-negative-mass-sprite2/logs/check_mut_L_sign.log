@@ -1,0 +1,19 @@
+[FAIL] G1: the transformed #212 perturbation (Y, delta lambda, delta nu, gauge vector with h_{++} = h_{--} = 0) solves the linearized kernel equations (r_{+-}, f_{+-}, phi_{+-}, C_{++}, C_{--}, with the member's V) and the member solves them at order 0: sympy, c symbolic, 50 digits, 3 random jets at c = -1.5, -0.3, -1.01, -2.2, a(x-), b(x+) free  (max residual 9.4e-01 over 12 expressions (bar 1e-40); worst f+- order 1 9e-01, C++ order 1 7e-01, C-- order 1 3e-01)
+    (G1: 8.0 s)
+[pass] G4: the profile: the root of stability.py's mismatch near #212's W is #212's W (relative <= 1e-9), and the horizon-regular and the decaying solutions join at rho_c with the same Y'/Y (relative <= 1e-9)  (W = 0.4941711674954 (#212: 0.4941711675, relative 9.2e-12); mismatch 3.4e-12)
+    (G4: 3.3 s)
+[FAIL] G2: the constraint C_{++} linearized about the member, with delta f = 0, holds along the + ray of the analytic data (and C_{--} along the - ray): residual relative to the largest term, second-order differences at h = 0.002  (6.3e-03, 6.9e-02 (bar 0.0001))
+    (G2: 3.3 s)
+[FAIL] G3: the double-null code evolves the analytic data as #212 says: the odd part of Y(t) on the diagonal for A = +-1e-4 equals A e^{W t} Y(rho_c) for t <= 10 (h = 0.01, X = 16, W = #212's); the odd part removes the truncation seed  (max relative deviation 6.9e+01 (bar 0.001); at t = 10: -6.9e+01)
+    (G3: 5.1 s)
+[pass] PP: planted pulse series (own response, two floors, row quantization; ranges of the development runs) through bisect, series, fit_set and the window rule: A* recovered to 3e-14, primary slope within 2.5 % of 1/W and within the 5 % comparison  (A* recovered 40 of 40; within 2.5 %: 40 of 40; within 5 %: 40 of 40; mean error -1.2e-02, max |error| 2.1e-02)
+[pass] PX: the same planted pulse series with the time unit scaled by sqrt2 fails the 5 % comparison in every seed  (40 of 40)
+[pass] PS: the same planted series with the own response decaying six times slower (undecayed at tmin) fails the 2.5 % slope rule in at least half of the seeds: the rule can fail  (21 of 40)
+    (PP: 0.5 s)
+[pass] PL: planted series (slope 1/W, sigma 0.01 plus the row quantization) through the same bisect, series, fit_set: A* recovered, 1/W inside the fit spread in >= 90 % of 40 seeds  (W = 0.97008: 1/W inside the spread in 40 of 40, A* recovered in 40 of 40, primary error mean -1.2e-04; 1/(sqrt2 W) rejected in 40 of 40; W = 0.49417: 1/W inside the spread in 40 of 40, A* recovered in 40 of 40, primary error mean -6.1e-05; 1/(sqrt2 W) rejected in 40 of 40)
+[pass] PX: a planted series with the time unit scaled by sqrt2 (slope 1/(sqrt2 W)) is rejected by the comparison with 1/W in every seed
+    (PL: 0.7 s)
+
+9 checks, 6 pass, 3 fail: ['G1', 'G2', 'G3']; mutation L_sign
+mutation L_sign: fired ['G1', 'G2', 'G3'], declared ['G1', 'G2', 'G3']: equal
+rc=1
