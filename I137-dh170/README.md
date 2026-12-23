@@ -45,7 +45,17 @@ A control fires when at least one target fails. The silent targets are printed.
 | `skip-y` | `planted-merge`, `planted-cross` | the roots of y are not classified |
 | `family-nomerge` | `planted-merge` | the double root at μ = 0 becomes a pair 1e-5 apart |
 | `family-nocross` | `planted-cross` | the member at w = 1 moves to w = 1 + 3.3e-7 |
+| `cls-fixed` | `far` | every root cell is classified at the base precision (added 2026-12-23, see Run history) |
 
 ## Run history
 
 - 2026-12-23: controls done (14 mutation controls all fire; baseline paper/lemmas/planted pass). Grids started at code commit 0c5f995 (units nm-i137-grid-Le, nm-i137-grid-Rodal).
+- 2026-12-23: the first start of the grids (code 0c5f995, records in pilot/grid0_*) stopped after its first two speeds. Le v=0.002 and
+  Rodal v=0.005 were unresolved: the branch-B point of P at z = 2590.1 and z = 1031.3 (r = 161.9 and 128.9, w = 0.9999953 and 0.99997)
+  was classified at 50 and 90 digits and needs about z / ln 10 more. Fix: a root cell that ends at z is classified at a raised
+  precision (`cls_dps`), the new check `far` (Le v = 1/100 and 1/500) and its mutation control `cls-fixed` were added and fire as
+  intended, the paper check gives the same radii as before (3.58e-12 and 3.34e-12). Evidence of the failure and of the fix:
+  pilot/far_classify_Le_0.01.txt (dps 50: 87 unresolved boxes after 214 s; dps 235: one box in 1.2 s), pilot/far_scan_Le_0.002.txt (the
+  tanh-form P changes sign at z = 2590.1 only). The 14 other controls ran before this change; their targets run on cells that end at
+  z <= 43.5 (paper) or on planted problems (no rebuild), where the precision rule changes nothing. The baseline (all checks) is rerun
+  at the final code and logged in controls/baseline2.log. The grids are restarted from empty files.
