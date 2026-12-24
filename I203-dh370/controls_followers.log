@@ -1,0 +1,23 @@
+control a1:(1.5,3000):185-walk: ok  class=crossing fail=[] yinf=5.13e-07(tol 1e-05) ratio=4.87e-07(tol 2e-05) F2=1.07e-08(tol 1e-06) d_eta=8.48e-06(tol 1e-04) eta_k-eta*=3.62375e-9 yinf=1.950639e-5 ratio=1.00017 F2=-5607.753482
+control a1o:(1.5,3000):offgrid-walk: ok  class=crossing fail=[] yinf=5.08e-07(tol 1e-05) ratio=2.32e-06(tol 2e-05) F2=5.46e-09(tol 1e-06) d_eta=3.62e-11(tol 1e-08) eta_k-eta*=3.58388e-9 yinf=1.950639e-5 ratio=1.00017 F2=-5607.753453
+control a2:(2,3000):185-walk: ok  class=crossing fail=[] yinf=9.78e-07(tol 1e-05) ratio=1.01e-05(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=4.391874e-5 ratio=1.00021 F2=-4547.849292
+control a2o:(2,3000):offgrid-walk: ok  class=crossing fail=[] yinf=9.79e-07(tol 1e-05) ratio=1.12e-05(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=4.391874e-5 ratio=1.00021 F2=-4547.849288
+control a3:(-2,-3000):185-walk: ok  class=crossing fail=[] yinf=9.78e-07(tol 1e-05) ratio=1.01e-05(tol 2e-05) F2=7.97e-09(tol 1e-06) d_eta=3.49e-06(tol 1e-04) eta_k-eta*=9.76449e-9 yinf=-4.391874e-5 ratio=1.00021 F2=4547.849292
+control a3o:(-2,-3000):offgrid-walk: ok  class=crossing fail=[] yinf=9.79e-07(tol 1e-05) ratio=1.12e-05(tol 2e-05) F2=6.99e-09(tol 1e-06) d_eta=4.30e-12(tol 1e-08) eta_k-eta*=9.75714e-9 yinf=-4.391874e-5 ratio=1.00021 F2=4547.849288
+control b1:planted-crossing: ok  class=crossing fail=[] yinf/A-1=1.78e-18 F2/F2_plant-1=2.40e-11(tol 1e-05) ratio=1.00001 eta_k-eta_c=1.64e-21 gate=1.09e-21
+control b2:planted-log-end: ok  class=other fail=['y0'] |y_end|/(c sqrt|kappa|)=0 F2/F2_plant-1=6.80e-28
+control c1:planted-tangency: ok  label=ETASTOP eta_end=-3.0 max|F,F',F''-exact|=4.65e-27(tol 1e-09) min_root_gap=0.00599 at eta=-1.006 rej=0 complex=0
+control c2:real-tangency(1.5,3000): ok  label=a3->0 sub=vertical p=3.0 eta_e=1.1000295913243533 min_root_gap=0.000581303 rej=5 complex=3 crate xstar=1.1000295913317528 eta_e=1.1000295913243533
+control d1:planted-regular-crossing: ok  label=regular p_ratio=0.00999703 p={0.01: '0.0034333333', 0.0001: '3.3343333e-5', 1e-06: '3.3333433e-7'}
+control d2:planted-log-floor: ok  label=floor p_ratio=1.0 p={0.01: '2.0', 0.0001: '2.0', 1e-06: '2.0'}
+control d3:planted-turn-on-curve: ok  label=a3->0 sub=vertical kappa_e=4.98406e-7 |eta_e-1|=6.0e-14 |F_e-F1|=6.9e-14 p=3.0
+control d4:planted-turn-off-curve: ok  label=turn sub=vertical kappa_e=7.0 |eta_e-1|=6.0e-14 |F_e-F1|=6.8e-14 p=3.0
+control d5:planted-F->0: ok  label=F->0 eta_zero=-0.227924077994 exact=-0.22792408
+control d6:planted-fold: ok  label=fold eta_end=0.99985600337532613 roots_rel=['6.0', '0.006', '0.006']
+control e1a:nearest-root-hops: ok  eps=1.0e-6 first accepted state off by more than 0.001 at t=1.006, |F''-exact| at t=2: 1.0
+control e1b:rank-continuity: ok  label=ETASTOP |F,F',F''-exact|/max(|exact|,1)=1.63e-11 1.84e-11 1.69e-32(tol 1e-09) acc=99 rej=17 start_ratio=9.86076e-32
+control e2:double-root: ok  label=UNDETERMINED reason=near-double root: the relative gap is below the resolution of the roots t_end=1.0 acc=52
+observation e2 without the landing mark: label=ETASTOP t_end=2.0 gap_rel=1.64828e-5 at eta=2.0000164827728833 |F''-exact|=0.0
+control e3:planted-regular-crossing: ok  label=ETASTOP (direct ETASTOP) crossings=1 |eta-eta_truth|=2.91e-17 |F''-truth|=1.41e-17(tol 1e-09) end |F,F',F''-truth|=5.96e-15 9.56e-14 1.47e-11 acc=343 rej=0; the 12.1 rule labels it a3->0 (transversal)
+controls failing: 0
+exit 0
