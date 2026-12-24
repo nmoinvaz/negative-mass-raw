@@ -16,3 +16,6 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
 - `dev/dev19_k0.py` and `dev/dev20_k0_cause.py` (with their `.out`): the failure of the design's K0 and its cause. Cited on the issue.
 - `dev/dev21_*` to `dev24_*`: K1 failing bit for bit, its cause (the x- ray ends at 25, #217's at 50), the tested fix, and the size of delta-hat. Cited on the issue.
   The first ran while another job paused it, so its time column is wall time.
+- `dev/dev25_gauge.out`: `evolve_endstate.py gauge` (script at 630702c): delta-hat of #217 changes by a coordinate part with h, and the runs
+  agree in M(r) on rays of equal min r. `dev26_gauge_pot101.out`: the same with b's potential scaled by 1.01. `dev27_cross.py` to
+  `dev30_match.py`: the exploratory scripts behind it. `dev31_report.out`: `report()` on the development cases (h = 0.02, 0.01).
