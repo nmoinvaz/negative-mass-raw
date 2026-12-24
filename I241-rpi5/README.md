@@ -31,3 +31,5 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
 - `logs/controls_a4.log`: the nine controls after amendment 4 (script 5423c02b10d2). `logs/controls_a5.log`: the same after amendment 5's
   code, identical details. `logs/controls_p5.log`: P5's first run (an uncommitted script, linear in x+). `controls_p5_cubic.log` and
   `controls_p5_order1.log`: P5 and its mutation with the cubic order check (script of commit 4afb2db).
+- `dev/dev42_p5out.py`: P5's compared cells outside the band, all within 0.15 % of min r. `dev43_p5reach.py`: P5's cells without a partner lie
+  above the reach of the cubic's lowest column. Both at commit 4afb2db.
