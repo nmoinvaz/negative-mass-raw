@@ -4,14 +4,14 @@
 set -u
 RAW=$(cd "$(dirname "$0")" && pwd)
 LIST=$(realpath "$1")
-W=$HOME/Source/negative-mass-i257/notes/wormhole_evolution
+W=${W:-$HOME/Source/negative-mass-i257/notes/wormhole_evolution}
 PY=$HOME/Source/negative-mass-venv314/bin/python
 I226=$HOME/Source/negative-mass-raw/I226-rpi5
 export OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 exec 9<"$0"
 flock -n 9 || { echo "a queue already runs" >&2; exit 3; }
 mkdir -p "$RAW/runs" "$RAW/logs"
-echo "$(date -Is) start $(basename "$LIST") script $(git -C "$W" rev-parse --short HEAD) dirty $(git -C "$W" status --porcelain | wc -l)" >> "$RAW/status.log"
+echo "$(date -Is) start $(basename "$LIST") script ${CODE:-$(git -C "$W" rev-parse --short HEAD)} from $W sha256 $(sha256sum "$W/constraint_flux.py" | cut -c1-12)" >> "$RAW/status.log"
 cd "$W" || exit 4
 while read -r job mutate limit; do
     [ -n "$job" ] || continue
