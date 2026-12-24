@@ -56,6 +56,14 @@ def main():
     print(f"null series cells with a resolved result, signal off: {nulloff}")
     tot = lambda c: tuple(sum(int(v[k]) for v in c.values()) for k in KEYS)
     print("totals (unresolved, right, wrong, none, resolved): on", tot(on), "off", tot(off), "#252", tot(base))
+    for name, sel in (("gated", "1"), ("not gated (stress columns)", "0")):
+        a = {k: v for k, v in on.items() if v["gated"] == sel}
+        b = {k: v for k, v in off.items() if v["gated"] == sel}
+        print(f"{name}: {len(a)} cells; (unresolved, right, wrong, none, resolved) on {tot(a)} off {tot(b)}")
+    lost = sorted((int(off[k]["resolved"]) - int(on[k]["resolved"]), k) for k in on if k in off)
+    print("cells that lose the most resolved results (off minus on):", [(n, " ".join(k)) for n, k in lost[-8:][::-1]])
+    wrong_on = [(" ".join(k), on[k]["wrong"], on[k]["resolved"], on[k]["gated"]) for k in sorted(on) if int(on[k]["wrong"]) > 0]
+    print("cells with a confidently wrong result, signal on (cell, wrong, resolved, gated):", wrong_on)
 
 
 main()
