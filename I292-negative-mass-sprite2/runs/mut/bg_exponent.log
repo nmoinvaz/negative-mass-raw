@@ -1,0 +1,18 @@
+ellis_qnm2.py  mutate=bg_exponent  groups=SYM,BG  mpmath 1.3.0 sympy 1.14.0
+
+== symbolic: the background and the operator, derived from the field equations (sympy)
+FAIL    SYM-BG-n2: R_ab = 0 gives r0'' = (1 - w**2)/R and F' + 2(n-1)(r0'/r0)F = -2*w/R**5 for F = r0'^2 - 1 + r0^(-4) (so F = 0 through the throat); R_ll = -2 phi'^2 needs C^2 = 1 (constant: True)
+FAIL    SYM-BG-n3: R_ab = 0 gives r0'' = 2*(1 - w**2)/R and F' + 2(n-1)(r0'/r0)F = -2*w/R**7 for F = r0'^2 - 1 + r0^(-6) (so F = 0 through the throat); R_ll = -2 phi'^2 needs C^2 = 3 (constant: True)
+PASS    SYM-BG-closed: D = 4: r0 = sqrt(1 + l^2) gives R_ab = 0 and R_ll (1 + l^2)^2 = -2 (C^2 = 1 = n(n-1)/2)
+PASS    SYM-OP-n2: derived Y_tt = Y'' - pY' + qY - 2(n-1)g/R (g enters with coefficient -2/R), p - p_note = 0: True, q - q_note = 0: True
+PASS    SYM-CONS-n2: E1tt and E1ll vanish at g = 0 once Y_tt = DY (and its l-derivative) is used
+PASS    SYM-OP-n3: derived Y_tt = Y'' - pY' + qY - 2(n-1)g/R (g enters with coefficient -4/R), p - p_note = 0: True, q - q_note = 0: True
+PASS    SYM-CONS-n3: E1tt and E1ll vanish at g = 0 once Y_tt = DY (and its l-derivative) is used
+PASS    SYM-X-n2: chain rule x = 1/r0 turns the derived operator into x^4 s^2 f'' + [(n+2) x^3 s^2 + (n-1) x^(2n+1)] f' + [n x^2 s^2 + (n-1) x^(2n)] f, s^2 = 1 - x^(2(n-1)); differences 0, 0, 0
+PASS    SYM-X-n3: chain rule x = 1/r0 turns the derived operator into x^4 s^2 f'' + [(n+2) x^3 s^2 + (n-1) x^(2n+1)] f' + [n x^2 s^2 + (n-1) x^(2n)] f, s^2 = 1 - x^(2(n-1)); differences 0, 0, 0
+== the background r(l) by integrating R_ab = 0 (r r'' = (n-1)(1 - r'^2), from the throat r = 1, r' = 0); the engine itself does not use r(l)
+FAIL    BG-n2: first integral r'^2 - 1 + r^(-4) along the solution: max 2.5e-01 (bar 1e-9); against the closed form sqrt(1 + l^2): max 3.2e-12 (bar 1e-9); l(x) = int_x^1 dxi/(xi^2 sqrt(1 - xi^2)) at l = 1, 5, 20: errors 2.9e-13, 8.5e-13, 3.8e-13 (bar 1e-8)
+FAIL    BG-n3: first integral r'^2 - 1 + r^(-6) along the solution: max 1.5e-01 (bar 1e-9); l(x) = int_x^1 dxi/(xi^2 sqrt(1 - xi^4)) at l = 1, 5, 20: errors 7.0e-13, 9.9e-14, 3.3e-13 (bar 1e-8)
+
+11 checks, 7 pass, 4 fail: SYM-BG-n2, SYM-BG-n3, BG-n2, BG-n3  (4 s)
+exit 1
