@@ -1,0 +1,73 @@
+
+running 12 tests
+limit_steps_wrong_inputs --- FAILED
+... 4/12
+limit_steps_f64 --- FAILED
+.. 7/12
+limit_steps_dd --- FAILED
+.. 10/12
+limit_steps_qd --- FAILED
+.
+failures:
+
+---- limit_steps_wrong_inputs stdout ----
+
+thread 'limit_steps_wrong_inputs' (128737336) panicked at tests/plane.rs:1197:5:
+assertion `left != right` failed
+  left: [-8.673617379884035e-19, 0.04, 0.08, 0.10500000000000001]
+ right: [-8.673617379884035e-19, 0.04, 0.08, 0.10500000000000001]
+
+---- limit_steps_f64 stdout ----
+L1 A constant 0.04 f64: 33 steps (simulated 33), hmax 4.000e-2, plane 7.887e-16, ln_vol error 1.421e-14 (bar 4.708e-11)
+L1 B 0.03 then 0.05 f64: 33 steps (simulated 33), hmax 5.000e-2, plane 5.089e-16, ln_vol error 2.132e-14 (bar 4.708e-11)
+L1 C the end rule f64: 3 steps (simulated 3), hmax 5.000e-2, plane 4.156e-16, ln_vol error 3.553e-15 (bar 5.512e-12)
+L1 D backward f64: 3 steps (simulated 3), hmax 5.000e-2, plane 1.922e-13, ln_vol error 2.012e-13 (bar 3.725e-12)
+L1 E four ulps f64: 4 steps (simulated 4), hmax 2.220e-16, plane 2.604e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+L1 E' four ulps backward f64: 4 steps (simulated 4), hmax 2.220e-16, plane 2.483e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+L1 F a rounded endpoint f64: 3 steps (simulated 3), hmax 4.441e-16, plane 3.422e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+L1 G a distance that rounds to the cap f64: 4 steps (simulated 4), hmax 4.000e-2, plane 8.868e-16, ln_vol error 2.665e-15 (bar 5.512e-12)
+
+thread 'limit_steps_f64' (128737334) panicked at tests/plane.rs:1128:9:
+assertion `left == right` failed: L1 G a distance that rounds to the cap f64: the step list
+  left: [-8.673617379884035e-19, 0.04, 0.08, 0.10500000000000001]
+ right: [-8.673617379884035e-19, 0.039999999999999994, 0.07999999999999999, 0.105]
+
+---- limit_steps_dd stdout ----
+L1 A constant 0.04 dd: 33 steps (simulated 33), hmax 4.000e-2, plane 2.989e-32, ln_vol error 5.916e-31 (bar 5.227e-27)
+L1 B 0.03 then 0.05 dd: 33 steps (simulated 33), hmax 5.000e-2, plane 2.306e-32, ln_vol error 5.916e-31 (bar 5.227e-27)
+L1 C the end rule dd: 3 steps (simulated 3), hmax 5.000e-2, plane 3.207e-32, ln_vol error 0.000e0 (bar 6.119e-28)
+L1 D backward dd: 3 steps (simulated 3), hmax 5.000e-2, plane 3.845e-29, ln_vol error 3.404e-29 (bar 4.136e-28)
+L1 E four ulps dd: 4 steps (simulated 4), hmax 2.220e-16, plane 2.503e-32, ln_vol error 2.465e-32 (bar 1.233e-28)
+L1 E' four ulps backward dd: 4 steps (simulated 4), hmax 2.220e-16, plane 3.633e-32, ln_vol error 6.163e-33 (bar 1.233e-28)
+L1 F a rounded endpoint dd: 3 steps (simulated 3), hmax 4.441e-16, plane 2.222e-32, ln_vol error 6.163e-33 (bar 1.233e-28)
+L1 G a distance that rounds to the cap dd: 4 steps (simulated 4), hmax 4.000e-2, plane 3.770e-32, ln_vol error 9.861e-32 (bar 6.119e-28)
+
+thread 'limit_steps_dd' (128737333) panicked at tests/plane.rs:1128:9:
+assertion `left == right` failed: L1 G a distance that rounds to the cap dd: the step list
+  left: [-8.673617379884035e-19, 0.04, 0.08, 0.10500000000000001]
+ right: [-8.673617379884035e-19, 0.039999999999999994, 0.07999999999999999, 0.105]
+
+---- limit_steps_qd stdout ----
+L1 A constant 0.04 qd: 33 steps (simulated 33), hmax 4.000e-2, plane 1.955e-64, ln_vol error 2.431e-63 (bar 6.380e-59)
+L1 B 0.03 then 0.05 qd: 33 steps (simulated 33), hmax 5.000e-2, plane 3.990e-64, ln_vol error 2.811e-63 (bar 6.380e-59)
+L1 C the end rule qd: 3 steps (simulated 3), hmax 5.000e-2, plane 6.602e-65, ln_vol error 3.798e-64 (bar 7.470e-60)
+L1 D backward qd: 3 steps (simulated 3), hmax 5.000e-2, plane 4.062e-62, ln_vol error 5.450e-62 (bar 5.048e-60)
+L1 E four ulps qd: 4 steps (simulated 4), hmax 2.220e-16, plane 6.526e-65, ln_vol error 5.460e-65 (bar 1.505e-60)
+L1 E' four ulps backward qd: 4 steps (simulated 4), hmax 2.220e-16, plane 1.092e-64, ln_vol error 9.496e-66 (bar 1.505e-60)
+L1 F a rounded endpoint qd: 3 steps (simulated 3), hmax 4.441e-16, plane 5.372e-65, ln_vol error 2.065e-64 (bar 1.505e-60)
+L1 G a distance that rounds to the cap qd: 4 steps (simulated 4), hmax 4.000e-2, plane 8.419e-65, ln_vol error 4.558e-64 (bar 7.470e-60)
+
+thread 'limit_steps_qd' (128737335) panicked at tests/plane.rs:1128:9:
+assertion `left == right` failed: L1 G a distance that rounds to the cap qd: the step list
+  left: [-8.673617379884035e-19, 0.04, 0.08, 0.10500000000000001]
+ right: [-8.673617379884035e-19, 0.039999999999999994, 0.07999999999999999, 0.105]
+
+
+failures:
+    limit_steps_dd
+    limit_steps_f64
+    limit_steps_qd
+    limit_steps_wrong_inputs
+
+test result: FAILED. 8 passed; 4 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.13s
+

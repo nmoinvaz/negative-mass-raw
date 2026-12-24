@@ -1,0 +1,35 @@
+[FAIL] N0: the code's background jets against central differences of r(v,U), F, phi, x and the three nonlinear equations (m = 0.5, 0.52, six points each); the coefficient matrices against the sympy matrices of D4  (jets 3.4e-10 (bar 1e-8), equations 1.6e-09 (bar 1e-6), matrices 2.0e+00 (bar 1e-12))
+      P1 level 4: raw max error / max |exact| (dr, dF, dphi) = 1.864e-02 2.836e-01 4.155e-02; max |dr_H| / max |dr| = 1.701e-02; march 0.78 s
+      P1 level 5: raw max error / max |exact| (dr, dF, dphi) = 1.864e-02 2.836e-01 4.155e-02; max |dr_H| / max |dr| = 1.701e-02; march 3.35 s
+      P1 level 6: raw max error / max |exact| (dr, dF, dphi) = 1.864e-02 2.836e-01 4.154e-02; max |dr_H| / max |dr| = 1.701e-02; march 11.36 s
+      P1 Richardson (4,5): error / max |exact| (dr, dF, dphi) = 1.864e-02 2.836e-01 4.155e-02
+      P1 Richardson (5,6): error / max |exact| (dr, dF, dphi) = 1.864e-02 2.836e-01 4.154e-02
+[FAIL] N1: P1: exact pure gauge (xi(v), eta(U)) of the extremal member through the solver, two Richardson pairs; delta r on H+ is zero  (Richardson errors ['2.84e-01', '2.84e-01'] (bar 1e-8); raw ratios [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0]] (bar [3.8, 4.2]); max |dr_H| Richardson / max |dr| ['1.7e-02', '1.7e-02'] (bar 1e-8))
+[FAIL] N6: P1 on H+: dphi_H = -4 sqrt2 eta(0), dF_H, d_U dr = 16 eta(0), d_U dphi = -4 sqrt2 eta'(0) + 8 sqrt2 eta(0) v (closed forms of D8) and the invariant d_U Y_H = d_U dr + 2 sqrt2 dphi_H = 0, Richardson of levels (5, 6)  (relative errors dphi_H: 1.2e-01, dF_H: 2.7e-01, d_U dr: 3.3e-02, d_U dphi: 1.8e-02; invariant 8.3e-02 (bars 1e-6))
+      N2 L: form constant; c1 = -7.477785e-05, c2 = 4.868480e-09; linear-fit residual ratios [1.0, 1.0], quadratic-coefficient ratios [1.0, 1.0], constant-fit / linear-fit residual 2.7e+00
+      N2 G: form constant; c1 = -7.546836e-05, c2 = 8.563667e-08; linear-fit residual ratios [1.0, 1.0], quadratic-coefficient ratios [1.0, 1.0], constant-fit / linear-fit residual 1.2e+00
+      N2 A0: form linear; c1 = 1.025229e-03, c2 = -1.093835e-04; linear-fit residual ratios [1.0, 1.0], quadratic-coefficient ratios [1.0, 1.0], constant-fit / linear-fit residual 3.9e+03
+      N2 A1R: form linear; c1 = -1.200477e-06, c2 = 1.026453e-03; linear-fit residual ratios [0.99, 1.0], quadratic-coefficient ratios [0.99, 1.0], constant-fit / linear-fit residual 8.6e+02
+      N2 A1L: form linear; c1 = 6.552415e-05, c2 = -3.694661e-06; linear-fit residual ratios [1.0, 1.0], quadratic-coefficient ratios [1.0, 1.0], constant-fit / linear-fit residual 2.0e+03
+[FAIL] N2: horizon law at m = 1/2: delta r_H is a polynomial of degree <= 1 in v for classes L, G, A0, A1R, A1L (degree-1 residual falls x4 per halving, quadratic coefficient falls) and at least one class has c2 != 0, levels (4, 5, 6)  (3 of 5 classes linear)
+      P2 (m = 0.52, kappa = 0.132053, K = 0.509936): c2 known -4.2019256869e-03; fit raw ['-4.1681296858e-03', '-4.1681433688e-03', '-4.1681501262e-03']; Richardson ['-4.1681479298e-03', '-4.1681523787e-03']; c1 Richardson ['-5.51e-05', '-5.51e-05']; whole-rectangle Richardson errors ['2.67e-01', '2.67e-01']; Y_H Richardson ['9.04e-04', '9.04e-04']
+[FAIL] N3a: P2: exact pure gauge at m = 0.52 through the same solver, Kruskal-type chart: the fit c1 + c2 e^{kappa v} returns c1 = 0 and the closed-form c2 = -eta(0) R'(x_h) K, Y_H = dr_H - g_h dphi_H = 0, whole rectangle to 1e-8 (Richardson pairs)  (c2 relative errors ['8.0e-03', '8.0e-03'] (bar 1e-8))
+[FAIL] N3b: P3: class L at m = 0.52: the law c1 + c2 e^{kappa v} (residual falls x4 per halving) and not linear in v (residual does not fall, > 10x the exponential's)  (exponential residuals ['2.0e-03', '2.0e-03', '2.0e-03'] ratios [1.0, 1.0]; linear residuals ['1.1e-01', '1.1e-01', '1.1e-01'] ratios [1.0, 1.0])
+[FAIL] N4: C1: class R (pulse on U = U0 at v = 6, nothing on v = 0): max |dr_H| / max |dr| falls x4 per halving and is <= 1e-6 at the finest level  (['3.74e-02', '3.74e-02', '3.74e-02'], ratios [1.0, 1.0])
+      N5 L: c2 transport 1.217609862e-21, fit 4.868479529e-09 (rel 7.8e-04, raw level 6 7.8e-04); c1 transport -7.476634452e-05, fit -7.477785379e-05 (rel 1.5e-04)
+      N5 G: c2 transport -2.216844042e-21, fit 8.563667044e-08 (rel 1.4e-02, raw level 6 1.4e-02); c1 transport -7.476634452e-05, fit -7.546835930e-05 (rel 9.4e-03)
+      N5 A0: c2 transport -1.094161201e-04, fit -1.093834673e-04 (rel 3.0e-04, raw level 6 3.0e-04); c1 transport 1.025323018e-03, fit 1.025229315e-03 (rel 7.1e-05)
+      N5 A1R: c2 transport 1.026211067e-03, fit 1.026453201e-03 (rel 2.4e-04, raw level 6 2.4e-04); c1 transport 0.000000000e+00, fit -1.200476669e-06 (rel 9.7e-05)
+      N5 A1L: c2 transport -3.694359842e-06, fit -3.694661062e-06 (rel 5.5e-05, raw level 6 5.5e-05); c1 transport 6.552226816e-05, fit 6.552415084e-05 (rel 2.9e-05)
+[FAIL] N5: C3: c1 = dr(0, 0) and c2 = dr_v(0, 0) from the transport ODE along the ray v = 0 (no 2D solver) against the 2D fit, Richardson of levels 5, 6 (five classes); shares the jets, matrices and ray ODE, not the grid or the march
+      N7 L: dr identity ['2.64e-06', '6.65e-07', '1.66e-07'] ratios [3.97, 3.99]; dphi identity ['8.65e-05', '2.16e-05', '5.40e-06'] ratios [4.0, 4.0]
+      N7 G: dr identity ['2.69e-06', '6.78e-07', '1.70e-07'] ratios [3.98, 3.99]; dphi identity ['8.15e-05', '2.04e-05', '5.09e-06'] ratios [4.0, 4.0]
+      N7 A0: dr identity ['8.77e-07', '2.19e-07', '5.48e-08'] ratios [4.0, 4.0]; dphi identity ['5.39e-06', '1.35e-06', '3.37e-07'] ratios [4.0, 4.0]
+      N7 A1R: dr identity ['1.16e-06', '2.89e-07', '7.23e-08'] ratios [4.0, 4.0]; dphi identity ['2.94e-06', '7.34e-07', '1.83e-07'] ratios [4.0, 4.0]
+      N7 A1L: dr identity ['4.70e-07', '1.18e-07', '2.94e-08'] ratios [4.0, 4.0]; dphi identity ['1.85e-06', '4.62e-07', '1.16e-07'] ratios [4.0, 4.0]
+      N7 R: dr identity ['4.47e-06', '1.12e-06', '2.80e-07'] ratios [4.0, 4.0]; dphi identity ['2.22e-06', '5.55e-07', '1.39e-07'] ratios [4.0, 4.0]
+[pass] N7: transverse derivatives on H+: d_v d_U dr = -2 dr_H and d_v d_U dphi = -2 dphi_H + 4 sqrt2 d_v dr_H (D9) hold in the evolved solutions, six classes, levels (4, 5, 6)  (both identities' errors fall x4 per halving and are <= 1e-5 at the finest level)
+elapsed 214 s
+
+1 of 9 checks pass; FAILED: N0, N1, N6, N2, N3a, N3b, N4, N5
+mutation k_cross: fired ['N0', 'N1', 'N2', 'N3a', 'N3b', 'N4', 'N5', 'N6']
