@@ -1,0 +1,1 @@
+cd ~/w290/notes/wormhole_evolution && PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 nice -n 10 ~/venv/bin/python second_sheet.py run --only=planted --mutate=no_split > ~/out290/dev/mut/no_split.log 2>&1; echo rc=$? >> ~/out290/dev/mut/no_split.log
