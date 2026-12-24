@@ -225,3 +225,7 @@ A20 (2026-12-24 05:38, `eigj1drop` rerun, `run_05_m_eigj1drop.log`, exit 1 by fa
 fnorm shows "singular or non-finite pivot at column 400 / 480 / 1200 (P-E) and 2520 / 3520 (E1)", converged False, sigma^2 stays at the start
 (6.10e-10 and 3.65e-9 from D). The 12.6 prediction (Newton fails or does not converge) holds. `run_03_m_eigj1drop.*` (exit 1 by the driver's
 exception) stays as the first attempt.
+
+A21 (2026-12-24 06:23, the declared S3Q run on 197d08e, `run_05_s3q.log`, `s3q.jsonl`, exit 1 by the failed check). Worst relative difference 2.1e-36 (limit 1e-45):
+eps = +1: P_c 8.2e-38, Z_c 2.7e-37, M 5.4e-37 (shooting 1275 s); eps = -1: P_c 3.4e-37, Z_c 1.1e-36, M 2.1e-36 (shooting 1427 s). Identical to the draft's `run_02_s3q` to the digits
+quoted. S3q is not met at the declared settings; the diagnosis (A14a, A16, A19) is post hoc and does not change that.
