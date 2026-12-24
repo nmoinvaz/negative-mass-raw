@@ -1,0 +1,40 @@
+PASS  S1R background (sympy, closed form of the RN-SV source): RN R'' + eps phi'^2 R/2: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V_phi - eps (A phi'' + 2 A phi' R'/R + A' phi'): residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T00 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T00 general form as printed minus G: differs, residual 2*Derivative(A(x), x)*Derivative(r(x), x)/r(x)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T11 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T11 general form as printed minus G: differs, residual 2*(A(x)*Derivative(r(x), x)**2 + r(x)*Derivative(A(x), x)*Derivative(r(x), x) - 1)/r(x)**2
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T22 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T22 general form as printed minus G: agrees
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T^t_t - T^x_x = -2 A r''/r: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) dR/dx = x/R in z: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T00) printed evaluated = G^t_t: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T22) printed evaluated = G^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) rho + P_perp = 3 m/r^5 - 2 Q^2 (1 - x^2)/r^6 = T^t_t - T^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T11) evaluated with 1/r^6 = G^x_x: residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (ii) (T11) evaluated as printed (1/r^4) minus G^x_x: differs, residual 4*z**2*(Q**2*z**8 - 4*Q**2*z**6 + 6*Q**2*z**4 - 4*Q**2*z**2 + Q**2 + z**8 - 2*z**4 + 1)/(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) (L-fin) F form at F = 2 q^2/r^4 equals the x form: residual 0
+FAIL  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^t_t[phi] + T^t_t[F] = G^t_t: residual 128*m*z**5*(-z**2 + sqrt(z**4 + 2*z**2 + 1) - 1)/(5*(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1))
+FAIL  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^x_x[phi] + T^x_x[F] = G^x_x: residual 128*m*z**5*(-z**2 + sqrt(z**4 + 2*z**2 + 1) - 1)/(5*(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1))
+FAIL  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^th_th[phi] + T^th_th[F] = G^th_th: residual 128*m*z**5*(-z**2 + sqrt(z**4 + 2*z**2 + 1) - 1)/(5*(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1))
+      elapsed 4 s
+Traceback (most recent call last):
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 772, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 744, in main
+    sys.exit(0 if check_command() else 1)
+                  ~~~~~~~~~~~~~^^
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 532, in check_command
+    w = check_numerics_members(MUT)
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 432, in check_numerics_members
+    xh = mp.findroot(Am, mp.mpf(bg.xh))
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/calculus/optimization.py", line 985, in findroot
+    raise ValueError('Could not find root within given tolerance. '
+    ...<2 lines>...
+                     % (norm(f(*xl))**2, tol))
+ValueError: Could not find root within given tolerance. (0.450799689170904488070404055516592531008872424262077677874383868102 > 1.51929083932156779959571876312991314467535453337919119460476479853e-64)
+Try another starting point or tweak arguments.
+exit status 1

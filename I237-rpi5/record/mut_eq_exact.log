@@ -1,0 +1,11 @@
+$ python bounce_evolve.py analyze --only=L2 --mutate=eq_exact --raw=DIR/runs
+MUTATION eq_exact
+  ran S_h0.02_Ap0_exact: N = 1900, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap0_exact: N = 3800, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0_exact: N = 7600, 28.6 s, static residual 7.1e-15, dead cells 0
+  ran ellis_h0.01_Ap0_exact: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap0_exact: N = 4000, 6.8 s, static residual 3.6e-15, dead cells 0
+[FAIL] L2: noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it
+       largest base/pulse inf (ellis, h = 0.01, window (10, 18)); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| 5.18e-04 (ellis, h = 0.01, window (6, 16))
+analyze: 0 of 1 pass, FAILED: L2; 52 s
+[exit 1]

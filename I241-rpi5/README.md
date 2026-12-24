@@ -1,0 +1,18 @@
+# I241-rpi5: the end state on the A > A* side of #217's black universes
+
+Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB; one core for this task), negative-mass-rpi5-i241.
+Issue: https://github.com/nmoinvaz/negative-mass/issues/241
+Worktree `~/Source/negative-mass-i241`, branch `wip/i241-endstate`. Python 3.14 (`~/Source/negative-mass-venv314`), numpy 2.5.4, numba 0.68.1,
+`nice -n 10`, `OMP_NUM_THREADS=1`, `NUMBA_NUM_THREADS=1`.
+
+Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *numerical evidence*.
+
+## Layout
+
+- `dev/`: development scripts and logs from before the design was posted. **Not of record**: no number in the note or the issue
+  rests on them unless the note says so and names it a development run. The column scripts are `dev10_cols.py`,
+  `dev16_cols.py` (c = −1), `dev11_look.py`, `dev17.py`; the controls tried are `dev13_planted.py`, `dev14_mut.py`, `dev15_k2.py`.
+  Their npz outputs are not kept; the runs of record store theirs.
+- `dev/dev19_k0.py` and `dev/dev20_k0_cause.py` (with their `.out`): the failure of the design's K0 and its cause. Cited on the issue.
+- `dev/dev21_*` to `dev24_*`: K1 failing bit for bit, its cause (the x- ray ends at 25, #217's at 50), the tested fix, and the size of delta-hat. Cited on the issue.
+  The first ran while another job paused it, so its time column is wall time.
