@@ -136,3 +136,22 @@ run: not met (2.1e-36 against 1e-45), rerun on 197d08e as `run_05`. `run_04b` ad
 A14b (2026-12-24, coordinator's note on N2). N2 tests only the direction and size of the fall from r_norm 60 to 80 (at least 1e4,
 where the model gives 3e-12). It does not test the predicted 1.75e-48. That value is compared in N4, and the report prints the
 measured relative M at 80 beside it. No error floor below 5.4e-41 is claimed for the shooting or the BVP before the run.
+
+A15 (2026-12-24 04:35, after `run_04_rnorm100` and `run_04_rnorm80`, before the rs and r_class series). Measured at eps = +1 so far
+(relative to the BVP star, r_class = r_norm + 30, rs 1e-8): r_norm 100: P_c 4.6e-61, Z_c 4.4e-54, M 2.0e-60 (predicted M 5.65e-60);
+r_norm 80: P_c 2.0e-49, Z_c 6.5e-49, M 1.32e-48 (predicted 1.75e-48, 0.15 and 0.5 of it for P_c, Z_c). N2 and N3 hold at 80.
+The coordinator asked for the shooting at three values of rs (1e-7 and two smaller) and of r_class (120 and two larger). They are run
+at r_norm 100, where the normalization mismatch (5.65e-60) is far below everything else, so that they show the shooting's own
+limits; the declared run's offset is r_class = r_norm + 30, so the series is 130 (the run above), 160 and 190. rs: 1e-7, 3e-8, 1e-8
+(the run above) and 3e-9; 1e-9 is not tried, since at order 30 the plan's step tol / |c_n| with |c_n| = rs^-30 = 1e270 underflows (A10).
+One value of each at r_norm 60 (rs 1e-7, r_class 120) shows whether they move the declared 5.4e-37.
+Predicted before running: the start's O(rs^5) error is the same function of (P_c, Z_c) in the BVP's left state and in the shooting's
+`central_state` (both are the leading order in r), so it moves both stars and not their difference; the classification resolution is
+exp(-2 k r_class) = 1e-75 at 130. Pass rule, declared now:
+- P1: at r_norm 100, for every rs and r_class above, relative P_c, Z_c and M are each at most 1e-45 (the bar) and the largest of
+  the three is at most 1e4 times that of the run at rs 1e-8, r_class 130 (4.4e-54), i.e. at most 4.4e-50.
+- P2: at r_norm 60, relative M with rs 1e-7 and with r_class 120 is within a factor 10 of 5.4e-37.
+If P1 fails at some rs or r_class, that setting limits the shooting and the report says at which value. If P2 fails, the
+normalization radius does not explain the declared miss alone. A failure of the run itself (an assertion in the plan) is reported
+as the setting's limit, not retried with another value.
+`run_06_*` holds them; they are post hoc diagnoses like `run_04`.
