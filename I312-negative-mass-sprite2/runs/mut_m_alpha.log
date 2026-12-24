@@ -1,0 +1,18 @@
+[pass] S0: the 4D equations of the action on the ansatz equal the project's three evolution equations and both constraints  (5 of 5 residuals 0)
+[pass] S1: delta(sqrt(-g) L) - d_a(sqrt(-g) Theta^a) = E_r dr + E_F dF + E_phi dphi with the equations of S0 and no derivative of dr, dF, dp  (0 derivative jets examined, 0 nonzero; coefficients off: none; 7 s)
+[pass] S2: J = Theta(phi, L_xi phi) - xi.L equals dQ on shell for arbitrary xi^V, xi^U  (2 of 2 components 0; 2 s)
+[pass] S3: f_V = f_U = 0 on every solution of the linearized equations about the member  (2 of 2 reduce to 0; 4 s)
+[FAIL] S4: f = -(kappa/4 pi) Phi as a polynomial in the first jets of (dr, dF, dp), modulo the background relations  (multiplier f/Phi = -kappa*(2*R1*(P1*U*V*dp(V, U)*r(V, U) - R1*U*V*dF(V, U) + U*Derivative(dr(V, U), U) + V*Derivative(dr(V, U), V) - dr(V, U))*r(V, U)*exp(F(V, U)) - (P1**2*U*V*r(V, U)**2*exp(F(V, U)) + 2*R1**2*U*V*exp(F(V, U)) - 2*R1*r(V, U)*exp(F(V, U)) - V0s*r(V, U)**2 + 1)*dr(V, U))/(4*pi*(2*R1*(P1*U*V*dp(V, U)*r(V, U) - R1*U*V*dF(V, U) + U*Derivative(dr(V, U), U) + V*Derivative(dr(V, U), V))*r(V, U)*exp(F(V, U)) - (P1**2*U*V*r(V, U)**2*exp(F(V, U)) + 2*R1**2*U*V*exp(F(V, U)) - 2*R1*r(V, U)*exp(F(V, U)) - V0s*r(V, U)**2 + 1)*dr(V, U))); residual kappa*dr(V, U)*r(V, U)/(4*pi); 1 s)
+[FAIL] S4a: f = -(kappa/4 pi) Phi using only V r_V = U r_U, V F_V = U F_U, V p_V = U p_U (no field equation)  (residual kappa*dr(V, U)*r(V, U)/(4*pi))
+[FAIL] S5: pure gauge L_eta(member), eta^V(V), eta^U(U): L_eta g is the ansatz perturbation; f = 0 and Phi = 0  (L_eta g matches: True; f -> 0; Phi -> R1*(-U*etaV(V) - V*etaU(U))*r(V, U); 3 s)
+[pass] S6a: static equations: V R^2 = 1 - (A (R^2)')'/2 from G_tt, G_rho rho, G_theta theta (computed from the metric)  (1 s)
+[pass] S6b: Q_{theta phi}[d_t] = R^2 A'/16 pi, and dQ = J = -xi.L on shell (xi = d_t)  (Q form True; residual of dQ - J: 0)
+[pass] S6c: M/8pi - kappa R_h^2/8pi = -(2M - rho_h)/8pi gives kappa r_S^2 + rho_h = 3 M  (solved M = R_h**2*kappa/3 + rho_h/3)
+[pass] S6n: c = -1, -1.5, -0.3 from the closed A(rho): kappa r_S^2 + rho_h - 3M; M from the tail of A; int V R^2 - (2M - rho_h) (upper limit 1e8)  (c=-1: 0.0e+00, -4.2e-18, -8.5e-18; c=-1.5: 0.0e+00, -6.4e-18, -1.3e-17; c=-0.3: -6.7e-52, -1.3e-18, -2.5e-18)
+[pass] S6d: V(phi = 0) = -c at the throat of the member c (V R^2 = 1 - A - rho A'), so V depends on c  (V(0) = -c, d(V R^2)/dc at 0 = -1)
+[pass] S7: surface term of the scalar at infinity: -4 pi (xi.Theta_phi) -> (eps/2) q dphi_inf for phi = phi_inf + q/rho  (limit = -dphi_inf*q/2)
+[pass] D1: Ding et al.'s T equals f'(rho_h)/4 pi at c = -1.5, -0.3; their printed Smarr formula M = 2TS + (2M - rho_h) fails by the amount shown; M = 2TS - (2M - rho_h) holds  (c=-1.5: rho_h=0.339617, T-f'/4pi=1.4e-42, printed misses by -0.5940, S6 form misses by 0.0e+00; c=-0.3: rho_h=-0.926754, T-f'/4pi=0.0e+00, printed misses by -2.1082, S6 form misses by -1.0e-41)
+11 of 14 checks pass; mutation m_alpha fires S4,S4a,S5
+[FAIL] P1: Schwarzschild mass variation, Kruskal chart at fixed (V, U), xi = (1/4M)(V d_V - U d_U): 4 pi f = dM and 4 pi f = -kappa Phi  (14 points; max |4 pi f - 1| = 5.3e-51, max |4 pi f + kappa Phi| = 2.6e+00; background equation residual 5.3e-51)
+[pass] P2: the exact mass mode of #259 (c = -1) through #303's chart code: 4 pi f = kappa c1 = 1/pi per unit dL  (50 points on slices w != 0; max |4 pi f - 1/pi| = 8.0e-13)
+1 of 2 checks pass; mutation m_alpha fires P1

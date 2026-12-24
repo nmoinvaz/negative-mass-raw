@@ -1,0 +1,17 @@
+CHECK C6_COMPLETE: FAIL  a synthetic complete set (2 ensembles of 8 distinct realizations) is complete; short {(6, 1000.0, 'base'): (8, 8), (6, 1000.0, 'phi'): (8, 8)}, repeated {}
+CHECK COMPLETE6: FAIL  16 of 16 realizations present and finished: (6, 1000, base) 8, (6, 1000, phi) 8; short [(6, 1000.0, 'base'), (6, 1000.0, 'phi')]
+  (6, 1000, base) n=8 mean -7.61e-11 std 1.86e-10 rms 1.90e-10 | median eps_Y 1.17e-14 smallest sine 6.88e-05 A_6 = 1.705e-10 (bootstrap SD 3.83e-11 = 22%, 16..84% 1.38e-10 .. 1.97e-10; per-realization eps_Y/sin range 6.98e-11 .. 2.98e-10)
+    signed gaps: -2.007e-10 -1.999e-10 -7.376e-11 -3.017e-10 -1.489e-10 +2.578e-10 +1.342e-10 -7.618e-11 | eps_Y: 1.35e-14 1.35e-14 4.80e-15 2.05e-14 9.96e-15 1.80e-14 9.51e-15 4.97e-15 | walls: 36 36 35 36 35 37 35 36
+  (6, 1000, phi) n=8 mean -6.92e-11 std 3.90e-10 rms 3.71e-10 | median eps_Y 8.81e-15 smallest sine 3.42e-05 A_6 = 2.577e-10 (bootstrap SD 7.19e-11 = 28%, 16..84% 1.90e-10 .. 2.90e-10; per-realization eps_Y/sin range 4.43e-11 .. 8.48e-10)
+    signed gaps: +8.449e-10 +4.063e-11 -2.928e-10 -1.342e-10 -2.519e-10 -2.693e-10 -3.573e-10 -1.332e-10 | eps_Y: 2.90e-14 1.51e-15 9.91e-15 4.50e-15 8.51e-15 9.10e-15 1.21e-14 4.45e-15 | walls: 48 51 49 48 49 48 48 49
+CHECK A6: PASS  A_6 within a factor 2 of the B1 prediction (1.84e-10 base, 2.71e-10 phi): base 1.961e-10 ratio 1.07; phi 2.663e-10 ratio 0.98
+INFO base: A_6 / declared A (rtol 1e-13, l = 5) = 1.31; rms of the gaps / declared A = 1.27 (#271's PRED rule at gamma = 1000: 1/3 .. 3); rms / A_6 = 0.97; rms of #271's (6, 12000) / 144 = 1.817e-10
+INFO RATIO_271 base: A_6 / A_5 (#271's sprite2 ensemble, 2.882e-10) = 0.68 (predicted 0.62); machine-corrected A_6 = A_6 x (A_5 sprite2 / A_5 here) = 4.648e-10 against 1.84e-10
+INFO base: the carry A_6 = A_5 (matched, 1.216e-10) against the measured 1.961e-10: ratio measured / carried 1.61; B1 predicts 0.62, B2 0.70; within a factor 2 of the carry: True
+INFO phi: A_6 / declared A (rtol 1e-13, l = 5) = 0.61; rms of the gaps / declared A = 0.84 (#271's PRED rule at gamma = 1000: 1/3 .. 3); rms / A_6 = 1.39; rms of #271's (6, 12000) / 144 = 2.743e-10
+INFO phi: the carry A_6 = A_5 (matched, 4.215e-10) against the measured 2.663e-10: ratio measured / carried 0.63; B1 predicts 0.33, B2 0.70; within a factor 2 of the carry: True
+INFO S5b: (5, 1000, base) here on 24 realizations (e = 0 .. 23): median eps_Y 7.55e-15, A_5 = 1.568e-10 (bootstrap SD 2.51e-11 = 16%, 16..84% 1.47e-10 .. 1.82e-10); sprite2's 8: median eps_Y 1.39e-14, A_5 = 2.882e-10; Mann-Whitney two-sided p = 0.057 for the two eps_Y samples; gap std here 3.04e-10 against sprite2's 2.94e-10
+INFO S5b: A_6 (base) / A_5 here on 24 = 1.09 (B1 predicts 0.62; the verdict RATIO of A3 uses the 8 of C6_REPRO8)
+INFO S12 (6, 12000, base) on this machine, n=8: rms 2.24e-08 (sprite2's 2.62e-08), median eps_Y 9.44e-14 (sprite2's 1.51e-13), A_eff = 1.648e-08 (sprite2's 2.643e-08), Mann-Whitney p = 0.574 for eps_Y; same-machine exponents with (6, 1000, base) here: p_rms = 1.92 (bootstrap SD 0.11), p_A = 1.84 (bootstrap SD 0.14)
+SUMMARY: 1 passed, 2 failed (C6_COMPLETE, COMPLETE6), 0 skipped of 3  [mutation drop_real]
+exit=1

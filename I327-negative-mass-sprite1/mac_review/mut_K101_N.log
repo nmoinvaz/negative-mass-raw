@@ -1,0 +1,13 @@
+       ray beta 0.3, V_b 1.0, U -0.5: c1 -0.17408229689032 (predicted -0.23561944901923), C 2.1875658599049, D_VL 1.15339731322, D_VL2 -0.0434703148998; 61 s
+       ray beta 0.3, V_b 1.0, U -1.0: c1 -0.17408229689033 (predicted -0.23561944901923), C 5.2208581996736, D_VL 2.06338501515, D_VL2 -0.0434703148998; 122 s
+       ray beta 0.3, V_b 0.05, U -0.5: c1 -0.17408229689032 (predicted -0.23561944901923), C 0.7000339161015, D_VL 0.707137730082, D_VL2 -0.0434703148998; 171 s
+       ray beta 0.3, V_b 0.05, U -1.0: c1 -0.17408229689032 (predicted -0.23561944901923), C 1.2440215783948, D_VL 0.87033402877, D_VL2 -0.0434703148998; 209 s
+       ray beta 0.3, V_b 1.0, U 0.0: c1 -0.17408229689032 (predicted -0.23561944901923), C 0.92111464609061, D_VL 0.773461949079, D_VL2 -0.0434703148998; 251 s
+       ray beta 0.3, V_b 1.0, U 0.5: c1 -0.17408229689032 (predicted -0.23561944901923), C 0.37857002377952, D_VL 0.610698562386, D_VL2 -0.0434703148998; 295 s
+[FAIL] N1: beta = 0.3: coefficient of V ln V in rho from the fit against -beta/(2kappa), six rays, bar 1e-6 relative  (relative errors 0.261, 0.261, 0.261, 0.261, 0.261, 0.261)
+[FAIL] N2: beta = 0.3: the order-by-order series (N = 6, C matched at V = 1e-4) against the ray at V = 1e-5, 1e-6, 1e-8, 1e-12, bar 1e-12; C against the fit's constant, bar 1e-10  (max relative difference 0.14; max C difference 0.967)
+[FAIL] N3: beta = 0.3: first-order reparametrization V -> V(1 + a beta ln V): the V ln V coefficient of d_a rho is beta(C - beta/2kappa) and the V ln^2 V coefficient -beta^2/(2kappa), bar 1e-6 relative to |beta|(|C| + |beta|/2kappa); regression of D_VL on C over the six rays: slope beta, intercept -beta^2/(2kappa)  (D_VL errors 0.781, 0.347, 2.02, 1.28, 1.64, 3.08; D_VL2 errors max 0.385; regression slope/beta - 1 = 1.14e-13, intercept 0.4971275553 vs -0.07068583471)
+       C(U) at V_b = 1: U -0.5: C 2.18756586, U -1.0: C 5.2208582, U 0.0: C 0.9211146461, U 0.5: C 0.3785700238; 296 s
+
+3 checks, 0 pass; failed: ['N1', 'N2', 'N3']; mutation K101; 296 s
+exit 1

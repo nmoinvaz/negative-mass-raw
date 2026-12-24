@@ -1,0 +1,14 @@
+[FAIL] F1: the family r = lam R, F = A - 2 rho lam'/lam + 1/lam^2 - 1 solves vv, v-rho, rho-rho, thth and the scalar equation of my Ricci in the ingoing chart  (worst relative residual 0.000817 over 2 values of beta and 3 points; bar 1e-20)
+       1 s
+[pass] P1: planted resonant ray (Fin = 2 kappa y - beta V): ray against V(C - (beta/2kappa) ln V) to 1e-20 relative at V = 1e-3 ... 1e-16; the fit returns -beta/(2kappa) to 1e-12  (ray vs closed form 2.76e-30; fit relative error 9.66e-30)
+       20 s
+[pass] P2: planted non-resonant ray (Fin = 2 kappa y - beta V^2): ray against C V - beta V^2/(2kappa) to 1e-20; the fit returns no V ln V, |c1| < 1e-12  (ray vs closed form 2.56e-30; c1 = -1.99e-31)
+       39 s
+[pass] P3: planted near-resonant ray (Fin = 2 kappa y - beta V^1.01): ray against V(C - beta V^0.01/(2 kappa 0.01)) to 1e-20; the estimator must tell it from the resonant case, |c1/(-beta/2kappa) - 1| > 0.05  (ray vs closed form 2.76e-30; fit c1/(-beta/2kappa) = 0.738828)
+       58 s
+       #321: c2 = 0.425569019101, B2 reading 0.9984625882; 110 s
+[FAIL] T1: beta -> 0 through #321's code: (i) its B2 reading (slope of d_V delta phi over -(pi/sqrt2) c2, V = 1e-8) within 1e-4; (ii) my fit at beta = +-1e-5, sqrt2 c_lin over -(pi/sqrt2)/2 within 1e-6; (iii) D_VL/beta at beta = 1e-5 against Pi(rho_b)/V_b within 1e-3  ((i) -0.00154; (ii) -0.261; (iii) D_VL/beta = 0.7654769412, Pi(rho_b)/V_b = 0.765378426, difference 9.85e-5 (C - beta/2kappa at O(beta)))
+       167 s
+
+5 checks, 3 pass; failed: ['F1', 'T1']; mutation K101; 167 s
+exit 1
