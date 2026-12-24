@@ -42,3 +42,9 @@ loosened after data; a control that fails on real data stops the work until the 
   was stopped at alpha_c 3.803313 (229 solves, 58 refused, 13869 s of stepping) and continued by run 03 from the checkpoint of
   that step with the native build (`run_03_base_cont.sh`); the step size restarts at its default. Binaries: `taylor_radial.7f918bc`
   (default) and `taylor_radial.7f918bc.native`, both built from commit 7f918bc.
+- A6 (2026-12-23, after E0 and before E3). E0 at the stall (run 03, alpha_c 3.99371291302, not 3.9935489: the first Linux
+  difference, reported) gave ln P(r_t) = -694.90 under the base rule and 32 steps with P < 1e-292. E3 as written (tails to 160/k)
+  reaches ln P(r_t) = -555 (arm a) and -421 (arm b) and could not test its prediction (the jump near -690). The tails are
+  extended to 280/k (arm a) and 340/k (arm b), 11.3 of `taylor_radial.md` states the range; the prediction and its refutation
+  condition are unchanged.
+

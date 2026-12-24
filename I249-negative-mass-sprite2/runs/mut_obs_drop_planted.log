@@ -1,0 +1,11 @@
+# 2026-12-24T02:43:17Z nice -n 10 ~/venv/bin/python horizon_recount.py planted --mutate=obs_drop
+PASS  P-T1: free model V = 0: obstruction at w = 1 is 0, the point with d = 2 is W = kappa, no sign change, and the decaying solution is Y = rho^(1/2)  (obstruction 0.000e+00; d=2 points [0.6366197723675814]; sign-change roots []; Y/rho^(1/2) spread 9.00e-14 (declared <= 1e-12))
+      elapsed 4 s
+FAIL  P-T2: Poeschl-Teller l = 1: obstruction = v1 = -8 kappa^2, outgoing branch not admitted (d = 1), the one root is kappa from the ingoing branch  (obstruction 0 (expected -3.24227787655); d=2 points [0.6366197723675814]; roots [0.6366197723675571] (declared |W - kappa|/kappa <= 1e-10))
+      elapsed 9 s
+PASS  P-T3: model with Y_inf = rho^(1/2)(1 + 3 rho)/(1 + rho): obstruction 0, d = 2 at kappa, the shot decaying solution equals Y_inf, sign-change roots equal the Chebyshev count  (obstruction 0.000e+00; d=2 points [0.6366197723675814]; shot/exact spread 6.34e-14 (declared <= 1e-9); sign-change roots [0.3807553], spectral [0.3807553])
+      elapsed 15 s
+PASS  P-F: slice functional on planted delta r = V g(U, Pi) with c2 = 1 exactly, V0 = 0, 0.5, 1, h = 0.02, 0.01, 0.005, two-step Richardson  (V exp(0.7 Pi) V0=0.0: 1.6e-17; V exp(0.7 Pi) V0=0.5: 1.7e-17; V exp(0.7 Pi) V0=1.0: 2.5e-17; V (1 - 0.4 U) V0=0.0: 0.0; V (1 - 0.4 U) V0=0.5: 6.9e-41; V (1 - 0.4 U) V0=1.0: 1.7e-39 (declared <= 1e-8))
+PASS  P-Q: Y_b shot from its Frobenius series (rho0 = 0.1) against Y_ref * int_0^rho 2K r e^{-2H}/(A R^2) dr at rho = 0.5, 2, 10, 40 (dps 40)  (max relative difference 5.88e-38 (declared <= 1e-25); I0 = 1.014903609928408892125694; 14 s)
+5 checks, 4 pass; failed: ['P-T2']; mutation ['obs_drop']; 29 s
+exit 1
