@@ -113,3 +113,22 @@ It is falsified if the values at 40 and 50 are not within a factor 10 of these, 
 `run_04_*` holds r_norm 100, 80, 50, 40 (r_class = r_norm + 30). The rs (1e-7 and smaller) and r_class (120 and larger) series that
 the coordinator asked for is run at the r_norm where the normalization no longer limits, and at r_norm 60 for one value of each
 to show whether they move the 60 result.
+
+A14a (2026-12-24, after the coordinator's two additions, before `run_04` starts).
+(1) The model's value at r_norm 60. The model is M_rel(r_norm) = c exp(-2 k (r_norm - 60)) with one constant c per eps, and c is the
+measured value at 60 (5.4e-37 at eps = +1), so its value at 60 is the anchor and not a prediction. Interpolating the model's own
+values at 50 (3.00e-31) and 80 (1.75e-48) log-linearly in r gives 5.40e-37 at 60, the anchor. The 2.1e-36 is the eps = -1 value
+(its own anchor, k = 0.64957); the comparison with it does not apply to eps = +1. The model has no absolute prefactor: an
+anchor-free value needs the BVP star's own Z (1 - 2 m / r) - 1 at r = 60 and its derivative with respect to Z_c, which `qdstar`
+does not print. Nothing here says the prefactor is explained; only the scaling in r_norm is tested.
+(2) Pass rule for the explanation (the normalization radius), declared before the runs. With M_pred(r) = 5.4e-37 exp(-2 k (r - 60)),
+k = 0.66144 (1.67e-25, 3.00e-31, 1.75e-48, 5.65e-60 at 40, 50, 80, 100):
+- N1: at r_norm 40 and 50, the measured relative M is within a factor 10 of M_pred, and the measured relative P_c and Z_c are
+  within a factor 10 of 0.15 M_pred and 0.5 M_pred (their ratios to M at 60).
+- N2: at r_norm 80 the measured relative M is at most 5.4e-41 (a fall of 1e4 from 60, against the predicted 3e-12).
+The explanation is supported if N1 and N2 hold and falsified if either fails. Two further lines are reported and are not part of
+the rule: N3, relative M, P_c and Z_c at 80 and 100 against the bar 1e-45 (the agreement at the matched radius), and N4, whether
+they are within a factor 10 of M_pred (if they lie above it, another limit sits there and the rs and r_class series says which).
+`run_04` is a post hoc diagnosis of the declared S3q miss and is labeled so. The S3q result of record is the declared-settings
+run: not met (2.1e-36 against 1e-45), rerun on 197d08e as `run_05`. `run_04b` adds r_norm 100 at eps = -1 (omega 0.7603; anchor
+2.1e-36, predicted 5.7e-59), for N3 at both eps.
