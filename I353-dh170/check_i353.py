@@ -170,7 +170,8 @@ def run_check():
             new = [SPR.sub('rel.spread (same r_m)=9.9e-04', x, 1) if i == 6 else x for i, x in enumerate(new)]
         if MUT == 'block' and l == 6:
             j = next(i for i, x in enumerate(new) if x.startswith('gamma=') and 'rtol 1e-12' in x and '1.2e+04' in x)
-            new[j] = new[j][:-1] + ('1' if new[j][-1] != '1' else '2')
+            m = re.search(r'(\d)(e[+-]\d+)$', new[j])
+            new[j] = new[j][:m.start()] + ('1' if m.group(1) != '1' else '2') + m.group(2)
 
         orow = [x for x in old if ROW.match(x)]
         nrow = [x for x in new[:no] if ROW.match(x)]
