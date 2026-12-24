@@ -1,3 +1,30 @@
+subset (b) of 12.8: `random.Random(203).sample(population, 20)`, the population the 120 records of conical_kappa_ends_records.json outside the six, in file order, drawn before any run on them
+
+| index | F_inf | C |
+|---|---|---|
+| 3 | 1.5 | 300000 |
+| 4 | 1.5 | 1e+06 |
+| 6 | 1.5 | 1e+07 |
+| 12 | -2 | -3e+06 |
+| 13 | -2 | -1e+06 |
+| 29 | 3 | 300000 |
+| 32 | 3 | 1e+07 |
+| 33 | 3 | 3e+07 |
+| 35 | 4 | 30000 |
+| 47 | 5 | 3e+06 |
+| 65 | 12 | 100000 |
+| 80 | 24 | 3e+06 |
+| 82 | 24 | 3e+07 |
+| 86 | 32 | 1e+07 |
+| 97 | 128 | -100000 |
+| 101 | 128 | -1000 |
+| 105 | 128 | -10 |
+| 111 | 128 | 10 |
+| 113 | 128 | 100 |
+| 124 | 128 | 3e+07 |
+
+only: 1.5:300000,1.5:1e+06,1.5:1e+07,-2:-3e+06,-2:-1e+06,3:300000,3:1e+07,3:3e+07,4:30000,5:3e+06,12:100000,24:3e+06,24:3e+07,32:1e+07,128:-100000,128:-1000,128:-10,128:10,128:100,128:3e+07
+
 agreement bar: crossing distance within 1e-06 of the B reference's Hermite zero; events of the two tolerances within 1e-06 of their distance, a vertical end within 1e-09
 
 | F_inf | C | B reference | its zero (below eta_kappa) | rtol 1e-12: first crossing | difference | rtol 1e-14: first crossing | difference | F'' there | against B | observation: the reference's own zero | difference of the 1e-12 run |
