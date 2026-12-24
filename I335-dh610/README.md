@@ -17,6 +17,7 @@ Acceptance (each can fail): y₁ from the slice equals #322's y₁ to 1e-3 (rela
 | `runs/lines/<datum>_<h>.npz` | raw lines through S of the 13 evolved data at h = 0.00125, 0.000625, 0.0003125: δr, δφ, g on the slice V = s, U = −s (|s| ≤ 0.1) and on V = U (|t| ≤ 6h); Y is built from them at read time, so every mutation reads the same lines |
 | `runs/check.log` | `static_amplitude.py check --cache=lines`: plants, references, the 13 data, datum R (the baseline) |
 | `runs/mut/<mutation>.log` | the same with `--mutate=<mutation>` on the stored lines (10 mutations) |
+| `runs/mut.sh`, `runs/check.exit`, `runs/mut.exits` | the launcher of the ten mutated runs and the exit codes of every run (all unit runs `nm-i335-check`, `nm-i335-mut`, nice 19) |
 | `runs/mutations.log` | `static_amplitude.py mutations runs/mut ""`: fired sets against the declared ones |
 | `dev/` | development runs (not of record): logs of the baseline and of the 10 mutations on the first line cache |
 
