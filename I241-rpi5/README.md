@@ -1,6 +1,6 @@
 # I241-rpi5: the end state on the A > A* side of #217's black universes
 
-Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB; one core for this task), negative-mass-rpi5-i241.
+Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB; one core for this task), negative-mass-rpi5-i241 and -i241-me2.
 Issue: https://github.com/nmoinvaz/negative-mass/issues/241
 Worktree `~/Source/negative-mass-i241`, branch `wip/i241-endstate`. Python 3.14 (`~/Source/negative-mass-venv314`), numpy 2.5.4, numba 0.68.1,
 `nice -n 10`, `OMP_NUM_THREADS=1`, `NUMBA_NUM_THREADS=1`.
@@ -52,14 +52,19 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   05:37:01Z to 05:37:53Z and 05:37:53Z to 05:38:13Z.
 - `dev/batch.sh`: after the pilot, runs the pre-run controls, each of their mutations, `planted`, `runs`, `record`, the two later
   mutations and `gauge`, one process at a time, and stops at the first unexpected result. Logs: `logs/final_*.log`, `runs.log`,
-  `record.log`. The development cases in `rho/` and `cols/` are reused by `runs`: the code reached from `case()` has not changed since
+  `record.log` (`batch.log` is its timeline). The development cases in `rho/` and `cols/` are reused by `runs`: the code reached from `case()` has not changed since
   the commits that made them.
 - `logs/record.log` (with `logs/batch.log`): `evolve_endstate.py record` at script 3a41f16454b7 (commit b66c19a). 13 of 14 checks pass and
-  **R1 fails**, so the batch stopped there: the `gauge217` and `Vp_sign` mutations and `gauge` did not run. The tables and verdicts it
-  prints are not yet accepted.
+  **R1 fails**, so the batch stopped there: the `gauge217` and `Vp_sign` mutations and `gauge` did not run. Coordinator's ruling on
+  the issue: R1 stays not met as declared, `record` keeps exit 1, and its verdicts are reported with R1 shown failed (note §10).
 - `dev/dev47_r1.py` and `.out`: why R1 fails. Ratios per band, sign changes of the residual, a second march of the three finest
   A - A* = 1e-5 cases with E + (W - S) in place of E + W - S (stored in `dev/dev47_r1/`), and `Vp_sign` on three pairs.
 - `dev/dev48_r1.py` and `.out`: the same reorder on the finer run of all six finest pairs, and a preview of one remedy put to the
   coordinator (a band counts only if its finer residual moves by < 10 % under the reorder). Nothing of record changes by it.
 - `logs/final_mut_gauge217.log` (R0 fires, exit 1) and `logs/final_gauge.log` (`gauge`, exit 0): the two steps of `dev/batch.sh` after
   `record` that do not depend on R1, run by hand. The `Vp_sign` mutation through `check_R1` has not run, since R1 fails without it.
+- `logs/final_reorder.log`: `evolve_endstate.py reorder` (script 65ac975a7339, commit 3eb2314), exit 0, 889 s. Post hoc, gates
+  nothing. Its numbers for the six finest pairs equal those of `dev/dev48_r1.out`.
+- `graph_endstate.svg`: M against x- on the rays x+ = 40, 80 and 119.5 at A - A* = 1e-4, against the static member.
+  `graph_endstate.py` draws it from `cols/`; run it from this folder with the venv's Python. `data_graphs.py` is an unchanged copy of
+  the drawing helper it imports.
