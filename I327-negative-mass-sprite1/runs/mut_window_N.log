@@ -1,0 +1,21 @@
+       ray beta 0.3, V_b 1.0, U -0.5: c1 -0.23561945003669 (predicted -0.23561944901923), C 1.3232949533238, D_VL 0.326302660975, D_VL2 -0.0706858345741; 14 s
+       ray beta 0.3, V_b 1.0, U -1.0: c1 -0.23561948287209 (predicted -0.23561944901923), C 4.3653516376807, D_VL 1.23892023934, D_VL2 -0.0706858230045; 29 s
+Traceback (most recent call last):
+  File "/home/sprite/w327/notes/black_universe/log_at_S_beta.py", line 454, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w327/notes/black_universe/log_at_S_beta.py", line 445, in main
+    run_N()
+    ~~~~~^^
+  File "/home/sprite/w327/notes/black_universe/log_at_S_beta.py", line 287, in run_N
+    r = ray_fits(fam, beta, Vb, U)
+  File "/home/sprite/w327/notes/black_universe/log_at_S_beta.py", line 254, in ray_fits
+    qv = [sol(wb - mp.log(V)) / V for V in Vs]
+          ~~~^^^^^^^^^^^^^^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/calculus/odes.py", line 274, in interpolant
+    ser, xa, xb = get_series(x)
+                  ~~~~~~~~~~^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/calculus/odes.py", line 253, in get_series
+    raise ValueError
+ValueError
+exit 1

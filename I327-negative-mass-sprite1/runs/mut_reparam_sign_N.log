@@ -1,0 +1,13 @@
+       ray beta 0.3, V_b 1.0, U -0.5: c1 -0.23561944901923 (predicted -0.23561944901923), C 1.3232949698687, D_VL -0.326302656255, D_VL2 0.0706858347058; 28 s
+       ray beta 0.3, V_b 1.0, U -1.0: c1 -0.23561944901923 (predicted -0.23561944901923), C 4.3653521876031, D_VL -1.23891982158, D_VL2 0.0706858347058; 57 s
+       ray beta 0.3, V_b 0.05, U -0.5: c1 -0.23561944901923 (predicted -0.23561944901923), C -0.17989325028524, D_VL 0.124653809791, D_VL2 0.0706858347058; 80 s
+       ray beta 0.3, V_b 0.05, U -1.0: c1 -0.23561944901923 (predicted -0.23561944901923), C 0.36460749690839, D_VL -0.0386964143667, D_VL2 0.0706858347058; 105 s
+       ray beta 0.3, V_b 1.0, U 0.0: c1 -0.23561944901923 (predicted -0.23561944901923), C 0.05284692618936, D_VL 0.054831756849, D_VL2 0.0706858347058; 134 s
+       ray beta 0.3, V_b 1.0, U 0.5: c1 -0.23561944901923 (predicted -0.23561944901923), C -0.4915337760617, D_VL 0.218145967524, D_VL2 0.0706858347058; 164 s
+[pass] N1: beta = 0.3: coefficient of V ln V in rho from the fit against -beta/(2kappa), six rays, bar 1e-6 relative  (relative errors 1.11e-20, 1.26e-19, 1.17e-21, 3.14e-21, 1.85e-21, 5.57e-22)
+[pass] N2: beta = 0.3: the order-by-order series (N = 6, C matched at V = 1e-4) against the ray at V = 1e-5, 1e-6, 1e-8, 1e-12, bar 1e-12; C against the fit's constant, bar 1e-10  (max relative difference 1.1e-19; max C difference 5.52e-20)
+[FAIL] N3: beta = 0.3: first-order reparametrization V -> V(1 + a beta ln V): the V ln V coefficient of d_a rho is beta(C - beta/2kappa) and the V ln^2 V coefficient -beta^2/(2kappa), bar 1e-6 relative to |beta|(|C| + |beta|/2kappa); regression of D_VL on C over the six rays: slope beta, intercept -beta^2/(2kappa)  (D_VL errors 1.4, 1.8, 2.0, 0.43, 1.27, 2.0; D_VL2 errors max 2.0; regression slope/beta - 1 = -2.0, intercept 0.07068583471 vs -0.07068583471)
+       C(U) at V_b = 1: U -0.5: C 1.32329497, U -1.0: C 4.365352188, U 0.0: C 0.05284692619, U 0.5: C -0.4915337761; 164 s
+
+3 checks, 2 pass; failed: ['N3']; mutation reparam_sign; 164 s
+exit 1
