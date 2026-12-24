@@ -98,3 +98,41 @@ such feature (`Cargo.toml` has `portable` only; `grep -rn mutate` over `src`, `t
 Its controls are tests that feed a check a wrong input and assert that it fails (`controls_fire`, `fires(...)`), as
 `CLAUDE.md` of the clone says. The new controls follow that, through `Opts` values (the issue's control is
 `max_rel_bar` alone) and through wrong inputs fed to a check.
+
+**Amendment A3 (the coordinator's, declared before any run of record).** The coordinator approved the design as posted,
+including discrepancies A2 and the scratch copy. One addition: #252's multiplicative-noise sweep as a **held-out check,
+not an acceptance criterion**. Its test file (`tests/locate_rounding.rs`, from `i252/multisolver_locate_rounding.diff`,
+which does not touch `src/locate.rs`) is applied in a scratch copy of the finished implementation, not on
+`feat/locate-signal`, and its gated sweep (`rounding_sweep`, `LOCATE_ROUNDING_SHARD=i/3`) is run with the signal on and
+off. Reported: the counts per cell against #252's, the same per-cell rule (at most 1 wrong per 100 resolved), and whether
+any null series becomes resolved. No constant changes from its result; a failure is reported as a discrepancy. With the
+signal off the counts must equal #252's exactly. Its reported failure at #206's settings: W2d f64 at delta = 2.2e-12
+gave 2 wrong of 100 resolved, and E1 (no singularity) f64 at the same delta gave 1 of 1.
+
+**Implementation notes before the runs of record (no constant changed; the design of the note is as committed).**
+
+1. The first build of `src/locate.rs` skipped the rows whose `c[k-1]` is zero in f64 when it estimated the noise, which
+   the note and the prototype do not do. On quad-double entire function 3 (sin(sqrt v) / sqrt v, whose top coefficients
+   underflow) it left no rows, the estimate failed, the bar was infinite and the series was `Unresolved` for that reason
+   under the `loose-bar` control (2 of 3 entire series not `Unresolved` instead of 3 of 3). Found by
+   `late_window_controls_fire`. The skip is removed: all-zero rows give an estimate of 0, as in the prototype, and the
+   control fires on 3 of 3 again.
+2. `bar-shrunk-weak` (the bars of the noise-free weak series times 1e-3) fires on 6 of 9 cells, not 8: silent on W3 f64
+   (error 0, as in #206), and now also on W2 double-double and quad-double. On those series the estimate reads the model
+   misfit over the window (2.1e-28 and 2.4e-54, against roundings of 1e-32 and 1e-64), which widens the bar of s to
+   2.7e-29 and 1.6e-56, so 1e-3 of it still covers the error (2.5e-33 and 1.6e-64). Pass criterion 7 asked for this list
+   to be printed and reported if it changed. The test now expects the new list. The planted `bar-shrunk` silent list
+   (`controls_fire`) is unchanged.
+3. Fingerprint of the table under the default options: 0xcc8a555fc5d8543f, equal on the default build, `--features
+   portable` and `-C target-feature=+avx2,+fma` (this machine). The legacy options reproduce 0x8fcffd3b32ed2d42 on all
+   three. aarch64 is left to CI.
+4. rustfmt and clippy are not installed on dh170 (no sudo): the code is formatted by hand to `rustfmt.toml` and CI's
+   lint job is the check.
+5. Commits of the clone (branch `feat/locate-signal`, from main e55701a): e5ea954 `locate: add the noise of the series
+   to the bar`; 0c07656 `locate: choose the grids of the sweep from the environment` (a grid selector so that the
+   held-out run takes the default grid alone, and one doc sentence). The runs of record are at 0c07656
+   (`run_10_commit.txt`), launched by `sys/run_record.sh` as the unit `nm-i251-record`.
+6. The #252 held-out check (A3): `~/Source/negative-mass-i251-libs/multisolver-i252`, a local clone at 0c07656 on the
+   scratch branch `scratch/i252`, with `i252_heldout/multisolver_locate_rounding.diff` (sha256 bf34157c...5995)
+   applied unchanged and one switch added in its `options()` (`i252_heldout/signal_switch.patch`:
+   `LOCATE_ROUNDING_SIGNAL=off` selects `Opts::legacy()`). It is built and run after the runs of record, one process.
