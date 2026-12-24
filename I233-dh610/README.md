@@ -91,3 +91,19 @@ loosened after data; a control that fails on real data stops the work until the 
   difference <= 1e-12). The declared form's numbers stay in the output as `own_rm`. Control: mutation `gate_dskew` multiplies star
   2's D by 1 + 1e-6 and must make G3 refuse. This changes what G3 compares, not its tolerance; the coordinator accepts or rejects it,
   and the declared form's four failures stay in the report. Scans run only on stars that pass.
+- A12 (2026-12-23, the coordinator's ruling on A11, accepted with a condition; before queue 11). G3 under A11 is both parts: (a) as
+  declared, the signs of D at each star's own r_m are equal at every grid point (they were at all four rows in the declared form), and
+  (b) the relative difference of D at one common r_m (star 1's) is <= 1e-12. Every scan of record states the r_m it used (the `r_m`
+  field of its `mroots` lines). At each row the scans (base and dense) also run on the second layout's star (tail 60, dmax 6) at its
+  own r_m (`alt=1`, lines marked `"layout":"second"`), and the verdict must be the same. The declared form's failures at the four rows
+  stay in the report, labeled "declared form, ill-posed (A11)". Queue 10 (binary c5a10a4) enforced (b) and recorded (a); its
+  4.0 and 4.015 scans were from that binary; queue 11 reruns every row with the final binary (a and b enforced), C4 `gate_dsign`
+  (negates star 2's D at the first grid point at its own r_m, so (a) must refuse while (b) is unaffected), and the second-layout scans.
+  K4 stays FAIL for 4.017906 as labeled, and K4L is reported beside it (A10).
+- A13 (2026-12-23, after queue 11). Queue 11 (binary `taylor_radial.b863c48.native`) ran C4, the four scans with the second-layout
+  scans, and K4 and K4L through the driver. K4L's first run (`run_11_k4_first_no_layout.log`) failed with a singular pivot because
+  the driver called `resolve` without `layout=1 tailbc=1`, the layout the 4.017906 checkpoint was solved in. The driver was fixed in
+  eb89256 (the two options only) and K4L rerun alone (`run_12_k4l.log`, `K4L.jsonl` holds both attempts). No tolerance, token or
+  criterion changed. The binary file `taylor_radial.c5a10a4.native` that queue 10 used was overwritten by a build of b863c48 after a
+  refused commit and moved to Trash; queue 10's outputs stand (its scans have `rm` null because that source did not print r_m) and
+  queue 11 repeats every row with b863c48.

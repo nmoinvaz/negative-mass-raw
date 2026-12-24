@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 59, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 52, in main
+    ke.run_continuation(co, end, s2["F2"], d0, rtol=rtol, dps=dps, marks=(), eta_stop=mpm.nstr(eta0 - (hi + 0.05) * d0, dps))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends.py", line 492, in run_continuation
+    res = continue_below(f, eta, [F, g], d0, mpm.mpf(eta_stop), dps=dps, rtol=rtol, stop=stop, marks=marks, observe=observe, x0=x0, t_max=t_max,
+                         eta_cap=None if eta_cap is None else mpm.mpf(eta_cap))
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 49, in watched
+    return ke_cont(*a, **k)
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends.py", line 353, in continue_below
+    observe("step", eta, Y, x, rts)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 48, in <lambda>
+    k["observe"] = lambda *v: (inner(*v), observe(*v))[0]
+                                          ~~~~~~~^^^^
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 38, in observe
+    roots = ", ".join(mpm.nstr(mpm.re(rts[i]), 12) + ("" if abs(mpm.im(rts[i])) == 0 else f"{mpm.nstr(mpm.im(rts[i]), 3):+}i") for i in order)
+  File "/home/nathan/Source/negative-mass-i203/notes/warp/conical_kappa_ends_window.py", line 38, in <genexpr>
+    roots = ", ".join(mpm.nstr(mpm.re(rts[i]), 12) + ("" if abs(mpm.im(rts[i])) == 0 else f"{mpm.nstr(mpm.im(rts[i]), 3):+}i") for i in order)
+                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Sign not allowed in string format specifier

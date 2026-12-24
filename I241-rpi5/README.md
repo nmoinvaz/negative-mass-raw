@@ -44,3 +44,9 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   numbers and verdicts equal those before it (the printed #269 min r shows `-` where no beta was fitted). The pilot was stopped by its
   PID for these and the earlier V1 runs: 04:51:10Z to 04:51:11Z, 04:51:20Z to 04:51:22Z, 04:51:47Z to 04:51:49Z, 04:59:47Z, 04:59:50Z
   to 04:59:56Z, 05:00:11Z to 05:01:55Z and 05:02:14Z to 05:02:19Z on 2026-12-24 (UTC).
+- `logs/controls_exact_*.log` and `dev/dev46_exact_vs_scan.py` and `.out`: the exact candidate fits (commit 38e1db1): S2, V1, P3 and the
+  mutations named by the files, and the scan of commit a078395 against the exact family-b fit on the development columns.
+  `controls_exact_p1.log` ran before the last two text edits of that commit (a usage line and one printed message). The pilot was stopped
+  by its PID for these runs and their trials, on 2026-12-24 (UTC): 05:18:53Z to 05:18:55Z, 05:19:00Z to 05:19:10Z, 05:19:14Z to
+  05:19:30Z, 05:19:33Z to 05:23:55Z, 05:24:41Z to 05:25:13Z, 05:25:19Z to 05:29:29Z, 05:30:19Z to 05:31:47Z, 05:31:59Z to 05:34:19Z,
+  05:37:01Z to 05:37:53Z and 05:37:53Z to 05:38:13Z.
