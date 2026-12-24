@@ -33,3 +33,5 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   `controls_p5_order1.log`: P5 and its mutation with the cubic order check (script of commit 4afb2db).
 - `dev/dev42_p5out.py`: P5's compared cells outside the band, all within 0.15 % of min r. `dev43_p5reach.py`: P5's cells without a partner lie
   above the reach of the cubic's lowest column. Both at commit 4afb2db.
+- `logs/xinterp.log`: `evolve_endstate.py xinterp` (amendment 6, condition 3; script of commit 7ebecae): M on matched rays linear
+  against cubic in x+. The pilot was stopped by its PID for this run, 04:39:47Z to 04:40:44Z on 2026-12-24 (UTC).
