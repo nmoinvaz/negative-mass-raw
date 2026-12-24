@@ -1,0 +1,28 @@
+settled_mass_route7.py analyze {'part': 'dev', 'mutate': 'no_run7', 'baseline': '/home/sprite/out333/raw/I333-negative-mass-sprite1/dev/ana_dev1.log'}: numba 0.68.1, numpy 2.5.4, python 3.14.4, negative-mass-sprite1, mutation no_run7, root /home/sprite/raw333/r (40 paths reassigned), 2026-12-24 19:20:01
+== part dev: the route ('Y1', 'Y2', 'Y3') from /home/sprite/raw333/r/I313-mac/runs (the stored Y route of #313 as a stand-in for the new route); frozen file /home/sprite/out333/FROZEN.json (sha256 c45b52f6bbb430f2...)
+[pass] ORDER7: every file of the route's runs was written before (the stand-in's stored runs predate) FROZEN.json  (FROZEN.json 2026-12-24 18:59:00, ROUTE.json -; 90 files, earliest 2026-12-24 18:50:54, latest 2026-12-24 18:50:54)
+== Runs read from /home/sprite/raw333/r/I313-mac/runs (and runs_rep): 7 of 7 (point, h) complete
+[pass] CFG: settled_mass.CRIT (F1, K, W1, rcut, tol, dxp, dm) equal #41's declared chain, X = 28 for G, the ghost pulse (xc 3, w 0.5), and the (B, xc, w) stored in each run equal the declared one
+[pass] FAM0: route_family with the default normal pulse (B, 3.0, 0.5) returns what threshold.family returns (the pulses, symmetry flag and signs), bit for bit
+[pass] RUNS: every (point, h) has its pstar, chain and member output and reads without error
+
+== Planted cases
+    PMEM g1 0 h 0.01: err g1 4.4e-16, r_th 0.0e+00, m+- 4.1e-11
+    PMEM g1 0 h 0.005: err g1 1.1e-16, r_th 1.6e-10, m+- 4.1e-11
+    PMEM g1 0.012 h 0.01: err g1 2.6e-08, r_th 3.2e-13, m+- 2.6e-08
+    PMEM g1 0.012 h 0.005: err g1 8.4e-08, r_th 6.9e-10, m+- 8.8e-08
+    PMEM g1 0.048 h 0.01: err g1 5.8e-07, r_th 5.1e-12, m+- 6.7e-07
+    PMEM g1 0.048 h 0.005: err g1 1.4e-07, r_th 2.3e-09, m+- 1.5e-07
+    PMEM g1 0.075 h 0.01: err g1 1.4e-07, r_th 1.3e-11, m+- 1.9e-07
+    PMEM g1 0.075 h 0.005: err g1 2.3e-07, r_th 3.5e-09, m+- 2.8e-07
+[pass] PMEM: planted static members (gamma_1 = 0, 0.012, 0.048, 0.075, known r_th, s_th, end masses) as profile slices through slice_masses, fit_asym, the parabolic throat minimum and asym_masses, h = (0.01, 0.005)  (max error gamma_1 5.8e-07 (bar 1e-05), r_th 3.5e-09 (bar 1e-06), m_+- 6.7e-07 (bar 0.0001))
+[pass] PDEP: planted growing pair (odd part q0 e^{lambda t}, known crossing times of 1e-3, 1e-2, 1e-1) through departure_time  (max |t_dep - exact| 6.3e-06 (bar 2e-05))
+    PTD gamma_1 0.012 r_th 0.997 v -1.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 0.995953 (0.995948), rdot_th -4.877e-04 (-4.879e-04)
+    PTD gamma_1 0.012 r_th 0.997 v -1.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 0.995953 (0.995948), rdot_th -4.877e-04 (-4.879e-04)
+    PTD gamma_1 0.048 r_th 0.999 v +2.0e-04 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.047994 (0.047994), r_th 0.999225 (0.999214), rdot_th +1.633e-04 (+1.638e-04)
+    PTD gamma_1 0.048 r_th 0.999 v +2.0e-04 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.047994 (0.047994), r_th 0.999225 (0.999214), rdot_th +1.633e-04 (+1.638e-04)
+    PTD gamma_1 0.075 r_th 1.008 v +2.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.074994 (0.074994), r_th 1.010134 (1.010113), rdot_th +1.140e-03 (+1.141e-03)
+    PTD gamma_1 0.075 r_th 1.008 v +2.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.074994 (0.074994), r_th 1.010134 (1.010113), rdot_th +1.140e-03 (+1.141e-03)
+    PTD gamma_1 0.012 r_th 1.001 v +1.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 1.002073 (1.002058), rdot_th +5.973e-04 (+5.982e-04)
+    PTD gamma_1 0.012 r_th 1.001 v +1.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 1.002073 (1.002058), rdot_th +5.973e-04 (+5.982e-04)
+[pass] PTD: planted pairs (odd part, trajectories of the measured size, rows every 0.5 in t from the exact static member) through member_at and speed_at: departure time, gamma_1, r_th and rdot_th at departure  (max error t_dep 7.2e-06 (bar 2e-05), gamma_1 4.8e-10 (1e-05), r_th 2.1e-05 (5e-05), rdot_th 1.4e-06 (5e-06))

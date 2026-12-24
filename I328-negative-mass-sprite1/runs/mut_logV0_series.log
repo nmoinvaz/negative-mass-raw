@@ -1,0 +1,19 @@
+       exact solve of #321's system: N = 7, nullity 31, 216 unknowns, 26 s
+       slice constants of the particular solution: A = -2.22144146908 (claimed -2.22144146908), B = -3.0200177, B_V = -3.0200177, C_U = 0.0; w(0) = 0.5641895835 (closed form 0.5641895835)
+[pass] R1: coefficient of ln|s| in d_N dphi along the slice, from the exact solution, equals -(pi/sqrt2) c2  (-2.2214414690792 against -2.2214414690792, relative 2.1e-41)
+[pass] R2: E1 of the series by the exact antiderivative and by quadrature of the numerical-derivative evaluator  (a=0.01: E1 1.877801129 vs 1.877801129 (8.9e-22); a=0.0001: E1 0.07830310202 vs 0.07830310202 (4.5e-22))
+[pass] R3: the closed form of E1 (A = -(pi/sqrt2) c2, B from the series) against the series integral, a = 1e-5, 1e-6  (a=0.0001: closed form 0.07830310214, series 0.07830310202, relative difference 1.49e-9; a=1.0e-5: closed form 0.01237640698, series 0.01237640698, relative difference 2.04e-11; a=1.0e-6: closed form 0.001796905649, series 0.001796905649, relative difference 2.4e-13; ratio of differences 1e-5 / 1e-6 = 84.92 (a^2 scaling: 100))
+[pass] R4: 6 random combinations of #321's null vectors added: A unchanged, E1 closed form with its own B, and B differs between them  (#0: A rel 2.1e-41, B -3.00747, E1(1e-5) 0.01238885, closed form diff 2.1e-11; #1: A rel 2.1e-41, B -3.37727, E1(1e-5) 0.012024898, closed form diff 2.1e-11; #2: A rel 2.1e-41, B -3.68963, E1(1e-5) 0.011721748, closed form diff 1.4e-11; #3: A rel 2.1e-41, B -3.81708, E1(1e-5) 0.011599172, closed form diff 1.4e-11; #4: A rel 2.1e-41, B -2.77767, E1(1e-5) 0.01261777, closed form diff 1.6e-11; #5: A rel 2.1e-41, B -2.53531, E1(1e-5) 0.012861482, closed form diff 2.7e-11; spread of B 1.282)
+[pass] R5: the closed form of E2 (w0 from the background, B_V, C_U from the series) against the series integral, a = 1e-5, 1e-6  (a=1.0e-5: closed form 0.006982639901, series 0.0069826399, difference 9.66e-11; a=1.0e-6: closed form 0.00101379545, series 0.00101379545, difference 9.91e-13)
+[FAIL] R6: particular solution: flux through V = eps  (F_V(0) does not exist: V^0 U^1 ln^1 V at V = 0)
+       terms of delta-theta on V = 0 (data on H-) in the particular solution: [2]; in the 31 null vectors: null6: U^[6]; null7: U^[7]; null10: U^[1]; null16: U^[1]
+[FAIL] R6b: 6 random combinations of null vectors (data on H- from a translation of V, which moves S): the flux through V = eps tends to the closed F_V(0) > 0 (at least one combination > 1e-3), deviations < 1e-6 at 1e-10, 1e-11 and falling  (#0: V^0 U^1 ln^1 V at V = 0; #1: V^0 U^1 ln^1 V at V = 0; #2: V^0 U^1 ln^1 V at V = 0; #3: V^0 U^1 ln^1 V at V = 0; #4: V^0 U^1 ln^1 V at V = 0; #5: V^0 U^1 ln^1 V at V = 0)
+[pass] R7: the closed form of the flux through H+ (U = 0, 0 < V < a) against the series integral, a = 1e-9, 1e-10  (a=1.0e-9: closed form 2.051316072e-6, series 2.051316072e-6, difference 1.96e-22; a=1.0e-10: closed form 2.540259095e-7, series 2.540259095e-7, difference 1.76e-22)
+[pass] R8: the second-order integrand (d/ds d_N dphi)^2 is flagged divergent with decade integral 18 A^2 10^k (1e-3 at k = 10); the E1 and E2 integrands are not flagged  (flagged: second-order True, E1 False, E2 False; T_10 = 8.882644e+11 against 8.882644e+11 (1.0e-18))
+       dr: lowest log degree 3 in the particular solution [(2, 1)], 4 over the null vectors
+       dOm: lowest log degree 1 in the particular solution [(1, 0)], 0 over the null vectors
+       dth: lowest log degree 1 in the particular solution [(1, 0)], 2 over the null vectors
+[FAIL] R9: no V^0 U^j ln V term in delta-theta or delta-r, in the particular solution or any null vector  (found: [('particular', 0, 2)])
+
+10 checks, 7 pass; failed: ['R6', 'R6b', 'R9']; mutation logV0; 34 s
+exit 1

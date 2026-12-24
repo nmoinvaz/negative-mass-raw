@@ -1,0 +1,64 @@
+== Stored runs read from /home/sprite/raw319/r
+22 training members read: B0 B0.025 B0.05 B0.1 B0.125 e7 e9 e10 e11 e12 W1 W2 W3 C1 C2 C3 N1 N2 N3 X1 X2 X3
+
+== Reader: FITQ's quantity at the 22 members against #305's printed table (settled_mass_route4_output.txt)
+  [ok] RD: the reader (rms_at on the stored rows) reproduces #305's printed rms at all 22 members to 0.01 -- largest relative difference 1.9e-03
+
+== The fit of (c1, c2) on the 21 asymmetric training members, against the frozen values
+    fitted (c1, c2) = (0.848499, 0.021669); frozen in the design (0.8485, 0.02167)
+  [ok] CFG: the refit over the 21 asymmetric members equals the frozen (c1, c2) to 0.001 relative -- relative difference 2.4e-05
+
+== Training members: observed rms, predicted rms with the frozen (c1, c2), factor (in sample), and the leave-one-member-out factor
+    member   gamma_1   rdot_th      S(window max)  rms_at       predicted    pred/obs  factor   LOO factor
+    B0.025   0.00294  -9.690e-05  2.07e-05   4.331e-07   5.137e-07   1.19      1.19     1.24
+    B0.05    0.01184  -3.026e-04  8.74e-05   3.472e-06   3.776e-06   1.09      1.09     1.09
+    B0.1     0.04832  +6.505e-05  3.67e-04   6.419e-06   9.710e-06   1.51      1.51     1.58
+    B0.125   0.07545  +1.594e-03  6.32e-04   1.071e-04   1.063e-04   0.99      1.01     1.01
+    e7       0.04851  -6.316e-04  6.92e-04   3.749e-05   3.174e-05   0.85      1.18     1.19
+    e9       0.04816  +5.094e-04  2.34e-04   2.337e-05   2.373e-05   1.02      1.02     1.02
+    e10      0.04801  +8.052e-04  1.55e-04   3.946e-05   3.452e-05   0.87      1.14     1.16
+    e11      0.04787  +1.011e-03  1.05e-04   5.120e-05   4.217e-05   0.82      1.21     1.24
+    e12      0.04773  +1.096e-03  9.80e-05   5.657e-05   4.446e-05   0.79      1.27     1.31
+    W1       0.01200  -5.048e-04  1.58e-04   8.639e-06   6.489e-06   0.75      1.33     1.35
+    W2       0.04798  -6.653e-04  5.81e-04   5.023e-05   3.095e-05   0.62      1.62     1.67
+    W3       0.07502  +4.989e-04  9.88e-04   2.475e-05   4.482e-05   1.81      1.81     1.87
+    C1       0.01199  -3.888e-04  1.36e-04   3.616e-06   5.191e-06   1.44      1.44     1.46
+    C2       0.04801  -2.916e-04  5.08e-04   1.893e-05   1.774e-05   0.94      1.07     1.07
+    C3       0.07483  +9.949e-04  8.99e-04   5.856e-05   6.881e-05   1.17      1.17     1.19
+    N1       0.01199  -4.348e-04  1.45e-04   5.569e-06   5.723e-06   1.03      1.03     1.03
+    N2       0.04799  -4.177e-04  5.30e-04   2.974e-05   2.214e-05   0.74      1.34     1.36
+    N3       0.07502  +8.649e-04  9.21e-04   4.586e-05   6.217e-05   1.36      1.36     1.39
+    X1       0.01200  -1.130e-03  1.80e-03   6.460e-05   4.106e-05   0.64      1.57     2.21
+    X2       0.04755  -2.733e-03  4.43e-03   1.461e-04   1.505e-04   1.03      1.03     1.03
+    X3       0.07491  -2.439e-03  7.23e-03   2.087e-04   2.462e-04   1.18      1.18     1.19
+  [ok] TIN: in sample, the frozen predictor is within 2 at all 21 asymmetric members (a descriptive bar from the development spread, not the issue's 1.5) -- largest factor 1.81 at W3
+  [ok] TLO: leave one member out (refit on 20, predict the 21st): within 2.5 at every member -- largest factor 2.21 at X1
+  [FAIL] ACC-TRAIN: acceptance, training part: in sample, all 21 asymmetric members within the factor 1.5 -- 17 of 21 within 1.5; largest factor 1.81 at W3
+    B0 (gamma_1 = -8.5e-09): rms_at 3.61e-09; the law gives 6.0e-08; the symmetric member has M_+ = M_- by mirror symmetry (#213), its rms is a roundoff floor, outside the law
+  [FAIL, post hoc] B0: B0 within the factor 1.5 of the law (declared outside the law's domain: the symmetric member) -- factor 1.7e+01
+
+== The candidate forms (selection record, training members only): in-sample and leave-one-out largest factors
+    kin only: c1 |rdot| g1                 c = (1.041, 0.01)  in sample   4.18 (X1    )  leave one out   4.49 (X1)
+    kin (+) S: hypot(c1 |rdot| g1, c2 S)   c = (0.8485, 0.02167)  in sample   1.81 (W3    )  leave one out   2.21 (X1)
+    kin + S (linear sum)                   c = (0.7549, 0.01234)  in sample   1.93 (X1    )  leave one out   2.94 (X1)
+    kin (+) S g1                           c = (1.025, 0.1787)  in sample   4.12 (X1    )  leave one out   4.49 (X1)
+    kin (+) S / g1                         c = (0.959, 0.0001168)  in sample   2.86 (X1    )  leave one out   5.33 (B0.025)
+    S only                                 c = (0.06057, 0.003)  in sample   9.53 (e12   )  leave one out  10.67 (e12)
+
+== Planted members: synthetic runs in the formats of the stored ones, read by the same code (member_at, speed_at, tl.fit_asym, tl.member_M, rms_at)
+    P1: planted gamma_1 0.0120 read 0.01200; rdot planted -1.10e-03 read -1.100e-03; rms planted-law 1.906e-05, predicted 1.906e-05, factor 1.00000
+    P2: planted gamma_1 0.0480 read 0.04800; rdot planted -2.70e-03 read -2.700e-03; rms planted-law 1.779e-04, predicted 1.779e-04, factor 1.00000
+    P3: planted gamma_1 0.0750 read 0.07500; rdot planted +1.00e-03 read +1.000e-03; rms planted-law 1.448e-04, predicted 1.448e-04, factor 1.00000
+    P4: planted gamma_1 0.0029 read 0.00290; rdot planted -1.00e-04 read -1.000e-04; rms planted-law 4.984e-07, predicted 4.984e-07, factor 1.00000
+    P5: planted gamma_1 0.0480 read 0.04800; rdot planted +5.00e-04 read +5.000e-04; rms planted-law 2.213e-05, predicted 2.213e-05, factor 1.00000
+    P6: planted gamma_1 0.0750 read 0.07500; rdot planted -2.40e-03 read -2.400e-03; rms planted-law 2.241e-04, predicted 2.241e-04, factor 1.00000
+    P7: planted gamma_1 0.0300 read 0.03000; rdot planted +2.00e-04 read +2.000e-04; rms planted-law 2.642e-05, predicted 2.642e-05, factor 1.00000
+    P8: planted gamma_1 0.0120 read 0.01200; rdot planted -5.00e-04 read -5.000e-04; rms planted-law 6.160e-06, predicted 6.160e-06, factor 1.00000
+  [ok] PLP: planted members whose rms follows the frozen law: the predictor recovers every rms within 1.02 (the issue's 1.5) -- largest factor 1.00000
+  [ok] PLR: the fit (fit_c) on the planted members returns the planted (c1, c2) to 0.02 -- fitted (0.84850, 0.02167) against (0.84850, 0.02167); relative error 2.2e-08
+  [ok] PLRD: the departure reading of the planted members (gamma_1 and the speed at t_dep) equals the planted truth to 1e-3 -- largest summed relative error 5.2e-08
+    law of another quantity (0.02 |r_th - 1|): factors 6.66, 1.83, 1.18, 26.08, 2.76, 1.43, 3.82, 16.40
+  [ok] PLF: a planted law of a quantity the predictor does not use is flagged: at least one of 8 members outside the factor 1.5 -- largest factor 26.08, 6 of 8 outside
+  [ok] PLS: the frozen law scaled by 1.6 is flagged on all 8 members (every factor above 1.5) -- factors 1.600 to 1.600
+
+11 checks (1 post hoc, gating nothing), 1 gating checks failed, 1 post hoc checks failed; 80 s
