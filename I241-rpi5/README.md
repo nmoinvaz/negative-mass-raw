@@ -50,3 +50,7 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   by its PID for these runs and their trials, on 2026-12-24 (UTC): 05:18:53Z to 05:18:55Z, 05:19:00Z to 05:19:10Z, 05:19:14Z to
   05:19:30Z, 05:19:33Z to 05:23:55Z, 05:24:41Z to 05:25:13Z, 05:25:19Z to 05:29:29Z, 05:30:19Z to 05:31:47Z, 05:31:59Z to 05:34:19Z,
   05:37:01Z to 05:37:53Z and 05:37:53Z to 05:38:13Z.
+- `dev/batch.sh`: after the pilot, runs the pre-run controls, each of their mutations, `planted`, `runs`, `record`, the two later
+  mutations and `gauge`, one process at a time, and stops at the first unexpected result. Logs: `logs/final_*.log`, `runs.log`,
+  `record.log`. The development cases in `rho/` and `cols/` are reused by `runs`: the code reached from `case()` has not changed since
+  the commits that made them.
