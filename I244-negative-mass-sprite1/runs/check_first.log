@@ -1,0 +1,22 @@
+[pass] R1.c0.5: #218's M-AdS root through polar.py (R2 settings) against polar.md Sec. 4: 1.7097870029 vs 1.7097870029  (rel 2.6e-11, bar 1e-9)
+[pass] R1.c3.0: #218's M-AdS root through polar.py (R2 settings) against polar.md Sec. 4: 5.2037281506 vs 5.2037281506  (rel 1.3e-12, bar 1e-9)
+{"c": -1.5, "h": 0.01, "X": 50.0, "rho_c": 1.0, "N": 5000, "Y0": 2e-05, "Y_ext": 0.0002, "mutation": null, "family": "mode", "extraction": {"js": 814, "t_s": 11.511698397716994, "K": 6686, "Yc": 0.0002001577489061379, "maxd_R": [6.474082344112899, 7.649207546165842, 1.3157014649829275], "maxd_L": [3.9321126560137936, 14.404797084329557, 8.739150273051619]}, "lo": -7.041130273137242e-07, "hi": -7.04113021492958e-07, "fate_lo": -1, "bisect_runs": 37, "bisect_secs": 44.6, "status": "done", "secs": 95.7}
+[pass] R2: evolve.py job --c=-1.5 --h=0.01, unchanged: lo = -7.041130273137242e-07 vs -7.041130273137242e-07  (rel 0.0e+00, bar 1e-9, 96 s)
+[pass] W1.c0.5.neu: cutoff problem (Y' = 0 at rho_b = -6.0): W_b = 1.70982241 against #218's 1.7097870029  (rel 2.1e-05, bar 5e-05)
+[pass] W1.c0.5.dirctl: control, Y = 0 at the cutoff: W = 1.75842112, must differ from #218's by >= 1%  (rel 2.8e-02)
+[pass] W1.c3.0.neu: cutoff problem (Y' = 0 at rho_b = -3.0): W_b = 5.21063229 against #218's 5.2037281506  (rel 1.3e-03, bar 0.002)
+[pass] W1.c3.0.dirctl: control, Y = 0 at the cutoff: W = 5.68935077, must differ from #218's by >= 1%  (rel 9.3e-02)
+[pass] B1.c0.5.order: static member, t <= 3.0, m = (512, 1024, 2048): orders of max|r|, |f|, |phi| error [[2.003, 2.001, 2.001], [2.002, 2.001, 2.0]]  (bar [1.75, 2.25])
+[pass] B1.c0.5.size: static member, error at the finest m: [2.5474669625991098e-05, 5.217088846438955e-05, 2.456265812367242e-05]  (bar 1e-4)
+[pass] B1.c3.0.order: static member, t <= 0.8, m = (1024, 2048, 4096): orders of max|r|, |f|, |phi| error [[2.0, 2.002, 2.001], [2.0, 2.001, 2.0]]  (bar [1.75, 2.25])
+[pass] B1.c3.0.size: static member, error at the finest m: [1.088838474050391e-06, 2.7893299174852615e-06, 1.5281511673848058e-06]  (bar 1e-4)
+[pass] B2a.acc: test scalar in pure AdS, cutoff R_b = 10, against the exact reflection off the cutoff: error/peak at m = 256, 512, 1024: [0.00748, 0.00376, 0.00189]  (bar 2% at m = 1024)
+[FAIL] B2a.order: the same, order of convergence m = 512 -> 1024: 0.99  (bar >= 1.75)
+[pass] B2b: against the true (source-free) reflection at r = infinity: error/peak at R_b = 5, 10, 20 (m = 1024): [0.5956, 0.179, 0.0325]; the cutoff error falls by 3.3 and 5.5  (bar >= 3 per doubling of R_b)
+[FAIL] B3.c0.5: growth rate of Y at the observer from the truncation seed, t in (7.0, 9.0), m = 1024: 0.7567; W_b = 1.70982  (rel -0.557, bar 0.015)
+[FAIL] B3.c3.0: growth rate of Y at the observer from the truncation seed, t in (2.0, 3.0), m = 2048: 0.4603; W_b = 5.21063  (rel -0.912, bar 0.015)
+[FAIL] LR: linear response of Y to a +- 1e-6 pulse (odd part), t in (7.0, 9.0): rate 0.7541; W_b = 1.70982  (rel -0.559, bar 0.015)
+[diag] B4: C_-- (grid minus exact-member grid) on the observer's column at t = 7: -1.073e-03; Y there 2.803e-03; ratio -0.383 (zero for a perturbation that satisfies the constraint)
+
+13 of 17 checks pass; failing: B2a.order, B3.c0.5, B3.c3.0, LR
+rc=1

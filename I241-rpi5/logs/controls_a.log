@@ -1,0 +1,92 @@
+evolve_endstate.py controls (script f7196c787fae)
+[pass] S1: dV/dpsi factors as stated, and the family with throat b solves the three evolution equations and both constraints (checked symbolically, evaluated at 50 digits)  (factorization 1.1e-159; r 9.1e-159, f 9.1e-159, phi 1.1e-159, Cpp 4.6e-159, Cmm 4.6e-159)
+      S1: 7 s
+delta c = -1.5, h = 0.02, X = 75, Y = 0.0002: t_s = 8.683, K = 3443, 7 s
+delta c = -1.5, h = 0.02, X = 145, Y = 0.0002: t_s = 8.683, K = 6943, 21 s
+delta c = -1.5, h = 0.01, X = 75, Y = 0.0002: t_s = 11.512, K = 6686, 23 s
+delta c = -1.5, h = 0.01, X = 145, Y = 0.0002: t_s = 11.512, K = 13686, 84 s
+delta c = -1.5, h = 0.005, X = 75, Y = 0.0002: t_s = 14.326, K = 12974, 92 s
+delta c = -1.5, h = 0.005, X = 145, Y = 0.0002: t_s = 14.326, K = 26974, 371 s
+delta c = -1, h = 0.02, X = 75, Y = 0.0002: t_s = 6.449, K = 3522, 6 s
+delta c = -1, h = 0.02, X = 145, Y = 0.0002: t_s = 6.449, K = 7022, 21 s
+delta c = -1, h = 0.01, X = 75, Y = 0.0002: t_s = 8.641, K = 6889, 23 s
+delta c = -1, h = 0.01, X = 145, Y = 0.0002: t_s = 8.641, K = 13889, 82 s
+delta c = -1, h = 0.005, X = 75, Y = 0.0002: t_s = 10.826, K = 13469, 90 s
+delta c = -1, h = 0.005, X = 145, Y = 0.0002: t_s = 10.826, K = 27469, 324 s
+[pass] K0: the perturbation extracted with X = 145 equals the one with X = 75 on their common part, bit for bit (c = -1.5, -1; h = 0.02, 0.01, 0.005)  (c = -1.5, h = 0.005, dR: 0 of 12975 offsets differ; c = -1.5, h = 0.005, dL: 0 of 12975 offsets differ; c = -1, h = 0.005, dR: 0 of 13470 offsets differ; c = -1, h = 0.005, dL: 0 of 13470 offsets differ)
+      K0: 1145 s
+delta c = -1.5, h = 0.02, X = 75, Y = 0.0002, as #217: t_s = 8.683, K = 3443, 6 s
+delta c = -1.5, h = 0.01, X = 75, Y = 0.0002, as #217: t_s = 11.512, K = 6686, 23 s
+delta c = -1, h = 0.02, X = 75, Y = 0.0002, as #217: t_s = 6.449, K = 3522, 6 s
+delta c = -1, h = 0.01, X = 75, Y = 0.0002, as #217: t_s = 8.641, K = 6889, 23 s
+[pass] K1: with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit  (c = -1.5, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1.5, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0)
+      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):
+      c = -1.5, h = 0.02: max |delta-hat| 11, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1.5, h = 0.01: max |delta-hat| 14, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1, h = 0.02: max |delta-hat| 14, |delta-hat - #217's| 7.3e-09; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 9.9e-12
+      c = -1, h = 0.01: max |delta-hat| 16, |delta-hat - #217's| 1.3e-07; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 1.3e-10
+      K1: 83 s
+c-1.5_h0.02_dA0.0001_deg3: 8 steps, rho_t - rho_h = -0.000835798680106, width 7.7e-05, 14 s
+c-1.5_h0.02_dA0.0001_deg3: 16 steps, rho_t - rho_h = -0.000840010169683, width 3.0e-07, 32 s
+c-1.5_h0.02_dA0.0001_deg3: 24 steps, rho_t - rho_h = -0.000840166455429, width 1.2e-09, 54 s
+c-1.5_h0.02_dA0.0001_deg3: 32 steps, rho_t - rho_h = -0.000840167469854, width 4.6e-12, 76 s
+c-1.5_h0.02_dA0.0001_deg3: 40 steps, rho_t - rho_h = -0.000840167471307, width 1.8e-14, 99 s
+c-1.5_h0.02_dA0.0001_deg3: 48 steps, rho_t - rho_h = -0.000840167471308, width 1.1e-16, 122 s
+c-1.5_h0.02_dA0.0001_deg3: A = 9.71458435204113e-05, rho_t - rho_h = -0.000840167471308 after 49 steps, 124.7 s
+c-1.5_h0.02_dA0.0001_deg3: recorded, phi in [-2.21924, 2.20431], 3 s
+c-1.5_h0.01_dA0.0001_deg3: 8 steps, rho_t - rho_h = -0.000969405121418, width 7.8e-05, 60 s
+c-1.5_h0.01_dA0.0001_deg3: 16 steps, rho_t - rho_h = -0.00104573457032, width 3.0e-07, 148 s
+c-1.5_h0.01_dA0.0001_deg3: 24 steps, rho_t - rho_h = -0.00104589968787, width 1.2e-09, 235 s
+c-1.5_h0.01_dA0.0001_deg3: 32 steps, rho_t - rho_h = -0.00104590005909, width 4.6e-12, 325 s
+c-1.5_h0.01_dA0.0001_deg3: 40 steps, rho_t - rho_h = -0.00104590006066, width 1.8e-14, 415 s
+c-1.5_h0.01_dA0.0001_deg3: 48 steps, rho_t - rho_h = -0.00104590006068, width 1.1e-16, 506 s
+c-1.5_h0.01_dA0.0001_deg3: A = 9.929588697559667e-05, rho_t - rho_h = -0.00104590006068 after 49 steps, 517.4 s
+c-1.5_h0.01_dA0.0001_deg3: recorded, phi in [-2.21925, 2.20431], 13 s
+c-1_h0.02_dA0.0001_deg3: 8 steps, rho_t - rho_h = -0.00147549170526, width 7.7e-05, 14 s
+c-1_h0.02_dA0.0001_deg3: 16 steps, rho_t - rho_h = -0.00152469002172, width 3.0e-07, 32 s
+c-1_h0.02_dA0.0001_deg3: 24 steps, rho_t - rho_h = -0.00152475681631, width 1.2e-09, 53 s
+c-1_h0.02_dA0.0001_deg3: 32 steps, rho_t - rho_h = -0.00152475739765, width 4.6e-12, 76 s
+c-1_h0.02_dA0.0001_deg3: 40 steps, rho_t - rho_h = -0.00152475740029, width 1.8e-14, 98 s
+c-1_h0.02_dA0.0001_deg3: 48 steps, rho_t - rho_h = -0.0015247574003, width 7.0e-17, 121 s
+c-1_h0.02_dA0.0001_deg3: 56 steps, rho_t - rho_h = -0.0015247574003, width 4.3e-19, 144 s
+c-1_h0.02_dA0.0001_deg3: A = 9.660127238312271e-05, rho_t - rho_h = -0.0015247574003 after 57 steps, 146.7 s
+c-1_h0.02_dA0.0001_deg3: recorded, phi in [-2.21922, 2.20456], 3 s
+c-1_h0.01_dA0.0001_deg3: 8 steps, rho_t - rho_h = -0.00167529398351, width 7.8e-05, 63 s
+c-1_h0.01_dA0.0001_deg3: 16 steps, rho_t - rho_h = -0.00171115537771, width 3.0e-07, 142 s
+c-1_h0.01_dA0.0001_deg3: 24 steps, rho_t - rho_h = -0.00171122423235, width 1.2e-09, 227 s
+c-1_h0.01_dA0.0001_deg3: 32 steps, rho_t - rho_h = -0.00171122478882, width 4.6e-12, 318 s
+c-1_h0.01_dA0.0001_deg3: 40 steps, rho_t - rho_h = -0.00171122479105, width 1.8e-14, 409 s
+c-1_h0.01_dA0.0001_deg3: 48 steps, rho_t - rho_h = -0.00171122479107, width 7.1e-17, 499 s
+c-1_h0.01_dA0.0001_deg3: 56 steps, rho_t - rho_h = -0.00171122479107, width 2.2e-19, 590 s
+c-1_h0.01_dA0.0001_deg3: A = 9.91705364693189e-05, rho_t - rho_h = -0.00171122479107 after 56 steps, 589.8 s
+c-1_h0.01_dA0.0001_deg3: recorded, phi in [-2.21922, 2.20456], 13 s
+[pass] K2: the rho* run equals #217's gauge at the same events (r, phi, M; x+, x- in {5, 10, 20}) to 1e-4 at h = 0.01, falling by >= 3 from h = 0.02  (c = -1.5: 1.42e-05 at h = 0.02, 3.23e-06 at h = 0.01, ratio 4.38; c = -1: 2.79e-05 at h = 0.02, 6.57e-06 at h = 0.01, ratio 4.25)
+      K2: 1480 s
+c-1.5_h0.01_dA0.0001_deg2: 8 steps, rho_t - rho_h = -0.000969405121418, width 7.8e-05, 60 s
+c-1.5_h0.01_dA0.0001_deg2: 16 steps, rho_t - rho_h = -0.00104573457032, width 3.0e-07, 148 s
+c-1.5_h0.01_dA0.0001_deg2: 24 steps, rho_t - rho_h = -0.00104589968787, width 1.2e-09, 235 s
+c-1.5_h0.01_dA0.0001_deg2: 32 steps, rho_t - rho_h = -0.00104590005909, width 4.6e-12, 326 s
+c-1.5_h0.01_dA0.0001_deg2: 40 steps, rho_t - rho_h = -0.00104590006056, width 1.8e-14, 416 s
+c-1.5_h0.01_dA0.0001_deg2: 48 steps, rho_t - rho_h = -0.00104590006056, width 5.6e-17, 507 s
+c-1.5_h0.01_dA0.0001_deg2: A = 9.929588697559667e-05, rho_t - rho_h = -0.00104590006056 after 48 steps, 506.7 s
+c-1.5_h0.01_dA0.0001_deg2: recorded, phi in [-2.21925, 2.20431], 13 s
+c-1_h0.01_dA0.0001_deg2: 8 steps, rho_t - rho_h = -0.00167529398351, width 7.8e-05, 63 s
+c-1_h0.01_dA0.0001_deg2: 16 steps, rho_t - rho_h = -0.00171115537771, width 3.0e-07, 141 s
+c-1_h0.01_dA0.0001_deg2: 24 steps, rho_t - rho_h = -0.00171122423235, width 1.2e-09, 226 s
+c-1_h0.01_dA0.0001_deg2: 32 steps, rho_t - rho_h = -0.00171122478882, width 4.6e-12, 317 s
+c-1_h0.01_dA0.0001_deg2: 40 steps, rho_t - rho_h = -0.00171122479105, width 1.8e-14, 407 s
+c-1_h0.01_dA0.0001_deg2: 48 steps, rho_t - rho_h = -0.00171122479107, width 7.1e-17, 497 s
+c-1_h0.01_dA0.0001_deg2: 56 steps, rho_t - rho_h = -0.00171122479107, width 2.2e-19, 587 s
+c-1_h0.01_dA0.0001_deg2: A = 9.91705364693189e-05, rho_t - rho_h = -0.00171122479107 after 56 steps, 587.4 s
+c-1_h0.01_dA0.0001_deg2: recorded, phi in [-2.21922, 2.20456], 13 s
+[pass] K3: cubic and quadratic continuations below rho_h give the same min r and M(r) on the slices to 1e-3 (h = 0.01, A - A* = 1e-4)  (c = -1.5, x+ = 40: min r 1.6e-10, M 4.4e-06; c = -1.5, x+ = 80: min r 6.5e-11, M 6.5e-06; c = -1.5, x+ = 119.5: min r 4.0e-11, M 5.5e-06; c = -1, x+ = 40: min r 6.2e-11, M 7.9e-07; c = -1, x+ = 80: min r 2.8e-11, M 9.4e-07; c = -1, x+ = 119.5: min r 1.8e-11, M 1.5e-06)
+      K3: 1149 s
+[FAIL] P1: the planted static member (A = A*_h) comes back: family b matches both columns to 1e-3 with b = 1 to 1e-3, and the columns read as static  (c = -1.5, h = 0.01: d = 1.5e-06 at b = 1.000001, d = 1.6e-05 at b = 0.999996; static min r 2.3e-02, M 1.7e-06; c = -1.5, h = 0.005: d = 4.9e-07 at b = 1.000000, d = 6.5e-06 at b = 0.999998; static min r 2.3e-02, M 1.0e-06; c = -1, h = 0.01: d = 9.3e-06 at b = 0.999999, d = 1.1e-01 at b = 1.044028; static min r 3.1e-05, M 1.2e-05; c = -1, h = 0.005: d = 3.8e-06 at b = 0.999999, d = 9.2e-01 at b = 1.322081; static min r 6.3e-06, M 8.9e-06)
+      P1: 12 s
+[pass] P2: the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, and b = 1 does not match  (h = 0.01, x+ = 6: d = 4.1e-07 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.01, x+ = 8: d = 4.8e-07 at b = 1.200000, d(b = 1) = 6.1e-01; h = 0.005, x+ = 6: d = 1.0e-07 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.005, x+ = 8: d = 1.3e-07 at b = 1.200000, d(b = 1) = 6.1e-01)
+      P2: 6 s
+[pass] P3: the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, and the columns read as not static  (h = 0.01: min r against lambda 1.8e-05; L = 1.000160, beta = 0.049999; (M 1.4e-04, phi 8.3e-05, min r 8.2e-06), (M 1.7e-04, phi 6.6e-04, min r 8.2e-06); static min r 2.0e-01, M 4.1e-01; K free 0.95500 against 0.95493; h = 0.005: min r against lambda 4.5e-06; L = 1.000038, beta = 0.050000; (M 3.4e-05, phi 2.1e-05, min r 1.9e-06), (M 4.0e-05, phi 1.7e-04, min r 1.9e-06); static min r 2.0e-01, M 4.0e-01; K free 0.95495 against 0.95493)
+      P3: 3 s
+
+controls: 7 of 8 checks pass, failed: P1; 3884 s
+rc=1

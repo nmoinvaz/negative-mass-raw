@@ -1,0 +1,10 @@
+# 2026-12-24T02:44:20Z nice -n 10 ~/venv/bin/python horizon_recount.py phase3 --h=0.01 --P=14 --mutate=m_drop
+FAIL  E1[A0,h=0.01]: corner-constant class, c = -1: the 1D equation with M(x) as a source reproduces the double-null Y(x = 0) on t in [2, 19], h = 0.01, P = 14  (with M 3.16e-01 of the running maximum (declared <= 2e-3); max|M| 2.96e+01; max|Y| 6.46e+01; 44 s)
+PASS  E2[A0,h=0.01]: the same without M must not reproduce it (the control: the test can fail)  (without M 3.16e-01 (declared > 2e-3))
+FAIL  E1[A1R,h=0.01]: corner-constant class, c = -1: the 1D equation with M(x) as a source reproduces the double-null Y(x = 0) on t in [2, 19], h = 0.01, P = 14  (with M 1.00e+00 of the running maximum (declared <= 2e-3); max|M| 1.53e+02; max|Y| 1.06e+02; 42 s)
+PASS  E2[A1R,h=0.01]: the same without M must not reproduce it (the control: the test can fail)  (without M 1.00e+00 (declared > 2e-3))
+FAIL  E1[A1L,h=0.01]: corner-constant class, c = -1: the 1D equation with M(x) as a source reproduces the double-null Y(x = 0) on t in [2, 19], h = 0.01, P = 14  (with M 1.75e+00 of the running maximum (declared <= 2e-3); max|M| 1.53e+02; max|Y| 6.04e+01; 42 s)
+PASS  E2[A1L,h=0.01]: the same without M must not reproduce it (the control: the test can fail)  (without M 1.75e+00 (declared > 2e-3))
+PASS  E3[G,h=0.01]: pulse data (M = 0 in the continuum): the 1D equation with M from the ray data still reproduces the double-null Y(x = 0) on t in [2, 19]  (with M 3.00e-05, without M 3.00e-05 of the running maximum (declared with M <= 2e-3); max|M| on the rays 1.49e-09; max|Y| 9.94e+00; 41 s)
+7 checks, 4 pass; failed: ['E1[A0,h=0.01]', 'E1[A1R,h=0.01]', 'E1[A1L,h=0.01]']; mutation ['m_drop']; 172 s
+exit 1
