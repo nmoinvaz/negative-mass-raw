@@ -11,3 +11,9 @@ Layout:
 
 - `dev/` the development runs behind the design (scratch scripts `d1.py` to `d6.py`, `cf5.py` the symbolic check, `pred.py` the prediction table, the logs `d4`..`d9`). Dev runs only; no gate was read from them.
 - `runs/` the stored runs of record (npz from `throat_locus.save_run`), `logs/` the logs of the runs of record and of the controls and mutations.
+- `graph/` `asym_throat_graph.py` (reads `runs/` through the note's `asym_throat.py`), `data_graphs.py` (the arriba graph-data primitives, vendored unchanged), `asym_throat_k_c.svg` and the numbers it was drawn from, `asym_throat_graph_output.txt`.
+- `logs/noise.log` and `logs/mut_noise_off.log` the post hoc planted-noise control (`asym_throat.py noise`, criteria NZ1 to NZ3 committed before its first run) and its mutation.
+
+All 28 runs of record finished with exit 0 (`logs/queue_*.txt`); the verdicts and their reading are `notes/wormhole_evolution/asym_throat.md` section 2 and `asym_throat_output.txt` on branch `wip/i281-asym-throat`.
+
+`mac_review/`: the coordinator's rerun on the Mac (`run_review.sh`: `all` on the stored runs, `--mutate=offset_in`, and M9 at h = 0.01 from scratch, whose npz is not kept); see `notes/wormhole_evolution/asym_throat.md`, Coordinator's review.

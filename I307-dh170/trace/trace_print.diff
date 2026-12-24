@@ -1,0 +1,46 @@
+diff -ru /home/nathan/Source/negative-mass-i307/notes/warp/conical_global/src/hp.rs src/hp.rs
+--- /home/nathan/Source/negative-mass-i307/notes/warp/conical_global/src/hp.rs	2026-12-24 05:19:28.099394156 -0800
++++ src/hp.rs	2026-12-24 05:44:25.487402785 -0800
+@@ -574,6 +574,10 @@
+                     x,
+                     steps: out.steps,
+                 };
++                if g.h.is_finite() && g.h <= crate::loc::GATE * g.bound {
++                    let pj = |x: P::Scalar| (0..P::PARTS).map(|q| format!("{:e}", P::part(x, q))).collect::<Vec<_>>().join(",");
++                    eprintln!("STATE step={} xbits={:016x} F={} F1={} F2={} h={:e}", g.steps, g.x.to_bits(), pj(s[0]), pj(s[1]), pj(s[2]), g.h);
++                }
+                 crate::loc::step([&full.c[0], &full.c[1], &full.c[2]], l, estimate_c(&cf, kt, l, cfg.fit_window), &g, &mut out.loc, &mut shadow)
+             };
+             let ahead = |e: &Est| (e.side as f64 == dir) != cfg.flip_side;
+diff -ru /home/nathan/Source/negative-mass-i307/notes/warp/conical_global/src/loc.rs src/loc.rs
+--- /home/nathan/Source/negative-mass-i307/notes/warp/conical_global/src/loc.rs	2026-12-24 05:19:28.099394156 -0800
++++ src/loc.rs	2026-12-24 05:29:24.437382629 -0800
+@@ -104,13 +104,18 @@
+     Nothing,
+ }
+ 
+-fn read_field<T: Real>(c: &[T], f: usize, l: f64) -> Field {
++fn read_field<T: Real>(c: &[T], f: usize, l: f64, g: &Gate) -> Field {
+     let Some((sc, rho)) = scaled(c) else {
+         return Field::Nothing;
+     };
+     let Some(loc) = call(&sc) else {
+         return Field::Nothing;
+     };
++    eprintln!(
++        "LOC step={} x={:.17e} xbits={:016x} l={:e} rho={:e} f={} kind={:?} model={:?} re={:.9e} im={:.9e} alpha={:.9e} abar={:.3e} bar={:.3e} relbar={:.3e} skew={:.3e}",
++        g.steps, g.x, g.x.to_bits(), l, rho, f, loc.kind, loc.model, loc.nearest.re.to_f64(), loc.nearest.im.to_f64(),
++        loc.nearest.alpha.to_f64(), loc.nearest.alpha_bar, loc.nearest.bar, loc.rel_bar, loc.skew
++    );
+     match loc.kind {
+         Kind::Unresolved => Field::Unresolved,
+         Kind::Pair => Field::Pair,
+@@ -147,7 +152,7 @@
+     let mut best: Option<(Est, f64, f64)> = None;
+     let (mut pairs, mut unres) = (0, 0);
+     for (f, cf) in c.iter().enumerate() {
+-        match read_field(cf, f, l) {
++        match read_field(cf, f, l, g) {
+             Field::Real(e, rb, ab) => {
+                 if best.is_none_or(|b| rb < b.1) {
+                     best = Some((e, rb, ab));
