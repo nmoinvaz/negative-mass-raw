@@ -1,0 +1,173 @@
+--- multisolver/src/locate.rs	2026-12-23 18:40:02.465713400 -0800
++++ multisolver-proto/src/locate.rs	2026-12-23 19:18:51.951493961 -0800
+@@ -651,3 +651,170 @@
+         planted_fit::<QD>(1e-57);
+     }
+ }
++
++// ======================================================================================================================
++// PROTOTYPE (scratch, never committed): reads candidate resolution signals off a located series
++// ======================================================================================================================
++
++/// everything `locate` computes, plus its grid
++pub struct Probe<T> {
++    pub loc: Location<T>,
++    pub i: usize,
++    pub j: usize,
++    pub grid_firsts: Vec<usize>,
++    pub grid_degrees: Vec<usize>,
++    /// the cells of the chosen model: (first, degree, Some((re, im, alpha)) in f64)
++    pub cells: Vec<(usize, usize, Option<(f64, f64, f64)>)>,
++    pub ds: f64,
++    pub da: f64,
++}
++
++pub fn probe<T: Real>(c: &[T], opts: &Opts) -> Option<Probe<T>> {
++    if c.len() < 13 {
++        return None;
++    }
++    let firsts = unique_firsts(c.len() - 1, &opts.starts);
++    let mut best: Option<(f64, Location<T>, Grid<T>, usize, usize)> = None;
++    for (model, degrees) in [
++        (Model::Ratio, &opts.ratio_degrees),
++        (Model::ThreeTerm, &opts.three_term_degrees),
++    ] {
++        let g = grid(c, model, &firsts, degrees);
++        let Some((i, j, rel)) = best_cell(&g) else {
++            continue;
++        };
++        if best.as_ref().is_none_or(|b| rel < b.0) {
++            if let Some(loc) = assemble(&g, model, i, j, opts) {
++                best = Some((rel, loc, g, i, j));
++            }
++        }
++    }
++    let (_, loc, g, i, j) = best?;
++    let (ds, da, _) = spread(&g, i, j)?;
++    let mut cells = Vec::new();
++    for (ii, &f) in g.firsts.iter().enumerate() {
++        for (jj, &d) in g.degrees.iter().enumerate() {
++            cells.push((
++                f,
++                d,
++                g.cells[ii][jj]
++                    .as_ref()
++                    .map(|e| (e.near.re.to_f64(), e.near.im.to_f64(), e.near.alpha.to_f64())),
++            ));
++        }
++    }
++    Some(Probe {
++        grid_firsts: g.firsts.clone(),
++        grid_degrees: g.degrees.clone(),
++        loc,
++        i,
++        j,
++        cells,
++        ds,
++        da,
++    })
++}
++
++fn horner<T: Real>(b: &[T], x: T) -> T {
++    let mut v = b[b.len() - 1];
++    for &bj in b[..b.len() - 1].iter().rev() {
++        v = v * x + bj;
++    }
++    v
++}
++
++/// the equation-error noise estimate of the cell over the top `n_top` rows (rows k = K - n_top + 1 ... K for the ratio
++/// model, K - n_top ... K - 1 for the three-term): sqrt(mean over rows of (residual of the row / its noise weight)^2),
++/// the residual taken in the arithmetic of the series; None if the cell does not fit
++pub fn eq_noise<T: Real>(c: &[T], model: Model, first: usize, degree: usize, n_top: usize) -> Option<f64> {
++    let last = c.len() - 1;
++    let mut acc: Vec<f64> = Vec::new();
++    match model {
++        Model::Ratio => {
++            let b = ratio_fit(c, first, degree)?;
++            for k in (last + 1).saturating_sub(n_top).max(first.max(2))..=last {
++                let f = horner(&b, T::from_f64(1.0) / T::from_f64(k as f64));
++                let rho = (c[k] - f * c[k - 1]).to_f64();
++                let w = (1.0 + f.to_f64() * f.to_f64()).sqrt();
++                acc.push(rho.abs() / w);
++            }
++        }
++        Model::ThreeTerm => {
++            let (pi, th) = three_term_fit(c, first, degree)?;
++            for k in last.saturating_sub(n_top).max(first.max(2))..last {
++                let x = T::from_f64(1.0) / T::from_f64(k as f64);
++                let (p, t) = (horner(&pi, x), horner(&th, x));
++                let kt = T::from_f64((k + 1) as f64) / T::from_f64(k as f64);
++                let kk = kt.to_f64();
++                let rho = (kt * c[k + 1] - p * c[k] + t * c[k - 1]).to_f64();
++                let w = (kk * kk + p.to_f64() * p.to_f64() + t.to_f64() * t.to_f64()).sqrt();
++                acc.push(rho.abs() / w);
++            }
++        }
++    }
++    if acc.is_empty() {
++        return None;
++    }
++    let mx = acc.iter().cloned().fold(0.0, f64::max);
++    if mx == 0.0 {
++        return Some(0.0);
++    }
++    let s2: f64 = acc.iter().map(|x| (x / mx) * (x / mx)).sum();
++    Some(mx * (s2 / acc.len() as f64).sqrt())
++}
++
++fn xorshift(state: &mut u64) -> f64 {
++    *state ^= *state << 13;
++    *state ^= *state >> 7;
++    *state ^= *state << 17;
++    ((*state >> 11) as f64 / (1u64 << 53) as f64 * 2.0 - 1.0) * 3f64.sqrt()
++}
++
++/// the responses of the chosen cell to noise of size `delta` added to every coefficient: `reps` replicates, each the cell's
++/// fit of c + delta xi. Returns the sorted |s' - s| and |alpha' - alpha| (infinite where the replicate fails to fit)
++pub fn replicate<T: Real>(
++    c: &[T],
++    model: Model,
++    first: usize,
++    degree: usize,
++    delta: f64,
++    reps: usize,
++) -> Option<(Vec<f64>, Vec<f64>)> {
++    let me = cell(c, model, first, degree)?;
++    let mut st = 0x9E37_79B9_7F4A_7C15u64;
++    for _ in 0..16 {
++        xorshift(&mut st);
++    }
++    let d = T::from_f64(delta);
++    let (mut vs, mut va) = (Vec::new(), Vec::new());
++    for _ in 0..reps {
++        let cp: Vec<T> = c.iter().map(|&x| x + d * T::from_f64(xorshift(&mut st))).collect();
++        match cell(&cp, model, first, degree) {
++            None => {
++                vs.push(f64::INFINITY);
++                va.push(f64::INFINITY);
++            }
++            Some(e) => {
++                let ds = dist(&me.near, &e.near);
++                let da = (me.near.alpha - e.near.alpha).to_f64().abs();
++                vs.push(if ds.is_nan() { f64::INFINITY } else { ds });
++                va.push(if da.is_nan() { f64::INFINITY } else { da });
++            }
++        }
++    }
++    vs.sort_by(|a, b| a.total_cmp(b));
++    va.sort_by(|a, b| a.total_cmp(b));
++    Some((vs, va))
++}
++
++/// rows of the chosen window (ratio: k = first ... K with c_(k-1) != 0; three-term: k = first ... K - 1) whose |c_(k-1)| (the
++/// denominator of the ratio) is at least q delta: (count, total)
++pub fn rows_above<T: Real>(c: &[T], model: Model, first: usize, delta: f64, q: f64) -> (usize, usize) {
++    let last = c.len() - 1;
++    let ks: Vec<usize> = match model {
++        Model::Ratio => (first.max(2)..=last).collect(),
++        Model::ThreeTerm => (first.max(2)..last).collect(),
++    };
++    let n = ks.iter().filter(|&&k| c[k - 1].to_f64().abs() >= q * delta).count();
++    (n, ks.len())
++}

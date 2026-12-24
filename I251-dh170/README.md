@@ -53,3 +53,48 @@ The bar of s over |s| of the nine entire series is 1.57 to 2.32 on the default g
 table (line 23) and "1.57 to 2.22 |s|" in section 5 (line 75). The lower end agrees with section 5; the upper end is
 2.32 here, above section 5's 2.22 and below the table's 2.8. All nine are far above `max_rel_bar` (0.05) and the
 verdict is unchanged; the note is not edited here (the coordinator decides).
+
+## 2. The prototype and the development runs (written after them, before any change to `locate`)
+
+The design reads candidate signals off a located series. The task names the clone `multisolver` only; the signals were
+read from a **scratch copy** of it, `~/Source/negative-mass-i251-libs/multisolver-proto` (its own `.git`, branch
+`scratch/proto`), a deviation from "work only in the named checkouts". The clone itself is unchanged. The prototype is
+stored here as `proto/proto_locate.patch` (an appendix to `src/locate.rs`: `probe`, `eq_noise`, `replicate`,
+`rows_above`) and `proto/proto_tests.patch` (`tests/proto.rs` against `tests/locate.rs`: the ignored tests that print
+`SIG,...` lines). The scratch copy is moved to the Trash at the end.
+
+| file | what it holds |
+|---|---|
+| `proto/p01_core.csv`, `p02_*.csv` | early iterations; **superseded**: bugs 1 and 2 below |
+| `proto/p03_core.csv` | D6 f64 and W3 f64 at 100 times the noise, seed 14: the two series named by the issue |
+| `proto/p03_planted.csv`, `p03_noise.csv` | the 24 planted cases in three lanes; the 300 noise-only and 9 entire series |
+| `proto/p04_weak_dev_1001-1100.csv` | the weak sweep on **development seeds 1001 to 1100** (9000 series), `run_proto.sh` in `sys/` |
+| `proto/analyze_dev.py`, `p04_analysis.txt` | every table the design note quotes, from the files above |
+
+Columns of a `SIG` line: group, id, lane, seed, m, verdict (U unresolved, R right, W confidently wrong), kind, model,
+first order, degree, rel_bar, error of s over |s|, `dh4` and `dh6` (the noise estimate from the top 4 and 6 rows), then
+for each of 4 and 6 rows the quantiles 50, 75, 90, max and the rms of the response of s over |s| to 32 replicates of
+that noise, and quantiles 50 and 90 of the response of alpha; then `above` and `rows` (rows above 3 times the
+estimate), `agree` and `far` (cells of the window within the bar, and cells not neighbors of the chosen one), `cK`.
+
+**Bugs of the prototype, found before p03 (so p01 and p02 are not used):**
+
+1. The noise estimate took rows below the chosen window, which holds the truncation misfit of a decaying series: D6's
+   estimate was 1.3e-19 against 3.2e-19 for the last coefficient. Fixed by clipping the rows to `k >= first`. D6 is
+   the series that showed it; the clip is a matter of correctness (a window's own rows), not tuned to a number.
+2. The three-term residual formed (k+1)/k in f64 in every lane: a spurious floor of 1e-16 in the double-double and
+   quad-double lanes. Formed in the lane's arithmetic since.
+
+**Amendment A1 (the design is fixed in `notes/warp/locate_signal.md`, committed before `src/locate.rs` changes).**
+The rule, its constants (6 rows, 32 replicates, the 90 % quantile, factor 2, cap 0.10) and their reasons are in that
+note's section 4. They were chosen on the development seeds 1001 to 1100 (`p04_analysis.txt`, sections 1 and 2), not on
+the sweep seeds 1 to 100. The key series D6 and W3 seed 14 (a sweep seed, named by the issue) were read, as the
+coordinator ordered, to see what each signal gives, and are in `p03_core.csv`. Held-out seeds 101 to 300 are not run
+yet. A constant changed after the first run of record is a new amendment here and a discrepancy in the closing
+comment.
+
+**Discrepancy A2: no `mutate` feature.** The task says a `mutate`-feature control fails each new check. The clone has no
+such feature (`Cargo.toml` has `portable` only; `grep -rn mutate` over `src`, `tests` and `Cargo.toml` finds nothing).
+Its controls are tests that feed a check a wrong input and assert that it fails (`controls_fire`, `fires(...)`), as
+`CLAUDE.md` of the clone says. The new controls follow that, through `Opts` values (the issue's control is
+`max_rel_bar` alone) and through wrong inputs fed to a check.

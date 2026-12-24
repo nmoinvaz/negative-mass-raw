@@ -1,0 +1,13 @@
+record logs: exit 1
+mutant planted_wrong: exit 1
+  A2 W1d F64 j2: wrong 5 of resolved 100
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+mutant dropped: exit 1
+  A1 missing cell ('N0', 'Qd', 'j4')
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+mutant badsum: exit 1
+  A1 counts of ('W3p', 'Dd', 'j6') sum to 103
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1

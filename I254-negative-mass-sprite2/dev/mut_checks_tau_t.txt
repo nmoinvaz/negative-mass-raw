@@ -1,0 +1,12 @@
+PASS EC: closed form: theta-theta, ll, scalar and tt equations vanish identically (sympy, symbolic gamma_1, checked symbolically)  [[0, 0, 0, 0]]
+PASS EC2: ClosedMember: returned derivatives r_lt, f_lt, phi_lt equal centred differences of its r, f, phi (3 members, 241 nodes)  [max 2.89e-10]
+PASS BC: D = 4 solver route against the closed form (gamma_1 = 0.5, 0.048 at r_th 1.0028, nth = 1.3, 0): max |difference| of r, r_lt, f, f_lt, phi, phi_lt over lt in [-30, 30]  [1.85e-12, 8.38e-13, 2.67e-12, 4.97e-13 bar 1e-09]
+PASS CN_D4g05: data (member + ghost pulse A = 0.3 on the '+' ray) satisfy the constraint r_ss + f_s r_s - (r/n) phi_s^2 = 0 with the centred differences of dn.constraints: residual falls by 4 per halving of h  [residuals 6.00e-04, 1.50e-04, 3.76e-05, orders 2.00, 2.00]
+PASS CN_D5a: data (member + ghost pulse A = 0.3 on the '+' ray) satisfy the constraint r_ss + f_s r_s - (r/n) phi_s^2 = 0 with the centred differences of dn.constraints: residual falls by 4 per halving of h  [residuals 4.98e-05, 1.24e-05, 3.11e-06, orders 2.00, 2.00]
+PASS ST_D4g05: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.02, 0.01, 0.005 (slices t = 2.121, 2.828, 3.536, 4.243, 4.950)  [E(h) at t = 2.121: 8.32e-05, 2.08e-05, 5.20e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 1.99, 2.00]
+PASS ST_D4g048: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.02, 0.01, 0.005 (slices t = 2.121, 2.828, 3.536, 4.243, 4.950, 5.657, 6.364)  [E(h) at t = 2.121: 5.01e-05, 1.25e-05, 3.13e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00]
+PASS ST_D5a: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.0070711, 0.0035355, 0.0017678 (slices t = 2.000, 3.000, 4.000)  [E(h) at t = 2.000: 1.35e-04, 3.37e-05, 8.43e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00]
+FAIL PR: reader on a planted pair (known e-fold 0.7 in tau, transient and saturation, tau = 0.86 t): recovered within 1e-4  [0.813959, window tau 8.00-12.13, 414 points]
+PASS TE: T(gamma_1 = 1/2) from ellis_efold.py (method A) = 0.75835715 (#151) within 1e-7  [0.75835715]
+PASS TE0: T(0) = 1/W (#195) = 0.846045 within 1e-6  [0.846045]
+11 checks, 10 pass, 1 fail (13 s)
