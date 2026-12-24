@@ -59,3 +59,16 @@ A control fires when at least one target fails. The silent targets are printed.
   tanh-form P changes sign at z = 2590.1 only). The 14 other controls ran before this change; their targets run on cells that end at
   z <= 43.5 (paper) or on planted problems (no rebuild), where the precision rule changes nothing. The baseline (all checks) is rerun
   at the final code and logged in controls/baseline2.log. The grids are restarted from empty files.
+
+## Results (2026-12-23, code 8478029, `logs/commit.txt`)
+
+- `jsonl/le.jsonl` 56 records (55 grid + 1 bisection: 7.3559) and `jsonl/rodal.jsonl` 51 (50 + 19.9372). All 107 certified at 50 digits, tanh-form check
+  agreeing at every one. `logs/le.log`, `logs/rodal.log`, `logs/exits.txt` (grid and bisect of each wall exit 0).
+- Count 3 up to v = 7.3558 and 2 from 7.3559 at Le; 3 up to 19.9372 and 2 from 19.9374 at Rodal. Brackets [7.3558, 7.3559] (relative width 1.36e-5)
+  and [19.9372, 19.9374] (1.0e-5) contain 7.35585 and 19.9373.
+- Controls on the code of record: `controls/baseline2_*.log` (planted-merge, planted-cross, lemmas, paper, far: all pass), `controls/bracket_check.log` (pass),
+  `controls/mutate_cls-fixed.log` and `controls/mutate_sigma-1e-3_after.log` (fire; with the brackets file both targets `paper` and `bracket` fail).
+  The other 13 mutation controls ran at 0c5f995 (`controls/*.log`, `controls/exits.txt`).
+- `pilot/grid0_*`: the first start of the grids (0c5f995), unresolved at Le v = 0.002 and Rodal v = 0.005, kept as the evidence for the precision rule.
+- Derived and committed on the branch: `notes/warp/he_type3_speeds_output.txt`, `he_type3_speeds_brackets.json`, `he_type3_speeds.svg`.
+

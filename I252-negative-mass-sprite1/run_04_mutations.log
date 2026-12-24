@@ -1,0 +1,49 @@
+mutate=shift-s test=p1_noise_free_weak_series_are_right exit=101
+thread 'p1_noise_free_weak_series_are_right' (13982) panicked at tests/locate_rounding.rs:811:5:
+    "W1p F64: Some(Out { kind: Real, model: Ratio, first: 6, degree: 1, err_s: 0.125, err_a: 9.992007221626409e-15, bar_s: 4.440892098500626e-15, bar_a: 1.0036416142611415e-13, radius: 1.375 })",
+    "W1p Dd: Some(Out { kind: Real, model: Ratio, first: 12, degree: 1, err_s: 0.125, err_a: 1.933093841524092e-31, bar_s: 5.423418723394456e-31, bar_a: 3.1554436208840472e-30, radius: 1.375 })",
+mutate=shift-s test=p2_series_match_the_closed_form exit=101
+thread 'p2_series_match_the_closed_form' (13989) panicked at tests/locate_rounding.rs:811:5:
+    "W1p: sum 1.375e0 closed form 1.4285714285714286e0 relative 3.750000000000002e-2",
+    "W1d: sum 1.3673088875077688e0 closed form 1.4205806623457338e0 relative 3.7499999999999964e-2",
+mutate=shift-s test=a3_planted_cells_obey_the_rule exit=101
+thread 'a3_planted_cells_obey_the_rule' (13996) panicked at tests/locate_rounding.rs:811:5:
+    "W1p f64 j2: resolved 100 wrong 100",
+    "W2p f64 j2: resolved 100 wrong 100",
+mutate=flip-sign test=p1_noise_free_weak_series_are_right exit=101
+thread 'p1_noise_free_weak_series_are_right' (14003) panicked at tests/locate_rounding.rs:811:5:
+    "W1p F64: Some(Out { kind: Real, model: Ratio, first: 24, degree: 1, err_s: 2.5, err_a: 0.0, bar_s: 2.2204460492503127e-15, bar_a: 1.4210854715202004e-14, radius: 1.2499999999999998 })",
+    "W1p Dd: Some(Out { kind: Real, model: Ratio, first: 12, degree: 1, err_s: 2.5, err_a: 4.686359830859485e-31, bar_s: 4.930380657631324e-31, bar_a: 4.65724441568529e-30, radius: 1.25 })",
+mutate=flip-sign test=p2_series_match_the_closed_form exit=101
+thread 'p2_series_match_the_closed_form' (14010) panicked at tests/locate_rounding.rs:811:5:
+    "W1p: sum 7.692307692307693e-1 closed form 1.4285714285714286e0 relative 4.615384615384615e-1",
+    "W1d: sum 7.649280489553951e-1 closed form 1.4205806623457338e0 relative 4.615384615384615e-1",
+mutate=flip-sign test=a3_planted_cells_obey_the_rule exit=101
+thread 'a3_planted_cells_obey_the_rule' (14017) panicked at tests/locate_rounding.rs:811:5:
+    "W1p f64 j2: resolved 100 wrong 100",
+    "W2p f64 j2: resolved 100 wrong 100",
+mutate=shrink-bar test=a3_planted_cells_obey_the_rule exit=101
+thread 'a3_planted_cells_obey_the_rule' (14024) panicked at tests/locate_rounding.rs:811:5:
+    "W1p f64 j2: resolved 100 wrong 98",
+    "W2p f64 j2: resolved 100 wrong 98",
+mutate=shrink-bar test=p1_noise_free_weak_series_are_right exit=101
+thread 'p1_noise_free_weak_series_are_right' (14031) panicked at tests/locate_rounding.rs:811:5:
+    "W1p F64: Some(Out { kind: Real, model: Ratio, first: 24, degree: 1, err_s: 2.220446049250313e-16, err_a: 0.0, bar_s: 2.2204460492503127e-15, bar_a: 1.4210854715202004e-14, radius: 1.2499999999999998 })",
+    "W1p Dd: Some(Out { kind: Real, model: Ratio, first: 12, degree: 1, err_s: 5.7777898331617076e-33, err_a: 4.686359830859485e-31, bar_s: 4.930380657631324e-31, bar_a: 4.65724441568529e-30, radius: 1.25 })",
+mutate=loose-bar test=a2_null_series_are_unresolved exit=101
+thread 'a2_null_series_are_unresolved' (14038) panicked at tests/locate_rounding.rs:811:5:
+    "E1 f64 j2: resolved 100 wrong 100",
+    "E2 f64 j2: resolved 100 wrong 100",
+mutate=xi-scaled test=p3_generator_is_standard_normal exit=101
+thread 'p3_generator_is_standard_normal' (14045) panicked at tests/locate_rounding.rs:811:5:
+    "variance 1.2186582495745748",
+mutate=drop-noise test=p4_noise_reaches_the_series exit=101
+thread 'p4_noise_reaches_the_series' (14052) panicked at tests/locate_rounding.rs:811:5:
+    "seed 1: 0 of 31 coefficients differ",
+    "seed 2: 0 of 31 coefficients differ",
+mutate=rate-loose test=p5_rate_rule_on_planted_pairs exit=101
+thread 'p5_rate_rule_on_planted_pairs' (14059) panicked at tests/locate_rounding.rs:811:5:
+    "rate_ok(1, 99) is not false",
+    "rate_ok(2, 100) is not false",
+unmutated test=p1_noise_free_weak_series_are_right exit=0
+unmutated test=a3_planted_cells_obey_the_rule exit=0

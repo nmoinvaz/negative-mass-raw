@@ -1,0 +1,21 @@
+--- a/tests/locate_rounding.rs
++++ b/tests/locate_rounding.rs
+@@ -380,12 +380,16 @@
+ }
+ 
+ fn options(mu: Mutation) -> Opts {
++    let base = match std::env::var("LOCATE_ROUNDING_SIGNAL").as_deref() {
++        Ok("off") => Opts::legacy(),
++        _ => Opts::default(),
++    };
+     match mu {
+         Mutation::LooseBar => Opts {
+             max_rel_bar: 1e300,
+-            ..Opts::default()
++            ..base
+         },
+-        _ => Opts::default(),
++        _ => base,
+     }
+ }
+ 

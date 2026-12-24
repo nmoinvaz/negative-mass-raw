@@ -1,0 +1,154 @@
+--- multisolver/tests/locate.rs	2026-12-23 18:40:02.471713477 -0800
++++ multisolver-proto/tests/proto.rs	2026-12-23 19:18:51.967537172 -0800
+@@ -1408,3 +1408,151 @@
+         }
+     }
+ }
++
++// ======================================================================================================================
++// PROTOTYPE (scratch, never committed): the values of candidate resolution signals
++// ======================================================================================================================
++use multisolver::locate::{eq_noise, probe, replicate, rows_above};
++
++fn seed_range() -> (u64, u64) {
++    let s = std::env::var("PROTO_SEEDS").unwrap_or_else(|_| "1-100".into());
++    let (a, b) = s.split_once('-').unwrap();
++    (a.parse().unwrap(), b.parse().unwrap())
++}
++
++fn sig_line<T: Real>(group: &str, id: &str, lane: Lane, seed: u64, m: f64, c: &[T], truth: Option<(f64, f64, f64)>) {
++    let opts = Opts::default();
++    let tag = format!("SIG,{group},{id},{:?},{seed},{m:e}", lane);
++    let Some(p) = probe(c, &opts) else {
++        println!("{tag},none");
++        return;
++    };
++    let l = &p.loc;
++    let n = &l.nearest;
++    let radius = n.radius();
++    let (err_s, err_s_rel) = truth.map_or((f64::NAN, f64::NAN), |(re, im, _)| {
++        let e = (n.re - T::from_f64(re)).to_f64().hypot((n.im - T::from_f64(im)).to_f64());
++        (e, e / re.hypot(im))
++    });
++    let verdict = match l.kind {
++        Kind::Unresolved => "U",
++        Kind::Pair => "W",
++        Kind::Real if err_s <= n.bar => "R",
++        Kind::Real => "W",
++    };
++    let (f, d) = (l.first, l.degree);
++    let dh4 = eq_noise(c, l.model, f, d, 4).unwrap_or(f64::NAN);
++    let dh6 = eq_noise(c, l.model, f, d, 6).unwrap_or(f64::NAN);
++    let q = |v: &Vec<f64>, p: f64| v[((v.len() as f64 * p).ceil() as usize).clamp(1, v.len()) - 1];
++    let stats = |dh: f64| -> [f64; 7] {
++        match replicate(c, l.model, f, d, dh, 32) {
++            None => [f64::NAN; 7],
++            Some((vs, va)) => {
++                let rms = (vs.iter().map(|x| x * x).sum::<f64>() / vs.len() as f64).sqrt();
++                [q(&vs, 0.5) / radius, q(&vs, 0.75) / radius, q(&vs, 0.9) / radius, q(&vs, 1.0) / radius, rms / radius, q(&va, 0.5), q(&va, 0.9)]
++            }
++        }
++    };
++    let a4 = stats(dh4);
++    let a6 = stats(dh6);
++    let (above, rows) = rows_above(c, l.model, f, dh6, 3.0);
++    let nd = p.grid_degrees.len();
++    let (mut agree, mut far) = (0, 0);
++    for (idx, cell) in p.cells.iter().enumerate() {
++        let (ii, jj) = (idx / nd, idx % nd);
++        if ii.abs_diff(p.i) <= 1 && jj.abs_diff(p.j) <= 1 {
++            continue;
++        }
++        let Some((re, im, _)) = &cell.2 else { continue };
++        far += 1;
++        if (re - n.re.to_f64()).hypot(im - n.im.to_f64()) <= n.bar {
++            agree += 1;
++        }
++    }
++    println!(
++        "{tag},{verdict},{:?},{:?},{f},{d},{:.4e},{err_s_rel:.4e},{dh4:.4e},{dh6:.4e},{},{},{above},{rows},{agree},{far},{:.4e}",
++        l.kind,
++        l.model,
++        l.rel_bar,
++        a4.iter().map(|x| format!("{x:.3e}")).collect::<Vec<_>>().join(","),
++        a6.iter().map(|x| format!("{x:.3e}")).collect::<Vec<_>>().join(","),
++        c[c.len() - 1].to_f64().abs()
++    );
++}
++
++fn weak_sig<T: Real>(index: usize, lane: Lane, seed: u64, m: f64) {
++    let w = &WEAK[index];
++    let c = weak_series::<T>(w, index as u64, lane, seed, m, Wrong::default());
++    sig_line(w.id, w.id, lane, seed, m, &c, Some((w.s, 0.0, w.alpha)));
++}
++
++#[test]
++#[ignore]
++fn proto_core() {
++    println!("SIGHEAD,group,id,lane,seed,m,verdict,kind,model,first,degree,rel_bar,err_s_rel,dh4,dh6,n4_q50,n4_q75,n4_q90,n4_qmax,n4_rms,n4_aq50,n4_aq90,n6_q50,n6_q75,n6_q90,n6_qmax,n6_rms,n6_aq50,n6_aq90,above,rows,agree,far,cK");
++    let all = cases();
++    let d6 = all.iter().find(|c| c.id == "D6").unwrap();
++    let c = series::<f64>(d6, Lane::F64, Lane::F64.k(), Wrong::default());
++    sig_line("core", "D6", Lane::F64, 0, 0.0, &c, Some((d6.parts[0].s.0, 0.0, d6.parts[0].alpha)));
++    weak_sig::<f64>(2, Lane::F64, 14, 100.0);
++}
++
++#[test]
++#[ignore]
++fn proto_planted() {
++    for case in cases() {
++        for lane in LANES {
++            let p = &case.parts[0];
++            let truth = Some((p.s.0, p.s.1, p.alpha));
++            match lane {
++                Lane::F64 => sig_line("planted", case.id, lane, 0, 0.0, &series::<f64>(&case, lane, lane.k(), Wrong::default()), truth),
++                Lane::Dd => sig_line("planted", case.id, lane, 0, 0.0, &series::<DD>(&case, lane, lane.k(), Wrong::default()), truth),
++                Lane::Qd => sig_line("planted", case.id, lane, 0, 0.0, &series::<QD>(&case, lane, lane.k(), Wrong::default()), truth),
++            }
++        }
++    }
++}
++
++#[test]
++#[ignore]
++fn proto_noise() {
++    let (a, b) = seed_range();
++    for lane in LANES {
++        for seed in a..=b {
++            match lane {
++                Lane::F64 => sig_line("noise", "N", lane, seed, 0.0, &noise_only_series::<f64>(lane, seed), None),
++                Lane::Dd => sig_line("noise", "N", lane, seed, 0.0, &noise_only_series::<DD>(lane, seed), None),
++                Lane::Qd => sig_line("noise", "N", lane, seed, 0.0, &noise_only_series::<QD>(lane, seed), None),
++            }
++        }
++    }
++    for which in 0..3 {
++        for lane in LANES {
++            match lane {
++                Lane::F64 => sig_line("entire", ENTIRE[which], lane, 0, 0.0, &entire_series::<f64>(which, lane.k()), None),
++                Lane::Dd => sig_line("entire", ENTIRE[which], lane, 0, 0.0, &entire_series::<DD>(which, lane.k()), None),
++                Lane::Qd => sig_line("entire", ENTIRE[which], lane, 0, 0.0, &entire_series::<QD>(which, lane.k()), None),
++            }
++        }
++    }
++}
++
++#[test]
++#[ignore]
++fn proto_weak() {
++    let (a, b) = seed_range();
++    let ms: Vec<f64> = std::env::var("PROTO_MS")
++        .unwrap_or_else(|_| "1,3,10,30,100,300,1e3,1e4,1e6,1e9".into())
++        .split(',')
++        .map(|x| x.parse().unwrap())
++        .collect();
++    for index in 0..3 {
++        for lane in LANES {
++            for &m in &ms {
++                for seed in a..=b {
++                    in_lane!(lane, weak_sig(index, lane, seed, m));
++                }
++            }
++        }
++    }
++}
