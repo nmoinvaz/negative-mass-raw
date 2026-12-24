@@ -236,3 +236,13 @@ of the qd BVP star explains the 4.4e-54 Z_c excess at r_norm 100. P_c and M of t
 r_norm 100 equals the `ntol60` star's to all 60 printed digits (the other four stars differ from it by 1.8e-54 to 1.5e-53), so the excess is the declared star's last Newton step
 (stop 1e-56; one more iteration reaches 4.2e-63). One match does not show the BVP converged to that level; the four settings spread over 2e-53. None of this reaches the declared
 S3q, whose differences at r_norm 60 are 1e-37.
+
+A23 (2026-12-24 06:29, the series start). `run_06_s3q_series.sh` waited on `^exit queue` in `run_05_queue.pid`, a line written before the wait began, and `wait-arriba log` matches
+only later lines, so it did not start at 06:27. I stopped its `wait-arriba` child by its PID (776168) and the series started at 06:29:05 with the settings of A15 unchanged.
+
+A24 (2026-12-24 06:30, the coordinator's two points on A22; A22's text stays as pushed). (1) Wording: the Z_c excess at r_norm 100 is *consistent with a floor of the qd BVP star*.
+It also holds at the stricter threshold D >= the excess itself (4.4e-54): D / excess = 4.5, and the smallest single move (`ntol60`) is 4.4e-54. The rule's text (B1/B2, threshold
+4.4e-55) is in raw commit e58aaffc9 (05:38, on origin/main before the stars started at 06:23); the stars' files are first in 98a2cc58e (06:24) and A22 in 84e313c80 (06:28).
+(2) D is a relative change, |Z_c / Z_c(bvp_decl) - 1|, as A18 defines it, and every "rel" value in A22 and the issue posts is that (4.4e-54 is the `rel_zc` of
+`run_04_rnorm100`, 4.3966e-54). The absolute changes are 2 % larger (Z_c = 1.0196): tail100 2.0e-53, tail120 6.96e-54, ntol60 4.48e-54, ptol58 6.33e-54. `bvp_floor.py` now prints
+both, labeled, and the verdict line says "consistent with"; `bvp_floor.txt` is its output. The verdict does not depend on the form.
