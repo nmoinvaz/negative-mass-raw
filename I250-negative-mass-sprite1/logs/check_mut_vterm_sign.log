@@ -1,0 +1,17 @@
+{"c": -1.0, "h": 0.02, "X": 50.0, "rho_c": 1.0, "N": 2500, "Y0": 2e-05, "Y_ext": 0.0002, "mutation": "vterm_sign", "family": "mode", "extraction": {"js": 212, "t_s": 5.996265504461923, "K": 3538, "Yc": -1.4132484697068644, "maxd_R": [0.36703945528582244, 2.4526439702216094, 0.6329605447141776], "maxd_L": [0.36703945528582244, 46.2649560618097, 1.4188950483404061]}, "lo": 2.4084259453229607e-05, "hi": 2.4084259459050373e-05, "fate_lo": -1, "bisect_runs": 37, "bisect_secs": 2.0, "status": "done", "secs": 4.2}
+[FAIL] K1: evolve.py job c = -1 unchanged reproduces #217's stored A*_h (evolve_output.txt, six digits) to 1e-5 relative (not bit for bit across machines)  (h = 0.02: A* = 2.408426e-05 against the stored -3.39873e-06, relative 8.1e+00)
+    (K1: 4.5 s)
+[pass] K2: horizon_sector.run_class(-1, L) with c2_from_slice at V = 0, 0.5, 1 (h = 0.0025, 0.00125, Richardson) and the horizon fit equal the stored table of #248 (class L, -9.610862e-04) to 1e-6  (relative deviations 2.3e-08, 2.2e-08, 1.4e-08, 2.2e-08)
+    (K2: 3.8 s)
+[pass] K3: family T's c2 (linear solver, data amplitude 1e-3, h = 0.005, 0.0025 Richardson): the slice functional at p = 1, 2, 4 agree and equal the horizon fit to 1e-6  (c2/A = -1.47413041e-01; slices differ by 1.5e-11, from the fit by 2.0e-10)
+    (K3: 27.6 s)
+[pass] K4: planted family T (slope 1/kappa, floor, noise 0.01, row quantum sqrt2 h) through ev.bisect, series_rel, ev.fit_set with this note's windows: A* to 1e-12, primary slope within 2.5 % in >= 36 of 40, 1/kappa inside the fit spread in >= 36  (A* recovered 40/40, slope within 2.5 % 40/40, inside spread 40/40, mean error -5.2e-05, max 3.5e-03)
+[pass] K5: the same with the time unit scaled (slope 1/(sqrt2 kappa)) is rejected by the 5 % comparison and the spread  (rejected 40/40)
+    (K4: 0.2 s)
+[pass] K6: planted family R without a root (Y12 = (h/0.005)^2 (a0 + a1 A) + K A^2, a0, K > 0, a1^2 < 4 K a0, tail 0.15 A) through the classifier on the gated grid and h = 0.005, 0.0025: none in 40 of 40 seeds  (none in 40/40)
+[pass] K7: planted family R with a root (a0 < 0): the classifier says divergent in 40 of 40, and ev.bisect finds the root (1e-9 relative) with T growing by >= 3 between |A - A_r| = 1e-3 and 1e-9 of A_r  (divergent 40/40, root and growing T 40/40)
+    (K6: 1.7 s)
+
+7 checks, 6 pass, 1 fail: ['K1']; mutation vterm_sign
+mutation vterm_sign: fired ['K1'], declared ['K1']: equal
+rc=1
