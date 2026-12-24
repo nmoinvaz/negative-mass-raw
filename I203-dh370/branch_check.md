@@ -175,16 +175,16 @@ rank changes of the followed root in rtolcheck: first hop (d0 below the crossing
 | 128_-1000000_1e-14_34 | rank 1 to 0 at 19989652.0 to 20124479.0 | a3->0 transversal, 0.00313137 below, 10812 accepted, 16 rejected |
 | 128_-1000000_1e-14_60 | rank 1 to 0 at 19989652.0 to 20124479.0 | a3->0 transversal, 0.00313137 below, 10812 accepted, 16 rejected |
 | 128_-1000000_1e-16_60 | rank 1 to 0 at 20010751.0 to 20064347.0 | a3->0 transversal, 0.00312201 below, 26485 accepted, 29 rejected |
-| 128_-30000_1e-12_34 | none | a3->0 vertical, 6.37727e-7 below, 1396 accepted, 3 rejected |
+| 128_-30000_1e-12_34 | 1 rank change(s), location not recorded | a3->0 vertical, 6.37727e-7 below, 1396 accepted, 3 rejected |
 | 128_-30000_1e-12_34_cap0.002 | rank 1 to 0 at 1.0029921 to 1.0049765 | a3->0 vertical, 6.37976e-7 below, 5591 accepted, 0 rejected |
 | 128_-30000_1e-12_34_cap0.005 | rank 1 to 0 at 1.0027453 to 1.0050394 | a3->0 vertical, 6.37918e-7 below, 2743 accepted, 3 rejected |
 | 128_-30000_1e-12_34_cap0.01 | rank 1 to 0 at 1.0023934 to 1.004781 | a3->0 vertical, 6.37866e-7 below, 1825 accepted, 4 rejected |
-| 128_-30000_1e-12_60 | none | a3->0 vertical, 6.37727e-7 below, 1396 accepted, 3 rejected |
-| 128_-30000_1e-13_34 | none | a3->0 transversal, 0.00314926 below, 7543 accepted, 10 rejected |
-| 128_-30000_1e-14_34 | none | a3->0 transversal, 0.00313199 below, 11782 accepted, 16 rejected |
-| 128_-30000_1e-14_60 | none | a3->0 transversal, 0.00313199 below, 11782 accepted, 16 rejected |
+| 128_-30000_1e-12_60 | 1 rank change(s), location not recorded | a3->0 vertical, 6.37727e-7 below, 1396 accepted, 3 rejected |
+| 128_-30000_1e-13_34 | 1 rank change(s), location not recorded | a3->0 transversal, 0.00314926 below, 7543 accepted, 10 rejected |
+| 128_-30000_1e-14_34 | 1 rank change(s), location not recorded | a3->0 transversal, 0.00313199 below, 11782 accepted, 16 rejected |
+| 128_-30000_1e-14_60 | 1 rank change(s), location not recorded | a3->0 transversal, 0.00313199 below, 11782 accepted, 16 rejected |
 | 128_-30000_1e-16_34_cap0.0002 | rank 1 to 0 at 29853900.0 to 29859871.0 | a3->0 transversal, 0.00311979 below, 91617 accepted, 0 rejected |
-| 128_-30000_1e-16_60 | none | a3->0 transversal, 0.00312241 below, 28838 accepted, 33 rejected |
+| 128_-30000_1e-16_60 | 1 rank change(s), location not recorded | a3->0 transversal, 0.00312241 below, 28838 accepted, 33 rejected |
 | 16_1000000_1e-16_34_cap0.0002 | rank 1 to 0 at 1.0000812 to 1.0002107 | a3->0 vertical, 1.28916e-7 below, 71456 accepted, 3 rejected |
 | 2_30000_1e-12_34 | rank 1 to 0 at 0.98599003 to 1.00599 | a3->0 vertical, 4.48019e-7 below, 1631 accepted, 0 rejected |
 | 2_30000_1e-12_34_cap0.005 | rank 1 to 0 at 0.99599003 to 1.00099 | a3->0 vertical, 2.09299e-5 below, 8092 accepted, 269 rejected |
@@ -194,15 +194,15 @@ rank changes of the followed root in rtolcheck: first hop (d0 below the crossing
 | 2_30000_1e-14_60 | rank 1 to 0 at 0.98599003 to 1.0023369 | a3->0 vertical, 4.39549e-6 below, 9360 accepted, 7324 rejected |
 | 2_30000_1e-16_34_cap0.0002 | rank 1 to 0 at 0.99999003 to 1.00019 | a3->0 vertical, 4.48044e-7 below, 75349 accepted, 0 rejected |
 | 2_30000_1e-18_60_cap0.0002 | rank 1 to 0 at 1.8500081e+11 to 1.8503781e+11 | a3->0 transversal, 0.160655 below, 471978 accepted, 10 rejected |
-| 5_30000_1e-12_34 | none | a3->0 vertical, 4.70087e-6 below, 1456 accepted, 1 rejected |
+| 5_30000_1e-12_34 | 1 rank change(s), location not recorded | a3->0 vertical, 4.70087e-6 below, 1456 accepted, 1 rejected |
 | 5_30000_1e-12_34_cap0.005 | rank 1 to 0 at 0.99959857 to 1.0045986 | a3->0 vertical, 4.70449e-6 below, 2990 accepted, 1 rejected |
-| 5_30000_1e-12_60 | none | a3->0 vertical, 4.70087e-6 below, 1456 accepted, 1 rejected |
-| 5_30000_1e-13_34 | none | a3->0 vertical, 4.70388e-6 below, 2055 accepted, 5 rejected |
+| 5_30000_1e-12_60 | 1 rank change(s), location not recorded | a3->0 vertical, 4.70087e-6 below, 1456 accepted, 1 rejected |
+| 5_30000_1e-13_34 | 1 rank change(s), location not recorded | a3->0 vertical, 4.70388e-6 below, 2055 accepted, 5 rejected |
 | 5_30000_1e-13_34_cap0.005 | rank 1 to 0 at 0.99996718 to 1.0022779 | a3->0 vertical, 4.70396e-6 below, 3520 accepted, 3 rejected |
-| 5_30000_1e-14_34 | none | a3->0 transversal, 0.0782577 below, 19772 accepted, 17 rejected |
-| 5_30000_1e-14_60 | none | a3->0 transversal, 0.0782577 below, 19772 accepted, 17 rejected |
+| 5_30000_1e-14_34 | 1 rank change(s), location not recorded | a3->0 transversal, 0.0782577 below, 19772 accepted, 17 rejected |
+| 5_30000_1e-14_60 | 1 rank change(s), location not recorded | a3->0 transversal, 0.0782577 below, 19772 accepted, 17 rejected |
 | 5_30000_1e-16_34_cap0.0002 | rank 1 to 0 at 3.4501665e+8 to 3.4508566e+8 | a3->0 transversal, 0.0777367 below, 111194 accepted, 3 rejected |
-| 5_30000_1e-16_60 | none | a3->0 transversal, 0.0777842 below, 48218 accepted, 25 rejected |
+| 5_30000_1e-16_60 | 1 rank change(s), location not recorded | a3->0 transversal, 0.0777842 below, 48218 accepted, 25 rejected |
 | 64_1000000_1e-12_34 | rank 1 to 0 at 13389895.0 to 13618545.0 | a3->0 transversal, 0.00629977 below, 4136 accepted, 7 rejected |
 | 64_1000000_1e-12_60 | rank 1 to 0 at 13389895.0 to 13618545.0 | a3->0 transversal, 0.00629977 below, 4136 accepted, 7 rejected |
 | 64_1000000_1e-13_34 | rank 1 to 0 at 13397302.0 to 13541206.0 | a3->0 transversal, 0.006264 below, 6363 accepted, 10 rejected |
