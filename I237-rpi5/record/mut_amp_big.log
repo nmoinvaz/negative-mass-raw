@@ -1,0 +1,10 @@
+$ python bounce_evolve.py analyze --only=L1 --mutate=amp_big --raw=DIR/runs
+MUTATION amp_big
+  ran S_h0.02_Ap1e-06: N = 1900, 7.7 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-06: N = 3800, 7.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-06: N = 7600, 30.0 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-05: N = 3800, 7.7 s, static residual 7.1e-15, dead cells 0
+[FAIL] L1: linearity: |Y| <= 1e-3 over every window, and A_p x 10 moves the primary W by at most 1e-3 (S, h = 0.01)
+       largest |Y| 5.46e+00 (S, h = 0.01, window (18, 46)); W at A_p = 1e-06: 0.838011, 0.187516; at x10: 0.408731, 0.365921; moved 4.3e-01
+analyze: 0 of 1 pass, FAILED: L1; 53 s
+[exit 1]

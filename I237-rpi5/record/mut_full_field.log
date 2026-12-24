@@ -1,0 +1,21 @@
+$ python bounce_evolve.py analyze --only=L2 --mutate=full_field --raw=DIR/runs
+MUTATION full_field
+  ran S_h0.02_Ap1e-11_full_field: N = 1900, 5.2 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.02_Ap0_full_field: N = 1900, 1.9 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.02_Ap1e-12_full_field: N = 1900, 2.0 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-11_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap0_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-12_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-11_full_field: N = 7600, 25.2 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0_full_field: N = 7600, 25.3 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-12_full_field: N = 7600, 25.3 s, static residual 7.1e-15, dead cells 0
+  ran ellis_h0.01_Ap1e-12_full_field: N = 2000, 1.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.01_Ap0_full_field: N = 2000, 1.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.01_Ap1e-13_full_field: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap1e-12_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 557602
+  ran ellis_h0.005_Ap0_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 566574
+  ran ellis_h0.005_Ap1e-13_full_field: N = 4000, 6.1 s, static residual 3.6e-15, dead cells 566195
+[FAIL] L2: noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it
+       largest base/pulse 1.35e+00 (S, h = 0.005, window (18, 46)); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| 1.22e+01 (S, h = 0.005, window (18, 46))
+analyze: 0 of 1 pass, FAILED: L2; 130 s
+[exit 1]

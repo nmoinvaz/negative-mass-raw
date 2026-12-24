@@ -1,0 +1,19 @@
+## fmt: cargo fmt --check
+fmt exit 0
+## clippy_mutate: nice -n 10 cargo clippy -j 4 --all-targets --features mutate -- -D warnings
+clippy_mutate exit 0
+## clippy_portable_mutate: nice -n 10 cargo clippy -j 4 --all-targets --features portable,mutate -- -D warnings
+clippy_portable_mutate exit 0
+## clippy_none: nice -n 10 cargo clippy -j 4 --all-targets -- -D warnings
+clippy_none exit 0
+## test_mutate: nice -n 10 cargo test --release -j 4 --features mutate --test implicit -- --nocapture --test-threads=4
+test_mutate exit 0
+## test_lib_mutate: nice -n 10 cargo test --release -j 4 --features mutate --lib implicit
+test_lib_mutate exit 0
+## test_portable_mutate: nice -n 10 cargo test --release -j 4 --features portable,mutate --test implicit -- --nocapture --test-threads=4
+test_portable_mutate exit 0
+## test_none: nice -n 10 cargo test --release -j 4 --test implicit -- --nocapture --test-threads=4
+test_none exit 0
+## test_avx2_mutate: env CARGO_TARGET_DIR=/home/sprite/target229-avx2 RUSTFLAGS=-C target-feature=+avx2,+fma nice -n 10 cargo test --release -j 4 --features mutate --test implicit -- --nocapture --test-threads=4
+test_avx2_mutate exit 0
+done

@@ -51,3 +51,26 @@ in the table (no jump).
 - `step1_output.txt`: the report of `conical_cstar.py step1` (same file as `notes/warp/conical_cstar_step1_output.txt`).
 - `step1_walks.jsonl`: every crate call of the run of record, one JSON line each (arguments and the crate's JSON).
 - `step1_walks_mut_*.jsonl`: the same for the mutation runs.
+
+## Steps 2 to 4 (design committed before the runs of record)
+
+Design and prediction: `notes/warp/conical_cstar.md` (branch `wip/i205-cstar`), prediction output `conical_cstar_predict_output.txt`.
+Run of record (branch commits 30dc3c1 controls, 33fbf64 results): `conical_cstar.py controls`, `record`, then the mutated runs
+(`controls --mutate=...` for eq-coeff, locator-side, series-coeff, eta-scale, swap, split-coeff, n6-scale; `record --floors=1e-6
+--mutate=...` for the same seven). Every run was a detached `systemd-run --user` unit at `nice -n 10`, one process, with
+`OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1`. The launcher scripts only call the commands above with `--out`/`--csv` into this folder.
+
+| file | what |
+|---|---|
+| `controls_output.txt`, `controls_walks.jsonl`, `controls_exit.log` | controls, every crate call, exit codes of the controls runs |
+| `controls_output_mut_<name>.txt`, `controls_walks_mut_<name>.jsonl` | the seven mutated controls runs (the three crate mutations were rerun after the K4 message fix) |
+| `record_output.txt`, `record.csv`, `record_walks.jsonl`, `record_steps.log` | run of record (planted case, six F_inf at f = 1e-5, 1e-6, 1e-7, T4), every crate call, one line per bisection step |
+| `record_output_mut_<name>.txt`, `record_walks_mut_<name>.jsonl`, `record_steps_mut_<name>.log`, `record_mut_exit.log` | the seven mutated record runs at `--floors=1e-6` |
+| `record_cstar.svg`, `plot_record.py` | c*(F_inf) at the three floors with the first-order prediction, and the differences against their tolerances |
+
+The record run was repeated once after the csv column `c_pred` was renamed `prediction` (it held the row prediction): same
+output text and same csv rows.
+
+- `debug_pre_commit/`: debug runs made before the design commit, at the floor 1e-4 only (the floors 1e-5 and 1e-7 were not run):
+  `controls --checks=K4,K5,K7`, `record --floors=1e-4` (planted f = 0.5, six F_inf at f = 1e-4, T4), and the same `record` under
+  `split-coeff` and `n6-scale` (files with `_mut_` in the name).

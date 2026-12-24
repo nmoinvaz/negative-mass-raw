@@ -1,0 +1,10 @@
+# 2026-12-23T19:41:20Z bounce_complex.py fd B3_q0.09 --mutate=fd_vhat
+# B3_q0.09: x_h = -1.04014, A1 = 1.14572, throat in the static region, complex path eta = 0.5; n1 = 6241, box K = 30 (X = 30000); COUNTED
+  all FD modes W in [3e-4, 0.1] at n = [6241, 12482, 24964] : [['0.062250574'], ['0.062237925'], ['0.062234763']] (190 s)
+PASS  B3_q0.09 B4 one mode in [3e-4, 0.1]: counts [1, 1, 1]
+FAIL  B3_q0.09 B1 against the shooting: reference 0.0146503994; unextrapolated ['0.062250574', '0.062237925', '0.062234763'] (['+3.2e+00', '+3.2e+00', '+3.2e+00']); Richardson (n1,n2) 0.062233708 (+3.25e+00, abs +4.76e-02), (n2,n3) 0.062233709 (+3.25e+00, abs +4.76e-02); declared |rel| <= 1e-3
+PASS  B3_q0.09 B2 pairs agree: 6.83e-09, declared <= 3e-4
+PASS  B3_q0.09 B3 box K = 30 against 40: 0.0622337089 against 0.0622337089: 2.53e-11, declared <= 1e-4
+PASS  B3_q0.09 B6 contour eta = 0.3 against 0.5: 7.29e-10, declared <= 1e-4
+  (reported, not gated) contour below the pole eta = -0.5: W = 0.0622337089, difference 8.23e-11 from the upper contour
+exit 1
