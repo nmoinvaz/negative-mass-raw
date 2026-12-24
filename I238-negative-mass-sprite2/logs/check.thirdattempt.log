@@ -1,0 +1,79 @@
+PASS  S1R background (sympy, closed form of the RN-SV source): RN R'' + eps phi'^2 R/2: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V_phi - eps (A phi'' + 2 A phi' R'/R + A' phi'): residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T00 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T00 general form as printed minus G: differs, residual 2*Derivative(A(x), x)*Derivative(r(x), x)/r(x)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T11 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T11 general form as printed minus G: differs, residual 2*(A(x)*Derivative(r(x), x)**2 + r(x)*Derivative(A(x), x)*Derivative(r(x), x) - 1)/r(x)**2
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T22 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T22 general form as printed minus G: agrees
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T^t_t - T^x_x = -2 A r''/r: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) dR/dx = x/R in z: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T00) printed evaluated = G^t_t: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T22) printed evaluated = G^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) rho + P_perp = 3 m/r^5 - 2 Q^2 (1 - x^2)/r^6 = T^t_t - T^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T11) evaluated with 1/r^6 = G^x_x: residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (ii) (T11) evaluated as printed (1/r^4) minus G^x_x: differs, residual 4*z**2*(Q**2*z**8 - 4*Q**2*z**6 + 6*Q**2*z**4 - 4*Q**2*z**2 + Q**2 + z**8 - 2*z**4 + 1)/(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) (L-fin) F form at F = 2 q^2/r^4 equals the x form: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) (V-fin) phi form (cos(arctan x)) equals the x form: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^t_t[phi] + T^t_t[F] = G^t_t: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^x_x[phi] + T^x_x[F] = G^x_x: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^th_th[phi] + T^th_th[F] = G^th_th: residual 0
+      elapsed 3 s
+FAIL  S2R float64 backgrounds of R, P0, N (A, A', A/z, low-stage series, P0 even form) against mpmath 40 digits: max scaled difference 5.681e-10 (declared <= 1e-11)
+PASS  S3R horizons: R R_+, x_h, A'(x_h); P0 q_c double zero at the throat; B(-inf) = -pi p: max abs difference 8.265e-40 (declared <= 1e-30)
+PASS  S1P P0 evenness and B at infinity (sympy): B(x) - B(-x) at p = 0, m = pi q^2/3 (printed (2/3) pi q^2 under sym_printed): 0
+PASS  S1P P0 evenness and B at infinity (sympy): B(+inf): 0
+PASS  S1P P0 evenness and B at infinity (sympy): B(-inf) + pi p (general p): 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 0 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 1 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 2 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 3 on E = -Qe e^{nu+lam}/r^2: residual 0
+FAIL  S10 electric Maxwell field on the perturbed metric (sympy): Gauss law: the nu = t component is sin(th) d_x(e^{-nu-lam} r^2 E): residual (-sqrt(r(t, x)**4*exp(2*lam(t, x) + 2*nu(t, x)))*(E(t, x)*r(t, x)*Derivative(lam(t, x), x) + E(t, x)*r(t, x)*Derivative(nu(t, x), x) - 2*E(t, x)*Derivative(r(t, x), x) - r(t, x)*Derivative(E(t, x), x))*exp(lam(t, x) + nu(t, x))*Abs(sin(theta)) - (-(Derivative(lam(t, x), x) + Derivative(nu(t, x), x))*E(t, x)*r(t, x) + 2*E(t, x)*Derivative(r(t, x), x) + r(t, x)*Derivative(E(t, x), x))*r(t, x)**2*exp(2*lam(t, x) + 2*nu(t, x))*sin(theta))*exp(-3*lam(t, x) - 3*nu(t, x))/r(t, x)
+FAIL  S10 electric Maxwell field on the perturbed metric (sympy): the nu = x component is -sin(th) d_t(e^{-nu-lam} r^2 E): residual (sqrt(r(t, x)**4*exp(2*lam(t, x) + 2*nu(t, x)))*(E(t, x)*r(t, x)*Derivative(lam(t, x), t) + E(t, x)*r(t, x)*Derivative(nu(t, x), t) - 2*E(t, x)*Derivative(r(t, x), t) - r(t, x)*Derivative(E(t, x), t))*exp(lam(t, x) + nu(t, x))*Abs(sin(theta)) + (-(Derivative(lam(t, x), t) + Derivative(nu(t, x), t))*E(t, x)*r(t, x) + 2*E(t, x)*Derivative(r(t, x), t) + r(t, x)*Derivative(E(t, x), t))*r(t, x)**2*exp(2*lam(t, x) + 2*nu(t, x))*sin(theta))*exp(-3*lam(t, x) - 3*nu(t, x))/r(t, x)
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^t_t + Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^x_x + Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^th_th - Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^ph_ph - Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^t_x: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^x_t: residual 0
+      elapsed 7 s
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (0, 0): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (0, 1): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (1, 1): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (2, 2): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background S: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 t-rho equation solved for delta lambda: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 (0, 0) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 (1, 1) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK t-rho equation solved for delta lambda: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK (0, 0) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK (1, 1) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): (41) with V -> V + Lambda: A*Ut - rhs, eps = -1: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)):   ... eps = +1: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): gauge map F = -phi0' Y/R' residual: 0
+      elapsed 48 s
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 1, Q = 3/5): max abs difference 2.593e-29 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 2, Q = 37/20): max abs difference 1.381e-29 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 3/10, Q = 1/4): max abs difference 7.889e-31 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 0, Q = 3/2): max abs difference 7.889e-31 (declared <= 1e-25)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 1, Q = 3/5): max relative difference 1.307e-15 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 2, Q = 37/20): max relative difference 1.173e-14 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 3/10, Q = 1/4): max relative difference 7.420e-16 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 0, Q = 3/2): max relative difference 5.262e-16 (declared <= 1e-11)
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS R'' + eps phi'^2 R/2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS V_phi - eps (A phi'' + 2 A phi' R'/R + A' phi'): residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (8) 2 (A r^2 phi')' - eps r^2 dV/dphi: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (9) (A' r^2)' + 2 r^2 V - 2 q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (10) r''/r + eps phi'^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (11) A (r^2)'' - r^2 A'' - 2 + 4 q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (12) -1 + A' r r' + A r'^2 - r^2 (eps A phi'^2 - V) + q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (15) B' - 2 (p - x + 2 q^2 atan x)/(1+x^2)^2: residual 0
+PASS  S8 [bounce.py] Vhat of u = Y/x against the delta R = 0 gauge, BBS m = 1.0, q = 1 (p < 0): max abs difference 8.224e-29 (declared <= 1e-25)
+PASS  S5 [bounce.py] family coefficients against the generic equation, BBS m = 1.0, q = 1 (p < 0): max abs difference 8.875e-31 (declared <= 1e-25)
+PASS  S8 [bounce.py] Vhat of u = Y/x against the delta R = 0 gauge, BBS m = 2.0, q = 3/2 (p < 0): max abs difference 4.796e-28 (declared <= 1e-25)
+PASS  S5 [bounce.py] family coefficients against the generic equation, BBS m = 2.0, q = 3/2 (p < 0): max abs difference 7.889e-31 (declared <= 1e-25)
+      elapsed 54 s

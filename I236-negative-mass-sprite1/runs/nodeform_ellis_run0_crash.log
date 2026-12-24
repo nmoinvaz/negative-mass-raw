@@ -1,0 +1,28 @@
+# 2026-12-23T19:44:23Z bounce_complex.py planted_ellis --mutate=fd_nodeform
+/home/sprite/w236/notes/black_universe/bounce_complex.py:706: RuntimeWarning: divide by zero encountered in divide
+  return np.ones(x.shape, dtype=x.dtype), 2 / (x * x) + 1 / R2**2 - 2 / R2
+Traceback (most recent call last):
+  File "/home/sprite/w236/notes/black_universe/bounce_complex.py", line 909, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w236/notes/black_universe/bounce_complex.py", line 892, in main
+    sys.exit(0 if planted_ellis_command() else 1)
+                  ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/sprite/w236/notes/black_universe/bounce_complex.py", line 711, in planted_ellis_command
+    lev = fd_levels(prob, eta)
+  File "/home/sprite/w236/notes/black_universe/bounce_complex.py", line 630, in fd_levels
+    E, im = fd_modes(prob, n, eta)
+            ~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w236/notes/black_universe/bounce_complex.py", line 575, in fd_modes
+    E = eigh_tridiagonal(d, e, select="v", select_range=(lo, hi), eigvals_only=True)
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 1138, in wrapper
+    return f(*arrays, *other_args, **kwargs)
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/linalg/_decomp.py", line 1360, in eigh_tridiagonal
+    d = _asarray_validated(d, check_finite=check_finite)
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 409, in _asarray_validated
+    a = toarray(a)
+  File "/home/sprite/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+        "array must not contain infs or NaNs")
+ValueError: array must not contain infs or NaNs
+exit 1

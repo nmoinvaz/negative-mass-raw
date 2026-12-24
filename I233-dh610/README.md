@@ -36,3 +36,9 @@ loosened after data; a control that fails on real data stops the work until the 
   forces rule 0 (r_cut extrapolated with k, kappa(r_cut) = k). Same check, same target.
 - A4 (2026-12-23). `gate=star` implements 11.5. The grid of 11.7's dense rerun and `grid_lo=1` (positive log block from
   min(1e-7, 1e-3 thr) when 0.2 thr < 1e-7) are in the crate as written in 11.7.
+- A5 (2026-12-23, during the base run). On this host the crate's default build ran one re-solve (from `ckpt_3.8.txt` to alpha_c
+  3.8033, tail 40) in 325 s and the build with `RUSTFLAGS="-C target-cpu=native"` in 107 s (-67.1%), with the same 40 residual
+  norms, omega, N, M in the printed digits (`res_default.jsonl`, `res_native.jsonl`, timing fields aside). Run 01 (default build)
+  was stopped at alpha_c 3.803313 (229 solves, 58 refused, 13869 s of stepping) and continued by run 03 from the checkpoint of
+  that step with the native build (`run_03_base_cont.sh`); the step size restarts at its default. Binaries: `taylor_radial.7f918bc`
+  (default) and `taylor_radial.7f918bc.native`, both built from commit 7f918bc.

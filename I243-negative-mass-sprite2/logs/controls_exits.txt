@@ -1,0 +1,14 @@
+count_l1_c0.5_unmutated: polar_mads.py count 1 0.5 --res=R1 --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_base.json -> exit 0
+count_l2_c0.5_unmutated: polar_mads.py count 2 0.5 --res=R1 --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_base.json -> exit 0
+count_l2_L_sign: polar_mads.py count 2 0.5 --res=R1 --mutate=L_sign --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_L_sign.json -> exit 0
+count_l1_ads_flip: polar_mads.py count 1 0.5 --res=R1 --mutate=ads_flip --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_ads_flip.json -> exit 0
+count_l2_ads_flip: polar_mads.py count 2 0.5 --res=R1 --mutate=ads_flip --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_ads_flip.json -> exit 0
+count_l1_rmax: polar_mads.py count 1 0.5 --res=R1 --mutate=rmax --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_rmax.json -> exit 0
+check_ser_coef: polar_mads.py check --mutate=ser_coef -> exit 1
+check_emit_coef: polar_mads.py check --mutate=emit_coef -> exit 1
+derive_data_sign: polar_mads.py derive --mutate=data_sign -> exit 1
+derive_kappa: polar_mads.py derive --mutate=kappa -> exit 1
+derive_ads_series: polar_mads.py derive --mutate=ads_series -> exit 1
+limitreal_L_sign: polar_mads.py limitreal 2 --mutate=L_sign -> exit 1
+spectral_L_sign: polar_mads.py spectral 2 0.5 --ref=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/mads_l2_0.5_R2.json --mutate=L_sign --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_spec_l2_0.5_L_sign.json -> exit 0
+spectral_kappa: polar_mads.py spectral 1 0.5 --ref=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/mads_l1_0.5_R2.json --mutate=kappa --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_spec_l1_0.5_kappa.json -> exit 1
