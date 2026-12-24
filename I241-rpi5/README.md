@@ -35,3 +35,6 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   above the reach of the cubic's lowest column. Both at commit 4afb2db.
 - `logs/xinterp.log`: `evolve_endstate.py xinterp` (amendment 6, condition 3; script of commit 7ebecae): M on matched rays linear
   against cubic in x+. The pilot was stopped by its PID for this run, 04:39:47Z to 04:40:44Z on 2026-12-24 (UTC).
+- `logs/controls_p5_86.log` and `controls_p5_86_order1.log`: P5 and its mutation under amendment 6 (script of commit bfddd8c). The pilot
+  was stopped by its PID for these and for a smoke test of the verdict code: 04:44:11Z to 04:45:54Z, 04:46:36Z to 04:47:03Z and
+  04:47:18Z to 04:47:44Z on 2026-12-24 (UTC).
