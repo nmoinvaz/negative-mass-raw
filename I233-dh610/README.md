@@ -67,4 +67,27 @@ loosened after data; a control that fails on real data stops the work until the 
   refuse), R1 the rows to 4.017906 with the waypoints 3.995, 4.01 (no scans), S1 the gated scans at 3.5 and 3.9 from
   `ckpt/ckpt_3.4.txt`, S2 the gated scans at 4.0 and 4.015 from R1's star at 3.995, all with `layout=1 tailbc=1 gate=star
   grid_lo=1`. The waypoints are extra rows of the path, not rows of the task.
+- A10 (2026-12-23, after C1, C2 and R1 of `run_07_queue.sh`). C1: with `layout_off` the E1b pilot refuses 10 of 10 solves and stops at
+  3.99371291302027, the stall of run 03, so the layout rule is the piece that lifts it. C2: `gate_skew` at 3.5 makes G2 refuse
+  (relative omega 1.0e-18 against 1e-22; unmutated 7e-33). R1 reaches 4.017906 (26 solves, 10 refused, 615 s). Rows 4.0 and 4.015 are
+  inside the bound of 11.6. Row 4.017906 is outside it: omega +5.6, N +12.0, M +12.2 half-units. The three tokens fit one alpha_c
+  (quadratic through rows 4.01, 4.015, 4.017906: 4.0179062559, 4.0179062592, 4.0179062621), and `phantom_quasi.py` records #10's last
+  star as 4.01790625, which the table prints as 4.017906. Hypothesis H-L: the token is the star at alpha_c = 4.01790625. K4L
+  (the 4.017906 star re-solved at 4.01790625, compared by the same bound) is refuted if omega, N or M falls outside the bound. K4
+  stays a FAIL for the row at 4.017906 whatever K4L gives. The gate at 3.5 passes G1 and G2 and fails G3 (D on the base grid from the
+  two layouts, signs equal, relative difference 4.6e-3 against 1e-12; the same value in the mutated and unmutated run). The criteria
+  stay; the gate now prints the D values of both stars when G3 fails (`gate_d`), to find where they differ.
 
+- A11 (2026-12-23, after the `gate_d` dumps (`run_08_*`) and the matching-radius probe `rmscan` (`run_09_*`), before any scan). G3 as
+  declared fails at 3.5, 3.9, 4.0, 4.015 (max_rel 4.6e-3, 2.6e-3, 1.2e-4, 1.9e-3; signs equal at all 57 points); G1 and G2 pass. At
+  3.5 the two D tables differ by a nearly constant relative 4.5e-3 to 4.6e-3 at every grid point. The matching radius r_m (the first
+  table step boundary where P < 1e-6 P_c) differs by layout: 176.2299692 and 176.2400070 at 4.0, 177.1085187 and 176.9583324 at
+  4.015. Evaluating star 1 at star 2's r_m and star 2 at star 1's r_m (r_far follows) gives equal D at all 57 points to the f64
+  value (largest relative difference 0, NaN-propagating) at both rows. So the layout moves D only through r_m: at one grid point
+  d ln D / d r_m = -1.238e-2 (4.015) and -1.243e-2 (4.0), that is -2.19/r_m at both rows (numerical evidence; Abel's factor of the
+  4-plane system would give such a positive factor, not checked). A positive factor leaves signs and roots unchanged, and 11.5 says
+  the verdict uses only signs; G3 compared a quantity defined only up to that factor. Change, fixed before the next run: G3 compares
+  D of both stars at one matching radius (star 1's, star 2's table with `r_m` set to it), same criteria (equal signs, relative
+  difference <= 1e-12). The declared form's numbers stay in the output as `own_rm`. Control: mutation `gate_dskew` multiplies star
+  2's D by 1 + 1e-6 and must make G3 refuse. This changes what G3 compares, not its tolerance; the coordinator accepts or rejects it,
+  and the declared form's four failures stay in the report. Scans run only on stars that pass.
