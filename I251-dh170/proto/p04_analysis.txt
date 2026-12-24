@@ -1,0 +1,100 @@
+== 1. resolved, right and confidently wrong on the development seeds (9000 series, 90 cells of 100)
+rule                                   right wrong cells>=20 resolved  cells >5% wrong
+legacy: spread bar only, cap 0.05       2361    18       26                1
+spread bar only, cap 0.075               2480    23       28                2
+spread bar only, cap 0.1                 2594    25       29                2
+spread bar only, cap 0.15                2758    27       30                2
+spread bar only, cap 0.2                 2883    32       32                2
+noise bar z=1, cap 0.05                  2323     0       25                0
+noise bar z=1, cap 0.1                   2559     0       29                0
+noise bar z=1, cap 0.15                  2711     0       29                0
+noise bar z=2, cap 0.05                  2266     0       25                0
+noise bar z=2, cap 0.1                   2487     0       25                0
+noise bar z=2, cap 0.15                  2659     0       29                0
+noise bar z=3, cap 0.05                  2220     0       24                0
+noise bar z=3, cap 0.1                   2446     0       25                0
+noise bar z=3, cap 0.15                  2586     0       27                0
+
+== 2. other statistics of the replicate response, z=1 and 2, cap 0.10 (right wrong cells>=20 bad)
+n4_q90   z=1 (2551, 1, 29, 0)   z=2 (2490, 0, 25, 0)
+n6_q75   z=1 (2567, 1, 29, 0)   z=2 (2528, 0, 27, 0)
+n6_q90   z=1 (2559, 0, 29, 0)   z=2 (2487, 0, 25, 0)
+n6_qmax  z=1 (2530, 0, 28, 0)   z=2 (2442, 0, 25, 0)
+n6_rms   z=1 (2563, 2, 29, 0)   z=2 (2541, 0, 29, 0)
+
+== 3. the 18 confidently wrong results of the legacy rule on the development seeds
+series lane m seed kind model rel_bar err_s n6_q90 dh6
+W3 F64 1e9 1062 Real Ratio 1.680e-09 2.624e-09 6.893e-09 8.443e-11
+W3 F64 1e6 1062 Real Ratio 1.690e-06 2.625e-06 6.896e-06 8.443e-11
+W3 Qd 1e6 1094 Real ThreeTerm 1.751e-05 1.875e-05 7.588e-05 9.183e-39
+W3 F64 1e4 1062 Real Ratio 2.713e-04 2.762e-04 7.198e-04 8.442e-11
+W1 F64 1e4 1023 Real Ratio 6.691e-04 9.102e-04 4.175e-03 8.988e-11
+W3 Qd 1e3 1029 Real Ratio 1.836e-02 2.093e-02 3.386e-02 6.729e-39
+W3 Dd 1e3 1058 Real Ratio 5.049e-03 6.605e-03 3.402e-02 1.476e-19
+W3 F64 3e2 1058 Real Ratio 7.311e-03 1.318e-02 3.860e-02 7.245e-11
+W3 Qd 1e3 1068 Real Ratio 7.806e-03 1.676e-02 4.306e-02 8.406e-39
+W3 Qd 1e3 1002 Real Ratio 3.176e-02 3.329e-02 5.201e-02 6.937e-39
+W3 F64 3e2 1071 Real Ratio 4.635e-02 6.742e-02 6.056e-02 5.918e-11
+W3 Qd 1e3 1060 Real Ratio 1.742e-02 1.924e-02 6.803e-02 9.371e-39
+W3 Dd 3e2 1003 Real Ratio 3.328e-02 7.170e-02 7.545e-02 5.772e-20
+W3 Qd 1e3 1064 Real Ratio 4.014e-02 4.424e-02 8.734e-02 7.011e-39
+W3 Qd 1e3 1082 Real Ratio 3.732e-02 5.304e-02 2.117e-01 1.251e-38
+W1 F64 3e2 1042 Real Ratio 1.055e-02 1.306e-02 2.851e-01 1.254e-10
+W1 Dd 1e6 1044 Real ThreeTerm 3.162e-02 1.063e+00 2.212e+00 7.354e-20
+W3 F64 1e2 1003 Real ThreeTerm 3.305e-02 1.045e+00 2.471e+00 4.631e-11
+
+== 4. candidates B (window agreement) and C (rows above 3 delta-hat), kept among the legacy-resolved
+agree      >= 1    kept right 2345 of 2361, kept wrong 15 of 18
+agree      >= 2    kept right 2241 of 2361, kept wrong 10 of 18
+agree      >= 3    kept right 2088 of 2361, kept wrong  8 of 18
+agree      >= 4    kept right 1917 of 2361, kept wrong  5 of 18
+agree      >= 6    kept right  989 of 2361, kept wrong  1 of 18
+agree      >= 8    kept right  455 of 2361, kept wrong  0 of 18
+above/rows >= 0.9  kept right 2358 of 2361, kept wrong 17 of 18
+above/rows >= 1    kept right 2355 of 2361, kept wrong 15 of 18
+
+== 5. the noise estimate against the planted noise (resolved by the new rule, cap 0.10, z=2)
+F64 n=1126  dh6/delta  min 0.19  q05 0.50  q50 1.00  q95 2.52  max 4.17
+Dd  n= 852  dh6/delta  min 0.25  q05 0.51  q50 0.95  q95 1.66  max 30.68
+Qd  n= 509  dh6/delta  min 0.31  q05 0.57  q50 1.18  q95 9.01  max 11.91
+coverage: 2487 kept, max error / combined bar 0.720, max error / spread bar 2.148
+
+== 6. planted cases (72 rows), noise-only and entire series (309 rows): the new rule, z=2, cap 0.10
+planted rows whose kind changes (legacy cap 0.05 -> combined bar at cap 0.10):
+   D6 F64 bar 5.284e-02 combined 5.286e-02
+largest combined / spread bar among resolved planted rows: 27.9
+noise-only and entire rows: 309, resolved by the new rule: 0, smallest spread bar 0.3833, smallest combined bar 1.3460
+
+== 7. the two key series (p03_core.csv)
+D6 F64 seed 0 Ratio first 24 degree 1 bar 5.284e-02 err_s 2.080e-04 dh6 4.330e-23 n6_q50 2.809e-04 n6_q90 5.444e-04 n6_aq90 1.342e-02 agree 2 far 50 above 7/7
+W3 F64 seed 14 Ratio first 6 degree 1 bar 3.098e-02 err_s 1.258e-01 dh6 1.124e-10 n6_q50 3.197e-01 n6_q90 6.974e-01 n6_aq90 4.295e+00 agree 0 far 50 above 17/25
+
+== 8. what the new rule does to the 18 confidently wrong results of the legacy rule (z=2, cap 0.10)
+wrong under the legacy rule: 18; unresolved under the new: 9; resolved and covered by the new bar: 9; still wrong: 0
+their n6_q90: min 6.89e-09 max 2.47e+00; smallest 2*n6_q90 / error of s: 1.80
+
+== 9. cells judged by the criterion (20 or more resolved), development seeds: bar only at cap 0.10 and 0.20
+cap 0.05 ('W3', 'Qd', '1e3') resolved 23 wrong 6 (26.1 %)
+cap 0.10 ('W3', 'F64', '3e2') resolved 32 wrong 2 (6.2 %)
+cap 0.10 ('W3', 'Qd', '1e3') resolved 42 wrong 8 (19.0 %)
+cap 0.20 ('W3', 'Dd', '3e2') resolved 34 wrong 3 (8.8 %)
+cap 0.20 ('W3', 'Qd', '1e3') resolved 76 wrong 8 (10.5 %)
+
+== 10. how to combine the two bars (statistic n6_q90, cap 0.10): right wrong cells>=20 bad
+z=1 hypot  (2559, 0, 29, 0)
+z=1 sum    (2478, 0, 25, 0)
+z=1 max    (2579, 2, 29, 0)
+z=2 hypot  (2487, 0, 25, 0)
+z=2 sum    (2405, 0, 25, 0)
+z=2 max    (2538, 0, 28, 0)
+
+== 11. planted rows with the largest ratio of the combined bar (z=2) to the spread bar
+N1 Dd Real spread bar 4.55e-20 combined 1.27e-18 ratio 27.9 error of s 1.32e-20
+N1 F64 Real spread bar 2.73e-10 combined 3.85e-09 ratio 14.1 error of s 3.06e-11
+N1 Qd Real spread bar 4.03e-39 combined 4.01e-38 ratio 10.0 error of s 3.49e-40
+O8 Dd Real spread bar 4.49e-20 combined 3.99e-19 ratio 8.9 error of s 1.36e-20
+O8 Qd Real spread bar 4.09e-39 combined 1.61e-38 ratio 3.9 error of s 3.47e-40
+
+== 12. the last coefficient of the two key series (cK), against the noise estimate of the 6 rows (dh6)
+D6 F64 cK 3.201e-19 dh6 4.330e-23 dh6/cK 1.35e-04
+W3 F64 cK 9.138e-11 dh6 1.124e-10 dh6/cK 1.23e+00

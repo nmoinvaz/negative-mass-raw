@@ -1,0 +1,23 @@
+
+running 1 test
+test rounding_sweep ... CELL series=W2d lane=F64 col=j4 seeds=1..100 delta=2.220446049250313e-12 gated=1 unresolved=0 right=98 wrong=2 none=0 resolved=100 alpha_covered=98 rate=FAIL med_rel_bar=2.450e-6 med_err=2.718e-8 secs=0.0 wrong_seeds=[19, 37]
+WRONG series=W2d lane=F64 col=j4 seed 19: Some(Out { kind: Real, model: ThreeTerm, first: 21, degree: 2, err_s: 3.1591509186412736e-8, err_a: 4.662608352967723e-6, bar_s: 1.8668707468805223e-8, bar_a: 2.528087159392456e-6, radius: 0.8000000315915092 })
+WRONG series=W2d lane=F64 col=j4 seed 37: Some(Out { kind: Real, model: ThreeTerm, first: 21, degree: 2, err_s: 3.455294872445336e-8, err_a: 5.01492832616357e-6, bar_s: 9.232909325973537e-9, bar_a: 1.3183382905346264e-6, radius: 0.8000000345529488 })
+CELL series=E1 lane=F64 col=j4 seeds=1..100 delta=2.220446049250313e-12 gated=1 unresolved=99 right=0 wrong=1 none=0 resolved=1 alpha_covered=0 rate=FAIL med_rel_bar=2.000e0 med_err=NaN secs=0.0 wrong_seeds=[73]
+WRONG series=E1 lane=F64 col=j4 seed 73: Some(Out { kind: Real, model: ThreeTerm, first: 6, degree: 9, err_s: NaN, err_a: NaN, bar_s: 0.004475529990061455, bar_a: 63.774005914252115, radius: 0.09142264714782457 })
+
+thread 'rounding_sweep' (14666) panicked at tests/locate_rounding.rs:699:5:
+gate failed in 2 cells: [
+    "W2d F64 j4: wrong 2 of resolved 100",
+    "E1 F64 j4: wrong 1 of resolved 1",
+]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    rounding_sweep
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.05s
+
