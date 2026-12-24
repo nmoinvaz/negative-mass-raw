@@ -19,3 +19,9 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
 - `dev/dev25_gauge.out`: `evolve_endstate.py gauge` (script at 630702c): delta-hat of #217 changes by a coordinate part with h, and the runs
   agree in M(r) on rays of equal min r. `dev26_gauge_pot101.out`: the same with b's potential scaled by 1.01. `dev27_cross.py` to
   `dev30_match.py`: the exploratory scripts behind it. `dev31_report.out`: `report()` on the development cases (h = 0.02, 0.01).
+- `logs/controls_a.log`: the first control batch (script f7196c787fae), where P1 failed. `logs/controls_b.log`: K3, P2, P3, P4 with the matching
+  rule of amendment 3 (script cd88bf43aeeb, commit 4209a92), where P2 failed. `logs/controls_b_match_x.log`: P4's mutation.
+- `dev/dev32_*` to `dev38_*` (with `.out`, script at 4209a92): the causes of the P1 and P2 failures. `dev32` columns of the planted member,
+  `dev33` its error by radius, `dev34` which x+ are usable, `dev35` the proposed columns and `pot101` on them, `dev36` h = 0.02 against 0.01
+  on the real slices by radius, `dev37` and `dev38` the b = 1.2 columns of P2. Cited on the issue. They import the worktree's script by path.
+- `cols/`, `rho/`, `delta/`: cached cases, ingoing-ray offsets and delta-hat of the control runs.
