@@ -192,3 +192,36 @@ The coordinator asked for the reason. What the per-star shifts of the nine qd st
 - `qdorder30` (tol 1e-32): shifts 8.7e-32 (M), 1.4e-31 (N), as predicted (at most 1e-26 on omega).
 The `qdtol` check fires at 1.1 to 1.5 times the bar 1e-20 (coordinator's ruling: say so where the check is described, keep the bar):
 a tolerance error smaller than this mutation's, by a factor of 1.5 or more, would pass E2.
+
+A18 (2026-12-24 05:08, the coordinator's ask on Z_c at r_norm 100: is the 4.4e-54 the qd BVP star's own floor?). The shooting is not rerun.
+Five qd stars at eps = +1, omega = 0.75, order 30, one process each (about 20 s), `run_06_bvp_*.jsonl`, record field `qd.zc`:
+
+| Name | Setting changed from the declared (tail 80, ptol 1e-62, ntol 1e-56, 12 iterations) |
+|---|---|
+| `bvp_decl` | none (reproducibility; the star behind `run_04_rnorm100`) |
+| `bvp_tail100` | tail 100: the far node moves from r_t = r_cut + 80/k to r_cut + 100/k |
+| `bvp_tail120` | tail 120 |
+| `bvp_ntol60` | Newton stop 1e-60, 16 iterations |
+| `bvp_ptol58` | plan tol 1e-58 (another step grid) |
+
+Rule, declared now. D = the largest |Z_c / Z_c(bvp_decl) - 1| over the four changed settings.
+- B1: D >= 4.4e-55, i.e. the BVP's own Z_c moves by within a factor 10 of the 4.4e-54 excess or more: a floor of the qd BVP explains it
+  (it is a lower bound on the BVP's error, since it is a spread over settings).
+- B2: D < 4.4e-55: the BVP star's Z_c is determined to better than the excess, which then stays open (it sits in the shooting).
+- Reproducibility: `bvp_decl` Z_c equals the stored `qd.zc` of `run_04_rnorm100` to 1e-58 relative, or the comparison is not valid.
+Moving the far node changes the BVP's normalization radius by exp(-2 k dr) = 1e-70 or less, so a change of Z_c under `bvp_tail*` is
+numerical, not physical. P_c and M are printed beside Z_c. `run_06b_bvp_floor.sh` runs them after run_05, then `run_06_s3q_series.sh`.
+Stamp correction: A17 is stamped 05:20 and its issue post 05:25, both written ahead of the clock; the real times were 05:03 and 05:07.
+A17 is already pushed and stays as it is.
+
+A19 (2026-12-24 05:37, after `run_04b_rnorm100_em`, eps = -1, omega = 0.7603, k = 0.64957, post hoc). A14's prediction for eps = -1 was M(100) = 5.7e-59
+from the anchor 2.1e-36 at 60 (draft run_02, 33ff4b6; precisely 2.141e-36, giving 5.78e-59). Measured at r_norm 100, relative to the BVP star:
+P_c 5.53e-60, Z_c 1.74e-59, M 3.45e-59. Ratios to the model (M; P_c over 0.15 M_pred; Z_c over 0.5 M_pred): 0.60, 0.64, 0.60.
+All three are within a factor 10 of the prediction and below the bar 1e-45 by 14 orders. The Z_c floor seen at eps = +1 (4.4e-54) is not
+there at eps = -1: Z_c follows the model at 100. Whatever sets the eps = +1 excess is therefore not a general limit of the method
+at r_norm 100. (Declared S3q at eps = -1 is the draft's 2.1e-36; the declared rerun on 197d08e is in `run_05_s3q.log`.)
+
+A20 (2026-12-24 05:38, `eigj1drop` rerun, `run_05_m_eigj1drop.log`, exit 1 by failed checks, 41 s, driver 87c5ee3). P-E and E1 fail cleanly:
+fnorm shows "singular or non-finite pivot at column 400 / 480 / 1200 (P-E) and 2520 / 3520 (E1)", converged False, sigma^2 stays at the start
+(6.10e-10 and 3.65e-9 from D). The 12.6 prediction (Newton fails or does not converge) holds. `run_03_m_eigj1drop.*` (exit 1 by the driver's
+exception) stays as the first attempt.
