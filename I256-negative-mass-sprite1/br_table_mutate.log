@@ -1,0 +1,148 @@
+# cwd: /home/sprite/lib256/multishoot
+# cmd: cargo test --release --features mutate --test table -- --nocapture --test-threads=3 ph_ tablejets_limit
+# start: 2026-12-24T03:54:05Z
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running tests/table.rs (target/release/deps/table-8d0a94991f93ee72)
+
+running 18 tests
+PH f64 FractionOne: table steps 41, plane steps 104, plane error 5.413e-16 (bar 1.110e-12), ln_vol error 2.487e-14 (bar 3.440e-11), C3 violations 0
+PH f64 LooseTail: table steps 55, plane steps 86, plane error 6.198e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), C3 violations 0
+test ph_controls_f64 ... ok
+PH dd FractionOne: table steps 51, plane steps 124, plane error 1.434e-31 (bar 1.233e-28), ln_vol error 2.367e-30 (bar 3.819e-27), C3 violations 0
+
+thread 'ph_controls_dd' (21760) panicked at tests/table.rs:1741:9:
+assertion `left == right` failed: PH dd FractionOne: plane 1.434076411656901e-31, ln_vol 2.3665827156630354e-30 (bar 3.81921894988904e-27)
+  left: false
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test ph_controls_dd ... FAILED
+PH dd clean: table steps 158, plane steps 91, plane error 9.208e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), C3 violations 0
+test ph_dd ... ok
+PH f64 clean: table steps 125, plane steps 86, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), C3 violations 0
+test ph_f64 ... ok
+REACH f64 Jets last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Bare last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Jets last 2 fraction 0.5: table steps 72, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.496e-16 (bar 1.110e-12), ln_vol error 1.066e-14 (bar 3.440e-11), bars pass, digest 405d6410adb5a1f7
+REACH f64 Bare last 2 fraction 0.5: table steps 72, plane steps 86, past w 12, max reach/w 1.1602, plane error 1.843e-15 (bar 1.110e-12), ln_vol error 3.908e-14 (bar 3.440e-11), bars pass, digest 9878c62511724005
+REACH f64 Jets last 2 fraction 0.7: table steps 53, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.959e-16 (bar 1.110e-12), ln_vol error 1.421e-14 (bar 3.440e-11), bars pass, digest 723f2e96862b0bd9
+REACH f64 Bare last 2 fraction 0.7: table steps 53, plane steps 86, past w 25, max reach/w 1.3831, plane error 4.378e-16 (bar 1.110e-12), ln_vol error 8.882e-14 (bar 3.440e-11), bars pass, digest 9991e804c6d8f554
+REACH f64 Jets last 2 fraction 1: table steps 39, plane steps 101, past w 0, max reach/w 1.0000, plane error 1.017e-15 (bar 1.110e-12), ln_vol error 1.066e-14 (bar 3.440e-11), bars pass, digest 3cd155208de0a099
+REACH f64 Bare last 2 fraction 1: table steps 39, plane steps 86, past w 38, max reach/w 1.5629, plane error 1.113e-15 (bar 1.110e-12), ln_vol error 1.758e-11 (bar 3.440e-11), bars pass, digest ba6d6c93c20ceb9f
+REACH f64 Jets last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 Bare last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 Jets last 4 fraction 0.5: table steps 77, plane steps 96, past w 0, max reach/w 1.0000, plane error 5.716e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest 87b60411e0a5c801
+REACH f64 Bare last 4 fraction 0.5: table steps 77, plane steps 86, past w 18, max reach/w 1.2071, plane error 5.133e-16 (bar 1.110e-12), ln_vol error 3.197e-14 (bar 3.440e-11), bars pass, digest 30bc96072c5d516b
+REACH f64 Jets last 4 fraction 0.7: table steps 57, plane steps 92, past w 0, max reach/w 1.0000, plane error 1.556e-15 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest 6b242640110dc08c
+REACH f64 Bare last 4 fraction 0.7: table steps 57, plane steps 86, past w 26, max reach/w 1.3938, plane error 9.878e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), bars pass, digest 3663f30199d01688
+REACH f64 Jets last 4 fraction 1: table steps 41, plane steps 104, past w 0, max reach/w 1.0000, plane error 5.413e-16 (bar 1.110e-12), ln_vol error 2.487e-14 (bar 3.440e-11), bars pass, digest b39bfda3b13ed7fb
+REACH f64 Bare last 4 fraction 1: table steps 41, plane steps 86, past w 40, max reach/w 1.7138, plane error 6.684e-16 (bar 1.110e-12), ln_vol error 1.205e-11 (bar 3.440e-11), bars pass, digest 881338abcb8b4f32
+test ph_limit_f64 ... ok
+REACH dd Jets last 2 fraction 0.3: table steps 150, plane steps 90, past w 0, max reach/w 1.0000, plane error 1.238e-31 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest c46335223200969a
+REACH dd Bare last 2 fraction 0.3: table steps 150, plane steps 90, past w 7, max reach/w 1.0336, plane error 4.595e-32 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest b709498a1ff9110f
+REACH dd Jets last 2 fraction 0.5: table steps 92, plane steps 109, past w 0, max reach/w 1.0000, plane error 3.770e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), bars pass, digest deb73475c517a4ba
+REACH dd Bare last 2 fraction 0.5: table steps 92, plane steps 90, past w 25, max reach/w 1.2633, plane error 4.103e-32 (bar 1.233e-28), ln_vol error 1.006e-29 (bar 3.819e-27), bars pass, digest caffa75596657a93
+REACH dd Jets last 2 fraction 0.7: table steps 68, plane steps 93, past w 0, max reach/w 1.0000, plane error 1.005e-31 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest 353f1c4e6a3c07c3
+REACH dd Bare last 2 fraction 0.7: table steps 68, plane steps 90, past w 57, max reach/w 1.4631, plane error 2.541e-32 (bar 1.233e-28), ln_vol error 1.981e-25 (bar 3.819e-27), bars FAIL, digest 2a86d73c94f13fab
+REACH dd Jets last 2 fraction 1: table steps 49, plane steps 117, past w 0, max reach/w 1.0000, plane error 1.117e-31 (bar 1.233e-28), ln_vol error 1.972e-31 (bar 3.819e-27), bars pass, digest 4cc5d665405f15e0
+REACH dd Bare last 2 fraction 1: table steps 49, plane steps 93, past w 48, max reach/w 1.6863, plane error 5.663e-32 (bar 1.233e-28), ln_vol error 2.123e-22 (bar 3.819e-27), bars FAIL, digest 0e5b9cf804d26a80
+REACH dd Jets last 4 fraction 0.3: table steps 158, plane steps 91, past w 0, max reach/w 1.0000, plane error 9.208e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), bars pass, digest 0d1beb3e29f708bc
+REACH dd Bare last 4 fraction 0.3: table steps 158, plane steps 90, past w 12, max reach/w 1.0722, plane error 6.197e-32 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest e00b4ed3f3c78276
+REACH dd Jets last 4 fraction 0.5: table steps 97, plane steps 114, past w 0, max reach/w 1.0000, plane error 6.537e-32 (bar 1.233e-28), ln_vol error 7.889e-31 (bar 3.819e-27), bars pass, digest a2d761959b7f1413
+REACH dd Bare last 4 fraction 0.5: table steps 97, plane steps 90, past w 30, max reach/w 1.3067, plane error 3.658e-32 (bar 1.233e-28), ln_vol error 5.325e-30 (bar 3.819e-27), bars pass, digest 7d72fa3b911d1d6d
+REACH dd Jets last 4 fraction 0.7: table steps 71, plane steps 92, past w 0, max reach/w 1.0000, plane error 3.621e-32 (bar 1.233e-28), ln_vol error 7.889e-31 (bar 3.819e-27), bars pass, digest e153eadbb81f6bb0
+REACH dd Bare last 4 fraction 0.7: table steps 71, plane steps 90, past w 33, max reach/w 1.5239, plane error 5.198e-32 (bar 1.233e-28), ln_vol error 1.152e-26 (bar 3.819e-27), bars FAIL, digest 927a9f0d0b868acb
+REACH dd Jets last 4 fraction 1: table steps 51, plane steps 124, past w 0, max reach/w 1.0000, plane error 1.434e-31 (bar 1.233e-28), ln_vol error 2.367e-30 (bar 3.819e-27), bars pass, digest 49d7cd64ad6d6be7
+REACH dd Bare last 4 fraction 1: table steps 51, plane steps 92, past w 50, max reach/w 1.7274, plane error 2.527e-32 (bar 1.233e-28), ln_vol error 2.236e-23 (bar 3.819e-27), bars FAIL, digest 0617feecab25551f
+test ph_limit_dd ... ok
+PH qd FractionOne: table steps 62, plane steps 143, plane error 5.695e-64 (bar 1.505e-60), ln_vol error 1.071e-62 (bar 4.662e-59), C3 violations 0
+
+thread 'ph_controls_qd' (21762) panicked at tests/table.rs:1741:9:
+assertion `left == right` failed: PH qd FractionOne: plane 5.695225709098825e-64, ln_vol 1.0711000417217053e-62 (bar 4.6621325071887695e-59)
+  left: false
+ right: true
+test ph_controls_qd ... FAILED
+REACH f64 NoLimit last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 NoLimit last 2 fraction 0.5: table steps 72, plane steps 86, past w 12, max reach/w 1.1602, plane error 1.843e-15 (bar 1.110e-12), ln_vol error 3.908e-14 (bar 3.440e-11), bars pass, digest 9878c62511724005
+REACH f64 NoLimit last 2 fraction 0.7: table steps 53, plane steps 86, past w 25, max reach/w 1.3831, plane error 4.378e-16 (bar 1.110e-12), ln_vol error 8.882e-14 (bar 3.440e-11), bars pass, digest 9991e804c6d8f554
+REACH dd NoLimit last 2 fraction 0.3: table steps 150, plane steps 90, past w 7, max reach/w 1.0336, plane error 4.595e-32 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest b709498a1ff9110f
+REACH f64 NoLimit last 2 fraction 1: table steps 39, plane steps 86, past w 38, max reach/w 1.5629, plane error 1.113e-15 (bar 1.110e-12), ln_vol error 1.758e-11 (bar 3.440e-11), bars pass, digest ba6d6c93c20ceb9f
+REACH f64 NoLimit last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 NoLimit last 4 fraction 0.5: table steps 77, plane steps 86, past w 18, max reach/w 1.2071, plane error 5.133e-16 (bar 1.110e-12), ln_vol error 3.197e-14 (bar 3.440e-11), bars pass, digest 30bc96072c5d516b
+REACH f64 NoLimit last 4 fraction 0.7: table steps 57, plane steps 86, past w 26, max reach/w 1.3938, plane error 9.878e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), bars pass, digest 3663f30199d01688
+REACH f64 NoLimit last 4 fraction 1: table steps 41, plane steps 86, past w 40, max reach/w 1.7138, plane error 6.684e-16 (bar 1.110e-12), ln_vol error 1.205e-11 (bar 3.440e-11), bars pass, digest 881338abcb8b4f32
+test ph_nolimit_f64 ... ok
+REACH dd NoLimit last 2 fraction 0.5: table steps 92, plane steps 90, past w 25, max reach/w 1.2633, plane error 4.103e-32 (bar 1.233e-28), ln_vol error 1.006e-29 (bar 3.819e-27), bars pass, digest caffa75596657a93
+REACH dd NoLimit last 2 fraction 0.7: table steps 68, plane steps 90, past w 57, max reach/w 1.4631, plane error 2.541e-32 (bar 1.233e-28), ln_vol error 1.981e-25 (bar 3.819e-27), bars FAIL, digest 2a86d73c94f13fab
+REACH dd NoLimit last 2 fraction 1: table steps 49, plane steps 93, past w 48, max reach/w 1.6863, plane error 5.663e-32 (bar 1.233e-28), ln_vol error 2.123e-22 (bar 3.819e-27), bars FAIL, digest 0e5b9cf804d26a80
+REACH dd NoLimit last 4 fraction 0.3: table steps 158, plane steps 90, past w 12, max reach/w 1.0722, plane error 6.197e-32 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest e00b4ed3f3c78276
+REACH dd NoLimit last 4 fraction 0.5: table steps 97, plane steps 90, past w 30, max reach/w 1.3067, plane error 3.658e-32 (bar 1.233e-28), ln_vol error 5.325e-30 (bar 3.819e-27), bars pass, digest 7d72fa3b911d1d6d
+REACH qd Jets last 2 fraction 0.3: table steps 186, plane steps 95, past w 0, max reach/w 1.0000, plane error 1.319e-64 (bar 1.505e-60), ln_vol error 8.128e-63 (bar 4.662e-59), bars pass, digest 35e3230df4f57763
+REACH qd Bare last 2 fraction 0.3: table steps 186, plane steps 95, past w 23, max reach/w 1.1361, plane error 2.856e-64 (bar 1.505e-60), ln_vol error 2.089e-62 (bar 4.662e-59), bars pass, digest 129f686f1e00c8d9
+REACH dd NoLimit last 4 fraction 0.7: table steps 71, plane steps 90, past w 33, max reach/w 1.5239, plane error 5.198e-32 (bar 1.233e-28), ln_vol error 1.152e-26 (bar 3.819e-27), bars FAIL, digest 927a9f0d0b868acb
+REACH dd NoLimit last 4 fraction 1: table steps 51, plane steps 92, past w 50, max reach/w 1.7274, plane error 2.527e-32 (bar 1.233e-28), ln_vol error 2.236e-23 (bar 3.819e-27), bars FAIL, digest 0617feecab25551f
+test ph_nolimit_dd ... ok
+PH qd clean: table steps 193, plane steps 98, plane error 5.332e-64 (bar 1.505e-60), ln_vol error 1.231e-62 (bar 4.662e-59), C3 violations 0
+test ph_qd ... ok
+REACH qd NoLimit last 2 fraction 0.3: table steps 186, plane steps 95, past w 23, max reach/w 1.1361, plane error 2.856e-64 (bar 1.505e-60), ln_vol error 2.089e-62 (bar 4.662e-59), bars pass, digest 129f686f1e00c8d9
+D0 dd Bare: digest e00b4ed3f3c78276, plane steps 90
+D0 dd Jets: digest 0d1beb3e29f708bc, plane steps 91
+test ph_uncapped_digest_dd ... ok
+D0 f64 Bare: digest ced1c61be47262de, plane steps 86
+D0 f64 Jets: digest ced1c61be47262de, plane steps 86
+test ph_uncapped_digest_f64 ... ok
+REACH qd Jets last 2 fraction 0.5: table steps 114, plane steps 128, past w 0, max reach/w 1.0000, plane error 1.855e-64 (bar 1.505e-60), ln_vol error 6.837e-64 (bar 4.662e-59), bars pass, digest c48b11d8a72025d6
+REACH qd Bare last 2 fraction 0.5: table steps 114, plane steps 95, past w 37, max reach/w 1.3269, plane error 3.441e-64 (bar 1.505e-60), ln_vol error 4.289e-56 (bar 4.662e-59), bars FAIL, digest 904431773265c175
+D0 qd Bare: digest 96c9a0ca84fa7d58, plane steps 95
+REACH qd NoLimit last 2 fraction 0.5: table steps 114, plane steps 95, past w 37, max reach/w 1.3269, plane error 3.441e-64 (bar 1.505e-60), ln_vol error 4.289e-56 (bar 4.662e-59), bars FAIL, digest 904431773265c175
+D0 qd Jets: digest cebdf13dd442dce5, plane steps 98
+test ph_uncapped_digest_qd ... ok
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 dd fraction 1: 115 steps, the floor is the limit at 215 samples
+test tablejets_limit_dd ... ok
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 f64 fraction 1: 88 steps, the floor is the limit at 185 samples
+test tablejets_limit_f64 ... ok
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 wrong input 'ignores dir' f64 fraction 0.3: 1096 violations
+L4 f64 fraction 1: 88 steps, the floor is the limit at 185 samples
+L4 wrong input 'no floor' f64 fraction 1: 222 violations
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 wrong input 'scaled' f64 fraction 0.3: 7119 violations
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 wrong input 'ignores dir' dd fraction 0.3: 1484 violations
+L4 dd fraction 1: 115 steps, the floor is the limit at 215 samples
+L4 wrong input 'no floor' dd fraction 1: 257 violations
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 wrong input 'scaled' dd fraction 0.3: 9641 violations
+test tablejets_limit_wrong_inputs ... ok
+REACH qd Jets last 2 fraction 0.7: table steps 83, plane steps 102, past w 0, max reach/w 1.0000, plane error 1.718e-64 (bar 1.505e-60), ln_vol error 3.798e-64 (bar 4.662e-59), bars pass, digest dbe5a693fae074b0
+REACH qd Bare last 2 fraction 0.7: table steps 83, plane steps 97, past w 51, max reach/w 1.5042, plane error 3.817e-64 (bar 1.505e-60), ln_vol error 8.786e-51 (bar 4.662e-59), bars FAIL, digest 33ffae93707bdc00
+REACH qd NoLimit last 2 fraction 0.7: table steps 83, plane steps 97, past w 51, max reach/w 1.5042, plane error 3.817e-64 (bar 1.505e-60), ln_vol error 8.786e-51 (bar 4.662e-59), bars FAIL, digest 33ffae93707bdc00
+REACH qd Jets last 2 fraction 1: table steps 60, plane steps 138, past w 0, max reach/w 1.0000, plane error 1.910e-64 (bar 1.505e-60), ln_vol error 9.572e-63 (bar 4.662e-59), bars pass, digest 349aa0f4aa7c476b
+REACH qd Bare last 2 fraction 1: table steps 60, plane steps 98, past w 59, max reach/w 1.7587, plane error 1.437e-64 (bar 1.505e-60), ln_vol error 1.079e-44 (bar 4.662e-59), bars FAIL, digest bdfa76a1bc14edc8
+REACH qd NoLimit last 2 fraction 1: table steps 60, plane steps 98, past w 59, max reach/w 1.7587, plane error 1.437e-64 (bar 1.505e-60), ln_vol error 1.079e-44 (bar 4.662e-59), bars FAIL, digest bdfa76a1bc14edc8
+REACH qd Jets last 4 fraction 0.3: table steps 193, plane steps 98, past w 0, max reach/w 1.0000, plane error 5.332e-64 (bar 1.505e-60), ln_vol error 1.231e-62 (bar 4.662e-59), bars pass, digest cebdf13dd442dce5
+REACH qd Bare last 4 fraction 0.3: table steps 193, plane steps 95, past w 30, max reach/w 1.1676, plane error 4.519e-64 (bar 1.505e-60), ln_vol error 2.362e-62 (bar 4.662e-59), bars pass, digest 96c9a0ca84fa7d58
+REACH qd NoLimit last 4 fraction 0.3: table steps 193, plane steps 95, past w 30, max reach/w 1.1676, plane error 4.519e-64 (bar 1.505e-60), ln_vol error 2.362e-62 (bar 4.662e-59), bars pass, digest 96c9a0ca84fa7d58
+REACH qd Jets last 4 fraction 0.5: table steps 118, plane steps 132, past w 0, max reach/w 1.0000, plane error 8.081e-65 (bar 1.505e-60), ln_vol error 1.595e-63 (bar 4.662e-59), bars pass, digest 3ade021be759d3ec
+REACH qd Bare last 4 fraction 0.5: table steps 118, plane steps 95, past w 37, max reach/w 1.3069, plane error 2.466e-64 (bar 1.505e-60), ln_vol error 4.061e-58 (bar 4.662e-59), bars FAIL, digest fb706574d4ae3995
+REACH qd NoLimit last 4 fraction 0.5: table steps 118, plane steps 95, past w 37, max reach/w 1.3069, plane error 2.466e-64 (bar 1.505e-60), ln_vol error 4.061e-58 (bar 4.662e-59), bars FAIL, digest fb706574d4ae3995
+REACH qd Jets last 4 fraction 0.7: table steps 86, plane steps 105, past w 0, max reach/w 1.0000, plane error 4.248e-64 (bar 1.505e-60), ln_vol error 9.875e-64 (bar 4.662e-59), bars pass, digest 975de1586bf08cb0
+REACH qd Bare last 4 fraction 0.7: table steps 86, plane steps 96, past w 47, max reach/w 1.5115, plane error 6.071e-64 (bar 1.505e-60), ln_vol error 4.449e-52 (bar 4.662e-59), bars FAIL, digest 2b4700fd3a8293e0
+REACH qd NoLimit last 4 fraction 0.7: table steps 86, plane steps 96, past w 47, max reach/w 1.5115, plane error 6.071e-64 (bar 1.505e-60), ln_vol error 4.449e-52 (bar 4.662e-59), bars FAIL, digest 2b4700fd3a8293e0
+REACH qd NoLimit last 4 fraction 1: table steps 62, plane steps 97, past w 61, max reach/w 1.7109, plane error 1.933e-64 (bar 1.505e-60), ln_vol error 5.170e-47 (bar 4.662e-59), bars FAIL, digest 012908437c7e5c84
+test ph_nolimit_qd ... ok
+REACH qd Jets last 4 fraction 1: table steps 62, plane steps 143, past w 0, max reach/w 1.0000, plane error 5.695e-64 (bar 1.505e-60), ln_vol error 1.071e-62 (bar 4.662e-59), bars pass, digest b8fcda488b71a333
+REACH qd Bare last 4 fraction 1: table steps 62, plane steps 97, past w 61, max reach/w 1.7109, plane error 1.933e-64 (bar 1.505e-60), ln_vol error 5.170e-47 (bar 4.662e-59), bars FAIL, digest 012908437c7e5c84
+test ph_limit_qd ... ok
+
+failures:
+
+failures:
+    ph_controls_dd
+    ph_controls_qd
+
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 25 filtered out; finished in 22.16s
+
+error: test failed, to rerun pass `--test table`
+# exit=101 seconds=22

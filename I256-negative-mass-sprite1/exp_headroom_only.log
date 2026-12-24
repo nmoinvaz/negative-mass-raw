@@ -1,0 +1,51 @@
+# cwd: /home/sprite/lib256/multishoot
+# cmd: cargo test --release --features mutate --test table ph_limit -- --nocapture --test-threads=3
+# start: 2026-12-24T04:03:31Z
+   Compiling multishoot v10.2.2 (/home/sprite/lib256/multishoot)
+    Finished `release` profile [optimized] target(s) in 32.91s
+     Running tests/table.rs (target/release/deps/table-8d0a94991f93ee72)
+
+running 3 tests
+REACH f64 Jets last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Bare last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Jets last 2 fraction 0.5: table steps 72, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.496e-16 (bar 1.110e-12), ln_vol error 1.066e-14 (bar 3.440e-11), bars pass, digest 405d6410adb5a1f7
+REACH f64 Bare last 2 fraction 0.5: table steps 72, plane steps 86, past w 12, max reach/w 1.1602, plane error 1.843e-15 (bar 1.110e-12), ln_vol error 3.908e-14 (bar 3.440e-11), bars pass, digest 9878c62511724005
+REACH f64 Jets last 2 fraction 0.7: table steps 53, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.959e-16 (bar 1.110e-12), ln_vol error 1.421e-14 (bar 3.440e-11), bars pass, digest 723f2e96862b0bd9
+REACH f64 Bare last 2 fraction 0.7: table steps 53, plane steps 86, past w 25, max reach/w 1.3831, plane error 4.378e-16 (bar 1.110e-12), ln_vol error 8.882e-14 (bar 3.440e-11), bars pass, digest 9991e804c6d8f554
+
+thread 'ph_limit_f64' (25702) panicked at src/plane.rs:616:13:
+Plane::advance: step 6.505213034913027e-19 does not move x = 0.004024588022910619
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test ph_limit_f64 ... FAILED
+REACH dd Jets last 2 fraction 0.3: table steps 150, plane steps 90, past w 0, max reach/w 1.0000, plane error 1.238e-31 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest c46335223200969a
+REACH dd Bare last 2 fraction 0.3: table steps 150, plane steps 90, past w 7, max reach/w 1.0336, plane error 4.595e-32 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest b709498a1ff9110f
+REACH dd Jets last 2 fraction 0.5: table steps 92, plane steps 109, past w 0, max reach/w 1.0000, plane error 3.770e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), bars pass, digest deb73475c517a4ba
+REACH dd Bare last 2 fraction 0.5: table steps 92, plane steps 90, past w 25, max reach/w 1.2633, plane error 4.103e-32 (bar 1.233e-28), ln_vol error 1.006e-29 (bar 3.819e-27), bars pass, digest caffa75596657a93
+REACH dd Jets last 2 fraction 0.7: table steps 68, plane steps 93, past w 0, max reach/w 1.0000, plane error 1.005e-31 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest 353f1c4e6a3c07c3
+REACH dd Bare last 2 fraction 0.7: table steps 68, plane steps 90, past w 57, max reach/w 1.4631, plane error 2.541e-32 (bar 1.233e-28), ln_vol error 1.981e-25 (bar 3.819e-27), bars FAIL, digest 2a86d73c94f13fab
+
+thread 'ph_limit_dd' (25701) panicked at src/plane.rs:616:13:
+Plane::advance: step 1.0842021724855044e-19 does not move x = 0.0019285757175647488
+test ph_limit_dd ... FAILED
+REACH qd Jets last 2 fraction 0.3: table steps 186, plane steps 95, past w 0, max reach/w 1.0000, plane error 1.319e-64 (bar 1.505e-60), ln_vol error 8.128e-63 (bar 4.662e-59), bars pass, digest 35e3230df4f57763
+REACH qd Bare last 2 fraction 0.3: table steps 186, plane steps 95, past w 23, max reach/w 1.1361, plane error 2.856e-64 (bar 1.505e-60), ln_vol error 2.089e-62 (bar 4.662e-59), bars pass, digest 129f686f1e00c8d9
+REACH qd Jets last 2 fraction 0.5: table steps 114, plane steps 128, past w 0, max reach/w 1.0000, plane error 1.855e-64 (bar 1.505e-60), ln_vol error 6.837e-64 (bar 4.662e-59), bars pass, digest c48b11d8a72025d6
+REACH qd Bare last 2 fraction 0.5: table steps 114, plane steps 95, past w 37, max reach/w 1.3269, plane error 3.441e-64 (bar 1.505e-60), ln_vol error 4.289e-56 (bar 4.662e-59), bars FAIL, digest 904431773265c175
+REACH qd Jets last 2 fraction 0.7: table steps 83, plane steps 102, past w 0, max reach/w 1.0000, plane error 1.718e-64 (bar 1.505e-60), ln_vol error 3.798e-64 (bar 4.662e-59), bars pass, digest dbe5a693fae074b0
+REACH qd Bare last 2 fraction 0.7: table steps 83, plane steps 97, past w 51, max reach/w 1.5042, plane error 3.817e-64 (bar 1.505e-60), ln_vol error 8.786e-51 (bar 4.662e-59), bars FAIL, digest 33ffae93707bdc00
+
+thread 'ph_limit_qd' (25703) panicked at src/plane.rs:616:13:
+Plane::advance: step 2.710505431213761e-19 does not move x = 0.002445536545674204
+test ph_limit_qd ... FAILED
+
+failures:
+
+failures:
+    ph_limit_dd
+    ph_limit_f64
+    ph_limit_qd
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 41 filtered out; finished in 8.14s
+
+error: test failed, to rerun pass `--test table`
+# exit=101 seconds=41

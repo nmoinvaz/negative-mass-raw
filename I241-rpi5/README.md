@@ -33,3 +33,14 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   `controls_p5_order1.log`: P5 and its mutation with the cubic order check (script of commit 4afb2db).
 - `dev/dev42_p5out.py`: P5's compared cells outside the band, all within 0.15 % of min r. `dev43_p5reach.py`: P5's cells without a partner lie
   above the reach of the cubic's lowest column. Both at commit 4afb2db.
+- `logs/xinterp.log`: `evolve_endstate.py xinterp` (amendment 6, condition 3; script of commit 7ebecae): M on matched rays linear
+  against cubic in x+. The pilot was stopped by its PID for this run, 04:39:47Z to 04:40:44Z on 2026-12-24 (UTC).
+- `logs/controls_p5_86.log` and `controls_p5_86_order1.log`: P5 and its mutation under amendment 6 (script of commit bfddd8c). The pilot
+  was stopped by its PID for these and for a smoke test of the verdict code: 04:44:11Z to 04:45:54Z, 04:46:36Z to 04:47:03Z and
+  04:47:18Z to 04:47:44Z on 2026-12-24 (UTC).
+- `logs/controls_v1.log`, `controls_v1_noguard.log` and `controls_v1_unknown_inf.log`: the control on the verdict rules and its two
+  mutations (script of commit 163dcd8). `dev/dev44_v1_unfixed.out`: V1 on the rules before commit c806730, failing on two NaN cases.
+  `dev/dev45_smoke_inf.py` and `.out`: the verdict code on the development columns after the change to infinite differences; its
+  numbers and verdicts equal those before it (the printed #269 min r shows `-` where no beta was fitted). The pilot was stopped by its
+  PID for these and the earlier V1 runs: 04:51:10Z to 04:51:11Z, 04:51:20Z to 04:51:22Z, 04:51:47Z to 04:51:49Z, 04:59:47Z, 04:59:50Z
+  to 04:59:56Z, 05:00:11Z to 05:01:55Z and 05:02:14Z to 05:02:19Z on 2026-12-24 (UTC).
