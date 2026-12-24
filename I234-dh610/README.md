@@ -132,3 +132,7 @@ they are within a factor 10 of M_pred (if they lie above it, another limit sits 
 `run_04` is a post hoc diagnosis of the declared S3q miss and is labeled so. The S3q result of record is the declared-settings
 run: not met (2.1e-36 against 1e-45), rerun on 197d08e as `run_05`. `run_04b` adds r_norm 100 at eps = -1 (omega 0.7603; anchor
 2.1e-36, predicted 5.7e-59), for N3 at both eps.
+
+A14b (2026-12-24, coordinator's note on N2). N2 tests only the direction and size of the fall from r_norm 60 to 80 (at least 1e4,
+where the model gives 3e-12). It does not test the predicted 1.75e-48. That value is compared in N4, and the report prints the
+measured relative M at 80 beside it. No error floor below 5.4e-41 is claimed for the shooting or the BVP before the run.
