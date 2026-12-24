@@ -1,0 +1,42 @@
+2026-12-24 12:41:06 start order steps 2,3 at bdc0e88
+rows 126, with an a3->0 end and stored crate starts 123
+
+1. hardest record F_inf=1.5 C=1e+08: d0 2.200e-27, 100 d0 = 2.23249e-25 below the crossing, end 2.61421e-14 below it; start state ['1.118032830725175', '1.4999991368595342:6.710793968176748e-17', '0.3726778246922089:7.195610704664376e-18', '-7140320281490.153:0.00014839458665410148']
+   order 30: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 27: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 26: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 25: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 24: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 23: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 22: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 21: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 20: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 19: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 18: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 17: coefficients finite true  step_size '4.8116e-19'             finite true  horner finite true   first step finite true
+   order 16: coefficients finite true  step_size '3.2145e-19'             finite true  horner finite true   first step finite true
+   order 15: coefficients finite true  step_size '2.0264e-19'             finite true  horner finite true   first step finite true
+   order 14: coefficients finite true  step_size '1.1894e-19'             finite true  horner finite true   first step finite true
+   order 13: coefficients finite true  step_size '6.3839e-20'             finite true  horner finite true   first step finite true
+   order 12: coefficients finite true  step_size '3.0576e-20'             finite true  horner finite true   first step finite true
+   order 11: coefficients finite true  step_size '1.2628e-20'             finite true  horner finite true   first step finite true
+   order 10: coefficients finite true  step_size '4.2790e-21'             finite true  horner finite true   first step finite true
+   order  9: coefficients finite true  step_size '1.1043e-21'             finite true  horner finite true   first step finite true
+   order  8: coefficients finite true  step_size '1.9303e-22'             finite true  horner finite true   first step finite true
+   order  7: coefficients finite true  step_size '1.8794e-23'             finite true  horner finite true   first step finite true
+   order  6: coefficients finite true  step_size '7.1619e-25'             finite true  horner finite true   first step finite true
+   k = 17 (the largest order <= 27 whose first step is finite)
+
+2. order 17 against order 30 at the run's start, on the 74 records where order 30 ran
+   order 30: a3->0 within 1e-09 of the continuation's end on 74 of 74; largest difference from order 30's stored end 0.00e+00; failing []
+   order 17: a3->0 within 1e-09 of the continuation's end on 74 of 74; largest difference from order 30's stored end 6.16e-10; failing []
+
+3. the crate's mutations on the same starts: records the check fails on, of 74
+   `series-coeff` and `match-sign` do not act in walkstate
+   order 30 --mutate=plant-locator: fails the check on 68 of 74; outcomes {'NonFinite': 5, 'Singular': 69}; largest end shift 2.49e-06
+   order 30 --mutate=n-drift: fails the check on 74 of 74; outcomes {'NonFinite': 74}; largest end shift 0.00e+00
+   order 30 --mutate=eq-coeff: fails the check on 0 of 74; outcomes {'Singular': 74}; largest end shift 1.34e-10
+   order 17 --mutate=plant-locator: fails the check on 73 of 74; outcomes {'StepLimit': 11, 'Singular': 60, 'NonFinite': 3}; largest end shift 2.49e-06
+   order 17 --mutate=n-drift: fails the check on 74 of 74; outcomes {'StepLimit': 74}; largest end shift 0.00e+00
+   order 17 --mutate=eq-coeff: fails the check on 0 of 74; outcomes {'Singular': 74}; largest end shift 6.25e-10
+2026-12-24 12:50:36 done exit 0

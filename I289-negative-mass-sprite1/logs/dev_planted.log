@@ -1,0 +1,12 @@
+pulse_response.py planted  base a0aa8dd  mutate=None  numpy 2.5.4
+== planted cases through the same code
+PASS    PL-kick: #272's Gaussian kick at D = 5 through this driver (Richardson of h = 0.01, 0.005): Y(t, 0) at t = 8, 10, 12, 15 = [0.4088 0.4687 0.5258 0.6077] against the stored [0.4088, 0.4687, 0.5258, 0.6077]; max relative difference 1.0e-04 (bar 5e-4)
+PASS    PL-ray-A: Y on the ray from dn.ellis_rays' constraint solution (A = 1e-05, B = 0) against the linearised ODE, s in [2, 60]: max |difference| / max |Y| = 1.54e-04 (bar 2e-3)
+PASS    PL-ray-B: Y on the ray from dn.ellis_rays' constraint solution (A = 0, B = 0.01) against the linearised ODE, s in [2, 60]: max |difference| / max |Y| = 1.85e-05 (bar 2e-3)
+PASS    PL-static: S = -arctan l / (2 l sqrt(1 + l^2)) for the static odd field chi = arctan l at D = 4: max relative error 2.27e-04 (h = 0.02), 5.71e-05 (h = 0.01), order 1.99 (bars 1e-3, [1.7, 2.3])
+PASS    PL-match: the cached slice data reproduce the half ray data (the even part of Y on the ray x- = 0, t <= 8) : max |difference| A-part 3.5e-11 (scale 4.20), N-part 4.0e-13 (scale 9.44); bar 2e-5 of the scale
+PASS    PL-energy: the normal field's energy int r^n (chi_t^2 + chi_l^2) dl for a compact pulse at t = 12 against t = 0, even and odd parts, same loop: relative change 1.443e-04 (bar 1e-3)
+PASS    PL-tuned: the tuned (late-time subtraction) response against a literal unprojected evolution of A_lin* y_A + y_N (A_lin* = 0.92952, Lambda_inf = -4.12e-02, 3.83e-02), t in [1, 8]: max relative difference 4.49e-08 (bar 2e-3; the run is truncated at t = 14, T2's sum needs t_k >> t)
+
+7 checks, 7 pass, 0 fail
+exit 0

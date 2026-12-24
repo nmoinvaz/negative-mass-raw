@@ -1,0 +1,54 @@
+$ cargo tree --locked -e all 
+exit 0; lines 47; lines naming git: 0
+multidouble v10.5.1
+multidouble v10.5.1 (*)
+multidouble v6.1.0
+multishoot v10.2.2
+multishoot v10.2.2 (*)
+multishoot v5.0.0
+multisolver v0.3.0
+multisolver v0.9.3
+$ cargo tree --locked -e all --features lib_plane
+exit 0; lines 47; lines naming git: 0
+multidouble v10.5.1
+multidouble v10.5.1 (*)
+multidouble v6.1.0
+multishoot v10.2.2
+multishoot v10.2.2 (*)
+multishoot v5.0.0
+multisolver v0.3.0
+multisolver v0.9.3
+$ cargo tree --locked -e all --features complex
+exit 0; lines 47; lines naming git: 0
+multidouble v10.5.1
+multidouble v10.5.1 (*)
+multidouble v6.1.0
+multishoot v10.2.2
+multishoot v10.2.2 (*)
+multishoot v5.0.0
+multisolver v0.3.0
+multisolver v0.9.3
+$ cargo tree --locked -e all --features lib_plane,complex
+exit 0; lines 47; lines naming git: 0
+multidouble v10.5.1
+multidouble v10.5.1 (*)
+multidouble v6.1.0
+multishoot v10.2.2
+multishoot v10.2.2 (*)
+multishoot v5.0.0
+multisolver v0.3.0
+multisolver v0.9.3
+$ grep -c git+ Cargo.lock (new tree)
+0
+$ grep -rn lib_table src (new tree)
+grep exit 1
+$ cargo build --release --locked --features lib_table (new tree)
+error: the package 'taylor_polar' does not contain this feature: lib_table
+exit 101
+--- controls on the base tree (a0aa8dd + the jtablehash patch to main.rs)
+$ cargo tree --locked -e all --features lib_table | grep git
+│   └── multishoot v5.0.0 (https://github.com/nmoinvaz/multishoot?rev=75d1e1e67a37cb977817d666c2b2a2570d0e144b#75d1e1e6)
+    └── multishoot v5.0.0 (https://github.com/nmoinvaz/multishoot?rev=75d1e1e67a37cb977817d666c2b2a2570d0e144b#75d1e1e6) (*)
+grep exit 0
+$ grep -c git+ Cargo.lock (base tree)
+2

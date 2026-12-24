@@ -1,0 +1,42 @@
+ellis_qnm2.py  mutate=trunc  groups=PT,TAIL,ANCHOR,ZERO,BLIND,WIND  mpmath 1.3.0 sympy 1.14.0
+
+== planted: Poeschl-Teller V0 = 2.5, alpha = 1, W = -i omega, exact W_k = -(k + 1/2) + 1.5 i
+FAIL    PT-n0: even, W = (-0.5 + 1.2747548783982j); |W - exact| = 2.25e-01 (N = 60, 15 digits), 2.25e-01 (N = 120, 40 digits); bar 1e-8
+FAIL    PT-n1: odd, W = (-1.5 + 0.61237243569579j); |W - exact| = 8.88e-01 (N = 60, 15 digits), 8.88e-01 (N = 120, 40 digits); bar 1e-8
+FAIL    PT-n2: even, W = (-2.0 - 2.4967661131925e-57j); |W - exact| = 1.58e+00 (N = 60, 15 digits), 1.58e+00 (N = 120, 40 digits); bar 1e-8
+== planted: a power-law tail beside a cut. Y'' = (W^2 + c/(l + a)^2) Y, l > 0, nu = 17/10 (c = nu^2 - 1/4), a = 3/40, Y'(0) = kappa Y(0)
+   outgoing solution sqrt(z) K_nu(W z), z = l + a, principal branch (mpmath besselk); kappa = -17.2232689679452 fixes a zero at W0 = (-4.2347 + 0.37471034466118j) (0.0883 of arc from the cut)
+FAIL    TAIL: W = (-4.2399935453782 + 0.34972063886279j); |W - W0| = 5.26e-02 (N = 16000, 15 digits; bar 1e-7), 2.55e-02 (N = 32000, 40 digits; bar 1e-9)
+== anchor: the unstable mode (Re W > 0), W^2 against #195's crate as #272's output records it
+PASS    ANCHOR-D5: W = (1.72770336874 - 9.55035257818e-32j), W^2 relative to 2.98495893035176: 5.59e-12 (N = 1000, 15 digits), 8.47e-17 (N = 4000, 40 digits); bar 1e-10
+PASS    ANCHOR-D4: W = (1.18196972649 - 5.22230514937e-31j), W^2 relative to 1.39705243433351: 6.75e-11 (N = 1000, 15 digits), 2.26e-15 (N = 4000, 40 digits); bar 1e-10
+== the zeros of #272, each at two settings (A: N = 4000, 15 digits; B: N = 16000, 40 digits); reference = ellis_spectrum_output.txt (5 decimals)
+   D5-even N = 4000, 15 digits: W = (-4.24135354898905 + 0.384340743549692j)  (13 iterations, 0 s)
+   D5-even N = 16000, 40 digits: W = (-4.23467743640256 + 0.374132126669895j)  (6 iterations, 0 s)
+FAIL    ZERO-D5-even: W = (-4.2346774364 + 0.37413212667j); |W - #272's (-4.2347 + 0.37426j)| = 1.21e-02, 1.30e-04 (settings A, B; bar 1e-04; both round to #272's 5 decimals: False); |W_A - W_B| = 1.22e-02 (bar 1e-06)
+   D4-even N = 4000, 15 digits: W = (-2.58115747601968 + 0.102934947804707j)  (16 iterations, 0 s)
+   D4-even N = 16000, 40 digits: W = (-2.65317361079772 + 8.05438273243633e-37j)  (16 iterations, 0 s)
+FAIL    ZERO-D4-even: W = (-2.6531736108 + 8.05438273244e-37j); |W - #272's (-2.61874 + 0.15269j)| = 6.24e-02, 1.57e-01 (settings A, B; bar 1e-04; both round to #272's 5 decimals: False); |W_A - W_B| = 1.26e-01 (bar 1e-06)
+   D4-even-2 N = 4000, 15 digits: W = (-5.26545520681121 - 8.55086797820131e-22j)  (9 iterations, 0 s)
+   D4-even-2 N = 16000, 40 digits: W = (-5.15045467447488 - 3.78560564775141e-33j)  (7 iterations, 0 s)
+FAIL    ZERO-D4-even-2: W = (-5.15045467447 - 3.78560564775e-33j); |W - #272's (-5.66677 + 0.24749j)| = 4.71e-01, 5.73e-01 (settings A, B; bar 1e-04; both round to #272's 5 decimals: False); |W_A - W_B| = 1.15e-01 (bar 1e-04) [extra, not in the issue]
+   D4-odd N = 4000, 15 digits: W = (-4.12795049235288 + 0.2474679767734j)  (9 iterations, 0 s)
+   D4-odd N = 16000, 40 digits: W = (-4.12815720424912 + 0.215900038592966j)  (7 iterations, 0 s)
+FAIL    ZERO-D4-odd: W = (-4.12815720425 + 0.215900038593j); |W - #272's (-4.13102 + 0.21485j)| = 3.28e-02, 3.05e-03 (settings A, B; bar 1e-04; both round to #272's 5 decimals: False); |W_A - W_B| = 3.16e-02 (bar 1e-04) [extra, not in the issue]
+   D5-odd-cand N = 4000, 15 digits: W = (-6.7665395309246 + 0.450309806880306j)  (13 iterations, 0 s)
+   D5-odd-cand N = 16000, 40 digits: W = (-6.78027474687255 + 0.46746142925733j)  (7 iterations, 0 s)
+FAIL    ZERO-D5-odd-cand: W = (-6.78027474687 + 0.467461429257j); |W - #272's (-6.78097 + 0.46746j)| = 2.24e-02, 6.95e-04 (settings A, B; bar 2e-01; both round to #272's 5 decimals: False); |W_A - W_B| = 2.20e-02 (bar 1e-06) [#272's unconfirmed candidate (its spread 1.8e-01); bar = that spread]
+   D4-odd-cand N = 4000, 15 digits: W = (-7.24553921026283 + 0.0945119465028599j)  (59 iterations, 0 s)
+   D4-odd-cand N = 16000, 40 digits: W = (-7.01430490369903 - 5.27577624298515e-37j)  (9 iterations, 0 s)
+FAIL    ZERO-D4-odd-cand: W = (-7.0143049037 - 5.27577624299e-37j); |W - #272's (-7.21809 + 0.26614j)| = 1.74e-01, 3.35e-01 (settings A, B; bar 2e-02; both round to #272's 5 decimals: False); |W_A - W_B| = 2.50e-01 (bar 1e-06) [#272's unconfirmed candidate (its spread 1.8e-02); bar = that spread]
+== a blind search: argument-principle count in a box around each required zero (N = 500, 15 digits), bisected to the zero
+FAIL    BLIND-D5-even: box Re W in [-4.53, -3.93], Im W in [0.04, 0.67]: 1 zero(s); bisected 8 times to a 0.040 box; the root there (-3.9967228 + 0.40335287j) is 0.24 from the converged zero (bar 2e-3 at N = 500)
+FAIL    BLIND-D4-even: box Re W in [-2.92, -2.32], Im W in [0.04, 0.45]: 1 zero(s); bisected 8 times to a 0.038 box; the root there (-2.4516144 + 0.19420698j) is 0.28 from the converged zero (bar 2e-3 at N = 500)
+== argument principle on a circle of radius 0.05 (80 points, N = 2000, 15 digits): one zero inside
+PASS    WIND-D5-even: winding number 1 (want 1), largest phase step between points 0.45 rad (bar 1.5)
+FAIL    WIND-D4-even: winding number 0 (want 1), largest phase step between points 0.01 rad (bar 1.5)
+FAIL    WIND-D5-odd-cand: winding number 0 (want 1), largest phase step between points 0.14 rad (bar 1.5)
+FAIL    WIND-D4-odd-cand: winding number 0 (want 1), largest phase step between points 0.02 rad (bar 1.5)
+
+18 checks, 3 pass, 15 fail: PT-n0, PT-n1, PT-n2, TAIL, ZERO-D5-even, ZERO-D4-even, ZERO-D4-even-2, ZERO-D4-odd, ZERO-D5-odd-cand, ZERO-D4-odd-cand, BLIND-D5-even, BLIND-D4-even, WIND-D4-even, WIND-D5-odd-cand, WIND-D4-odd-cand  (8 s)
+exit 1

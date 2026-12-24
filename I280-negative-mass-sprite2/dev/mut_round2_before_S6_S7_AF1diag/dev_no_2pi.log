@@ -1,0 +1,82 @@
+h1_amplitude.py all: mutation no_2pi, numpy 2.5.4, 2026-12-24 09:35:41
+[pass] S1: (E3) is the conservation law d_+(r^n phi_-) + d_-(r^n phi_+) = 0, and with r^n = u + v it is phi_uv + (phi_u + phi_v)/(2(u+v)) = 0  (n = 2..6; failing n: [])
+[pass] S2: phi = A arcsin((u-v)/(u+v)) solves the wedge equation for A free, and its flux potential is F = 2A sqrt(uv) (F_u = S phi_u, F_v = -S phi_v)  (residuals 0, 0, 0)
+[pass] S3: the circle average <F(X + T cos a)> solves phi_XX = phi_TT + phi_T/T (F = s^m, m = 0..8), and <sign(X + T cos a)> = (2/pi) arcsin(X/T) in the wedge  (sign average: worst 2.0e-31 on 41 values (tol 1e-15); moments failing m: []; moment quadrature 1.1e-19)
+    S4 D = 4 n = 2: k = 2/(-3 + pi**2), c = pi**2, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 5 n = 3: k = 16/(-32 + 9*pi**2), c = 27*pi**2/16, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 6 n = 4: k = 6/(-15 + 4*pi**2), c = 8*pi**2/3, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 7 n = 5: k = 32/(-96 + 25*pi**2), c = 125*pi**2/32, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 8 n = 6: k = 10/(-35 + 9*pi**2), c = 27*pi**2/5, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 9 n = 7: k = 48/(-192 + 49*pi**2), c = 343*pi**2/48, equals 2(n-1) and n^3/(2(n-1)): False
+    S4 D = 10 n = 8: k = 14/(-63 + 16*pi**2), c = 64*pi**2/7, equals 2(n-1) and n^3/(2(n-1)): False
+[FAIL] S4: Q^2 = n(n-1) from the constraint, phi_inf = Q int dr/(r^n r') = (pi/2) sqrt(n/(n-1)) (n = 2..10), and A = (2/pi) phi_inf gives k = 2(n-1), c = n^3/(2(n-1)) exactly (D = 4..10)  (Q^2 ok True; substitution ok True; quadrature failing n []; closed form failing n []; table ok False)
+[pass] S5: the kernel K = P_{-1/2}(z) of chi = S^{1/2} phi solves chi_uv + chi/(4S^2) = 0 in the source point and equals 1 on the characteristics through P; the kernel (S_Q/S_P)^{1/2} K of phi is in (0, 1]  ((report) in (0,1]: True, monotone along the path to P: True; pde residual 0.0e+00 (tol 1e-12); on the characteristics 0.0e+00)
+[pass] PL0: planted: the wedge solver reproduces the exact arcsin solution from its own edge data (h = 0.5, corner M = 10)  (max |phi - A arcsin xi| 8.30e-07 (tol 0.005); T=250: 8.3e-07; T=1000: 2.0e-07; T=4000: 2.3e-08)
+[FAIL] PL1: planted: wedge data whose edge limit is phi_e relax to (2 phi_e/pi) arcsin xi (deviation falls with T, <= 0.35 of its T = 250 value and <= 0.05 at T = 4000)  (u^-1/2 edge defect: 3.97e-01, 4.33e-01, 4.38e-01 at T = 250, 1000, 4000; oscillating layer defect: 4.93e-01, 4.58e-01, 4.39e-01 at T = 250, 1000, 4000)
+[pass] PL2: planted: the end-value reader recovers phi_end = (pi/2) sqrt(n/(n-1)) + b from planted rays (n = 2, 3, 4; b = 0, 0.2, -0.03; X = 60, 200)  (worst |phi_end,read - truth| 1.16e-10 (tol 1e-06))
+[FAIL] PL3: planted: the column reader recovers A from the exact closed form (A_fit = A_known = the derivation's A for edge value A pi/2) and flags a 2 % amplitude change  (A_fit/A_known - 1 = -1.1e-08 (tol 1e-06); A_fit/A_derived - 1 = -3.6e-01; with the amplitude +2 %: -3.5e-01 (must exceed 0.003))
+[pass] R0: the table lines of throat_scaling.py, from my reading of the stored runs, are those of throat_scaling_output.txt (string equality, in order)  (52 lines compared; 0 not found)
+    run, n, b, phi_end(read), A_read, A_form
+    D4_tuned_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 2.221441469  A_form 2.221441469  rel 5.2e-11
+    D4_A0.01_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 2.221441469  A_form 2.221441469  rel 5.2e-11
+    D4_A0.05_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 2.221441469  A_form 2.221441469  rel 5.2e-11
+    D4_A0.2_h0.01                  n=2 b=+0.000  phi_end 2.221441469  A_read 2.221441469  A_form 2.221441469  rel 5.2e-11
+    D5_tuned_h0.00353553           n=3 b=+0.000  phi_end 1.923824745  A_read 1.923824745  A_form 1.923824745  rel 6.0e-13
+    D5_A0.05_h0.00353553           n=3 b=+0.000  phi_end 1.923824745  A_read 1.923824745  A_form 1.923824745  rel 6.0e-13
+    D6_A0.05_h0.003_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.813799364  A_form 1.813799364  rel 9.0e-13
+    D6_A0.2_h0.003_X200            n=4 b=+0.000  phi_end 1.813799364  A_read 1.813799364  A_form 1.813799364  rel 9.0e-13
+    D6_A0.01_h0.003_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.813799364  A_form 1.813799364  rel 9.0e-13
+    D6_A0.05_h0.006_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.813799364  A_form 1.813799364  rel 8.9e-13
+    D4_tuned_h0.01_X800            n=2 b=+0.000  phi_end 2.221441469  A_read 2.221441469  A_form 2.221441469  rel 4.5e-11
+    D4_S_b+0.05_h0.02_X100         n=2 b=+0.050  phi_end 2.271441469  A_read 2.271441469  A_form 2.271441469  rel 1.7e-11
+    D4_S_b+0.1_h0.02_X100          n=2 b=+0.100  phi_end 2.321441469  A_read 2.321441469  A_form 2.321441469  rel 1.7e-11
+    D4_S_b+0.2_h0.02_X100          n=2 b=+0.200  phi_end 2.421441469  A_read 2.421441469  A_form 2.421441469  rel 1.6e-11
+    D4_S_b+0.4_h0.02_X100          n=2 b=+0.400  phi_end 2.621441469  A_read 2.621441469  A_form 2.621441469  rel 1.3e-11
+    D4_S_b-0.05_h0.02_X100         n=2 b=-0.050  phi_end 2.171441469  A_read 2.171441469  A_form 2.171441469  rel 1.8e-11
+    D5_S_b+0.2_h0.00707_X60        n=3 b=+0.200  phi_end 2.123824745  A_read 2.123824745  A_form 2.123824745  rel 2.9e-12
+    D5_S_b+0.5_h0.00707_X60        n=3 b=+0.500  phi_end 2.423824745  A_read 2.423824745  A_form 2.423824745  rel 2.5e-12
+    D5_S_b-0.03_h0.00707_X60       n=3 b=-0.030  phi_end 1.893824745  A_read 1.893824745  A_form 1.893824745  rel 3.2e-12
+    D6_S_b+0.1_h0.012_X60          n=4 b=+0.100  phi_end 1.913799364  A_read 1.913799364  A_form 1.913799364  rel 8.0e-13
+    D6_S_b+0.3_h0.012_X60          n=4 b=+0.300  phi_end 2.113799364  A_read 2.113799364  A_form 2.113799364  rel 6.4e-13
+    D6_S_b-0.03_h0.012_X60         n=4 b=-0.030  phi_end 1.783799364  A_read 1.783799364  A_form 1.783799364  rel 8.2e-13
+[pass] E1: A from the run's own initial ray, (2/pi) phi_end(read), against A_form = (2/pi)(phi_inf + b) from the derivation  (worst 5.23e-11 over 22 runs (tol 1e-05))
+[pass] E2: edge approach: |phi_end - phi| at x- = 5 and 10 falls from the smallest stored column to x+ = X by at most 0.8 (factor-4 columns) or 0.9 (factor-2)  (38 (run, x-) pairs; worst ratio/bar 0.549; failing: [])
+[pass] SP1: r^n = P+ + P- on the stored columns x+ = X/4, X/2, X at x- >= 20 (#230's SP1)  (worst 4.48e-04 (tol 0.001) over 22 runs)
+[FAIL] SP2D: phi = A_form arcsin((P+ - P-)/(P+ + P-)) on the same columns, A from the derivation (#230's SP2 with its declared bar)  (worst 1.25e+00 (tol 0.01))
+[FAIL] SPA: A fitted to each column (least squares of phi on arcsin xi) against A_form  (worst 3.64e-01 (tol 0.003))
+[FAIL] SS1: (SP): max |r^n/(P+ + P-) - 1| at x+ = X over its value at the smallest stored column is at most 0.9  (worst ratio 1.400; failing: [('D6_S_b+0.1_h0.012_X60', 1.191), ('D6_S_b-0.03_h0.012_X60', 1.4)])
+[pass] AF1: (AF): r(x+, x- = 5)/x+ on the stored columns stays above 0.2 and does not fall by more than 20 % from the smallest column to x+ = X  (min r/x+ 0.637, min last/first 1.011; failing: [])
+    jump test: D, b, A_form, k_pred, k_inf, c_pred, c(r=50a), c_inf
+    4 +0.050 2.27144 0.2733 1.6919 10.3189 4.1817 4.1821
+    4 +0.100 2.32144 0.2571 1.4617 10.7782 4.3675 4.3682
+    4 +0.200 2.42144 0.2292 1.1411 11.7268 4.7510 4.7527
+    4 +0.400 2.62144 0.1862 0.7782 13.7439 5.5643 5.5702
+    4 -0.050 2.17144 0.3110 2.4332 9.4303 3.8222 3.8220
+    5 +0.200 2.12382 0.2098 1.3475 20.2978 8.2288 8.2264
+    5 +0.500 2.42382 0.1468 0.6364 26.4372 10.7179 10.7143
+    5 -0.030 1.89382 0.2959 5.5452 16.1396 6.5453 6.5411
+    6 +0.100 1.91380 0.2072 2.1330 29.3010 11.8754 11.8753
+    6 +0.300 2.11380 0.1554 0.8915 35.7452 14.4870 14.4870
+    6 -0.030 1.78380 0.2588 12.6290 25.4555 10.3204 10.3168
+[FAIL] JTK: jump test (11 runs, D = 4, 5, 6): k_inf against 2/(nA^2 - n - 1) with A = A_form (#230's bar)  (worst 4.78e+01 (tol 0.001))
+[FAIL] JTC: jump test: c at r = 50a (or 0.8 r_end) against n^2 A^2/2 with A = A_form (#230's bar)  (worst 5.95e-01 (tol 0.001); beyond the bar: [('D4_S_b+0.05_h0.02_X100', 0.59475), ('D4_S_b+0.1_h0.02_X100', 0.59478), ('D4_S_b+0.2_h0.02_X100', 0.59486), ('D4_S_b+0.4_h0.02_X100', 0.59514), ('D4_S_b-0.05_h0.02_X100', 0.59469), ('D5_S_b+0.2_h0.00707_X60', 0.5946), ('D5_S_b+0.5_h0.00707_X60', 0.59459), ('D5_S_b-0.03_h0.00707_X60', 0.59446), ('D6_S_b+0.1_h0.012_X60', 0.59471), ('D6_S_b+0.3_h0.012_X60', 0.59471), ('D6_S_b-0.03_h0.012_X60', 0.59457)])
+[FAIL] JTCX: jump test: c extrapolated (limit_fit, same window) against n^2 A^2/2 with A = A_form  (worst 5.95e-01 (tol 0.001))
+    D = 4: worst k 6.82e+00, worst c(r=50a) 5.95e-01, worst c_inf 5.95e-01
+    D = 5: worst k 1.77e+01, worst c(r=50a) 5.95e-01, worst c_inf 5.95e-01
+    D = 6: worst k 4.78e+01, worst c(r=50a) 5.95e-01, worst c_inf 5.95e-01
+    D4_tuned_h0.01                 c 4.00000 vs 9.86960; k_rel-series 2.00000 vs 0.29114
+    D4_A0.01_h0.01                 c 4.00000 vs 9.86960; k_rel-series 2.00000 vs 0.29114
+    D4_A0.05_h0.01                 c 3.99993 vs 9.86960; k_rel-series 2.00000 vs 0.29114
+    D4_A0.2_h0.01                  c 3.99852 vs 9.86960; k_rel-series 2.00000 vs 0.29114
+    D5_tuned_h0.00353553           c 6.75249 vs 16.65496; k_rel-series 4.00004 vs 0.28156
+    D5_A0.05_h0.00353553           c 6.75226 vs 16.65496; k_rel-series 4.00003 vs 0.28156
+    D6_A0.05_h0.003_X200           c 10.66756 vs 26.31895; k_rel-series 5.99999 vs 0.24511
+    D6_A0.2_h0.003_X200            c 10.66688 vs 26.31895; k_rel-series 6.00000 vs 0.24511
+    D6_A0.01_h0.003_X200           c 10.66814 vs 26.31895; k_rel-series 6.00000 vs 0.24511
+    D6_A0.05_h0.006_X200           c 10.66755 vs 26.31895; k_rel-series 5.99999 vs 0.24511
+    D4_tuned_h0.01_X800            c 4.00000 vs 9.86960; k_rel-series 2.00000 vs 0.29114
+[FAIL] FC: Ellis-family runs (D = 4, 5, 6): c at r = 50a against n^2 A_form^2/2 (#230's bar)  (worst 5.95e-01 (tol 0.001) over 11 runs)
+[FAIL] FKT: Ellis-family runs: the extrapolated throat-relation exponent against 2/(nA_form^2 - n - 1)  (worst 2.35e+01 (tol 0.001))
+
+11 of 22 checks pass; failing: ['S4', 'PL1', 'PL3', 'SP2D', 'SPA', 'SS1', 'JTK', 'JTC', 'JTCX', 'FC', 'FKT']
+exit 1

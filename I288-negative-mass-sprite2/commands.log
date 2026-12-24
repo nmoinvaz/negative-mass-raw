@@ -1,0 +1,41 @@
+# Commands of #288 step 1 and their exit codes. Times are UTC on 2026-12-24. TP_NONRADIAL=~/w288/phase2/nonradial, PYTHONDONTWRITEBYTECODE=1, OMP_NUM_THREADS=1, nice -n 10.
+# CARGO_HOME=/.sprite/languages/rust/cargo (the sprite's cargo wrapper sets it)
+# builds (cargo build --release -j 2 [--locked] [--features F] --target-dir ~/scratch288/target_*; logs in builds/)
+base a0aa8dd default                       exit 0  (builds/build_base_default.log)
+base a0aa8dd --features lib_table          exit 0  (git pin 75d1e1e; build_base_lib.log)
+base a0aa8dd --features lib_plane          exit 0  (build_base_libplane.log)
+base + jtablehash patch, default           exit 0  (build_bh_default.log)
+base + jtablehash patch, lib_table         exit 0  (build_bh_lib.log)
+new tree default (writes Cargo.lock)       exit 0  (build_new_default.log)
+new tree --locked --features lib_plane     exit 0
+new tree --locked --features complex       exit 0
+new tree --locked default (final, after the comment edit)  exit 0
+new tree --locked --features lib_table     exit 101 (no such feature; c4.sh)
+# P0
+cargo build --release (probe) && probe                                  exit 0  (p0_pow2.log)
+# B0, C1, C1b, C5
+python s3_steps.py --out=s3_steps_out_base bins/base_default bins/base_libtable          exit 0  (10:08 to 10:11)
+cmp x6 against ~/raw288/r/I192-mac/s3_steps_out                                           exit 0 x6 (B0_cmp.log)
+python s3_steps.py --mutate=lib_last4 ... base_default base_libtable                      exit 1; cmp x6 exit 1
+python jhash_compare.py bins/bh_default bins/bh_libtable bins/new_default                  exit 0
+python s3_steps.py --out=s3_steps_out_new bins/base_default bins/new_default              exit 0; cmp x6 exit 0
+python s3_steps.py --mutate=lib_last4 --out=... base_default new_default                  exit 1; cmp x6 exit 1
+python jhash_compare.py --cases=2,6 --mutate=M new_default new_default, M = drop_lo_in, drop_lo_out, jsign, lib_last4, wide_table   exit 1 each (the controls fire)
+python jhash_compare.py bins/new_default bins/new_libplane bins/new_complex                exit 0
+python jhash_compare.py bins/bh_libtable bins/new_default_final                           exit 0
+python s3_steps.py --out=s3_steps_out_final bins/base_default bins/new_default_final      exit 0; cmp x6 exit 0
+# C4
+bash c4.sh                                                                                 exit 0 (C4_cargo_tree.log; the first run's control grepped git+ and is superseded, README)
+# C2, C3 (target/bins: old_default, old_libplane = base builds; new_default, new_libplane = new builds)
+python taylor_polar.py --features=none --only=T1,T2,R1,S1,S2,S3,T3,A2,A4,A5,A6,V1,V2,V4  exit 0  (2492 s, c2/G1.log)
+python taylor_polar.py --features=none --only=P1,P0,P2                                    exit 0  (185 s, c2/G2.log)
+python taylor_polar.py --features=none --only=L1,V3                                       exit 0  (1131 s, c2/G3.log)
+python taylor_polar.py --features=none --mutate=wide_table                                exit 1  (T3, A2 fail; every targeted check failed; c2/C3_wide_table.log)
+python run_control.py drop_lo_in T3,A2 --features=none                                    exit 1  (T3 fails, A2 passes; extra)
+python run_control.py drop_lo_out T3,A2 --features=none                                   exit 1  (same; extra)
+python taylor_polar.py --features=none --only=S2,V4 with the base binary in target/release exit 0  (c2/D_S2_V4_base_binary.log)
+python run_bin.py bins/{base_default,new_default} --only=T1,T2,S1,S2                       exit 0 each (c2/E_S2_order_*.log)
+python taylor_polar.py --features=none --only=S2 (new binary, twice)                      exit 0
+python compare_tokens.py run_44 c2/G1.log c2/G2.log c2/G3.log                              exit 0 (c2/tokens_vs_run44.txt)
+# final binary (after the comment-only edit): see c2/F_final_binary_subset.log
+final binary subset: T1 T2 T3 A2 R1 + wide_table control (c2/F_final_binary_subset.log): exit 0 / exit 1

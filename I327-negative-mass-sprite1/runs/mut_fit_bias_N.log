@@ -1,0 +1,13 @@
+       ray beta 0.3, V_b 1.0, U -0.5: c1 -0.23562152907868 (predicted -0.23561944901923), C 1.3232345978584, D_VL 0.326423313034, D_VL2 -0.0706836341805; 28 s
+       ray beta 0.3, V_b 1.0, U -1.0: c1 -0.23562531865126 (predicted -0.23561944901923), C 4.3651819240588, D_VL 1.23926956562, D_VL2 -0.0706794496939; 56 s
+       ray beta 0.3, V_b 0.05, U -0.5: c1 -0.23562036621141 (predicted -0.23561944901923), C -0.1799198911049, D_VL -0.124602428628, D_VL2 -0.070684898912; 81 s
+       ray beta 0.3, V_b 0.05, U -1.0: c1 -0.23562073321369 (predicted -0.23561944901923), C 0.36457020926663, D_VL 0.0387695331918, D_VL2 -0.0706845021392; 105 s
+       ray beta 0.3, V_b 1.0, U 0.0: c1 -0.23562051554482 (predicted -0.23561944901923), C 0.052815952978152, D_VL -0.0547715506936, D_VL2 -0.0706847378444; 134 s
+       ray beta 0.3, V_b 1.0, U 0.5: c1 -0.235620183876 (predicted -0.23561944901923), C -0.49155512657349, D_VL -0.218105312328, D_VL2 -0.0706850946428; 165 s
+[FAIL] N1: beta = 0.3: coefficient of V ln V in rho from the fit against -beta/(2kappa), six rays, bar 1e-6 relative  (relative errors 8.83e-6, 2.49e-5, 3.89e-6, 5.45e-6, 4.53e-6, 3.12e-6)
+[FAIL] N2: beta = 0.3: the order-by-order series (N = 6, C matched at V = 1e-4) against the ray at V = 1e-5, 1e-6, 1e-8, 1e-12, bar 1e-12; C against the fit's constant, bar 1e-10  (max relative difference 1.1e-19; max C difference 4.56e-5)
+[FAIL] N3: beta = 0.3: first-order reparametrization V -> V(1 + a beta ln V): the V ln V coefficient of d_a rho is beta(C - beta/2kappa) and the V ln^2 V coefficient -beta^2/(2kappa), bar 1e-6 relative to |beta|(|C| + |beta|/2kappa); regression of D_VL on C over the six rays: slope beta, intercept -beta^2/(2kappa)  (D_VL errors 0.000297, 0.00029, 0.000476, 0.000468, 0.000803, 0.000216; D_VL2 errors max 9.03e-5; regression slope/beta - 1 = 0.000247, intercept -0.07061976126 vs -0.07068583471)
+       C(U) at V_b = 1: U -0.5: C 1.323234598, U -1.0: C 4.365181924, U 0.0: C 0.05281595298, U 0.5: C -0.4915551266; 165 s
+
+3 checks, 0 pass; failed: ['N1', 'N2', 'N3']; mutation fit_bias; 165 s
+exit 1

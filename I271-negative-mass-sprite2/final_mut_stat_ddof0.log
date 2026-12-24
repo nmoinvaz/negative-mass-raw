@@ -1,0 +1,19 @@
+ANCHOR (I196, five-digit): base: eps_Y 7.022e-15 sin_min 4.814e-05 A 1.459e-10 (n 4, gamma 1000); phi: eps_Y 1.042e-14 sin_min 2.393e-05 A 4.356e-10 (n 4, gamma 1000)
+CHECK C_STAT: FAIL  the mean and std of the stored I196 CJE ensembles reproduce the 9 pairs of taylor_drift.md within one unit of the note's last digit; differ: [((1000.0, 'base', 1e-10, 1e-14), 'std', '2.759e-10', '3.0e-10'), ((1000.0, 'base', 1e-13, 1e-17), 'std', '3.299e-10', '3.5e-10'), ((1000.0, 'phi', 1e-10, 1e-14), 'std', '6.048e-10', '6.5e-10'), ((1000.0, 'phi', 1e-13, 1e-14), 'std', '5.449e-10', '5.8e-10'), ((1000.0, 'phi', 1e-13, 1e-17), 'std', '4.780e-10', '5.1e-10'), ((3000.0, 'base', 1e-10, 1e-14), 'std', '2.718e-09', '2.9e-09'), ((3000.0, 'base', 1e-13, 1e-14), 'std', '4.292e-10', '4.6e-10'), ((3000.0, 'base', 1e-13, 1e-17), 'std', '5.736e-10', '6.1e-10')]; beyond half a unit: (1000.0, 'base') rtol 1e-13 std 1.529e-10 against the note's 1.6e-10 (rounding)
+Traceback (most recent call last):
+  File "/home/sprite/w271/phase2/nonradial/taylor_drift.py", line 1842, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w271/phase2/nonradial/taylor_drift.py", line 1806, in main
+    run_floor_check(a)
+    ~~~~~~~~~~~~~~~^^^
+  File "/home/sprite/w271/phase2/nonradial/taylor_drift.py", line 1645, in run_floor_check
+    rows = fl_checks(cells, anchor, "R")
+  File "/home/sprite/w271/phase2/nonradial/taylor_drift.py", line 1352, in fl_checks
+    z, ok_s = fl_zscore(e["stored"], st["mean"], st["std"])
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w271/phase2/nonradial/taylor_drift.py", line 1267, in fl_zscore
+    z = (v - mean) / std
+        ~~~~~~~~~~~^~~~~
+ZeroDivisionError: division by zero
+exit=1

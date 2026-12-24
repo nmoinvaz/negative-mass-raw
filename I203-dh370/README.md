@@ -34,6 +34,13 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `rtolcheck/`, `rtolscan/`, `rtolwindow/`: the diagnostic of the 37 (`notes/warp/conical_kappa_ends_rtolcheck.py`, `..._window.py`): full continuations at other tolerances, digits and step caps (one `FI_C_RTOL_DPS[_capX].txt` per run, with the root rank of the followed root and its captures at 100 ... 3e5 d0), the rtol 1e-12 reruns of 32 of them, and the per-step root windows near the crossing.
 - `rtol_compare.md`: the ends of every `rtolcheck/` run per record, grouped by agreement within 1e-9; `branch_check.md`: F'' at the crate check's 100 d0 start against the crossing's own prediction for the 123 rows that store one, and the first change of root rank of every `rtolscan/` and `rtolcheck/` run (`conical_kappa_ends_branch.py`).
 - `diagq*.log`: the queues that ran the diagnostic.
+- `controls_followers.log`, `mutations_followers.log`: the controls (a1 ... e3) and the nine mutations on the rank-continuity follower (12.6, 12.7).
+- `rtolcheck/*_1e-18_60_cap0.0002.*`: the B references at 1e-18, 60 digits, cap 2e-4 for (1.5, 1e4), (16, 1e6) and (64, 1e6); the other three are in the same folder at their own tolerances.
+- `rows_amended_pilot_8083a22.jsonl`, `run_amended_pilot_8083a22.log`: the amended follower on (16, 1e6) at 8083a22 (the pilot; its first crossing is the start state's sign change, ignored from d1bb5e9 on).
+- `rows_amended_six.jsonl`, `run_amended_six.log`: the amended follower on the six records at d1bb5e9, both tolerances, written as each record finishes.
+- `bar.md`: the six's bar tables (12.6) and the 20 records drawn for the 1e-14 subset (b) of 12.8, `random.Random(203)`, drawn before any run on them.
+- `controls_06ac388.log`: the controls (a1 ... e3) on the frozen module of 06ac388 (12.8), which the 126 run on.
+- `order_step1.log`: step 1 of `conical_kappa_ends_order.py` (the crate's first step at 100 d0 of the hardest record, orders 30 down to 6): the order k of the second amendment.
 - `progress.log`: cpu, memory and counts at each hourly post.
 - `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
 
