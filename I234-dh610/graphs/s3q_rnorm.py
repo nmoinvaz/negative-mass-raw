@@ -71,10 +71,10 @@ for i, (nm, key, shape) in enumerate(names):
         marker(svg, shape, x, y, SERIES[i], f"{nm} at r_norm {rn}: {rows[rn][key]:.2e}")
 
 callout(svg, *dod[0][60], f"declared r_norm 60: M {rows[60]['rel_m']:.1e}, not met", dx=44, dy=-34)
-callout(svg, *dod[2][100], f"Z_c {rows[100]['rel_zc']:.1e}, open", dx=-30, dy=-45)
+callout(svg, *dod[2][100], f"Z_c {rows[100]['rel_zc']:.1e}: BVP floor", dx=-30, dy=-45)
 
 legend(svg, X + PW, Y - 8, [("M", SERIES[0]), ("P_c", SERIES[1]), ("Z_c", SERIES[2]), ("model", SERIES[-1])])
 h = footnote(svg, [f"taylor_radial 197d08e: qdstar order 30, rs 1e-8, r_class = r_norm + 30, stol 1e-62; r_norm 60 from {src60}"],
-             host_specs(), ["shared host, load average 27 to 29; the model is anchored at the measured M(60), not predicted from it"],
+             host_specs(), ["shared host, load 27 to 32; model anchored at the measured M(60); Z_c(100) inside the BVP star's own spread (A22)"],
              Y + PH + 40, repo_url="https://github.com/nmoinvaz/negative-mass-raw/tree/main/I234-dh610")
 open(os.path.join(HERE, "s3q_rnorm.svg"), "w").write(svg.finish(h))
