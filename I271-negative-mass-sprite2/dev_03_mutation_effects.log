@@ -1,0 +1,50 @@
+== only=C_ANCHOR mutate=anchor_shift
+CHECK C_ANCHOR: FAIL  the declared A (1.5e-10, 4.4e-10) against eps_Y / sin(theta_min) recomputed from the I196 planes files: worst 811.0% (bar 10%)
+SUMMARY: 0 passed, 1 failed (C_ANCHOR), 0 skipped of 1  [mutation anchor_shift]
+exit=1
+== only=C_PRED mutate=gamma_exp1
+CHECK C_PRED: FAIL  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (False); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (False); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (False)
+SUMMARY: 0 passed, 1 failed (C_PRED), 0 skipped of 1  [mutation gamma_exp1]
+exit=1
+== only=C_PRED mutate=factor10
+CHECK C_PRED: FAIL  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (True); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (False); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (False)
+SUMMARY: 0 passed, 1 failed (C_PRED), 0 skipped of 1  [mutation factor10]
+exit=1
+== only=C_STORED mutate=nstd10
+CHECK C_STORED: FAIL  a planted stored value at z = 0, +2.9, -2.9 within 3 std (True, True, True), at +3.1, -3.1 beyond (False, False)
+SUMMARY: 0 passed, 1 failed (C_STORED), 0 skipped of 1  [mutation nstd10]
+exit=1
+== only=C_SCALE mutate=sin_nogamma
+CHECK C_SCALE: FAIL  planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all 6 rows (False); planted eps_Y / 6 and sin x 6 are rejected (False)
+SUMMARY: 0 passed, 1 failed (C_SCALE), 0 skipped of 1  [mutation sin_nogamma]
+exit=1
+== only=C_SCALE mutate=epsy_const
+CHECK C_SCALE: FAIL  planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all 6 rows (False); planted eps_Y / 6 and sin x 6 are rejected (False)
+SUMMARY: 0 passed, 1 failed (C_SCALE), 0 skipped of 1  [mutation epsy_const]
+exit=1
+== only=C_COMPLETE mutate=drop_real
+CHECK C_COMPLETE: FAIL  a synthetic complete set (6 ensembles of 8 distinct realizations) is complete; short {(5, 6000.0, 'base'): (8, 8), (5, 6000.0, 'phi'): (8, 8), (5, 6000.0, 'tol'): (8, 8), (6, 12000.0, 'base'): (8, 8), (6, 12000.0, 'phi'): (8, 8), (6, 12000.0, 'tol'): (8, 8)}, repeated {}
+SUMMARY: 0 passed, 1 failed (C_COMPLETE), 0 skipped of 1  [mutation drop_real]
+exit=1
+== only=C_COMPLETE mutate=dup_real
+CHECK C_COMPLETE: FAIL  a synthetic complete set (6 ensembles of 8 distinct realizations) is complete; short {}, repeated {(5, 6000.0, 'base'): 8, (5, 6000.0, 'phi'): 8, (5, 6000.0, 'tol'): 8, (6, 12000.0, 'base'): 8, (6, 12000.0, 'phi'): 8, (6, 12000.0, 'tol'): 8}
+SUMMARY: 0 passed, 1 failed (C_COMPLETE), 0 skipped of 1  [mutation dup_real]
+exit=1
+== only=C_IDD mutate=idd_drop
+CHECK C_IDD: FAIL  |D| equals the product of the three sines on the 16 stored I196 CJE records at (5, 1000) and (5, 3000), rtol 1e-10: worst 1.0e+00 (bar 1e-06)
+SUMMARY: 0 passed, 1 failed (C_IDD), 0 skipped of 1  [mutation idd_drop]
+exit=1
+== only=C_REF mutate=ref_tol
+CHECK C_REF: FAIL  the crate's dd D (order 30, tol 1.2e-30) against order 24 at 1e-22, I187-mac rows: worst 1.43e-14 (bar 1e-20); (5, 6000) 1.43e-14; (6, 12000) 1.75e-15
+SUMMARY: 0 passed, 1 failed (C_REF), 0 skipped of 1  [mutation ref_tol]
+exit=1
+== only=C_CJ mutate=
+CHECK CJ5: PASS  the crate's l = 5 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 6000): rms 1.00 ulp, max 3.4 ulp (bars 10, 100)
+CHECK CJ6: PASS  the crate's l = 6 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 12000): rms 1.02 ulp, max 3.0 ulp (bars 10, 100)
+SUMMARY: 2 passed, 0 failed, 0 skipped of 2
+exit=0
+== only=C_CJ mutate=cj_shift
+CHECK CJ5: FAIL  the crate's l = 5 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 6000): rms 1814269504396001.50 ulp, max 22217743973237828.0 ulp (bars 10, 100)
+CHECK CJ6: FAIL  the crate's l = 6 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 12000): rms 1265953646317439.25 ulp, max 10076960868907892.0 ulp (bars 10, 100)
+SUMMARY: 0 passed, 2 failed (CJ5, CJ6), 0 skipped of 2  [mutation cj_shift]
+exit=0
