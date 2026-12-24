@@ -14,4 +14,5 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   `dev16_cols.py` (c = −1), `dev11_look.py`, `dev17.py`; the controls tried are `dev13_planted.py`, `dev14_mut.py`, `dev15_k2.py`.
   Their npz outputs are not kept; the runs of record store theirs.
 - `dev/dev19_k0.py` and `dev/dev20_k0_cause.py` (with their `.out`): the failure of the design's K0 and its cause. Cited on the issue.
+- `dev/dev21_*` to `dev24_*`: K1 failing bit for bit, its cause (the x- ray ends at 25, #217's at 50), the tested fix, and the size of delta-hat. Cited on the issue.
   The first ran while another job paused it, so its time column is wall time.

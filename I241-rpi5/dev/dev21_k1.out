@@ -1,0 +1,19 @@
+evolve_endstate.py controls (script 684d7c2bed37)
+delta c = -1.5, h = 0.02, X = 145, Y = 0.0002: t_s = 8.683, K = 6943, 21 s
+delta c = -1.5, h = 0.02, X = 75, Y = 0.0002, as #217: t_s = 8.683, K = 3443, 6 s
+delta c = -1.5, h = 0.01, X = 145, Y = 0.0002: t_s = 11.512, K = 13686, 83 s
+delta c = -1.5, h = 0.01, X = 75, Y = 0.0002, as #217: t_s = 11.512, K = 6686, 23 s
+delta c = -1, h = 0.02, X = 145, Y = 0.0002: t_s = 6.449, K = 7022, 20 s
+delta c = -1, h = 0.02, X = 75, Y = 0.0002, as #217: t_s = 6.449, K = 3522, 6 s
+delta c = -1, h = 0.01, X = 145, Y = 0.0002: t_s = 8.641, K = 13889, 81 s
+delta c = -1, h = 0.01, X = 75, Y = 0.0002, as #217: t_s = 8.641, K = 6889, 22 s
+[FAIL] K1: with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit  (c = -1.5, h = 0.02: data 71 values differ (max r, f, phi 0.0e+00, 3.9e-14, 0.0e+00), rows to x- = 25: 86530 differ (max 0.0e+00, 3.7e-13, 0.0e+00), k = 1.0; c = -1.5, h = 0.01: data 145 values differ (max r, f, phi 0.0e+00, 3.9e-14, 0.0e+00), rows to x- = 25: 417760 differ (max 0.0e+00, 1.7e-12, 0.0e+00), k = 1.0; c = -1, h = 0.02: data 97 values differ (max r, f, phi 0.0e+00, 2.5e-14, 0.0e+00), rows to x- = 25: 132734 differ (max 0.0e+00, 6.0e-13, 0.0e+00), k = 1.0; c = -1, h = 0.01: data 199 values differ (max r, f, phi 0.0e+00, 2.5e-14, 0.0e+00), rows to x- = 25: 595148 differ (max 0.0e+00, 1.7e-12, 0.0e+00), k = 1.0)
+      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):
+      c = -1.5, h = 0.02: max |delta-hat - #217's| 1.6e-07; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 1.7e-10
+      c = -1.5, h = 0.01: max |delta-hat - #217's| 1.6e-07; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 1.7e-10
+      c = -1, h = 0.02: max |delta-hat - #217's| 4.2e-08; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 4.5e-11
+      c = -1, h = 0.01: max |delta-hat - #217's| 2.5e-07; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 2.5e-10
+      K1: 288 s
+
+controls: 0 of 1 checks pass, failed: K1; 288 s
+exit 1
