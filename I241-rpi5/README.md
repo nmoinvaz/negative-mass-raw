@@ -54,3 +54,6 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   mutations and `gauge`, one process at a time, and stops at the first unexpected result. Logs: `logs/final_*.log`, `runs.log`,
   `record.log`. The development cases in `rho/` and `cols/` are reused by `runs`: the code reached from `case()` has not changed since
   the commits that made them.
+- `logs/record.log` (with `logs/batch.log`): `evolve_endstate.py record` at script 3a41f16454b7 (commit b66c19a). 13 of 14 checks pass and
+  **R1 fails**, so the batch stopped there: the `gauge217` and `Vp_sign` mutations and `gauge` did not run. The tables and verdicts it
+  prints are not yet accepted.
