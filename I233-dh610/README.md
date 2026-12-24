@@ -47,4 +47,24 @@ loosened after data; a control that fails on real data stops the work until the 
   reaches ln P(r_t) = -555 (arm a) and -421 (arm b) and could not test its prediction (the jump near -690). The tails are
   extended to 280/k (arm a) and 340/k (arm b), 11.3 of `taylor_radial.md` states the range; the prediction and its refutation
   condition are unchanged.
+- A7 (2026-12-23, before the pilot). On this machine the base run stalls at alpha_c 3.99371291302, not 3.9935489, so the
+  pilot of 11.9 starts from that star (`ckpt/stall.ckpt`) and steps to 3.9938 (h = 1e-4, `layout=1`) in place of 3.99365; it is
+  the first step past the stall, as the design means. E2 and E3 start from the same star and from `ckpt/ckpt_3.9.txt`.
+- A8 (2026-12-23, after E1 and E3, before the next runs). E1 (`run_04`) failed its prediction: `layout=1` from the stall star
+  gives a floor of 0.19 at every h down to 2e-7 (first residual 0.33, which is the local decay 0.43 of the profile at r = 385
+  against the base right condition k = 0.103). E3 (`run_05`) shows the same floor for `layout=1` at 3.9 with tails 40, 60 and 80
+  (r_t inside the stored profile) and convergence to 1e-28 for tails 100 to 240; the base rule converges for tails 40 to 120
+  and gives a non-finite pivot at 140 (ln P(r_t) near -753); `layout=1` fails at 260 (-718). So `layout=1` with the base right
+  condition fails for a reason other than range, and both rules fail beyond ln P(r_t) = -700. Added, one change each, each
+  solve at the stall star or at 3.9 (`run_06_x.sh`): X1 `layout=1 tailbc=1` at 3.9 (control for the combination in the benign
+  regime), X2 the same at the stall star at its own alpha_c, X3 `layout=1` tail 100 at the stall star, then the pilot E1b
+  (`layout=1 tailbc=1`, h = 1e-4 to 3.9938, 10 min) and E2 as designed (`tailbc=1`, base layout, same step).
+- A9 (2026-12-23, after X1 to X3, E1b and E2). The remedy is `layout=1` with `tailbc=1`: X1 (3.9, tail 40) and X2 (the stall
+  star) converge to 5e-28 and 7e-28 from first residuals of 3e-6, X1 equals the base layout's star at 3.9 to 30 digits in omega
+  and M, and E1b (h = 1e-4 from the stall star to 3.9938) is accepted at the first solve (fnorm 1.2e-27, 16 s). E2 (`tailbc=1` on
+  the base layout) and X3 (`layout=1` alone, tail 100) stay stalled, so neither piece lifts the stall alone. `run_07_queue.sh`
+  runs: C1 the `layout_off` mutation on the E1b pilot (the stall must return), C2 the `gate_skew` mutation at 3.5 (G2 must
+  refuse), R1 the rows to 4.017906 with the waypoints 3.995, 4.01 (no scans), S1 the gated scans at 3.5 and 3.9 from
+  `ckpt/ckpt_3.4.txt`, S2 the gated scans at 4.0 and 4.015 from R1's star at 3.995, all with `layout=1 tailbc=1 gate=star
+  grid_lo=1`. The waypoints are extra rows of the path, not rows of the task.
 
