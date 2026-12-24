@@ -3,7 +3,7 @@
 Machine dh370-fedora (12 cores, 31 GB, shared with other projects' jobs). Issue
 https://github.com/nmoinvaz/negative-mass/issues/203. Worktree `~/Source/negative-mass-i203`, branch
 `wip/i203-kappa-ends`. The design, criteria, controls and mutations are section 12 of `notes/warp/conical_offgrid.md` at
-commit f7f0ebb of that branch (code `notes/warp/conical_kappa_ends.py` at 6ced21b), written before the run of record.
+commit f7f0ebb of that branch, written before the run of record; the amendments (0d90987, d758caf) and the module of the run (`notes/warp/conical_kappa_ends.py` at 3215a33) are on the same branch.
 Everything numerical is **numerical evidence**; no enclosure is computed.
 
 ## The question
@@ -25,10 +25,13 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 
 ## Files (written as the work goes)
 
-- `controls.log`, `mutations.log`: the controls and each mutation's output.
-- `rows_*.jsonl`: one line per record, written as it finishes (classification, y_inf, the numbers of the rule, the continuation and its checks).
-- `pilot.log`, `progress.log`: the pilot record and its cost projection; the hourly posts' cpu and memory.
-- `table.md`: the tables of `--table` (all 126, the ten of #207, the counts).
+- `controls_f7f0ebb.log`, `controls_0d90987.log`, `controls.log`: the controls on the module at f7f0ebb, at 0d90987 and at 3215a33 (the run of record); `mutations.log`: each mutation's output.
+- `pilot.log`, `rows_pilot.jsonl`: the pilot record (1.5, 1e4) and its cost projection.
+- `rows_a_attempt1.jsonl`, `run_a_attempt1.log`: the first attempt's rows (the pilot and four more), stopped after the crate check failed on (1.5, 3e4) (the cause is in section 12.4 of the note).
+- `rows_a_nostate.jsonl`, `run_a_nostate.log`: the 14 rows of a run on d758caf that I stopped and restarted on 3215a33, so that the rows carry the crate check's start states.
+- `rows_a.jsonl`, `run_a.log` (records 0 to 62) and `rows_b.jsonl`, `run_b.log` (records 63 to 125): the run of record on 3215a33, one line per record, written as it finishes (classification, y_inf, the numbers of the rule, the continuation at both tolerances, the crate start states and the crate's end).
+- `progress.log`: cpu, memory and counts at each hourly post.
+- `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
 
 ## Resources
 
