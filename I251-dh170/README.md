@@ -136,3 +136,9 @@ gave 2 wrong of 100 resolved, and E1 (no singularity) f64 at the same delta gave
    scratch branch `scratch/i252`, with `i252_heldout/multisolver_locate_rounding.diff` (sha256 bf34157c...5995)
    applied unchanged and one switch added in its `options()` (`i252_heldout/signal_switch.patch`:
    `LOCATE_ROUNDING_SIGNAL=off` selects `Opts::legacy()`). It is built and run after the runs of record, one process.
+7. Diagnostic of criterion 8 (`diag_qd/`, ruled by the coordinator after run 15): read-only, in the scratch clone
+   `multisolver-i252` at 0c07656 plus a `#[doc(hidden)] pub fn dbg_noise_estimate` wrapper (`dbg_noise_estimate.patch`)
+   and the test `dbg_locate.rs.txt` (`dbg_qd_noise`, `dbg_equation_error_refit`). Logs: `diag_qd.log` (default grid),
+   `diag_qd_191.log` (#191's grid), `diag_wls_191.log` (equation-error refit, 30 seeds), `diag_qd_small_m.log` (amplitudes
+   1, 10, 100: nothing resolved, so no data). It ran as a second process at nice 19 while run 16 was running, at the
+   coordinator's request. Outcome (b): the design; see the issue's comment 8022106767.
