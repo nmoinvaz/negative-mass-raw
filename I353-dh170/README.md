@@ -5,7 +5,7 @@ Machine: dh170-fedora (Linux, shared with choptuik-large-d and other projects), 
 Issue: https://github.com/nmoinvaz/negative-mass/issues/353
 
 Status: done 2026-12-24. The design and the results are §9 of `phase2/nonradial/RESULTS.md` on
-`wip/i353-convergence-tags` (design a571bebe, code f72b8757, outputs and results 8c8f645f).
+`wip/i353-convergence-tags` (design a571bebe, code 652b24b6, outputs and results 13c91914).
 
 ## Code and environment
 
@@ -35,9 +35,15 @@ Code: worktree `~/Source/negative-mass-i353`, branch `wip/i353-convergence-tags`
   first line is the name, `l`, flags and the exit code; its second line is 1 when the copy's sha256 equals its source's
   after the run. Names: `g1_*` replays of complete records (exit 0), `g2_*` replays of incomplete ones (exit 2),
   `m1_notag_l5` the `--mutate=notag` control (exit 1), `eval_l2_fresh_*` the one evaluation, `NPROC=2`, l = 2, γ = 0.03,
-  0.3, 1, 3, 10, 137 (36 tasks, 21:04:05 to 21:09:44 UTC, exit 0). Scratch paths in stderr are written `<scratch>`.
+  0.3, 1, 3, 10, 137 (36 tasks, 21:04:05 to 21:09:44 UTC, exit 0; run with the code at f72b8757, whose D block was not
+  indented, so its stdout differs from `g1_l2_stdout.txt` by that indent only). Every other run is of the code at
+  652b24b6. `g1_l2` is the replay of the 48-result `records/` l = 2 file, which printed `convergence_l2_output.txt`.
+  Scratch paths in stderr are written `<scratch>`.
 - `check_output.txt`: `check_i353.py check`, 40 of 40 pass. `check_mutate_{sign,spread,block}_output.txt`: the three
   mutations, exit 1 each.
+- `readers_check.py`, `readers_check_output.txt`: `taylor_polar.py`'s `stored_rows` and `stored_block` and `l456_graph.py`'s
+  `conv` give equal results on the old outputs (`old/`) and the new ones. The first block format (8c8f645f, unindented)
+  made `stored_rows` raise `ValueError`; that is why the block is indented.
 - `spread_table.py`, `spread_table_output.txt`: old and tagged spread of the 41 rows, from `records/`.
 
 ## Inputs (sha256)
