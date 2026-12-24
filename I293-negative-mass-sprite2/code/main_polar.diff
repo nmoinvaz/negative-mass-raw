@@ -1,0 +1,43 @@
+diff --git a/phase2/nonradial/taylor_polar/src/main.rs b/phase2/nonradial/taylor_polar/src/main.rs
+index 931ee43..73afb1a 100644
+--- a/phase2/nonradial/taylor_polar/src/main.rs
++++ b/phase2/nonradial/taylor_polar/src/main.rs
+@@ -8,6 +8,8 @@ mod cdrive;
+ mod complex;
+ #[cfg(feature = "complex")]
+ mod cplanted;
++#[cfg(feature = "complex")]
++mod zserve;
+ mod jgen;
+ mod mutate;
+ mod num;
+@@ -447,6 +449,10 @@ fn main() {
+             #[cfg(feature = "complex")]
+             "dserve" => cdrive::dserve(&args),
+             #[cfg(feature = "complex")]
++            "zs" => zserve::zs(&args),
++            #[cfg(feature = "complex")]
++            "zserve" => zserve::zserve(&args),
++            #[cfg(feature = "complex")]
+             "cp1" => cplanted::cp1(&args),
+             #[cfg(feature = "complex")]
+             "czserve" => cplanted::czserve(&args),
+diff --git a/phase2/nonradial/taylor_polar/src/polar.rs b/phase2/nonradial/taylor_polar/src/polar.rs
+index 04b32bb..a020f36 100644
+--- a/phase2/nonradial/taylor_polar/src/polar.rs
++++ b/phase2/nonradial/taylor_polar/src/polar.rs
+@@ -157,12 +157,12 @@ pub fn contracting_projector<T: Num>(m: &[[T; 4]; 4]) -> [[T; 4]; 4] {
+     p
+ }
+ 
+-fn lam_l<T: Num>(l: usize) -> T {
++pub fn lam_l<T: Num>(l: usize) -> T {
+     T::from_f64(((l - 1) * (l + 2)) as f64) / T::from_f64(2.0)
+ }
+ 
+ /// the Zerilli potential V(r) at one r
+-fn zerilli_v<T: Num>(r: T, mass: T, lam: T) -> T {
++pub fn zerilli_v<T: Num>(r: T, mass: T, lam: T) -> T {
+     let one = T::one();
+     let f = one - (mass + mass) / r;
+     let three_m = mass * T::from_f64(3.0);
