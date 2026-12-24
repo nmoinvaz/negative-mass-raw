@@ -155,3 +155,40 @@ If P1 fails at some rs or r_class, that setting limits the shooting and the repo
 normalization radius does not explain the declared miss alone. A failure of the run itself (an assertion in the plan) is reported
 as the setting's limit, not retried with another value.
 `run_06_*` holds them; they are post hoc diagnoses like `run_04`.
+
+A16 (2026-12-24 05:05, after `run_04_rnorm50` and `run_04_rnorm40`). Verdict on A14a, all at eps = +1, relative to the BVP star, post hoc.
+Predicted M = 5.4e-37 exp(-2 k (r_norm - 60)), k = 0.66144; P_c and Z_c predicted at 0.15 and 0.5 of it.
+
+| r_norm | rel P_c | rel Z_c | rel M | predicted M | M / pred | P_c / (0.15 pred) | Z_c / (0.5 pred) |
+|---|---|---|---|---|---|---|---|
+| 40 | 3.83e-26 | 1.25e-25 | 2.54e-25 | 1.67e-25 | 1.52 | 1.53 | 1.50 |
+| 50 | 5.50e-32 | 1.79e-31 | 3.64e-31 | 3.00e-31 | 1.21 | 1.22 | 1.19 |
+| 60 (declared, anchor) | 8.2e-38 | 2.7e-37 | 5.4e-37 | 5.4e-37 | 1 | 1 | 1 |
+| 80 | 1.99e-49 | 6.50e-49 | 1.32e-48 | 1.75e-48 | 0.76 | 0.76 | 0.74 |
+| 100 | 4.62e-61 | 4.40e-54 | 2.05e-60 | 5.64e-60 | 0.36 | 0.55 | 1.6e6 |
+
+- N1 (40 and 50 within a factor 10 on M, P_c, Z_c): holds, the largest ratio is 1.53.
+- N2 (M(80) <= 5.4e-41): holds, 1.32e-48.
+- A14a: supported. The model (normalization radius) predicts the measured fall over 60 orders of magnitude within a factor 3 at
+  every r_norm other than the anchor; the slope's check is the ratio drifting 1.5, 1.2, 1, 0.76, 0.36 over r_norm 40 to 100, so
+  the measured fall is slightly faster than exp(-2 k r) (a factor 4 over 60 units of r_norm, i.e. an exponent about 2.3 % larger
+  than 2 k; not explained, a second term or the anchor's own offset would do it).
+- N3 (80 and 100 below the bar 1e-45), reported beside the rule: holds for P_c, Z_c, M at both, Z_c(100) = 4.4e-54 included.
+- N4 (within a factor 10 of the prediction), reported beside the rule: holds for M and P_c at 40 to 100 and for Z_c at 40 to 80;
+  Z_c at 100 is 1.6e6 above its prediction. Another floor sits there (4.4e-54), below the bar by 9 orders; its cause is not
+  determined (A15's series at r_norm 100 shows whether rs or r_class moves it).
+The declared S3q result stays: not met at 2.1e-36 (eps = -1) and 5.4e-37 (eps = +1, run_02 draft) against 1e-45.
+
+A17 (2026-12-24 05:20, why `qdtol` and `qdpi` missed their predictions; `star_shifts.py`, output `star_shifts.txt`).
+The coordinator asked for the reason. What the per-star shifts of the nine qd stars (eps = +1) show:
+- `qdtol` (plan tol 1e-20, order 30): N and M shift by -3.1e-20 to -3.8e-20, as predicted (at least 1e-20). The shifts are smooth in omega
+  (spread over the window 2.2e-21 in N, 2.6e-21 in M). omega_N and omega_M are the locations of the extremum of the interpolating
+  polynomial, so they move by the slope of the shift across the window, and the observed 1.1e-20 and 1.5e-20 are smaller than the
+  star shifts. 12.6 wrote omega moving by at least 1e-17, a factor 1e3 above the star shift, with no derivation; that factor was wrong.
+- `qdpi` (eps times 1 + 2.2e-16, the double's epsilon, not 1e-16): M shifts by a uniform 2.201e-16 on all nine stars (spread 6e-20), N by
+  -1.8e-18 (spread 6.7e-20). The eps scaling is a uniform factor on M(omega), which cannot move its extremum; omega_M and omega_N move
+  by 3.4e-19, of the order of the spread over the window. 12.6 predicted omega moving by about 1e-16 as if the star shift moved the
+  extremum one to one.
+- `qdorder30` (tol 1e-32): shifts 8.7e-32 (M), 1.4e-31 (N), as predicted (at most 1e-26 on omega).
+The `qdtol` check fires at 1.1 to 1.5 times the bar 1e-20 (coordinator's ruling: say so where the check is described, keep the bar):
+a tolerance error smaller than this mutation's, by a factor of 1.5 or more, would pass E2.
