@@ -1,0 +1,13 @@
+diff --git a/src/locate.rs b/src/locate.rs
+index ed07b75..0589b8b 100644
+--- a/src/locate.rs
++++ b/src/locate.rs
+@@ -791,3 +791,8 @@ mod tests {
+         planted_fit::<QD>(1e-57);
+     }
+ }
++
++#[doc(hidden)]
++pub fn dbg_noise_estimate<T: Real>(c: &[T], model: Model, first: usize, degree: usize) -> Option<f64> {
++    noise_estimate(c, model, first, degree)
++}

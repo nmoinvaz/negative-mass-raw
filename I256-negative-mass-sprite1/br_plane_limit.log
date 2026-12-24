@@ -1,0 +1,91 @@
+# cwd: /home/sprite/lib256/multishoot
+# cmd: cargo test --release --features mutate --test plane -- --nocapture --test-threads=3 limit_
+# start: 2026-12-24T03:55:47Z
+   Compiling multishoot v10.2.2 (/home/sprite/lib256/multishoot)
+    Finished `release` profile [optimized] target(s) in 3.88s
+     Running tests/plane.rs (target/release/deps/plane-9b6991a8da15d5da)
+
+running 15 tests
+test limit_expected_lists ... ok
+
+thread 'limit_below_half_ulp_panics' (22078) panicked at src/plane.rs:616:13:
+Plane::advance: step 5.551115123125783e-17 does not move x = 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'limit_nan_panics' (22080) panicked at src/plane.rs:600:13:
+Plane::advance: the source's limit NaN at x = 1 is not positive
+test limit_below_half_ulp_panics - should panic ... ok
+
+thread 'limit_negative_panics' (22081) panicked at src/plane.rs:600:13:
+Plane::advance: the source's limit -1e0 at x = 1 is not positive
+test limit_nan_panics - should panic ... ok
+test limit_negative_panics - should panic ... ok
+L1 control NoLimit A constant 0.04 f64: 17 steps against 33, a step above its cap: true
+L1 control NoLimit B 0.03 then 0.05 f64: 17 steps against 33, a step above its cap: true
+L1 control NoLimit C the end rule f64: 2 steps against 3, a step above its cap: true
+L1 control NoLimit D backward f64: 2 steps against 3, a step above its cap: true
+L1 control NoLimit E four ulps f64: 1 steps against 4, a step above its cap: true
+L1 control NoLimit E' four ulps backward f64: 1 steps against 4, a step above its cap: true
+L1 control NoLimit F a rounded endpoint f64: 1 steps against 3, a step above its cap: true
+test limit_no_limit_f64 ... ok
+L1 control NoLimit A constant 0.04 dd: 11 steps against 33, a step above its cap: true
+L1 control NoLimit B 0.03 then 0.05 dd: 11 steps against 33, a step above its cap: true
+L1 control NoLimit C the end rule dd: 2 steps against 3, a step above its cap: true
+L1 control NoLimit D backward dd: 2 steps against 3, a step above its cap: true
+L1 control NoLimit E four ulps dd: 1 steps against 4, a step above its cap: true
+L1 control NoLimit E' four ulps backward dd: 1 steps against 4, a step above its cap: true
+L1 control NoLimit F a rounded endpoint dd: 1 steps against 3, a step above its cap: true
+test limit_no_limit_dd ... ok
+L1 A constant 0.04 f64: 33 steps (simulated 33), hmax 4.000e-2, plane 7.887e-16, ln_vol error 1.421e-14 (bar 4.708e-11)
+L1 A constant 0.04 dd: 33 steps (simulated 33), hmax 4.000e-2, plane 2.989e-32, ln_vol error 5.916e-31 (bar 5.227e-27)
+L1 B 0.03 then 0.05 f64: 33 steps (simulated 33), hmax 5.000e-2, plane 5.089e-16, ln_vol error 2.132e-14 (bar 4.708e-11)
+L1 C the end rule f64: 3 steps (simulated 3), hmax 5.000e-2, plane 4.156e-16, ln_vol error 3.553e-15 (bar 5.512e-12)
+L1 D backward f64: 3 steps (simulated 3), hmax 5.000e-2, plane 1.922e-13, ln_vol error 2.012e-13 (bar 3.725e-12)
+L1 E four ulps f64: 4 steps (simulated 4), hmax 2.220e-16, plane 2.604e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+L1 E' four ulps backward f64: 4 steps (simulated 4), hmax 2.220e-16, plane 2.483e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+L1 F a rounded endpoint f64: 3 steps (simulated 3), hmax 4.441e-16, plane 3.422e-16, ln_vol error 1.110e-16 (bar 1.110e-12)
+test limit_steps_f64 ... ok
+L1 control NoLimit A constant 0.04 qd: 7 steps against 33, a step above its cap: true
+L1 B 0.03 then 0.05 dd: 33 steps (simulated 33), hmax 5.000e-2, plane 2.306e-32, ln_vol error 5.916e-31 (bar 5.227e-27)
+L1 C the end rule dd: 3 steps (simulated 3), hmax 5.000e-2, plane 3.207e-32, ln_vol error 0.000e0 (bar 6.119e-28)
+L1 D backward dd: 3 steps (simulated 3), hmax 5.000e-2, plane 3.845e-29, ln_vol error 3.404e-29 (bar 4.136e-28)
+L1 E four ulps dd: 4 steps (simulated 4), hmax 2.220e-16, plane 2.503e-32, ln_vol error 2.465e-32 (bar 1.233e-28)
+L1 E' four ulps backward dd: 4 steps (simulated 4), hmax 2.220e-16, plane 3.633e-32, ln_vol error 6.163e-33 (bar 1.233e-28)
+L1 F a rounded endpoint dd: 3 steps (simulated 3), hmax 4.441e-16, plane 2.222e-32, ln_vol error 6.163e-33 (bar 1.233e-28)
+test limit_steps_dd ... ok
+test limit_steps_wrong_inputs ... ok
+L1 control NoLimit B 0.03 then 0.05 qd: 7 steps against 33, a step above its cap: true
+L1 control NoLimit C the end rule qd: 1 steps against 3, a step above its cap: true
+L1 control NoLimit D backward qd: 1 steps against 3, a step above its cap: true
+L1 control NoLimit E four ulps qd: 1 steps against 4, a step above its cap: true
+L1 control NoLimit E' four ulps backward qd: 1 steps against 4, a step above its cap: true
+L1 control NoLimit F a rounded endpoint qd: 1 steps against 3, a step above its cap: true
+test limit_no_limit_qd ... ok
+L2 1e9 f64: digest 7e906df2642821ce (P1 7e906df2642821ce), steps 154
+L2 f64::MAX f64: digest 7e906df2642821ce (P1 7e906df2642821ce), steps 154
+L2 infinity f64: digest 7e906df2642821ce (P1 7e906df2642821ce), steps 154
+L2 1e9 dd: digest ab709dbd60d70261 (P1 ab709dbd60d70261), steps 96
+test limit_unbound_f64 ... ok
+L1 A constant 0.04 qd: 33 steps (simulated 33), hmax 4.000e-2, plane 1.955e-64, ln_vol error 2.431e-63 (bar 6.380e-59)
+L2 f64::MAX dd: digest ab709dbd60d70261 (P1 ab709dbd60d70261), steps 96
+L2 infinity dd: digest ab709dbd60d70261 (P1 ab709dbd60d70261), steps 96
+L1 B 0.03 then 0.05 qd: 33 steps (simulated 33), hmax 5.000e-2, plane 3.990e-64, ln_vol error 2.811e-63 (bar 6.380e-59)
+L1 C the end rule qd: 3 steps (simulated 3), hmax 5.000e-2, plane 6.602e-65, ln_vol error 3.798e-64 (bar 7.470e-60)
+L1 D backward qd: 3 steps (simulated 3), hmax 5.000e-2, plane 4.062e-62, ln_vol error 5.450e-62 (bar 5.048e-60)
+L1 E four ulps qd: 4 steps (simulated 4), hmax 2.220e-16, plane 6.526e-65, ln_vol error 5.460e-65 (bar 1.505e-60)
+L1 E' four ulps backward qd: 4 steps (simulated 4), hmax 2.220e-16, plane 1.092e-64, ln_vol error 9.496e-66 (bar 1.505e-60)
+L1 F a rounded endpoint qd: 3 steps (simulated 3), hmax 4.441e-16, plane 5.372e-65, ln_vol error 2.065e-64 (bar 1.505e-60)
+test limit_steps_qd ... ok
+
+thread 'limit_zero_panics' (22092) panicked at src/plane.rs:600:13:
+Plane::advance: the source's limit 0e0 at x = 1 is not positive
+test limit_zero_panics - should panic ... ok
+test limit_unbound_dd ... ok
+L2 1e9 qd: digest fd7ff18f5af9c804 (P1 fd7ff18f5af9c804), steps 58
+L2 f64::MAX qd: digest fd7ff18f5af9c804 (P1 fd7ff18f5af9c804), steps 58
+L2 infinity qd: digest fd7ff18f5af9c804 (P1 fd7ff18f5af9c804), steps 58
+test limit_unbound_qd ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.18s
+
+# exit=0 seconds=4
