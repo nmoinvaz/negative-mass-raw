@@ -225,3 +225,24 @@ A20 (2026-12-24 05:38, `eigj1drop` rerun, `run_05_m_eigj1drop.log`, exit 1 by fa
 fnorm shows "singular or non-finite pivot at column 400 / 480 / 1200 (P-E) and 2520 / 3520 (E1)", converged False, sigma^2 stays at the start
 (6.10e-10 and 3.65e-9 from D). The 12.6 prediction (Newton fails or does not converge) holds. `run_03_m_eigj1drop.*` (exit 1 by the driver's
 exception) stays as the first attempt.
+
+A21 (2026-12-24 06:23, the declared S3Q run on 197d08e, `run_05_s3q.log`, `s3q.jsonl`, exit 1 by the failed check). Worst relative difference 2.1e-36 (limit 1e-45):
+eps = +1: P_c 8.2e-38, Z_c 2.7e-37, M 5.4e-37 (shooting 1275 s); eps = -1: P_c 3.4e-37, Z_c 1.1e-36, M 2.1e-36 (shooting 1427 s). Identical to the draft's `run_02_s3q` to the digits
+quoted. S3q is not met at the declared settings; the diagnosis (A14a, A16, A19) is post hoc and does not change that.
+
+A22 (2026-12-24 06:28, the A18 BVP-floor test, `run_06_bvp_*.jsonl`, all exit 0, 33 to 58 s each, `bvp_floor.py` and `bvp_floor.txt`). Reproducibility holds: `bvp_decl` Z_c equals the
+stored `qd.zc` of `run_04_rnorm100` exactly (bar 1e-58). Rule B1 fires: D = 1.96e-53 (`tail100`; `tail120` 6.8e-54, `ptol58` 6.2e-54, `ntol60` 4.4e-54), above 4.4e-55, so a floor
+of the qd BVP star explains the 4.4e-54 Z_c excess at r_norm 100. P_c and M of the star move by at most 2.6e-60 and 2.0e-58. Post hoc, not part of the rule: the shooting's Z_c at
+r_norm 100 equals the `ntol60` star's to all 60 printed digits (the other four stars differ from it by 1.8e-54 to 1.5e-53), so the excess is the declared star's last Newton step
+(stop 1e-56; one more iteration reaches 4.2e-63). One match does not show the BVP converged to that level; the four settings spread over 2e-53. None of this reaches the declared
+S3q, whose differences at r_norm 60 are 1e-37.
+
+A23 (2026-12-24 06:29, the series start). `run_06_s3q_series.sh` waited on `^exit queue` in `run_05_queue.pid`, a line written before the wait began, and `wait-arriba log` matches
+only later lines, so it did not start at 06:27. I stopped its `wait-arriba` child by its PID (776168) and the series started at 06:29:05 with the settings of A15 unchanged.
+
+A24 (2026-12-24 06:30, the coordinator's two points on A22; A22's text stays as pushed). (1) Wording: the Z_c excess at r_norm 100 is *consistent with a floor of the qd BVP star*.
+It also holds at the stricter threshold D >= the excess itself (4.4e-54): D / excess = 4.5, and the smallest single move (`ntol60`) is 4.4e-54. The rule's text (B1/B2, threshold
+4.4e-55) is in raw commit e58aaffc9 (05:38, on origin/main before the stars started at 06:23); the stars' files are first in 98a2cc58e (06:24) and A22 in 84e313c80 (06:28).
+(2) D is a relative change, |Z_c / Z_c(bvp_decl) - 1|, as A18 defines it, and every "rel" value in A22 and the issue posts is that (4.4e-54 is the `rel_zc` of
+`run_04_rnorm100`, 4.3966e-54). The absolute changes are 2 % larger (Z_c = 1.0196): tail100 2.0e-53, tail120 6.96e-54, ntol60 4.48e-54, ptol58 6.33e-54. `bvp_floor.py` now prints
+both, labeled, and the verdict line says "consistent with"; `bvp_floor.txt` is its output. The verdict does not depend on the form.

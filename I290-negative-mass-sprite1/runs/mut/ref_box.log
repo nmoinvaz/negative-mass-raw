@@ -1,0 +1,13 @@
+second_sheet.py  sha256 b8878ee5d98c  mutate=ref_box  only=['ref']  sector=None
+
+== REF: the planted pole by an independent route (mpmath Taylor stepping, own series start, two precisions, two paths)
+   dps 30, ray -2.3, l_m 2: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 45, ray -2.3, l_m 2: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 30, ray -2.0, l_m 3: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 45, ray -2.0, l_m 3: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+PASS    REF1: pole of the planted potential (c = 3, a = 1, g = -0.3435, b = 0.5, even): W* = (-0.28171900516759418103 - 0.095839408061409035126j); spread over two precisions and two paths 9.0e-31 (bar 1e-20); 236 s
+PASS    REF2: the scanning code's J equals the independent route's J at three points of the second sheet and the cut: worst relative difference 7.3e-12 (bar 1e-9)
+FAIL    REF3-P1: independent winding of J over the P1 box shifted off the pole, 20 digits, edge steps 0.05 and 0.025: 0.000 and -0.000 (want 1), max phase steps 0.41, 0.21; 74 s
+PASS    REF3-P2: independent winding of J over the empty box, 20 digits, edge steps 0.05 and 0.025: 0.000 and -0.000 (want 0), max phase steps 0.09, 0.05; 53 s
+
+4 checks, 3 pass, 1 fail: REF3-P1

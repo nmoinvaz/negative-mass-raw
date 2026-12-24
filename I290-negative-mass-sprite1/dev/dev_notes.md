@@ -1,0 +1,12 @@
+- **Setup.** `second_sheet.py` imports `ellis_spectrum.py` (`path`, `frob`, `rhs_e2`, `secant`, `Ma_e2`) unchanged. Development logs: raw `dev/`, `dev/mut/`.
+- **A bug of mine, found and fixed.** The first planted J started the back-integration with the potential evaluated at l_m instead of at l_far (`E.path` takes the starting point; #272's E2 right-hand side does not depend on l, so the same call pattern is harmless there).
+  With it the planted cut looked absent (J real on the negative axis to 1e-9). The independent route (REF2) would have caught it: 7e-12 now.
+- **Amplitude at D = 4.** A start in ρ = r₀(l) gave a ray dependence of J of 1.3e-2 (D = 4), because r₀ − l = 1/(2l) there; the start in l + c₀ gives 2e-5. D = 5 was 5e-7 either way. The bars of C1b and C2 (dev) are about ten times these.
+- **Planted potential.** g was scanned from −0.35 to −0.29 with the pole followed from W = −0.35 − 0.12 i; g = −0.3435 gives W* = −0.2817 − 0.0958 i. Zeros of other g are not used.
+- **Candidates seen in development, before the checks REF4 and X1 were written.** D = 4 even: one zero at −0.20008 − 0.26200 i, only reachable with l_m = 5 or 8 (θ beyond −2.4 at l_m = 2); D = 5 odd: one zero at −0.38528 − 0.32113 i;
+  D = 4 odd and D = 5 even: none. The checks REF4 and X1, the partition rule (shifted interior edges) and the S2 setting were designed after that; the counts of record come from the runs of record, not from development.
+- **Settings changed in development.** S2 first used l_m = 5 as its first tier: at the control zeros (|W| = 2.6 to 4.2) its tolerance 1e-10 was too coarse (positions 7e-3 and 1.2 off), so S2 now uses tier 1, T = 32, μ = 0.45, tolerance 1e-11.
+  REF3 first used one ray angle (−2.3) for all points of the box, invalid at the corner (−0.2, −0.2) (Re(W e^{iθ}) < 0); it passed with winding 1.000 on garbage values (max phase step 1.42). It now uses the planner's ray at each point (max phase step 0.63).
+  The `no_split` mutation first did not fire P4: with the zero exactly on the shared edge the two windings are 1 and 0 whichever way the rounding falls, so P4 now tests that the counting rule itself leaves both tiles uncounted.
+  Mutations `x1_ray` (a ray with Re(W e^{iθ}) < 0 hangs the integrator) and `x1_parity` (the secant wanders) were replaced by `x1_shift`.
+- **Dev runs of the stages** (one process each): REF 235 s for REF1 and 2.5 min for REF2, REF3; SHEET 70 s; PLANTED 3 to 4 min; one ELLIS sector 3 to 5 min with the mpmath checks.
