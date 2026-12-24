@@ -1,0 +1,45 @@
+asym_throat.py mutate: mutation A_one_end, numba 0.68.1, numpy 2.5.4, 2026-12-24 02:30:12
+    CF5 n = 2: c residual 0, k residual 0
+    CF5 n = 3: c residual 0, k residual 0
+    CF5 n = 4: c residual 0, k residual 0
+    CF5 n = 5: c residual 0, k residual 0
+    CF5 n = 6: c residual 0, k residual 0
+[pass] CF5: on the closed form along u/v = m: k = 2/(nA^2 - n - 1) and c = (n^2 A^2/2)(1 - nu^2), nu = (m - 1)/(m + 1), exact  (n = [2, 3, 4, 5, 6]; failing n: [])
+[FAIL] PL3: the separability test on the exact closed form with P+ != P- (A = 1.54154, phi0 = 0.2) reads zero  (4.06e-02 (bar 1e-10))
+    PL3b as first declared (P+ = 0.8 x+^2 + 0.002 x+ x-): 9.34e-04, report only (below the bar 0.001: the declared amplitude was too small)
+[pass] PL3b: the same test on a P+ that depends on x- as well (P+ = 0.8 x+^2 + 0.004 x+ x-) must fire  (1.87e-03 (fires above 0.001))
+[pass] PL1: #230's planted mirror member (D = 4, b = 0.2, h = 0.02, X = 100) through the locus reader gives its stored k_inf  (locus 1.141107810, stored 1.141108050, relative -2.11e-07 (bar 0.0001); locus r_end 117.4, stored 117.4)
+[pass] PL2: the mirror member written as one-sided data (b_R, b_L) = (0.2, 0.2): the ray arrays equal jump_data's exactly and the locus k_inf equals PL1's  (max |dS| 0.0e+00, relative k_inf difference 0.0e+00 (bar 1e-12))
+
+    id    D  (bR, bL)        total    A        k_pred    c0        run in development
+    R0    4  (+0.20, +0.20)   +0.40   1.54154   1.14111   4.75268  reduced suite
+    R1    4  (+0.20, +0.00)   +0.20   1.54154   1.14111   4.75268  reduced suite
+    R2    4  (+0.00, +0.20)   +0.20   1.41421   2.00000   4.00000  reduced suite
+    R3    4  (+0.30, +0.10)   +0.40   1.60520   0.92879   5.15333  reduced suite
+
+    k and the field    id    D  (bR, bL)       h        r_end   v_end     k_pred    k_inf     rel      g     kfit     kl_end    SEP     PHI
+    R0    4  (+0.20, +0.20)  0.02        117.4  +0.0000  1.14111  1.14111 -4.0e-06  1.96  1.14176  1.14142 7.8e-05 -3.4e-09
+    R1    4  (+0.20, +0.00)  0.02         92.1  -0.1607  1.14111  1.46148 +2.8e-01  6.12  1.46152  1.46162 2.2e-02 +9.4e-03
+    R2    4  (+0.00, +0.20)  0.02         92.1  +0.1607  2.00000  1.46148 -2.7e-01  6.11  1.46152  1.46162 2.3e-02 +1.1e-02
+    R3    4  (+0.30, +0.10)  0.02         98.0  -0.1935  0.92879  1.14096 +2.3e-01  2.79  1.14138  1.14117 2.1e-02 +1.1e-02
+
+    c (rel = c / prediction - 1)   at r = r_c: raw c against c0 and against c0 (1 - v_c^2); extrapolated (limit_fit, last e-fold): raw against c0 and against c0 (1 - v_end^2)
+    id    h        r_c     v_c      c        c0       c0(1-v^2)   rel c0     rel c0(1-v^2)   cx_raw    rel c0     rel c0(1-v_end^2)   cx_corr   rel c0
+    R0    0.02       50.0  +0.0000  4.75095  4.75268  4.75268   -3.63e-04   -3.63e-04         4.75268  +1.51e-06   +1.51e-06             4.75268  +1.51e-06
+    R1    0.02       50.0  -0.1608  4.25389  4.75268  4.62986   -1.05e-01   -8.12e-02         4.25540  -1.05e-01   -8.09e-02             4.36827  -8.09e-02
+    R2    0.02       50.0  +0.1608  4.25389  4.00000  3.89664   +6.35e-02   +9.17e-02         4.25540  +6.38e-02   +9.21e-02             4.36827  +9.21e-02
+    R3    0.02       50.0  -0.1935  4.57174  5.15333  4.96037   -1.13e-01   -7.83e-02         4.57474  -1.12e-01   -7.77e-02             4.75272  -7.77e-02
+
+    all members:
+[FAIL] JTK: k_inf of every member at every h against 2/(nA^2 - n - 1), A the total step  (worst 2.81e-01 at ('R1', 0.02) (bar 0.001), 4 runs)
+[FAIL] JTC: c at r = 50a (0.8 r_end if shorter) divided by (1 - v^2) against n^2 A^2/2 (conditional on v = nu, nu = (m - 1)/(m + 1))  (worst 9.17e-02 at ('R2', 0.02) (bar 0.001), 4 runs)
+[FAIL] JTCX: c divided by (1 - v^2), extrapolated (limit_fit over the last e-fold), against n^2 A^2/2 (conditional on v = nu)  (worst 9.21e-02 at ('R2', 0.02) (bar 0.001), 4 runs)
+[FAIL] SEP: the separability test of 0.3 (P+ a function of x+, P- of x-)  (worst 2.31e-02 at ('R2', 0.02) (bar 0.001), 4 runs)
+[FAIL] PHI: phi at the locus end against phi0 + A arcsin v  (worst 1.13e-02 at ('R3', 0.02) (bar 0.01), 4 runs)
+[FAIL] ALT: k_inf of each member with b_R != b_L is closer to the claimed k than to the R-only and the L-only k  (3 runs; failing: [('R1', 0.02), ('R2', 0.02), ('R3', 0.02)])
+[SKIP] HH: k_inf at the two h of each member  (no member with two h)
+[pass] SPL: k_inf of members with the same total step, max - min over the group, at each h  (worst 1.28e-04 at (('R0', 'R3'), 0) (bar 0.001), 1 groups x h)
+[pass] PAR: parity partners: k_inf equal, v and the field at the end of opposite sign  (R1/R2 h=0.02: dk 5.4e-08, |v+v'| 6.1e-09, |phi+phi'| 2.5e-13)
+
+6 of 13 checks pass; failing: ['PL3', 'JTK', 'JTC', 'JTCX', 'SEP', 'PHI', 'ALT']
+mutation A_one_end: declared ['ALT', 'JTC', 'JTCX', 'JTK', 'PL3', 'SEP'] (maybe ['PHI']); fired ['ALT', 'JTC', 'JTCX', 'JTK', 'PHI', 'PL3', 'SEP']; declared all fired

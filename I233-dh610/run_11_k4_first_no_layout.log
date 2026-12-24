@@ -1,0 +1,16 @@
+--- K4 (0 s)
+CHECK K4 4.0: PASS  fnorm 4.4e-28; omega 0.9960152900 vs 0.99601529 (0.00 units); N 793.6763730660 vs 793.67637 (0.31 units); M -602.2264663517 vs -602.22647 (0.36 units)
+CHECK K4 4.015: PASS  fnorm 3.2e-28; omega 0.9993035881 vs 0.99930359 (0.19 units); N 800.6118905294 vs 800.61189 (0.05 units); M -609.1457580371 vs -609.14576 (0.20 units)
+CHECK K4 4.017906: FAIL  fnorm 5.7e-28; omega 0.9999406839 vs 0.99994074 (5.61 units); N 801.9586698291 vs 801.95879 (12.02 units); M -610.4920284899 vs -610.49215 (12.15 units)
+--- K4L (0 s)
+  > {"cmd":"resolve_error","tail":40,"err":"singular or non-finite pivot at column 1536 (NaN)","t":5.7}
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i233/phase2/radial/taylor_radial.py", line 1071, in main
+    table[name]()
+    ~~~~~~~~~~~^^
+  File "/home/nathan/Source/negative-mass-i233/phase2/radial/taylor_radial.py", line 1005, in check_K4L
+    l = [x for x in ls if x["cmd"] == "resolve"][0]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+CHECK K4L: FAIL  did not run: list index out of range
+2 passed, 2 failed, 0 skipped of 4 checks; mutation: None; 6 s

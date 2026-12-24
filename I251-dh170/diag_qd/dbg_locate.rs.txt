@@ -1835,3 +1835,16 @@ fn dbg_equation_error_refit() {
         }
     }
 }
+
+/// scratch: the one result of the signal-on sweep that is confidently wrong, W3 in quad-double at m = 1e3, seed 83
+#[test]
+#[ignore]
+fn dbg_w3_qd_seed83() {
+    for (name, opts) in [("default", Opts::default()), ("grid 191", grid_191()), ("legacy", Opts::legacy())] {
+        let o = weak_out::<QD>(2, Lane::Qd, 83, 1e3, Wrong::default(), &opts).unwrap();
+        println!(
+            "{name}: {:?} {:?} first {} degree {} | s: err {:.3e} bar {:.3e} (error over bar {:.2}) | alpha: err {:.3e} bar {:.3e} | |s| {:.6} noise {:.3e}",
+            o.kind, o.model, o.first, o.degree, o.err_s, o.bar_s, o.err_s / o.bar_s, o.err_a, o.bar_a, o.radius, o.noise
+        );
+    }
+}
