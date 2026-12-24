@@ -1,0 +1,30 @@
+second_sheet.py  sha256 f748ac29e870  mutate=ref_pert  only=['ellis']  sector=(4, 'even')
+
+== ELLIS D = 4 even: zeros of J in the boxes of Re W in [-1.4, -0.1], Im W in [-0.4, 0.05]
+   D=4 even whole box F: box Re [-1.400, -0.100] Im [-0.400, 0.050]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.704e-02 at -0.1000-0.0100i (median |J| 2.97e+00); max phase step 0.11; 34 s
+   partition of F into three boxes: interior edges shifted by +0.00
+   D=4 even box A: Re [-1.400, -0.700] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/-0.000']; min|J| on edges ['1.816e+00/1.816e+00'] (h = 0.02 / 0.01) at ['-0.7000+0.0500i']; max phase step 0.03
+PASS    E1-D4-even-A: box A resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 even box B: Re [-0.700, -0.400] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/0.000']; min|J| on edges ['5.492e-01/5.492e-01'] (h = 0.02 / 0.01) at ['-0.4000-0.1000i']; max phase step 0.07
+PASS    E1-D4-even-B: box B resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 even box C: Re [-0.400, -0.100] Im [-0.400, 0.050]: count 1, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['1.000/1.000']; min|J| on edges ['9.708e-02/9.704e-02'] (h = 0.02 / 0.01) at ['-0.1000-0.0100i']; max phase step 0.11
+      zero at W = -0.20007856 -0.26200061i (S1), -0.20007856 -0.26200061i (S2): settings differ by 7.0e-12; rate 0.20008, frequency 0.26200, period 23.98, e-folding time 5.00
+PASS    S-D4-even: the zero at -0.20007856 -0.26200061i agrees between settings S1 and S2 (far point, ray, tolerance): 7.0e-12 (bar 1e-6)
+      independent route (mpmath, own integrator and series), 30 digits, l_m 5, ray -2.7: W = (-0.2000785639596732064855 - 0.2620006143875010006272j)
+      independent route (mpmath, own integrator and series), 30 digits, l_m 8, ray -2.9: W = (-0.2000773209827959067596 - 0.2619999182869634169379j)
+      independent route (mpmath, own integrator and series), 40 digits, l_m 5, ray -2.7: W = (-0.2000785639596732064855 - 0.2620006143875010006272j)
+FAIL    REF4-D4-even--0.200-0.262i: independent mpmath route re-finds the zero: spread over two precisions and two paths 1.42e-6 (bar 1e-20); scan minus route 1.2e-12 (bar 1e-9)
+PASS    E1-D4-even-C: box C resolved: 1 leaf(s), 0 unresolved, count 1
+PASS    E2-D4-even: whole box F: count 1 against the sum 1 of boxes A, B, C; unresolved 0
+   D=4 even control-A (box A size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-3.214, -2.514] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 2.015e+00 at -2.5137+0.1677i (median |J| 8.16e+00); max phase step 0.09; 147 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 8.9e-10
+PASS    E3-D4-even-A: box of the size of box A shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 even control-B (box B size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-2.874, -2.574] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.093e-01 at -2.5737+0.1577i (median |J| 5.98e+00); max phase step 0.21; 86 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 9.0e-10
+PASS    E3-D4-even-B: box of the size of box B shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 even control-C (box C size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-2.874, -2.574] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.093e-01 at -2.5737+0.1577i (median |J| 5.98e+00); max phase step 0.21; 1 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 9.0e-10
+PASS    E3-D4-even-C: box of the size of box C shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+
+9 checks, 8 pass, 1 fail: REF4-D4-even--0.200-0.262i
+rc=1

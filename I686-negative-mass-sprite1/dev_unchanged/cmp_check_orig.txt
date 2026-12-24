@@ -1,0 +1,20 @@
+CHECK IDENT: PASS  (l, gamma) = (2, 10): PolarProblem D -2.6455735958718697e-05, DriftProblem with no knob -2.6455735958718697e-05 (equal: True); atol 1e-6 moves D by 1.17e-08, one extra chunk by 1.02e-11, 1 ulp of planted noise by 5.25e-12, 1 ulp of the row maximum by 1.92e-12, q planted 1e-9 off by 5.04e-10, the Riccati at rtol 1e-5 by 6.44e-07 (each must move it), the same seed again gives the same D: True
+CHECK CS: PASS  the crate's star from its dumped Taylor steps in f64 against `starcheck` (double-double) at 12 radii, 4 functions: worst relative 1.87e-16 at (r, f) = (12.0, 'phi0') (bar 1e-14)
+CHECK RMX: PASS  PolarProblem's r_m on scipy's star and on the crate's star equal to the last bit: base: scipy's star np.float64(24.10980364018201), the crate's star np.float64(24.10980364018201), taylor_polar R_M 24.10980364018201; phi: scipy's star np.float64(34.20514015700785), the crate's star np.float64(34.20514015700785), taylor_polar R_M 34.20514015700785
+Traceback (most recent call last):
+  File "/tmp/orig686/phase2/nonradial/taylor_drift.py", line 1842, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/orig686/phase2/nonradial/taylor_drift.py", line 1819, in main
+    run_checks(a)
+    ~~~~~~~~~~^^^
+  File "/tmp/orig686/phase2/nonradial/taylor_drift.py", line 876, in run_checks
+    check_CJ(steps, args.jtable)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/orig686/phase2/nonradial/taylor_drift.py", line 589, in check_CJ
+    cj = CrateJ(jt)
+  File "/tmp/orig686/phase2/nonradial/taylor_drift.py", line 77, in __init__
+    for line in open(path):
+                ~~~~^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+exit=1

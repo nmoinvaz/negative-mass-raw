@@ -1,0 +1,17 @@
+name        rel Z_c    abs Z_c    rel P_c      rel M  converged  nodes steps  fnorm
+decl            0.0        0.0        0.0        0.0  True          20  1644  1.47e-30,9.65e-60
+tail100    1.96e-53    2.0e-53        0.0   6.84e-60  True          22  1898  2.41e-30,3.21e-59
+tail120    6.82e-54   6.96e-54        0.0   6.84e-60  True          24  2151  4.06e-30,1.85e-59
+ntol60      4.4e-54   4.48e-54        0.0        0.0  True          20  1644  1.47e-30,9.65e-60,4.24e-63
+ptol58     6.21e-54   6.33e-54   2.57e-60   1.98e-58  True          20  1201  2.70e-30,2.79e-59
+
+reproducibility: bvp_decl Z_c vs stored run_04_rnorm100 qd.zc: 0.0 (bar 1.0e-58) PASS
+D (largest relative change of Z_c) = 1.96e-53 against 4.4e-55: B1, the excess is consistent with a floor of the qd BVP
+stricter threshold, D >= the excess itself (4.4e-54): holds, D / excess = 4.5
+
+post hoc (not part of the declared rule): |Z_c(shooting, r_norm 100) / Z_c(star) - 1| for each star
+  decl     4.4e-54
+  tail100  1.52e-53
+  tail120  2.43e-54
+  ntol60   0.0
+  ptol58   1.82e-54
