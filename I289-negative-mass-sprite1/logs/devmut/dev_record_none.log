@@ -1,0 +1,51 @@
+pulse_response.py record  base a0aa8dd  mutate=None  numpy 2.5.4
+responses D=5 h=0.01 done (W^2 = 2.9851199)
+responses D=5 h=0.005 done (W^2 = 2.9849992)
+unit responses D=5: Lambda_inf (growing-mode amplitude removed, per unit A and per unit B^2): A 9.13456e-02, N -8.49402e-02, Ndata 2.42041e-03
+   A_lin*/B^2 = -Lambda_N / Lambda_A = 0.92988
+   #255's p*_h / B^2 Richardson in h (the two finest): 0.94945 (B = 0.04), 1.06812 (B = 0.1); linear in B^2 to B^2 -> 0: 0.92685
+PASS    TUNE-D5: the linear tuning A_lin*/B^2 = 0.92988 against the B^2 -> 0 extrapolation of #255's h-extrapolated p*_h / B^2 = 0.92685 (bar 2 %)
+responses D=4 h=0.01 done (W^2 = 1.3971140)
+responses D=4 h=0.005 done (W^2 = 1.3970678)
+unit responses D=4: Lambda_inf (growing-mode amplitude removed, per unit A and per unit B^2): A 2.78078e-01, N -3.90812e-01, Ndata 5.04832e-02
+   A_lin*/B^2 = -Lambda_N / Lambda_A = 1.40540
+PASS    TUNE-D4: the linear tuning A_lin*/B^2 = 1.40540 against #291's p*_h / B^2 Richardson in h at B = 0.02 = 1.40865 (bar 2 %)
+
+== D = 5: the speed of the linear response over t in [6.5, 12], A = p*_h of #255 at h = 0.00354 (the finest it gives for both B), projection as #272
+   B = 0.02 Y      : fit rdot_inf +1.7896e-04 (kappa 0.483, se 8.1e-06, ok), mean speed +1.2395e-04, used (fit) +1.7896e-04
+   B = 0.02 ghost  : fit rdot_inf -1.5127e-05 (kappa 0.446, se 1.0e-07, not ok), mean speed -1.2691e-05, used (mean) -1.2691e-05
+   B = 0.02 normal : fit rdot_inf +1.9405e-04 (kappa 0.482, se 8.2e-06, ok), mean speed +1.3664e-04, used (fit) +1.9405e-04
+   B = 0.02 rel    : fit rdot_inf -2.0914e-04 (kappa 0.481, se 8.3e-06, not ok), mean speed -1.4933e-04, used (mean) -1.4933e-04
+   B = 0.02 data   : fit rdot_inf -1.8357e-05 (kappa 0.227, se 6.7e-08, not ok), mean speed -3.4478e-05, used (mean) -3.4478e-05
+   B = 0.02 flip   : fit rdot_inf -2.5770e-04 (kappa 0.551, se 6.8e-06, not ok), mean speed -2.1829e-04, used (mean) -2.1829e-04
+   B = 0.04 Y      : fit rdot_inf +7.2777e-04 (kappa 0.483, se 3.3e-05, ok), mean speed +5.0582e-04, used (fit) +7.2777e-04
+   B = 0.04 ghost  : fit rdot_inf -4.8558e-05 (kappa 0.446, se 3.3e-07, not ok), mean speed -4.0736e-05, used (mean) -4.0736e-05
+   B = 0.04 normal : fit rdot_inf +7.7619e-04 (kappa 0.482, se 3.3e-05, ok), mean speed +5.4655e-04, used (fit) +7.7619e-04
+   B = 0.04 rel    : fit rdot_inf -8.2464e-04 (kappa 0.481, se 3.3e-05, not ok), mean speed -5.8729e-04, used (mean) -5.8729e-04
+   B = 0.04 data   : fit rdot_inf -7.3429e-05 (kappa 0.227, se 2.7e-07, not ok), mean speed -1.3791e-04, used (mean) -1.3791e-04
+   B = 0.04 flip   : fit rdot_inf -1.0190e-03 (kappa 0.552, se 2.7e-05, not ok), mean speed -8.6312e-04, used (mean) -8.6312e-04
+PASS    ACC1-D5: linear speed at B = 0.02 over t in [6.5, 12] (fit) = 1.7896e-04 against 2.1e-4: ratio 0.852 (bar 0.70 to 1.30)
+FAIL    ACC2-D5: B exponent between 0.02 and 0.04 = 2.024 against 2.8 (bar 2.24 to 3.36)
+PASS    CTL-flip-source-D5: S -> -S: speed -2.1829e-04 (ratio -1.039), exponent 1.983; the control must fail both (fails ACC1: True, fails ACC2: True)
+   flip the relative sign of ghost and normal parts: speed at B = 0.02 -1.4933e-04, exponent 1.976 (reported)
+   at B = 0.02 the ghost part is -1.2691e-05 and the normal part +1.9405e-04 (ghost fraction f = -0.070); exponent of the parts: ghost nan, normal 2.000; the prediction e = log2(4 - 0.790 f) = 2.020
+PASS    PRED-D5: design's prediction: exponent near 2, in [1.9, 2.1] (e = log2(4 - 0.790 f) for ghost fraction f; 1.68 to 2.0 for f in [0, 1]); got 2.024
+   B = 0.02: speed at the linear h = 0.01, 0.005: +1.7638e-04, +1.7832e-04 (Richardson +1.7896e-04); with p*_h of h = 0.00707 instead: +1.6637e-04; with the tuned (late-time subtraction, T2) projection: +1.6760e-04
+   B = 0.04: speed at the linear h = 0.01, 0.005: +7.1696e-04, +7.2506e-04 (Richardson +7.2777e-04); with p*_h of h = 0.00707 instead: +7.1523e-04; with the tuned (late-time subtraction, T2) projection: +6.8212e-04
+PASS    H-D5: the speed at B = 0.02 at the two linear h differs by 1.1 % (bar 5 %)
+   exactly tuned linear member A = A_lin* = 0.92988 B^2: speed +1.7178e-04 at B = 0.02, exponent 2.000 (algebraically 2)
+   Y(t, 0) = r_th - 1 of the linear response, B = 0.02 and 0.04 (T1): t = 8, 10, 12: [0.0016 0.0019 0.0022] | [0.0068 0.0079 0.0092]
+
+== D = 4, B = 0.02: rate x t of the throat speed, A = p*_h of #291 at h = 0.005
+   T1: v(10, 12, 15) = [-1.1639e-04 -7.9292e-05 -4.9160e-05]; rate x t = [2.103 2.111 2.17 ]
+   T2_: v(10, 12, 15) = [-1.1623e-04 -7.9321e-05 -4.9160e-05]; rate x t = [2.081 2.114 2.169]
+   part ghost : v(10, 12, 15) = [2.8140e-06 1.4396e-06 6.0890e-07]; rate x t = [3.574 3.765 3.945]
+   part normal: v(10, 12, 15) = [-1.1921e-04 -8.0731e-05 -4.9769e-05]; rate x t = [2.138 2.14  2.191]
+   part flip  : v(10, 12, 15) = [3.3002e-05 1.6805e-05 6.6110e-06]; rate x t = [3.593 3.82  4.625]
+   part rel   : v(10, 12, 15) = [1.2202e-04 8.2171e-05 5.0378e-05]; rate x t = [2.171 2.169 2.213]
+FAIL    ACC4-D4: rate x t at t = 10, 12, 15 = [2.103 2.111 2.17 ] against [2.13 2.19 2.29] (bar 0.1): |diff| = [0.027 0.079 0.12 ]
+PASS    CTL-flip-source-D4: S -> -S: rate x t = [3.593 3.82  4.625], |diff| = [1.463 1.63  2.335]; the control must fail (some |diff| > 0.1)
+PASS    H-D4: rate x t at the two linear h differ by at most 0.003 (bar 0.05): [2.104 2.112 2.173], [2.103 2.111 2.17 ]
+
+10 checks, 8 pass, 2 fail: ACC2-D5, ACC4-D4
+exit 1

@@ -1,0 +1,13 @@
+#!/bin/bash
+# coordinator's Mac review of #289: matched slice data from scratch, record, and the flip_source mutation
+cd /Users/nathan/Worktrees/negative-mass/wip-i289-pulse-response/notes/wormhole_evolution
+P=/Users/nathan/Source/negative-mass/.venv/bin/python
+export OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+C=/Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/cache
+( nice -n 10 $P pulse_response.py match --D=5 --h=0.01 --cache=$C > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D5_h0.01.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D5_h0.01.log
+  nice -n 10 $P pulse_response.py match --D=5 --h=0.005 --cache=$C --corr0=$C/corr_D5_h0.01.npz > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D5_h0.005.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D5_h0.005.log ) &
+( nice -n 10 $P pulse_response.py match --D=4 --h=0.01 --cache=$C > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D4_h0.01.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D4_h0.01.log
+  nice -n 10 $P pulse_response.py match --D=4 --h=0.005 --cache=$C --corr0=$C/corr_D4_h0.01.npz > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D4_h0.005.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/match_D4_h0.005.log ) &
+wait
+nice -n 10 $P pulse_response.py record --cache=$C > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/record.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/record.log
+nice -n 10 $P pulse_response.py record --cache=$C --mutate=flip_source > /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/record_flip_source.log 2>&1; echo "exit $?" >> /Users/nathan/Source/negative-mass-sprite-out/negative-mass-sprite1/i289/out289/raw/I289-negative-mass-sprite1/mac_review/record_flip_source.log

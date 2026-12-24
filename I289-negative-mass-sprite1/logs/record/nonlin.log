@@ -1,0 +1,20 @@
+pulse_response.py nonlin  base a0aa8dd  mutate=None  numpy 2.5.4
+== small amplitude against dn.py (D = 5, the throat radius r_th(t) - 1 on #225's locus)
+   linear unprojected y_A(t) (per unit A), y_N(t) (per unit B^2) at t = 4, 5, 6, 7, 8: [2.390e+00 2.307e+01 1.337e+02 7.551e+02 4.252e+03] | [-1.4001e+00 -1.7520e+01 -1.2026e+02 -6.9817e+02 -3.9506e+03]
+   NL-A: nonlinear (h = 0.00707, 0.00354, Richardson) against linear at t = 4, 4.5, 5, 5.5:
+      coarse [ 2.4077  8.8196 24.1743 63.0277]
+      fine   [ 2.3941  8.6968 23.3399 57.6204]
+      rich   [ 2.3896  8.6559 23.0618 55.8179]
+      linear [ 2.3897  8.6567 23.0739 56.0057]
+      second part (A^2 / the even part) at t = 5: -3.528e-05
+PASS    NL-A: ghost-only, A = +-0.0002, odd part of r_th - 1 over 2A, D = 5, t in (4.0, 5.5): max relative difference of the Richardson combination of the two h 8.068e-03 (bar 0.01), of the finest h 2.883e-02 (bar 0.05), of the coarse h 1.254e-01 (the finest must be no larger)
+   NL-N: nonlinear (h = 0.00707, 0.00354, Richardson) against linear at t = 4, 4.5, 5, 5.5:
+      coarse [ -1.4072  -5.4761 -18.2175 -52.9642]
+      fine   [ -1.4018  -5.4144 -17.677  -48.9546]
+      rich   [ -1.4     -5.3939 -17.4968 -47.6181]
+      linear [ -1.4001  -5.3949 -17.5201 -48.0987]
+      second part (the B^2 slope) at t = 5: -5.715e+02
+PASS    NL-N: normal-only, B = 0.02, 0.04, [r_th(B) - r_th(0)]/B^2 extrapolated to B^2 -> 0, D = 5, t in (4.0, 5.5): max relative difference of the Richardson combination of the two h 1.214e-02 (bar 0.05), of the finest h 1.779e-02 (bar 0.1), of the coarse h 1.012e-01 (the finest must be no larger)
+
+2 checks, 2 pass, 0 fail
+exit 0
