@@ -38,3 +38,8 @@ stages, run in this order, each with its output and, where `--dump` was given, i
 | 1 plants | `--points=none --no-controls --jobs=2` | `record/stage1_plants.txt`, `record/stage1_plants/` |
 | 2 controls | `--controls-only --jobs=2` | `record/stage2_controls.txt` |
 | 3 pilot, (1.5, 1e4) both lanes | `--points=p1.5_1e4_dd,p1.5_1e4_qd --plants=none --no-controls --jobs=2` | `record/stage3_pilot.txt`, `record/stage3_pilot/` |
+| 4 full invocation (plants, 14 points with scans, 13 controls) | the note's Commands, as written | `record/full/pair_check_output.txt`, `record/full/pair_check.json` |
+
+The full invocation's numbers are the ones the note quotes (`notes/warp/pair_check_output.txt` is the same file). Stages 1 to 3 repeat parts of
+it and give the same values. `pair_check.svg` (in the repository) was redrawn from `record/full/pair_check.json` by commit e1e0acb, which changes
+the graph function only.
