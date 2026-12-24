@@ -246,3 +246,25 @@ It also holds at the stricter threshold D >= the excess itself (4.4e-54): D / ex
 (2) D is a relative change, |Z_c / Z_c(bvp_decl) - 1|, as A18 defines it, and every "rel" value in A22 and the issue posts is that (4.4e-54 is the `rel_zc` of
 `run_04_rnorm100`, 4.3966e-54). The absolute changes are 2 % larger (Z_c = 1.0196): tail100 2.0e-53, tail120 6.96e-54, ntol60 4.48e-54, ptol58 6.33e-54. `bvp_floor.py` now prints
 both, labeled, and the verdict line says "consistent with"; `bvp_floor.txt` is its output. The verdict does not depend on the form.
+
+A25 (2026-12-24 10:40, the rs and r_class series of A15, `run_06_n*.jsonl`, all seven exit 0, 24 to 40 min each, `series_p1p2.py`, `series_p1p2.txt`; started 06:29, done 10:40). Relative to the BVP star, eps = +1:
+
+| r_norm | setting | rs | r_class | rel P_c | rel Z_c | rel M |
+|---|---|---|---|---|---|---|
+| 100 | declared | 1e-8 | 130 | 4.617e-61 | 4.397e-54 | 2.047e-60 |
+| 100 | rs 1e-7 | 1e-7 | 130 | 6.157e-61 | 1.699e-54 | 5.025e-60 |
+| 100 | rs 3e-8 | 3e-8 | 130 | 5.611e-61 | 2.314e-54 | 4.707e-60 |
+| 100 | rs 3e-9 | 3e-9 | 130 | 5.384e-61 | 6.807e-54 | 3.319e-60 |
+| 100 | r_class 160 | 1e-8 | 160 | 4.617e-61 | 4.397e-54 | 2.047e-60 |
+| 100 | r_class 190 | 1e-8 | 190 | 4.617e-61 | 4.397e-54 | 2.047e-60 |
+| 60 | declared (run_05) | 1e-8 | 90 | 8.229e-38 | 2.684e-37 | 5.450e-37 |
+| 60 | rs 1e-7 | 1e-7 | 90 | 8.229e-38 | 2.684e-37 | 5.450e-37 |
+| 60 | r_class 120 | 1e-8 | 120 | 8.229e-38 | 2.684e-37 | 5.450e-37 |
+
+P1 holds: every value is at most 6.8e-54, 9 orders below the bar 1e-45 and within 1.6 of the declared run's largest (limit 1e4). P2 holds: at r_norm 60 relative M with rs 1e-7
+and with r_class 120 is 1.009 times 5.4e-37; against the declared run the three values agree to 2.4e-13 (rs) and 1.1e-13 (r_class), so neither setting moves the declared miss.
+`--mutate=scale` (every value x 1e10) fires P1's bar and both P2 lines (exit 1). What the series shows: the r_class values 160 and 190 reproduce the declared run's P_c, Z_c and M to all
+16 printed digits (the classification resolution exp(-2 k r_class), 1e-75 at 130, is below them); the rs values move P_c by 1.2 to 1.3 times and M by 1.6 to 2.5 times (M stays at the size of the normalization
+mismatch at 100, 5.6e-60) and Z_c from 1.7e-54 to 6.8e-54 as rs falls from 1e-7 to 3e-9, a trend (not a convergence) that stays inside the spread of the BVP star's own Z_c (A22, up to 2e-53).
+The shooting at r_norm 100 is therefore limited by its normalization mismatch (M, P_c) and by the BVP's Z_c floor, not by rs or r_class, over rs 3e-9 to 1e-7 and r_class 130 to 190.
+The shooting times (1275 to 2356 s) follow the machine's load, not the setting. `graphs/s3q_rnorm.svg` (regenerated, the Z_c label now says BVP floor) holds the r_norm series.
