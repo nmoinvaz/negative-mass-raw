@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_trajectory.py", line 783, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_trajectory.py", line 778, in main
+    sys.exit(analyze_cmd())
+             ~~~~~~~~~~~^^
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_trajectory.py", line 738, in analyze_cmd
+    T = compute_table(Pk, fit_names, S24, m0v(), EPS_ALL)
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_trajectory.py", line 164, in compute_table
+    f = B.make_fit(Pk[eps], fit_names, eps, not mut("sub_off"), "P3", m0, Pref)
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_blind.py", line 168, in make_fit
+    R = E.fit_pred(Pv, train, train[:1], m0, kind)
+  File "/home/sprite/w332/notes/wormhole_evolution/settled_mass_eps.py", line 176, in fit_pred
+    co = np.linalg.lstsq(A, y, rcond=None)[0]
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
