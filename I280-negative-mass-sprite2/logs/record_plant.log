@@ -1,0 +1,8 @@
+h1_amplitude.py plant: mutation None, numpy 2.5.4, 2026-12-24 09:52:05
+[pass] PL0: planted: the wedge solver reproduces the exact arcsin solution from its own edge data (h = 0.5, corner M = 10)  (max |phi - A arcsin xi| 8.30e-07 (tol 0.005); T=250: 8.3e-07; T=1000: 2.0e-07; T=4000: 2.3e-08)
+[pass] PL1: planted: wedge data whose edge limit is phi_e relax to (2 phi_e/pi) arcsin xi (deviation falls with T, <= 0.35 of its T = 250 value and <= 0.05 at T = 4000)  (u^-1/2 edge defect: 4.12e-02, 5.27e-03, 5.11e-04 at T = 250, 1000, 4000; oscillating layer defect: 6.08e-02, 2.46e-02, 1.20e-03 at T = 250, 1000, 4000)
+[pass] PL2: planted: the end-value reader recovers phi_end = (pi/2) sqrt(n/(n-1)) + b from planted rays (n = 2, 3, 4; b = 0, 0.2, -0.03; X = 60, 200)  (worst |phi_end,read - truth| 1.16e-10 (tol 1e-06))
+[pass] PL3: planted: the column reader recovers A from the exact closed form (A_fit = A_known = the derivation's A for edge value A pi/2) and flags a 2 % amplitude change  (A_fit/A_known - 1 = -1.1e-08 (tol 1e-06); A_fit/A_derived - 1 = -1.1e-08; with the amplitude +2 %: 2.0e-02 (must exceed 0.003))
+
+4 of 4 checks pass; failing: []
+exit 0
