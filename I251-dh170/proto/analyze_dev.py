@@ -93,3 +93,45 @@ for r in load('p03_core.csv'):
           'bar %.3e err_s %.3e dh6 %.3e n6_q50 %.3e n6_q90 %.3e n6_aq90 %.3e agree %s far %s above %s/%s' % (
               fl(r, 'rel_bar'), fl(r, 'err_s_rel'), fl(r, 'dh6'), fl(r, 'n6_q50'), fl(r, 'n6_q90'), fl(r, 'n6_aq90'),
               r['agree'], r['far'], r['above'], r['rows']))
+print()
+print('== 8. what the new rule does to the 18 confidently wrong results of the legacy rule (z=2, cap 0.10)')
+leg = [r for r in dev if fl(r, 'rel_bar') <= 0.05 and (r['kind'] == 'Pair' or not fl(r, 'err_s_rel') <= fl(r, 'rel_bar'))]
+unres = [r for r in leg if combined(r, 2) > 0.10]
+cov = [r for r in leg if combined(r, 2) <= 0.10 and r['kind'] != 'Pair' and fl(r, 'err_s_rel') <= combined(r, 2)]
+print('wrong under the legacy rule: %d; unresolved under the new: %d; resolved and covered by the new bar: %d; still wrong: %d' % (
+    len(leg), len(unres), len(cov), len(leg) - len(unres) - len(cov)))
+print('their n6_q90: min %.2e max %.2e; smallest 2*n6_q90 / error of s: %.2f' % (
+    min(fl(r, 'n6_q90') for r in leg), max(fl(r, 'n6_q90') for r in leg),
+    min(2 * fl(r, 'n6_q90') / fl(r, 'err_s_rel') for r in leg)))
+print()
+print('== 9. cells judged by the criterion (20 or more resolved), development seeds: bar only at cap 0.10 and 0.20')
+for cap in (0.05, 0.10, 0.20):
+    c = counts(dev, cap, 0)
+    for k, v in sorted(c.items()):
+        if v[1] + v[2] >= 20 and v[2] > 0.05 * (v[1] + v[2]):
+            print('cap %.2f' % cap, k, 'resolved %d wrong %d (%.1f %%)' % (v[1] + v[2], v[2], 100.0 * v[2] / (v[1] + v[2])))
+print()
+print('== 10. how to combine the two bars (statistic n6_q90, cap 0.10): right wrong cells>=20 bad')
+for z in (1, 2):
+    for name, f in (('hypot', lambda a, b: math.hypot(a, b)), ('sum', lambda a, b: a + b), ('max', max)):
+        cells = collections.defaultdict(lambda: [0, 0, 0])
+        for r in dev:
+            bar = f(fl(r, 'rel_bar'), z * fl(r, 'n6_q90'))
+            k = (r['id'], r['lane'], r['m'])
+            if not bar <= 0.10:
+                cells[k][0] += 1
+            elif r['kind'] == 'Pair' or not fl(r, 'err_s_rel') <= bar:
+                cells[k][2] += 1
+            else:
+                cells[k][1] += 1
+        print('z=%d %-6s' % (z, name), summary(cells))
+print()
+print('== 11. planted rows with the largest ratio of the combined bar (z=2) to the spread bar')
+rs = sorted([r for r in pl if fl(r, 'rel_bar') > 0], key=lambda r: -combined(r, 2) / fl(r, 'rel_bar'))
+for r in rs[:5]:
+    print(r['id'], r['lane'], r['kind'], 'spread bar %.2e combined %.2e ratio %.1f error of s %.2e' % (
+        fl(r, 'rel_bar'), combined(r, 2), combined(r, 2) / fl(r, 'rel_bar'), fl(r, 'err_s_rel')))
+print()
+print('== 12. the last coefficient of the two key series (cK), against the noise estimate of the 6 rows (dh6)')
+for r in load('p03_core.csv'):
+    print(r['id'], r['lane'], 'cK %.3e dh6 %.3e dh6/cK %.2e' % (fl(r, 'cK'), fl(r, 'dh6'), fl(r, 'dh6') / abs(fl(r, 'cK'))))

@@ -68,3 +68,33 @@ noise-only and entire rows: 309, resolved by the new rule: 0, smallest spread ba
 == 7. the two key series (p03_core.csv)
 D6 F64 seed 0 Ratio first 24 degree 1 bar 5.284e-02 err_s 2.080e-04 dh6 4.330e-23 n6_q50 2.809e-04 n6_q90 5.444e-04 n6_aq90 1.342e-02 agree 2 far 50 above 7/7
 W3 F64 seed 14 Ratio first 6 degree 1 bar 3.098e-02 err_s 1.258e-01 dh6 1.124e-10 n6_q50 3.197e-01 n6_q90 6.974e-01 n6_aq90 4.295e+00 agree 0 far 50 above 17/25
+
+== 8. what the new rule does to the 18 confidently wrong results of the legacy rule (z=2, cap 0.10)
+wrong under the legacy rule: 18; unresolved under the new: 9; resolved and covered by the new bar: 9; still wrong: 0
+their n6_q90: min 6.89e-09 max 2.47e+00; smallest 2*n6_q90 / error of s: 1.80
+
+== 9. cells judged by the criterion (20 or more resolved), development seeds: bar only at cap 0.10 and 0.20
+cap 0.05 ('W3', 'Qd', '1e3') resolved 23 wrong 6 (26.1 %)
+cap 0.10 ('W3', 'F64', '3e2') resolved 32 wrong 2 (6.2 %)
+cap 0.10 ('W3', 'Qd', '1e3') resolved 42 wrong 8 (19.0 %)
+cap 0.20 ('W3', 'Dd', '3e2') resolved 34 wrong 3 (8.8 %)
+cap 0.20 ('W3', 'Qd', '1e3') resolved 76 wrong 8 (10.5 %)
+
+== 10. how to combine the two bars (statistic n6_q90, cap 0.10): right wrong cells>=20 bad
+z=1 hypot  (2559, 0, 29, 0)
+z=1 sum    (2478, 0, 25, 0)
+z=1 max    (2579, 2, 29, 0)
+z=2 hypot  (2487, 0, 25, 0)
+z=2 sum    (2405, 0, 25, 0)
+z=2 max    (2538, 0, 28, 0)
+
+== 11. planted rows with the largest ratio of the combined bar (z=2) to the spread bar
+N1 Dd Real spread bar 4.55e-20 combined 1.27e-18 ratio 27.9 error of s 1.32e-20
+N1 F64 Real spread bar 2.73e-10 combined 3.85e-09 ratio 14.1 error of s 3.06e-11
+N1 Qd Real spread bar 4.03e-39 combined 4.01e-38 ratio 10.0 error of s 3.49e-40
+O8 Dd Real spread bar 4.49e-20 combined 3.99e-19 ratio 8.9 error of s 1.36e-20
+O8 Qd Real spread bar 4.09e-39 combined 1.61e-38 ratio 3.9 error of s 3.47e-40
+
+== 12. the last coefficient of the two key series (cK), against the noise estimate of the 6 rows (dh6)
+D6 F64 cK 3.201e-19 dh6 4.330e-23 dh6/cK 1.35e-04
+W3 F64 cK 9.138e-11 dh6 1.124e-10 dh6/cK 1.23e+00
