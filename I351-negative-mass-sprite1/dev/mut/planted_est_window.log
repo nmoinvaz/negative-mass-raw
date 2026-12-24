@@ -1,0 +1,16 @@
+pulse_response_d6.py planted  base 3a6fc45  mutate=est_window  numpy 2.5.4
+== planted cases through the same code, n = 4
+PASS    PL-kick6: #272's Gaussian kick at D = 6 through this driver (Richardson of h = 0.01, 0.005): Y/P at t = 8, 10, 12 = [11.4067 13.8769 16.3466] against #325's stored [11.4067, 13.8769, 16.3466]; max relative difference 3.5e-06 (bar 5e-4)
+FAIL    PL-est: planted v(t) = a (1 - 0.5 e^(-0.8 (t - 6.5))): rdot(8) 3.0585e-04 against the true derivative 3.2277e-04 (relative 5.2e-02, bar 0.03 from the regression's 3 (x cosh x - sinh x)/x^3 factor, x = 0.4: 1.016); rho 0.19348 against 0.14150 (bar 0.01)
+PASS    PL-pstar-B0.01: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.01 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 7.96354e-05 and from the coarser pair 7.65913e-05
+PASS    PL-pstar-B0.014: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.014 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 1.56620e-04 and from the coarser pair 1.53586e-04
+PASS    PL-static6: S = -((n-1)/n) c^2 (int_0^l r0^n) / (r0^n r0') for chi = c t at D = 6 against a quadrature of r0^n: max relative error 3.16e-04 (h = 0.02), 7.94e-05 (h = 0.01), order 1.99 (bars 1e-3, [1.7, 2.3])
+PASS    PL-sep: S = f''(t) r0 with f = 1 - cos(0.8 t), exact Y = f(t) r0, D = 6, projection on: max |Y(t, 0) - f| / max |f| over t <= 12 = 1.36e-01, 3.57e-02, 9.04e-03 at h = 0.02, 0.01, 0.005; orders 1.93, 1.98 (bar [1.8, 2.2]); Richardson of h = 0.01, 0.005 (the record's combination): 1.51e-04 (bar 1e-3)
+PASS    PL-ray6-A: Y on the ray from dn.ellis_rays' constraint solution (A = 1e-05, B = 0) against the linearised ODE, D = 6, s in [2, 60]: max |difference| / max |Y| = 4.95e-05 (bar 2e-3)
+PASS    PL-ray6-B: Y on the ray from dn.ellis_rays' constraint solution (A = 0, B = 0.01) against the linearised ODE, D = 6, s in [2, 60]: max |difference| / max |Y| = 1.39e-05 (bar 2e-3)
+PASS    PL-match6: the cached slice data reproduce the half ray data (t <= 8), D = 6: max |difference| A-part 3.7e-13 (scale 10.33), N-part 4.6e-13 (scale 7.43); bar 2e-5 of the scale
+PASS    PL-energy6: the normal field's energy int r^n (chi_t^2 + chi_l^2) dl for a compact pulse at t = 12 against t = 0, D = 6: relative change 1.391e-04 (bar 1e-3)
+PASS    PL-tuned6: the tuned (late-time subtraction) response against a literal unprojected evolution of A_lin* y_A + y_N (A_lin* = 0.79604), t in [1, 8], D = 6: max relative difference 9.55e-07 (bar 2e-3)
+
+11 checks, 10 pass, 1 fail: PL-est
+exit 1
