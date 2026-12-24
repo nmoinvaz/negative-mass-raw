@@ -1,0 +1,64 @@
+== controls --mutate=sym_flux
+FAIL K4+   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+FAIL K4-   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+rc=1
+== controls --mutate=left_rule
+FAIL K1    D5 static: B on the edge against dn.edge_flux_residual  [2.622599e-01, diff/scale 5.7e-05]
+FAIL K1    D5 static: A on the edge against dn.edge_flux_residual  [2.629143e-01, diff/scale 5.7e-05]
+FAIL K1    D5 Sm: B on the edge against dn.edge_flux_residual  [2.163301e-05, diff/scale 2.1e-03]
+FAIL K1    D5 Sm: A on the edge against dn.edge_flux_residual  [2.163302e-05, diff/scale 2.1e-03]
+FAIL K1    D6 static: B on the edge against dn.edge_flux_residual  [3.742329e+00, diff/scale 1.1e-06]
+FAIL K1    D6 static: A on the edge against dn.edge_flux_residual  [2.300741e+01, diff/scale 2.6e-03]
+FAIL K1    D6 Sm: B on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 2.3e-03]
+FAIL K1    D6 Sm: A on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 2.3e-03]
+rc=1
+== controls --mutate=rcut
+FAIL K3    st_D5_k0: no excised node in the slab  [dead 318801, non-finite 0]
+FAIL K3    sm_D5_k0: no excised node in the slab  [dead 1997001, non-finite 0]
+FAIL K3    blo_D5_k0: no excised node in the slab  [dead 4689445, non-finite 0]
+FAIL K3    st_D6_k0: no excised node in the slab  [dead 637885, non-finite 0]
+FAIL K3    sm_D6_k0: no excised node in the slab  [dead 2554930, non-finite 0]
+FAIL K3    blo_D6_k0: no excised node in the slab  [dead 5600472, non-finite 0]
+rc=1
+== controls --mutate=diag_shift
+FAIL K2    D5 static: A, row engine against diagonal engine  [320400 nodes, diff 2.6e+02]
+ok   K2    D5 static: B, row engine against diagonal engine  [320400 nodes, diff 0.0e+00]
+FAIL K2    D5 static: a, row engine against diagonal engine  [319600 nodes, diff 3.2e+00]
+ok   K2    D5 static: b, row engine against diagonal engine  [319600 nodes, diff 0.0e+00]
+FAIL K2    D5 Sm: A, row engine against diagonal engine  [2001000 nodes, diff 2.6e+02]
+ok   K2    D5 Sm: B, row engine against diagonal engine  [2001000 nodes, diff 0.0e+00]
+FAIL K2    D5 Sm: a, row engine against diagonal engine  [1999000 nodes, diff 3.2e+00]
+ok   K2    D5 Sm: b, row engine against diagonal engine  [1999000 nodes, diff 0.0e+00]
+FAIL K2    D6 static: A, row engine against diagonal engine  [640146 nodes, diff 2.3e+02]
+ok   K2    D6 static: B, row engine against diagonal engine  [640146 nodes, diff 0.0e+00]
+FAIL K2    D6 static: a, row engine against diagonal engine  [639015 nodes, diff 3.0e+00]
+ok   K2    D6 static: b, row engine against diagonal engine  [639015 nodes, diff 0.0e+00]
+FAIL K2    D6 Sm: A, row engine against diagonal engine  [2559453 nodes, diff 9.4e+01]
+ok   K2    D6 Sm: B, row engine against diagonal engine  [2559453 nodes, diff 0.0e+00]
+FAIL K2    D6 Sm: a, row engine against diagonal engine  [2557191 nodes, diff 3.0e+00]
+ok   K2    D6 Sm: b, row engine against diagonal engine  [2557191 nodes, diff 0.0e+00]
+rc=1
+== controls --mutate=hook_writes
+FAIL K0    st_D5_k0: max C as #226's record  [4.578037e-05, diff 2.0e-10]
+FAIL K0    sm_D5_k0: max C as #226's record  [1.125128e-04, diff 6.6e-05]
+FAIL K0    sp_D5_k0: max C as #226's record  [1.125133e-04, diff 6.6e-05]
+FAIL K0    blo_D5_k0: max C as #226's record  [2.826608e+01, diff 2.8e+01]
+FAIL K0    bhi_D5_k0: max C as #226's record  [2.778368e+01, diff 2.8e+01]
+FAIL K0    stq_D5_k0: max C as #226's record  [4.558487e-05, diff 2.0e-07]
+FAIL K0    sqm_D5_k0: max C as #226's record  [4.584826e-05, diff 3.3e-07]
+FAIL K0    sqp_D5_k0: max C as #226's record  [4.584827e-05, diff 2.1e-07]
+FAIL K0    bqlo_D5_k0: max C as #226's record  [4.584826e-05, diff 2.1e-07]
+FAIL K0    sn256m_D5_k0: max C as #226's record  [5.026315e-05, diff 1.9e-06]
+FAIL K0    smutpert_D5_k2: max C as #226's record  [7.192878e-03, diff 7.1e-03]
+FAIL K0    st_D6_k0: max C as #226's record  [7.840327e-05, diff 2.1e-09]
+FAIL K0    sm_D6_k0: max C as #226's record  [1.730714e-04, diff 9.5e-05]
+FAIL K0    sp_D6_k0: max C as #226's record  [1.730708e-04, diff 9.5e-05]
+FAIL K0    blo_D6_k0: max C as #226's record  [3.171516e+01, diff 3.2e+01]
+FAIL K0    bhi_D6_k0: max C as #226's record  [3.169709e+01, diff 3.2e+01]
+FAIL K0    stq_D6_k0: max C as #226's record  [7.700434e-05, diff 1.4e-06]
+FAIL K0    sqm_D6_k0: max C as #226's record  [9.328823e-05, diff 1.6e-05]
+FAIL K0    sqp_D6_k0: max C as #226's record  [9.199680e-05, diff 1.4e-05]
+FAIL K0    bqlo_D6_k0: max C as #226's record  [3.286408e+01, diff 3.3e+01]
+FAIL K0    sn256m_D6_k0: max C as #226's record  [1.206092e-04, diff 1.7e-05]
+FAIL K0    smutpert_D6_k2: max C as #226's record  [1.107849e-02, diff 1.1e-02]
+rc=1
