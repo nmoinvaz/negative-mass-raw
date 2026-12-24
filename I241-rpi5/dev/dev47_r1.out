@@ -1,0 +1,44 @@
+evolve_endstate.py sha 3a41f16454b7; x- bands ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
+
+1. R1's ratio (coarser residual / finer residual) per band; R1 asks >= 3
+  finest   c = -1.5, A - A* = 1e-05, h = 0.01 -> 0.005: 0.58, 0.80, 3.92, 4.00
+  finest   c = -1.5, A - A* = 0.0001, h = 0.01 -> 0.005: 0.86, 1.65, 3.93, 4.01
+  finest   c = -1.5, A - A* = 0.001, h = 0.01 -> 0.005: 1.17, 3.97, 4.01, 4.06
+  finest   c = -1, A - A* = 1e-05, h = 0.005 -> 0.0025: 0.19, 1.31, 3.98, 4.07
+  finest   c = -1, A - A* = 0.0001, h = 0.005 -> 0.0025: 0.19, 2.85, 4.01, 4.23
+  finest   c = -1, A - A* = 0.001, h = 0.005 -> 0.0025: 0.42, 3.86, 3.71, 3.95
+  10 of 24 below 3
+  coarser  c = -1.5, A - A* = 0.0001, h = 0.02 -> 0.01: 4.19, 3.72, 3.97, 4.00
+  coarser  c = -1, A - A* = 0.0001, h = 0.02 -> 0.01: 3.49, 3.95, 4.05, 4.00
+
+2. median relative residual and share of adjacent nodes with a sign change, per band, A - A* = 1e-05, three slices
+  c = -1.5, h = 0.01: residual 2.2e-05, 9.5e-07, 1.2e-06, 5.7e-06; sign changes 17%, 20%, 0%, 0%
+  c = -1.5, h = 0.005: residual 3.8e-05, 1.2e-06, 3.2e-07, 1.4e-06; sign changes 60%, 58%, 5%, 0%
+  c = -1, h = 0.01: residual 8.8e-06, 1.0e-06, 5.1e-06, 3.2e-06; sign changes 24%, 9%, 0%, 0%
+  c = -1, h = 0.005: residual 1.3e-05, 4.8e-07, 1.3e-06, 7.9e-07; sign changes 62%, 27%, 1%, 0%
+  c = -1, h = 0.0025: residual 6.9e-05, 3.6e-07, 3.2e-07, 2.0e-07; sign changes 66%, 52%, 3%, 0%
+
+3. two operation orders, A - A* = 1e-05
+  c-1.5_h0.005_dA1e-05_deg3: the original order equals the stored run bit for bit: True
+    R1 medians, original : 3.8e-05, 1.2e-06, 3.2e-07, 1.4e-06
+    R1 medians, reordered: 1.2e-05, 6.1e-07, 3.1e-07, 1.4e-06
+    x+ = 40: M at equal r max 2.3e-06, median 7.5e-10 (4996 cells); min r -1.1e-10; M at equal (x+, x-) max 4.1e-06
+    x+ = 80: M at equal r max 3.1e-06, median 4.0e-09 (4996 cells); min r -4.2e-11; M at equal (x+, x-) max 3.9e-05
+    x+ = 119.5: M at equal r max 4.4e-06, median 1.4e-08 (4996 cells); min r -2.7e-11; M at equal (x+, x-) max 2.2e-03
+  c-1_h0.005_dA1e-05_deg3: the original order equals the stored run bit for bit: True
+    R1 medians, original : 1.3e-05, 4.8e-07, 1.3e-06, 7.9e-07
+    R1 medians, reordered: 5.5e-06, 3.7e-07, 1.3e-06, 8.0e-07
+    x+ = 40: M at equal r max 6.8e-07, median 4.4e-10 (4999 cells); min r +2.0e-11; M at equal (x+, x-) max 2.9e-06
+    x+ = 80: M at equal r max 9.1e-07, median 2.2e-09 (5000 cells); min r +8.2e-12; M at equal (x+, x-) max 2.4e-05
+    x+ = 119.5: M at equal r max 2.0e-06, median 5.6e-09 (4999 cells); min r +5.1e-12; M at equal (x+, x-) max 6.6e-04
+  c-1_h0.0025_dA1e-05_deg3: the original order equals the stored run bit for bit: True
+    R1 medians, original : 6.9e-05, 3.6e-07, 3.2e-07, 2.0e-07
+    R1 medians, reordered: 2.0e-05, 2.2e-07, 3.2e-07, 1.9e-07
+    x+ = 40: M at equal r max 1.2e-05, median 1.7e-09 (9999 cells); min r +1.2e-10; M at equal (x+, x-) max 1.2e-05
+    x+ = 80: M at equal r max 1.2e-05, median 7.5e-09 (9999 cells); min r +5.3e-11; M at equal (x+, x-) max 1.0e-04
+    x+ = 119.5: M at equal r max 1.7e-05, median 1.9e-08 (9999 cells); min r +3.7e-11; M at equal (x+, x-) max 2.8e-03
+
+4. Vp_sign, A - A* = 1e-4: ratio per band (nan: the mutated run has no cells there) and the finer residual
+  c = -1.5, h = 0.02 -> 0.01: ratios 1.14, nan, nan, nan; finer 5.3e-04, nan, nan, nan
+  c = -1, h = 0.02 -> 0.01: ratios 1.07, nan, nan, nan; finer 1.9e-03, nan, nan, nan
+  c = -1.5, h = 0.01 -> 0.005: ratios 1.07, nan, nan, nan; finer 5.0e-04, nan, nan, nan
