@@ -30,6 +30,10 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `rows_a_attempt1.jsonl`, `run_a_attempt1.log`: the first attempt's rows (the pilot and four more), stopped after the crate check failed on (1.5, 3e4) (the cause is in section 12.4 of the note).
 - `rows_a_nostate.jsonl`, `run_a_nostate.log`: the 14 rows of a run on d758caf that I stopped and restarted on 3215a33, so that the rows carry the crate check's start states.
 - `rows_a.jsonl`, `run_a.log` (records 0 to 62) and `rows_b.jsonl`, `run_b.log` (records 63 to 125): the run of record on 3215a33, one line per record, written as it finishes (classification, y_inf, the numbers of the rule, the continuation at both tolerances, the crate start states and the crate's end).
+- `rtol_disagreements.md`: the 37 records on which the two DP5 tolerances (1e-12, 1e-14) end differently, with the end of each.
+- `rtolcheck/`, `rtolscan/`, `rtolwindow/`: the diagnostic of the 37 (`notes/warp/conical_kappa_ends_rtolcheck.py`, `..._window.py`): full continuations at other tolerances, digits and step caps (one `FI_C_RTOL_DPS[_capX].txt` per run, with the root rank of the followed root and its captures at 100 ... 3e5 d0), the rtol 1e-12 reruns of 32 of them, and the per-step root windows near the crossing.
+- `rtol_compare.md`: the ends of every `rtolcheck/` run per record, grouped by agreement within 1e-9; `branch_check.md`: F'' at the crate check's 100 d0 start against the crossing's own prediction for the 123 rows that store one, and the first change of root rank of every `rtolscan/` and `rtolcheck/` run (`conical_kappa_ends_branch.py`).
+- `diagq*.log`: the queues that ran the diagnostic.
 - `progress.log`: cpu, memory and counts at each hourly post.
 - `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
 
