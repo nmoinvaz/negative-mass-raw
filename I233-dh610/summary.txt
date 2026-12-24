@@ -1,0 +1,29 @@
+declared form of G3 (run_07, D at each star's own r_m, relative difference against 1e-12)
+alpha_c  signs_equal  max_rel   G1 fnorm   G2 max rel(omega,N,M)
+3.5      True         4.61e-03  9.9e-29   9.5e-32
+3.9      True         2.63e-03  1.9e-28   1.1e-30
+4        True         1.25e-04  4.4e-28   9.7e-31
+4.015    True         1.86e-03  5.2e-28   1.2e-31
+
+G3 under A11 and A12 (run_11): (a) signs at each star's own r_m, (b) relative difference at the common r_m
+alpha_c  r_m1       r_m2       (a) signs  (b) max_rel  pass   own-r_m max_rel (declared form)
+3.5      153.7219   154.0434   True       0.00e+00     True   4.61e-03
+3.9      171.7899   171.9961   True       0.00e+00     True   2.63e-03
+4        176.2300   176.2400   True       0.00e+00     True   1.25e-04
+4.015    177.1085   176.9583   True       0.00e+00     True   1.86e-03
+
+scans of record and second layout (run_11): sign changes of D on the base grid (57 points) and the dense grid (225 points)
+alpha_c  layout   r_m         base  dense  roots
+4        record   176.2300    0     0      []
+4        second   176.2400    0     0      []
+4.015    record   177.1085    0     0      []
+4.015    second   176.9583    0     0      []
+3.5      record   153.7219    0     0      []
+3.5      second   154.0434    0     0      []
+3.9      record   171.7899    0     0      []
+3.9      second   171.9961    0     0      []
+
+controls
+C2 gate_skew at 3.5: G2 must refuse: pass False, G2 pass False, G2 max rel 1.0e-18, G3 (a) signs None, G3 (b) max_rel 4.61e-03
+C3 gate_dskew at 4.0: G3 (b) must refuse: pass False, G2 pass True, G2 max rel 9.7e-31, G3 (a) signs True, G3 (b) max_rel 1.00e-06
+C4 gate_dsign at 4.0: G3 (a) must refuse: pass False, G2 pass True, G2 max rel 9.7e-31, G3 (a) signs False, G3 (b) max_rel 0.00e+00

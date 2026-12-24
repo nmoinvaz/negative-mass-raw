@@ -5,7 +5,7 @@ import json
 import math
 import os
 
-from data_graphs import SERIES, SURFACE, INK, INK_SOFT, Svg, axes, callout, caption, footnote, host_specs, legend, marker, SHAPES
+from data_graphs import better_hint, SERIES, SURFACE, INK, INK_SOFT, Svg, axes, callout, caption, footnote, host_specs, legend, marker, SHAPES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARMS = [("a", "base layout rule", SERIES[0], SHAPES[0]), ("b", "layout=1, base condition", SERIES[1], SHAPES[1])]
@@ -62,6 +62,7 @@ def main():
     lp_b, f_b = max(conv["b"])
     callout(svg, xm(lp_b), ym(f_b), "layout=1 from tail 100", dx=-24, dy=-60)
     callout(svg, xm(lp_a), ym(f_a), f"base rule to {lp_a:.0f}", dx=-30, dy=-60)
+    better_hint(svg, X, Y, PW, PH, "right", label="lower", reverse=True)
     legend(svg, X + PW, Y - 8, [(label, color) for _, label, color, _ in ARMS])
     h = footnote(svg, ["crate 7f918bc (native build), run_05_e3a/b.jsonl", "arm a tail 140: ln P interpolated", f"{hidden} non-finite points below ln P {lo} not drawn"], host_specs(),
                  ["load average 25 (shared machine)"], Y + PH + 44, repo_url="https://github.com/nmoinvaz/negative-mass-raw")
