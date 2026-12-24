@@ -1,0 +1,10 @@
+       series to order 6: 0 s
+       P_1 = C
+       P_2 = -(C**2 + C*beta*kappa - beta**2)/(2*kappa)
+[pass] S0: planted: (a) A's closed-form coefficients = sympy series of A; (b) beta = 0: P_n = g_n C^n with g from #321's build_background, n <= 6; (c) planted resonant ODE gives P_1 = C - (beta/2kappa) L, P_n = 0; (d) planted non-resonant gives P_1 = C, P_2 = -beta/(2kappa), no L  (a True, b True, c True, d True)
+[FAIL] S1: order by order: the coefficient of V ln V in rho is -beta/(2 kappa), independent of C; the ODE residual vanishes through V^6  (c1 = 0; dc1/dC = 0; residual zero at orders 1..6: False)
+[FAIL] S2: rho_a(V) = rho(V(1 + a beta ln V)) to first order in a: the V ln V coefficient is -beta/(2kappa) + a beta (C - beta/(2kappa)); the V ln^2 V coefficient is -a beta^2/(2kappa); the substitution computed directly equals beta L V rho_V  (D_VL = C*beta, D_VL2 = 0; direct substitution: C*beta, 0)
+[pass] S3: K = (1 + delta) kappa: the order-1 solution is C V - (beta/(2 kappa delta)) V^(1+delta), no V ln V; the limit delta -> 0 of the difference of the two powers is -(beta/2kappa) V ln V  (ODE True; limit -V*beta*log(V)/(2*kappa))
+[FAIL] S4: beta -> 0: the ln V coefficient of d_V (delta phi) = sqrt2 c1/beta equals -(sqrt2/kappa) c2 with c2 = 1/2 (#321 Route A, q = -c2/kappa), and -(pi/sqrt2) c2 at kappa = 2/pi  (0)
+
+5 checks, 2 pass; failed: ['S1', 'S2', 'S4']; mutation K101s; 3 s

@@ -1,0 +1,13 @@
+       ray beta 0.3, V_b 1.0, U -0.5: c1 -0.2356194490189 (predicted -0.23561944901923), C 1.3232949699954, D_VL 0.326302780176, D_VL2 -0.0706858306859; 10 s
+       ray beta 0.3, V_b 1.0, U -1.0: c1 -0.23561941882673 (predicted -0.23561944901923), C 4.365352610082, D_VL 1.23892814848, D_VL2 -0.0706855635082; 21 s
+       ray beta 0.3, V_b 0.05, U -0.5: c1 -0.23561944907215 (predicted -0.23561944901923), C -0.17989325102266, D_VL -0.124653816595, D_VL2 -0.0706858349268; 28 s
+       ray beta 0.3, V_b 0.05, U -1.0: c1 -0.23561944926265 (predicted -0.23561944901923), C 0.36460749354326, D_VL 0.0386964049414, D_VL2 -0.0706858350153; 34 s
+       ray beta 0.3, V_b 1.0, U 0.0: c1 -0.23561944914986 (predicted -0.23561944901923), C 0.052846924377538, D_VL -0.0548317671361, D_VL2 -0.0706858350411; 45 s
+       ray beta 0.3, V_b 1.0, U 0.5: c1 -0.23561944900631 (predicted -0.23561944901923), C -0.49153377588607, D_VL -0.218145968417, D_VL2 -0.0706858347339; 57 s
+[pass] N1: beta = 0.3: coefficient of V ln V in rho from the fit against -beta/(2kappa), six rays, bar 1e-6 relative  (relative errors 1.41e-12, 1.28e-7, 2.25e-10, 1.03e-9, 5.54e-10, 5.48e-11)
+[FAIL] N2: beta = 0.3: the order-by-order series (N = 6, C matched at V = 1e-4) against the ray at V = 1e-5, 1e-6, 1e-8, 1e-12, bar 1e-12; C against the fit's constant, bar 1e-10  (max relative difference 1.1e-19; max C difference 9.68e-8)
+[FAIL] N3: beta = 0.3: first-order reparametrization V -> V(1 + a beta ln V): the V ln V coefficient of d_a rho is beta(C - beta/2kappa) and the V ln^2 V coefficient -beta^2/(2kappa), bar 1e-6 relative to |beta|(|C| + |beta|/2kappa); regression of D_VL on C over the six rays: slope beta, intercept -beta^2/(2kappa)  (D_VL errors 2.65e-7, 5.94e-6, 5.28e-8, 4.67e-8, 1.13e-7, 4.33e-9; D_VL2 errors max 3.84e-6; regression slope/beta - 1 = 5.82e-6, intercept -0.07068603269 vs -0.07068583471)
+       C(U) at V_b = 1: U -0.5: C 1.32329497, U -1.0: C 4.36535261, U 0.0: C 0.05284692438, U 0.5: C -0.4915337759; 124 s
+
+3 checks, 1 pass; failed: ['N2', 'N3']; mutation narrow; 124 s
+exit 1
