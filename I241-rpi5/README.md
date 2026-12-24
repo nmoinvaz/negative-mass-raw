@@ -25,3 +25,9 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
   `dev33` its error by radius, `dev34` which x+ are usable, `dev35` the proposed columns and `pot101` on them, `dev36` h = 0.02 against 0.01
   on the real slices by radius, `dev37` and `dev38` the b = 1.2 columns of P2. Cited on the issue. They import the worktree's script by path.
 - `cols/`, `rho/`, `delta/`: cached cases, ingoing-ray offsets and delta-hat of the control runs.
+- `dev/dev39_p5diag.py`: #269's data at three h with fourth-order interpolation and no ray matching: the ratio is 4, and linear x+ between
+  columns 0.02 apart gives 1.75. `dev40_p5cells.py`: which cells of the finest run have no partner in P5. `dev41_cover.py`: the same count on
+  the stored h = 0.02 and 0.01 columns (development runs). Each has its `.out`; they import the worktree's script by path (commit 4afb2db).
+- `logs/controls_a4.log`: the nine controls after amendment 4 (script 5423c02b10d2). `logs/controls_a5.log`: the same after amendment 5's
+  code, identical details. `logs/controls_p5.log`: P5's first run (an uncommitted script, linear in x+). `controls_p5_cubic.log` and
+  `controls_p5_order1.log`: P5 and its mutation with the cubic order check (script of commit 4afb2db).
