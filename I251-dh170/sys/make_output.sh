@@ -26,6 +26,8 @@ grep -E "^cap-open" run_10_locate_all.log
 grep -E "^== |^noise only|^entire" run_12_late_windows_report.log
 sec "criterion 2 and the issue's control (run 10)"
 grep -E "^W3 m 100 f64 seed 14|^W3 m   100 F64|breaks:" run_10_locate_all.log
+echo "-- the control noise-faint (run 30 at the final HEAD)"
+grep -E "noise factor 2e-3" run_30_locate_final.log
 sec "criterion 4: sweep seeds 1 to 100, both grids, signal off and on (run 15)"
 python3 sys/summarize_sweep.py run_15_weak_sweep_1_100.log
 sec "criterion 6: held-out seeds 101 to 300, default grid (run 16)"
