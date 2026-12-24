@@ -57,3 +57,9 @@ Design: `notes/black_universe/evolve_endstate.md`. Every evolution result is *nu
 - `logs/record.log` (with `logs/batch.log`): `evolve_endstate.py record` at script 3a41f16454b7 (commit b66c19a). 13 of 14 checks pass and
   **R1 fails**, so the batch stopped there: the `gauge217` and `Vp_sign` mutations and `gauge` did not run. The tables and verdicts it
   prints are not yet accepted.
+- `dev/dev47_r1.py` and `.out`: why R1 fails. Ratios per band, sign changes of the residual, a second march of the three finest
+  A - A* = 1e-5 cases with E + (W - S) in place of E + W - S (stored in `dev/dev47_r1/`), and `Vp_sign` on three pairs.
+- `dev/dev48_r1.py` and `.out`: the same reorder on the finer run of all six finest pairs, and a preview of one remedy put to the
+  coordinator (a band counts only if its finer residual moves by < 10 % under the reorder). Nothing of record changes by it.
+- `logs/final_mut_gauge217.log` (R0 fires, exit 1) and `logs/final_gauge.log` (`gauge`, exit 0): the two steps of `dev/batch.sh` after
+  `record` that do not depend on R1, run by hand. The `Vp_sign` mutation through `check_R1` has not run, since R1 fails without it.
