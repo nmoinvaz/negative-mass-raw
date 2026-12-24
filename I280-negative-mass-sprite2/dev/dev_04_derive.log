@@ -1,0 +1,16 @@
+h1_amplitude.py derive: mutation None, numpy 2.5.4, 2026-12-24 09:32:40
+[pass] S1: (E3) is the conservation law d_+(r^n phi_-) + d_-(r^n phi_+) = 0, and with r^n = u + v it is phi_uv + (phi_u + phi_v)/(2(u+v)) = 0  (n = 2..6; failing n: [])
+[pass] S2: phi = A arcsin((u-v)/(u+v)) solves the wedge equation for A free, and its flux potential is F = 2A sqrt(uv) (F_u = S phi_u, F_v = -S phi_v)  (residuals 0, 0, 0)
+[pass] S3: the circle average <F(X + T cos a)> solves phi_XX = phi_TT + phi_T/T (F = s^m, m = 0..8), and <sign(X + T cos a)> = (2/pi) arcsin(X/T) in the wedge  (sign average: worst 2.0e-31 on 41 values (tol 1e-15); moments failing m: []; moment quadrature 1.1e-19)
+    S4 D = 4 n = 2: k = 2, c = 4, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 5 n = 3: k = 4, c = 27/4, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 6 n = 4: k = 6, c = 32/3, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 7 n = 5: k = 8, c = 125/8, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 8 n = 6: k = 10, c = 108/5, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 9 n = 7: k = 12, c = 343/12, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 10 n = 8: k = 14, c = 256/7, equals 2(n-1) and n^3/(2(n-1)): True
+[pass] S4: Q^2 = n(n-1) from the constraint, phi_inf = Q int dr/(r^n r') = (pi/2) sqrt(n/(n-1)) (n = 2..10), and A = (2/pi) phi_inf gives k = 2(n-1), c = n^3/(2(n-1)) exactly (D = 4..10)  (Q^2 ok True; substitution ok True; quadrature failing n []; closed form failing n []; table ok True)
+[pass] S5: the kernel K = P_{-1/2}(z) of chi = S^{1/2} phi solves chi_uv + chi/(4S^2) = 0 in the source point and equals 1 on the characteristics through P; the kernel (S_Q/S_P)^{1/2} K of phi is in (0, 1]  ((report) in (0,1]: True, monotone along the path to P: True; pde residual 0.0e+00 (tol 1e-12); on the characteristics 0.0e+00)
+
+5 of 5 checks pass; failing: []
+exit 0
