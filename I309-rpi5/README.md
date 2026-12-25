@@ -72,3 +72,16 @@ Crate at f402220 with `src/` unchanged. Every job of an arm ran the same three b
 
 The three feature-on failures are in unchanged code. Their counts equal #207's feature-on runs on the Mac (crate README,
 "Comparison"). They are the references for the `on` arm.
+
+## The 22 walks (`cause.log`, `sys/cause`)
+
+`sys/cause` is the baseline `walk.rs` with a print at each `NonFinite` exit (`walk.diff`), run on the 22 walks that
+differ under the plain move. All 22 repeat the baseline's step count and last x. Build and run, from `sys/cause`:
+`cargo build --release` into its own target dir, then the binary with no argument.
+
+| walks | exit | what the print shows |
+|---|---|---|
+| 18 `forward`, `flip_side` b and c | planned step 0 | kt = 30, tol = 1e-32, largest order-30 coefficient 4e291 to 9e291: `tol / e` underflows to 0 |
+| `flip_side` a, `n-drift` a | coefficient not finite | order 30, field F'', NaN; the orders below are finite (1e260 to 1e273) |
+
+The NaN is read as an overflow inside the x-unit recursion. The operation was not traced.

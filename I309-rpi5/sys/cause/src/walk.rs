@@ -301,7 +301,8 @@ pub fn walk<E: Equations<1>>(eq: &E, p: &PolyN, s0: S3, x0: f64, x1: f64, g: DD,
         }
         let mut h = step_size(&w, &opts.plan);
         if !(h.is_finite() && h > 0.0) {
-            eprintln!("  exit step h={h:e} x={x:e}");
+            let (a, b) = (multishoot::taylor::coef_norm(&w, kt - 1), multishoot::taylor::coef_norm(&w, kt));
+            eprintln!("  exit step h={h:e} x={x:e} kt={kt} tol={:e} norm[kt-1]={a:e} norm[kt]={b:e} tol/norm: {:e} {:e}", opts.plan.tol, opts.plan.tol / a, opts.plan.tol / b);
             return finish(steps, Outcome::NonFinite { x }, loc);
         }
         let rest = (x1 - x) * dir;
