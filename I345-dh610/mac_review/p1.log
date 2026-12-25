@@ -1,0 +1,33 @@
+== plant P1
+    W d = 1.0e-10: step 1, radius +inf, 0 s
+    W d = 1.0e-9: step 2, radius 1.24e-7, 0 s
+    W d = 1.0e-8: step 3, radius 1.13e-7, 0 s
+    W d = 1.0e-7: step 4, radius +inf, 0 s
+    W d = 1.0e-6: step 5, radius +inf, 0 s
+    W d = 1.0e-5: step 8, radius 4.59e-5, 0 s
+    W d = 0.0001: step 9, radius +inf, 1 s
+    W d = 0.001: step 10, radius +inf, 1 s
+    L d = 1.0e-10: step 2, H 0.1, evals 301, 0 s
+    L d = 1.0e-9: step 10, H 0.1, evals 1549, 0 s
+    A d = 1.0e-10: step 93, H 0.1, evals 5403, 2 s
+    A d = 1.0e-9: step 117, H 0.1, evals 6803, 2 s
+    A d = 1.0e-8: step 141, H 0.1, evals 8203, 3 s
+    A d = 1.0e-7: step 165, H 0.1, evals 9603, 3 s
+    A d = 1.0e-6: step 189, H 0.1, evals 11003, 4 s
+    A d = 1.0e-5: step 213, H 0.1, evals 12403, 4 s
+    A d = 0.0001: step 237, H 0.1, evals 13803, 5 s
+    A d = 0.001: step 261, H 0.1, evals 15203, 5 s
+    R d = 1.0e-10: step 93, H 0.1, evals 5403, 2 s
+    R d = 1.0e-9: step 117, H 0.1, evals 6803, 2 s
+    R d = 1.0e-8: step 148, H 1.72e-8, evals 8606, 3 s
+[PASS] P1:W-Nres: max |N|/scale along W 2.07e-54 (<= 1e-40)
+[PASS] P1:L-Nres: max |N|/scale along L 1.53e-54 (<= 1e-40)
+[PASS] P1:W-branch: W on LINE, reason done, predicted LINE
+[PASS] P1:A-branch: A on LINE, reason done, predicted LINE
+[PASS] P1:R-branch: R on LINE (to d = 1.0e-8), reason slow at d = 1.000052368261253229331765e-8 (4000 steps since the last grid point, 176 s); ends on the envelope or at the touching point d = 1.0e-8
+[PASS] P1:L-touch: L equilibrium at d = 1.0e-8; touching point d = 1.0e-8
+[PASS] P1:S-branch: S on LINE (to d = 1.0e-8), reason slow at d = 1.000000002620818629652326e-8 (4000 steps since the last grid point, 346 s)
+[PASS] P1:WS-branch: WS on LINE (to d = 1.0e-8), reason stall at d = 0.00000001 (radius +inf)
+[PASS] P1:class: class N: L stops at d = 1.0e-8 with N_F'' relative 5.77e-35, T~ 0.0
+9 of 9 checks pass in 534 s
+nice -n 10 $P conical_below.py --only=P1 --logdir=$R/p1  360.48s user 4.21s system 67% cpu 8:57.81 total
