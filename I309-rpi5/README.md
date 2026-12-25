@@ -1,0 +1,45 @@
+# I309-rpi5: walk() of #167's conical walker on multishoot's Walker — this machine's baselines, the comparisons, mutations
+
+Machine: rpi5-ubuntu (Raspberry Pi 5, 4 cores, 8 GB, aarch64, shared with the #330 runner). Issue:
+https://github.com/nmoinvaz/negative-mass/issues/309
+
+Written before the first build or run. Amendments, if any, are listed at the end with their reason; nothing above them is
+edited. The design and the pass rule of each comparison are the section "walk() on the Walker (#309)" of the crate's
+README (`notes/warp/conical_global/README.md`), committed and posted on the issue before `walk.rs` changes.
+
+## Where
+
+| what | where |
+|---|---|
+| worktree | `~/Source/negative-mass-i309`, branch `wip/i309-walk-walker`, from origin/main f402220 |
+| build dirs | `~/Source/negative-mass-i309-target/<arm>`; `off`, `on` = origin/main with `walk.rs` unchanged |
+| raw | this folder; `<job>.log` and `<job>.rc` of each job, `arm_<job>.sha256` the binaries it ran |
+| toolchain | rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05); no rust-toolchain file, the crate states `rust-version = "1.89"`; `--release --locked`, opt-level 3 |
+| libraries | multishoot 5.0.0, multisolver 0.3.0, multidouble 6.1.0 (the crate's pins, unchanged) |
+| python | 3.14.10, `~/Source/negative-mass-venv314/bin/python` |
+| budget | one process at a time, builds `-j 2`, `nice -n 10`, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`, `CPUQuota=100%` |
+| launch | `systemd-run --user --unit=nm-i309-<name> -p CPUQuota=100% ... sys/run_queue.sh jobs_<N>.txt` |
+| job limit | 3 h, then exit 124 |
+
+The committed scripts set `RAYON_NUM_THREADS=2` for their own subprocesses and call `os.nice(10)`, so their jobs run at
+nice 19 here, inside the same one-core quota.
+
+## Two arms, three kinds of reference
+
+`off` is the default build, `on` is `--features=locate_lib`. A job name is `<stage>_<arm>_<what>`.
+
+| what | command (from the worktree) | holds |
+|---|---|---|
+| walkdump | `sys/walkdump` (public `walk()` on fixed cases) | every step's x, state (hi, lo), n_rel, estimate and the outcome, bit for bit, as one hash per walk |
+| bin | `sys/bin_outputs.sh` | stdout of `conical_global scan`, `forward`, `plant`, `series`, byte for byte |
+| global | `conical_global.py --nobuild --logdir=` | 17 checks and its controls |
+| loglog | `conical_loglog.py --nobuild --logdir=` | 20 checks and its controls |
+| offgrid | `conical_offgrid.py --grid=ctl --no-controls --nobuild --dump=` | `regress167`, the check that compares the hp walker's verdicts with `walk.rs`'s on #167's 187 points |
+
+The issue says "`regress167` passes 17 of 17 ... at (±2, ±3000)". `regress167` is one check of `conical_offgrid.py`
+over 187 points; 17 of 17 is the check count of `conical_global.py`. Both are held: the two rows `global` and
+`offgrid` above.
+
+The comparator for script logs and dumps is #216's (`sys/compare_run.py`, `sys/compare_outputs.py`,
+`sys/compare_ctl_dirs.sh`), copied unchanged from `I216-mac/sys/`; `compare_outputs.py` has sha256
+341f60b737719ab2366664e5299b3dfc84d99a0ee7c2e5b68e98f4b584c0fa6f.
