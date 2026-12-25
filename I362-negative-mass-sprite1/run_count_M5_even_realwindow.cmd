@@ -1,0 +1,1 @@
+/home/sprite/venv/bin/python notes/wormhole_next/mu_inf_sectors.py count --M 5 --kmax 4 --parity even --lo -4.1 --hi 0.25 --h 0.3 --out /home/sprite/out362/raw/I362-negative-mass-sprite1/run_count.jsonl

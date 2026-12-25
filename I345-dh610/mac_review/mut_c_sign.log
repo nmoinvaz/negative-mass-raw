@@ -1,0 +1,13 @@
+== plant P1
+    L d = 1.0e-10: step 1, H 0.1, evals 17, 0 s
+    L d = 1.0e-9: step 5, H 0.286, evals 57, 0 s
+    L d = 1.0e-8: step 21, H 0.0946, evals 3136, 0 s
+    L d = 1.0e-7: step 52, H 0.0662, evals 8850, 1 s
+    L d = 1.0e-6: step 86, H 0.0662, evals 15114, 2 s
+    L d = 1.0e-5: step 120, H 0.0662, evals 21378, 3 s
+    L d = 0.0001: step 154, H 0.0662, evals 27642, 4 s
+    L d = 0.001: step 188, H 0.0662, evals 33906, 5 s
+[PASS] P1:L-Nres: max |N|/scale along L 1.87e-54 (<= 1e-40)
+[FAIL] P1:L-touch: L done at d = 0.001; touching point d = -1.0e-8
+1 of 2 checks pass in 5 s; failed: ['P1:L-touch']
+nice -n 10 $P conical_below.py --mutate=c-sign --only=P1 --methods=L   5.73s user 0.20s system 94% cpu 6.276 total

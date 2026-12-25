@@ -1,0 +1,132 @@
+axial_compact.py (#367), mutate=eps_sign; Python 3.14.10, numpy 2.5.4, scipy 1.18.1
+
+Planted truth
+  P1   ok   M=-10: max |ratio - exact| = 6.66e-16; min ratio l=2,3 = 1.025000, 1.012500
+  P1   ok   M=+10: max |ratio - exact| = 4.44e-16; min ratio l=2,3 = 0.523810, 0.761905
+  P1b  FAIL min ratio l=2,3 = 1.000125, 1.000062; expected -3.995782, -1.497891
+  P2   FAIL 8 of 10 lines of axial_output.txt reproduced
+      got    eps=+1 w=0.75 M=+0.014626 l=2: min V_ax=1.6654e-03 (r=60.00); min r^2 V_ax/(alpha^2 l(l+1)) = 0.996019 at r=3.117;  max |6m/r^3|/(l(l+1)/r^2) = 3.44e-03, max |8 pi V| r^2/(l(l+1)) = 7.47e-04
+      stored eps=+1 w=0.75 M=+0.014626 l=2: min V_ax=1.6654e-03 (r=60.00); min r^2 V_ax/(alpha^2 l(l+1)) = 0.996929 at r=3.887;  max |6m/r^3|/(l(l+1)/r^2) = 3.44e-03, max |8 pi V| r^2/(l(l+1)) = 7.47e-04
+      got    eps=+1 w=0.75 M=+0.014626 l=3: min V_ax=3.3313e-03 (r=60.00); min r^2 V_ax/(alpha^2 l(l+1)) = 0.998009 at r=3.117;  max |6m/r^3|/(l(l+1)/r^2) = 1.72e-03, max |8 pi V| r^2/(l(l+1)) = 3.74e-04
+      stored eps=+1 w=0.75 M=+0.014626 l=3: min V_ax=3.3313e-03 (r=60.00); min r^2 V_ax/(alpha^2 l(l+1)) = 0.998465 at r=3.887;  max |6m/r^3|/(l(l+1)/r^2) = 1.72e-03, max |8 pi V| r^2/(l(l+1)) = 3.74e-04
+  P3   ok   eps=+1 w=0.75: min ratio l=2,3 = 0.996019, 0.998009; bar fails
+  P4   ok   min B: mesh 0.150000 at r=400.0, dense -0.402985 at r=100.5; expected dense -0.402985
+
+Checks on the 35 stars
+  alpha_0   mesh  dense      R   r_wall  S    G: |mesh-dense|  wall B |mesh-dense|  I: |B-integral|
+  1.100000   1990  79291   60.0   15.62  ok          0.0e+00              2.7e-04          3.5e-01
+  1.150000   5195 221861   60.0   20.50  ok          0.0e+00              1.1e-04          6.1e-01
+  1.170000   5014 161011   61.6   22.26  ok          0.0e+00              4.0e-05          7.2e-01
+  1.200000   5077 189811   64.3   24.75  ok          0.0e+00              9.5e-04          8.9e-01
+  1.250000   4546 143371   68.5   28.60  ok          0.0e+00              1.6e-03          1.2e+00
+  1.300000   4493 102431   72.4   32.18  ok          0.0e+00              2.4e-04          1.5e+00
+  1.400000   3938 116591   79.8   38.74  ok          0.0e+00              9.8e-04          2.2e+00
+  1.500000   4965 275181   86.6   44.77  ok          0.0e+00              2.1e-04          2.9e+00
+  1.600000   3589 138571   93.1   50.43  ok          0.0e+00              1.9e-03          3.7e+00
+  1.700000   3792 202701   99.3   55.82  ok          0.0e+00              4.6e-04          4.6e+00
+  1.800000   3950 221471  105.4   61.00  ok          0.0e+00              1.2e-03          5.5e+00
+  1.900000   3808 214381  111.4   66.02  ok          0.0e+00              3.1e-03          6.4e+00
+  2.000000   3866 230171  117.3   70.91  ok          0.0e+00              1.5e-03          7.4e+00
+  2.100000   3873 236901  123.2   75.68  ok          0.0e+00              3.1e-03          8.5e+00
+  2.200000   3900 252471  129.0   80.36  ok          0.0e+00              2.3e-03          9.5e+00
+  2.300000   3927 262731  134.8   84.96  ok          0.0e+00              1.6e-03          1.1e+01
+  2.400000   3876 282291  140.7   89.49  ok          0.0e+00              4.5e-03          1.2e+01
+  2.500000   4107 322581  146.6   93.97  ok          0.0e+00              9.9e-04          1.3e+01
+  2.600000   3908 286391  152.5   98.39  ok          0.0e+00              3.1e-04          1.4e+01
+  2.700000   3887 303821  158.6  102.76  ok          0.0e+00              2.2e-03          1.6e+01
+  2.800000   4217 245111  164.7  107.10  ok          0.0e+00              3.2e-03          1.7e+01
+  2.900000   4049 207701  171.1  111.40  ok          0.0e+00              1.5e-03          1.8e+01
+  3.000000   4133 312311  177.6  115.67  ok          0.0e+00              2.4e-03          2.0e+01
+  3.100000   3091 212251  184.5  119.90  ok          0.0e+00              1.7e-03          2.1e+01
+  3.200000   3214 262981  191.7  124.12  ok          0.0e+00              5.5e-03          2.3e+01
+  3.300000   2980 225721  199.4  128.30  ok          0.0e+00              3.2e-03          2.4e+01
+  3.400000   2810 189011  207.9  132.47  ok          0.0e+00              1.2e-03          2.6e+01
+  3.500000   2863 220411  217.5  136.62  ok          0.0e+00              6.5e-03          2.8e+01
+  3.600000   2820 211161  228.7  140.74  ok          0.0e+00              7.4e-03          2.9e+01
+  3.700000   2999 225371  242.9  144.85  ok          0.0e+00              4.6e-03          3.1e+01
+  3.800000   3323 268031  262.9  148.95  ok          0.0e+00              5.1e-03          3.3e+01
+  3.900000   3145 243211  298.8  153.03  ok          0.0e+00              0.0e+00          3.5e+01
+  4.000000   3045 216291  446.1  157.10  ok          0.0e+00              6.4e-03          3.7e+01
+  4.015000   2299 135661  678.0  157.71  ok          0.0e+00              4.4e-03          3.7e+01
+  4.017906   2277 115461  981.0  157.83  ok          0.0e+00              1.7e-03          3.7e+01
+
+Axial potential on the stars (min over the BVP mesh and the dense grid)
+  alpha_0   min ratio l=2  at r      region   min ratio l=3   min B       at r      region   bar l=2,3  positive l=2,3
+  1.100000    1.0000000003     0.001  inside    1.0000000001   1.614e-09     0.001  inside  pass/pass  yes/yes
+  1.150000    1.0000000003     0.001  inside    1.0000000001   1.512e-09     0.001  inside  pass/pass  yes/yes
+  1.170000    1.0000000002     0.001  inside    1.0000000001   1.485e-09     0.001  inside  pass/pass  yes/yes
+  1.200000    1.0000000002     0.001  inside    1.0000000001   1.453e-09     0.001  inside  pass/pass  yes/yes
+  1.250000    1.0000000002     0.001  inside    1.0000000001   1.412e-09     0.001  inside  pass/pass  yes/yes
+  1.300000    1.0000000002     0.001  inside    1.0000000001   1.382e-09     0.001  inside  pass/pass  yes/yes
+  1.400000    1.0000000002     0.001  inside    1.0000000001   1.338e-09     0.001  inside  pass/pass  yes/yes
+  1.500000    1.0000000002     0.001  inside    1.0000000001   1.306e-09     0.001  inside  pass/pass  yes/yes
+  1.600000    1.0000000002     0.001  inside    1.0000000001   1.282e-09     0.001  inside  pass/pass  yes/yes
+  1.700000    1.0000000002     0.001  inside    1.0000000001   1.263e-09     0.001  inside  pass/pass  yes/yes
+  1.800000    1.0000000002     0.001  inside    1.0000000001   1.247e-09     0.001  inside  pass/pass  yes/yes
+  1.900000    1.0000000002     0.001  inside    1.0000000001   1.234e-09     0.001  inside  pass/pass  yes/yes
+  2.000000    1.0000000002     0.001  inside    1.0000000001   1.222e-09     0.001  inside  pass/pass  yes/yes
+  2.100000    1.0000000002     0.001  inside    1.0000000001   1.213e-09     0.001  inside  pass/pass  yes/yes
+  2.200000    1.0000000002     0.001  inside    1.0000000001   1.204e-09     0.001  inside  pass/pass  yes/yes
+  2.300000    1.0000000002     0.001  inside    1.0000000001   1.197e-09     0.001  inside  pass/pass  yes/yes
+  2.400000    1.0000000002     0.001  inside    1.0000000001   1.190e-09     0.001  inside  pass/pass  yes/yes
+  2.500000    1.0000000002     0.001  inside    1.0000000001   1.184e-09     0.001  inside  pass/pass  yes/yes
+  2.600000    1.0000000002     0.001  inside    1.0000000001   1.178e-09     0.001  inside  pass/pass  yes/yes
+  2.700000    1.0000000002     0.001  inside    1.0000000001   1.174e-09     0.001  inside  pass/pass  yes/yes
+  2.800000    1.0000000002     0.001  inside    1.0000000001   1.169e-09     0.001  inside  pass/pass  yes/yes
+  2.900000    1.0000000002     0.001  inside    1.0000000001   1.165e-09     0.001  inside  pass/pass  yes/yes
+  3.000000    1.0000000002     0.001  inside    1.0000000001   1.161e-09     0.001  inside  pass/pass  yes/yes
+  3.100000    1.0000000002     0.001  inside    1.0000000001   1.158e-09     0.001  inside  pass/pass  yes/yes
+  3.200000    1.0000000002     0.001  inside    1.0000000001   1.155e-09     0.001  inside  pass/pass  yes/yes
+  3.300000    1.0000000002     0.001  inside    1.0000000001   1.152e-09     0.001  inside  pass/pass  yes/yes
+  3.400000    1.0000000002     0.001  inside    1.0000000001   1.149e-09     0.001  inside  pass/pass  yes/yes
+  3.500000    1.0000000002     0.001  inside    1.0000000001   1.146e-09     0.001  inside  pass/pass  yes/yes
+  3.600000    1.0000000002     0.001  inside    1.0000000001   1.144e-09     0.001  inside  pass/pass  yes/yes
+  3.700000    1.0000000002     0.001  inside    1.0000000001   1.142e-09     0.001  inside  pass/pass  yes/yes
+  3.800000    1.0000000002     0.001  inside    1.0000000001   1.140e-09     0.001  inside  pass/pass  yes/yes
+  3.900000    1.0000000002     0.001  inside    1.0000000001   1.138e-09     0.001  inside  pass/pass  yes/yes
+  4.000000    1.0000000002     0.001  inside    1.0000000001   1.136e-09     0.001  inside  pass/pass  yes/yes
+  4.015000    1.0000000002     0.001  inside    1.0000000001   1.136e-09     0.001  inside  pass/pass  yes/yes
+  4.017906    1.0000000002     0.001  inside    1.0000000001   1.136e-09     0.001  inside  pass/pass  yes/yes
+
+Away from the centre (dense grid). dip: the lowest interior local minimum of B
+  alpha_0   dips   dip B       r        phi/phi_c  ratio l=2 at dip  min B wall   min B outside
+  1.100000     0         nan      nan        nan               nan   2.767e-01      9.504e-02
+  1.150000     0         nan      nan        nan               nan   4.634e-01      1.932e-01
+  1.170000     0         nan      nan        nan               nan   5.376e-01      2.340e-01
+  1.200000     0         nan      nan        nan               nan   6.514e-01      2.978e-01
+  1.250000     0         nan      nan        nan               nan   8.477e-01      4.132e-01
+  1.300000     0         nan      nan        nan               nan   1.052e+00      5.386e-01
+  1.400000     0         nan      nan        nan               nan   1.480e+00      8.152e-01
+  1.500000     0         nan      nan        nan               nan   1.935e+00      1.123e+00
+  1.600000     0         nan      nan        nan               nan   2.416e+00      1.458e+00
+  1.700000     0         nan      nan        nan               nan   2.923e+00      1.818e+00
+  1.800000     0         nan      nan        nan               nan   3.454e+00      2.203e+00
+  1.900000     0         nan      nan        nan               nan   4.010e+00      2.610e+00
+  2.000000     0         nan      nan        nan               nan   4.590e+00      3.040e+00
+  2.100000     0         nan      nan        nan               nan   5.196e+00      3.489e+00
+  2.200000     0         nan      nan        nan               nan   5.825e+00      3.959e+00
+  2.300000     0         nan      nan        nan               nan   6.480e+00      4.447e+00
+  2.400000     0         nan      nan        nan               nan   7.159e+00      4.953e+00
+  2.500000     0         nan      nan        nan               nan   7.862e+00      5.476e+00
+  2.600000     0         nan      nan        nan               nan   8.589e+00      6.014e+00
+  2.700000     0         nan      nan        nan               nan   9.342e+00      6.564e+00
+  2.800000     0         nan      nan        nan               nan   1.012e+01      7.127e+00
+  2.900000     0         nan      nan        nan               nan   1.092e+01      7.697e+00
+  3.000000     0         nan      nan        nan               nan   1.174e+01      8.273e+00
+  3.100000     0         nan      nan        nan               nan   1.259e+01      8.852e+00
+  3.200000     0         nan      nan        nan               nan   1.347e+01      9.424e+00
+  3.300000     0         nan      nan        nan               nan   1.437e+01      9.984e+00
+  3.400000     0         nan      nan        nan               nan   1.529e+01      1.052e+01
+  3.500000     0         nan      nan        nan               nan   1.624e+01      1.101e+01
+  3.600000     0         nan      nan        nan               nan   1.721e+01      1.143e+01
+  3.700000     0         nan      nan        nan               nan   1.821e+01      1.171e+01
+  3.800000     0         nan      nan        nan               nan   1.923e+01      1.175e+01
+  3.900000     0         nan      nan        nan               nan   2.028e+01      1.119e+01
+  4.000000     0         nan      nan        nan               nan   2.135e+01      8.099e+00
+  4.015000     0         nan      nan        nan               nan   2.151e+01      5.390e+00
+  4.017906     0         nan      nan        nan               nan   2.154e+01      3.734e+00
+
+Failed: 
+  P1b: 1
+  P2: 1
+  I: 35 [1.100000: 3.52e-01 ... 4.017906: 3.69e+01]
