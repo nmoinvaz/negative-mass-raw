@@ -137,3 +137,21 @@ statement is derived instead from C = Γ((n+1)/2) Γ(−Λ) 2^s/(√π Γ(1+s)) 
 
 D6 is dropped (no separate check). New mutation: `ode` (E4's c·m term sign flipped in the exact F = 0 equations). Declared
 to fire D4 (my ODE differs from CLD's), D1 at every sample, D2/D3 (the zero set moves) and D5.
+
+### Addendum 2: working precision of D (written after a test run of D, before the recorded runs)
+
+A test run of Part D with the declared flat 120 digits returned r = −9.4e112 at n = 1600.7 and failed D5 there. The
+cause is precision, not physics: the regular solution at z = 1/2 holds the singular branch at a relative size of
+2^−Λ ≈ 10^−240 at n = 1600.7, which a 120-digit work space cannot resolve. The pass rules of D1 and D5 are unchanged.
+The work space is now 120 + 0.4 n digits (120 at n ≤ 0, 280 at n = 400.7, 760 at n = 1600.7). A test run at n = 100.7 and
+smaller (D1, D2, D3, D4) was unaffected: D1 differences were below 1e-90.
+
+| id | check | pass |
+|---|---|---|
+| D5p | my C at s = 0.6, n = 400.7 and 1600.7, computed at d and at d + 60 digits | relative difference < 1e-30 |
+
+New mutation `lowdps`: the flat 120 digits of the first test run. Declared to fire D5p at n = 1600.7 and D5 at n =
+1600.7. It must not fire D1, D2, D3, D4, since those have n ≤ 100.7.
+
+Also corrected before the recorded runs: D0's WKB shape took log of a negative number for x < 1 (a complex Φ); it now
+uses log|·|, a constant offset that does not enter the spread.
