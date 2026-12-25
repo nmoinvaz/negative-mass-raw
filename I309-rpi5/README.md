@@ -54,3 +54,21 @@ The comparator for script logs and dumps is #216's (`sys/compare_run.py`, `sys/c
    `proto_all_summary.txt`; `proto_all_walkrs.*` is the baseline `walkdump` re-timed in the same window). Reason: a
    plain move to the Walker changes 22 walks, which the design has to deal with before `walk.rs` changes. The baselines
    unit was frozen while they ran.
+
+## Results: baselines
+
+Crate at f402220 with `src/` unchanged. Every job of an arm ran the same three binaries (`arm_<job>.sha256`,
+`binaries.sha256`). All finished before any change to `walk.rs`.
+
+| job | exit | result | wall (h:mm:ss) |
+|---|---|---|---|
+| `base_off_global` | 0 | 17 of 17, 13 of 13 controls fired on target | 0:37:50 |
+| `base_on_global` | 1 | 16 of 17 (`scan`: 2 `NONFINITE`), 13 of 13 controls | 1:25:03 |
+| `base_off_loglog` | 0 | 20 of 20, 17 of 17 controls | 0:20:31 |
+| `base_on_loglog` | 1 | 19 of 20 (`basin`), 17 of 17 controls | 0:41:53 |
+| `base_off_offgrid` | 0 | 16 of 16 | 0:02:48 |
+| `base_on_offgrid` | 1 | 15 of 16 (`regress167` at (2, 3000) and (-2, -3000)) | 0:16:32 |
+| `base_<arm>_bin`, `_walkdump`, `_walkfull` | 0 | outputs stored | |
+
+The three feature-on failures are in unchanged code. Their counts equal #207's feature-on runs on the Mac (crate README,
+"Comparison"). They are the references for the `on` arm.
