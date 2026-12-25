@@ -121,7 +121,7 @@ def main():
             svg.text(xmap(i), y + 30 + ph + 16, base if move == "unmoved" else move, size=10, fill=INK_SOFT, anchor="middle")
             print(f"  {label.replace(chr(10), ' '):16s} {mean:+.4e}  {se:.2e}")
         y += ph + gap + 60
-    height = footnote(svg, ["m: raw I227-rpi5 runs/f64*", "p*_F: raw I227-rpi5 runs/F, D5F, D6F", "d, e, one-ulp sets: floor_split.py, raw I330-rpi5 runs/",
+    height = footnote(svg, ["m: raw I227-rpi5 runs/f64*", "p*_F: raw I227-rpi5 runs/F, D5F, D6F", "d, e, one-ulp sets: floor_split.py (commits in commit.txt), raw I330-rpi5 runs/",
                             "NumPy 2.5.4, Numba 0.68.1"], "rpi5-ubuntu (aarch64), 4 cores", [], y - 20, "https://github.com/nmoinvaz/negative-mass")
     with open(os.path.join(HERE, "floor_split_offsets.svg"), "w") as f:
         f.write(svg.finish(height))
