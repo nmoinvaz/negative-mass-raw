@@ -12,3 +12,8 @@ held to are fixed in the opening section of `notes/warp/conical_below.md` (desig
 of record. The script's stdout is committed beside the note as `conical_below_output.txt`.
 
 Contents are added below as the runs finish.
+
+- `plants.sh`, `plants/`: the plants of record (P1, P2n and P2c at eps = 1e-2 and 1e-3, all five computations), run from commit
+  4c6595bb of `wip/i345-conical-below` from `notes/warp` (`P1.txt`, `P2.txt` are the stdout; one JSON per case and method).
+  P1 9 of 9 and P2 30 of 30 checks pass (P1 in 89 s, P2 in 3107 s, one process, load 27 to 33).
+- `controls.sh`, `controls/`: the mutation controls, run from commit 73265406 (adds the `rank-A` mutation, which 4c6595bb lacked).
