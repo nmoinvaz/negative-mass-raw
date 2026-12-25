@@ -1,0 +1,76 @@
+[pass] G0[lin-1.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.2924, 2.732e+08])
+[pass] G0[lin-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.1416, 1.752e+09])
+[pass] G0[lin-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.07524, 1.516e+09])
+[pass] G0[kc-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.3617, 1.376e+09])
+[pass] G0[kc-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.2691, 1.183e+09])
+    G1 member      -10: table ends at Pi = 1.46e+06 (rho_hi 49.8); Pi = 1e12 raises
+    G1 member       -3: table ends at Pi = 1.37e+15 (rho_hi 46.7); Pi = 1e12 returns
+    G1 member       -2: table ends at Pi = 4.11e+19 (rho_hi 46.2); Pi = 1e12 returns
+    G1 member     -1.5: table ends at Pi = 4.11e+22 (rho_hi 45.9); Pi = 1e12 returns
+    G1 member     -1.1: table ends at Pi = 1.28e+25 (rho_hi 45.7); Pi = 1e12 returns
+    G1 member    -1.01: table ends at Pi = 4e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -1.001: table ends at Pi = 4.45e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -1.0001: table ends at Pi = 4.5e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member       -1: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -0.9999: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -0.999: table ends at Pi = 4.56e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.99: table ends at Pi = 5.06e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.95: table ends at Pi = 7.92e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member     -0.9: table ends at Pi = 1.32e+26 (rho_hi 45.5); Pi = 1e12 returns
+    G1 member     -0.7: table ends at Pi = 4.44e+26 (rho_hi 45.3); Pi = 1e12 returns
+    G1 member     -0.5: table ends at Pi = 1.5e+26 (rho_hi 45.1); Pi = 1e12 returns
+    G1 member     -0.3: table ends at Pi = 4.53e+23 (rho_hi 44.7); Pi = 1e12 returns
+    G1 member     -0.2: table ends at Pi = 7.95e+20 (rho_hi 44.3); Pi = 1e12 returns
+    G1 member     -0.1: table ends at Pi = 1.12e+16 (rho_hi 43.6); Pi = 1e12 returns
+    G1 member    -0.01: table ends at Pi = 6.5e+05 (rho_hi 38.6); Pi = 1e12 raises
+[pass] G1: chart_short (anchor rho_h + 1, table by pi_max = 1e12 alone) raises at Pi = 1e12 exactly where the table ends below it; the issue says c = -10 and -0.01  (raises at ['-10', '-0.01']; guard disagrees with the table end at [])
+[FAIL] S1!raised: S1 ended with an exception  (ValueError: the corner must lie in the static region)
+[FAIL] B3!raised: B3 ended with an exception  (ValueError: the corner must lie in the static region)
+[FAIL] R1!raised: R1 ended with an exception  (ValueError: the corner must lie in the static region)
+[FAIL] E1: an anchor at or inside the horizon (c = -3, rho_c = 1; c = -0.5, rho_c = rho_h - 0.1) is refused with the stock message  (ValueError: the corner must lie in the static region; None)
+[pass] P0: the mpmath reference of rho(Pi) against the closed form of A = 1 - rho_h/rho (rho_h = 2, rho_c = 3, x e^{x/rho_h} = Pi x_c e^{x_c/rho_h}) at Pi = 1e-4 ... 1e12, relative in rho - rho_h (bar 1e-30)  (max 3.9e-38)
+[FAIL] C0s[-10]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (raised ValueError: the corner must lie in the static region)
+[FAIL] C0i[-10]: independent reference: same  (raised ValueError: the corner must lie in the static region)
+[FAIL] C0s[-3]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (raised ValueError: the corner must lie in the static region)
+[FAIL] C0i[-3]: independent reference: same  (raised ValueError: the corner must lie in the static region)
+[FAIL] C0s[-0.5]: rho_c 0.475927, rho_hi 45.6, rho(1e12) 21.2318 (ref 20.5586); max 1.5e+00 at Pi = 0.0001
+[FAIL] C0i[-0.5]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.4759, rho_hi 45.6, max 1.5e+00 at Pi = 0.0001)
+[FAIL] C0s[-0.1]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (no answer in 30 s: #310's Newton iteration (static_c1_all.rho_ref) started from the chart's rho does not converge (a chart far from the reference))
+[FAIL] C0i[-0.1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -1.0249, rho_hi 45.7, max 6.0e+00 at Pi = 0.0001)
+[FAIL] C0s[-0.01]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (no answer in 30 s: #310's Newton iteration (static_c1_all.rho_ref) started from the chart's rho does not converge (a chart far from the reference))
+[FAIL] C0i[-0.01]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -6.0022, rho_hi 110.6, max 1.6e+01 at Pi = 0.0001)
+[FAIL] C0Xs[-2]: rho_c 1.62118, rho_hi 45.6, rho(1e12) 26.5093 (ref 28.0364); max 7.7e-01 at Pi = 0.0001
+[FAIL] C0Xi[-2]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.6212, rho_hi 45.6, max 7.7e-01 at Pi = 0.0001)
+[FAIL] C0Xs[-1.5]: rho_c 1.33962, rho_hi 45.6, rho(1e12) 23.5717 (ref 24.2157); max 5.2e-01 at Pi = 0.0001
+[FAIL] C0Xi[-1.5]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.3396, rho_hi 45.6, max 5.2e-01 at Pi = 0.0001)
+[FAIL] C0Xs[-1.1]: rho_c 1.07576, rho_hi 45.6, rho(1e12) 21.6124 (ref 21.7337); max 1.4e-01 at Pi = 0.0001
+[FAIL] C0Xi[-1.1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0758, rho_hi 45.6, max 1.4e-01 at Pi = 0.0001)
+[FAIL] C0Xs[-1.01]: rho_c 1.00782, rho_hi 45.6, rho(1e12) 21.2801 (ref 21.2921); max 1.6e-02 at Pi = 0.0001
+[FAIL] C0Xi[-1.01]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0078, rho_hi 45.6, max 1.6e-02 at Pi = 0.0001)
+[FAIL] C0Xs[-1.001]: rho_c 1.00079, rho_hi 45.6, rho(1e12) 21.2500 (ref 21.2512); max 1.6e-03 at Pi = 0.0001
+[FAIL] C0Xi[-1.001]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0008, rho_hi 45.6, max 1.6e-03 at Pi = 0.0001)
+[FAIL] C0Xs[-1.0001]: rho_c 1.00008, rho_hi 45.6, rho(1e12) 21.2470 (ref 21.2471); max 1.6e-04 at Pi = 0.0001
+[FAIL] C0Xi[-1.0001]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0001, rho_hi 45.6, max 1.6e-04 at Pi = 0.0001)
+[pass] C0Xs[-1]: rho_c 1, rho_hi 45.6, rho(1e12) 21.2467 (ref 21.2467); max 9.7e-14 at Pi = 0.01
+[pass] C0Xi[-1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0000, rho_hi 45.6, max 9.7e-14 at Pi = 0.01)
+[FAIL] C0Xs[-0.9999]: rho_c 0.999921, rho_hi 45.6, rho(1e12) 21.2463 (ref 21.2462); max 1.6e-04 at Pi = 0.0001
+[FAIL] C0Xi[-0.9999]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9999, rho_hi 45.6, max 1.6e-04 at Pi = 0.0001)
+[FAIL] C0Xs[-0.999]: rho_c 0.999214, rho_hi 45.6, rho(1e12) 21.2434 (ref 21.2421); max 1.6e-03 at Pi = 0.0001
+[FAIL] C0Xi[-0.999]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9992, rho_hi 45.6, max 1.6e-03 at Pi = 0.0001)
+[FAIL] C0Xs[-0.99]: rho_c 0.992116, rho_hi 45.6, rho(1e12) 21.2140 (ref 21.2019); max 1.6e-02 at Pi = 0.0001
+[FAIL] C0Xi[-0.99]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9921, rho_hi 45.6, max 1.6e-02 at Pi = 0.0001)
+[FAIL] C0Xs[-0.95]: rho_c 0.959945, rho_hi 45.6, rho(1e12) 21.0916 (ref 21.0311); max 8.3e-02 at Pi = 0.0001
+[FAIL] C0Xi[-0.95]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9599, rho_hi 45.6, max 8.3e-02 at Pi = 0.0001)
+[FAIL] C0Xs[-0.9]: rho_c 0.918174, rho_hi 45.6, rho(1e12) 20.9584 (ref 20.8371); max 1.7e-01 at Pi = 0.0001
+[FAIL] C0Xi[-0.9]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9182, rho_hi 45.6, max 1.7e-01 at Pi = 0.0001)
+[FAIL] C0Xs[-0.7]: rho_c 0.72808, rho_hi 45.6, rho(1e12) 20.7144 (ref 20.3399); max 6.6e-01 at Pi = 0.0001
+[FAIL] C0Xi[-0.7]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.7281, rho_hi 45.6, max 6.6e-01 at Pi = 0.0001)
+[FAIL] C0Xs[-0.3]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (no answer in 30 s: #310's Newton iteration (static_c1_all.rho_ref) started from the chart's rho does not converge (a chart far from the reference))
+[FAIL] C0Xi[-0.3]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.0732, rho_hi 45.6, max 2.9e+00 at Pi = 0.0001)
+[FAIL] C0Xs[-0.2]: stock class at rho_h + 1: chart rho(Pi) against mpmath at Pi = 1e-4 ... 1e12  (no answer in 30 s: #310's Newton iteration (static_c1_all.rho_ref) started from the chart's rho does not converge (a chart far from the reference))
+[FAIL] C0Xi[-0.2]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -0.2842, rho_hi 45.6, max 4.0e+00 at Pi = 0.0001)
+[pass] A1[1.000]: c = -1.5, anchor rho_c = 1.0000: the chart against the independent reference (bar 1e-09)  (max 4.7e-13)
+[FAIL] A1[3.000]: c = -1.5, anchor rho_c = 3.0000: the chart against the independent reference (bar 1e-09)  (max 9.6e-01)
+[FAIL] A1[1.340]: c = -1.5, anchor rho_c = 1.3396: the chart against the independent reference (bar 1e-09)  (max 5.2e-01)
+54 checks, 44 failed, 160 s
+exit 1

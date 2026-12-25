@@ -1,0 +1,7 @@
+      I0 = 1.01490360992840889212569369765 (cumulative panels), 1.01490360992840889212569369765 (cminus1_mode.I0_quad); difference 2.3e-41; 21 s
+      shooting done 24 s
+PASS  N3: Y_inf = Y_ref (1 - F/I0) by quadrature against the solution decaying at +infinity by Taylor shooting from rho = 100, Y and Y' at rho = 0.1, 0.5, 1, 3, 10 (dps 40)  (spread of the 10 ratios 2.99e-35 (declared <= 1e-20))
+PASS  N4: the shooting solution matched to {Y_ref, Y_b} at rho = 0.1: coefficient of rho^(1/2) nonzero and equal to the ratio to Y_inf, b/a = -1/I0  (|b/a + 1/I0|/(1/I0) = 2.81e-36; a/ratio - 1 = 4.28e-36 (declared <= 1e-20 each); b/a = -0.9853152459183190904806586)
+PASS  N5: c2 = (dT dr + dN dr)/2 of #248's slice functional on delta r = Y_inf e^{kappa t} (Y_inf from the shooting match), expected sqrt(Pi(1)) in #248's chart (Pi(1) = e^{2H(1)}), three slices  (V0 = 0.0: c2 = 1.57243313351 (h = 0.02: 1.572425296, 0.01: 1.572432644, 0.005: 1.572433103), |c2/expected - 1| = 1.2e-13; V0 = 0.5: c2 = 1.5724331335063 (h = 0.02: 1.572400468, 0.01: 1.572431117, 0.005: 1.572433008), |c2/expected - 1| = 2.4e-12; V0 = 1.0: c2 = 1.5724331333695 (h = 0.02: 1.572026328, 0.01: 1.572408185, 0.005: 1.572431582), |c2/expected - 1| = 8.9e-11; expected sqrt(Pi(1)) = 1.5724331335102, Pi(1) = 2.47254595936; with Y_inf(rho = 1) = 1 instead: c2 = 2.645425169042 (Y_inf(1) = 0.59439713204197 in the rho^(1/2) normalisation))
+      elapsed 25 s
+3 checks, 3 pass; failed: []; mutation None; 25 s
