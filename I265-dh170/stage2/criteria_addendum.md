@@ -45,3 +45,35 @@ low part is below f64's normal range (PA: 826, PF: 778 coefficients; f64 and dd:
 a rounding into the part above, which is still normal (one case: 1.3367773794922551e-307 against the part-wise product). The
 test keeps bit equality for every coefficient with no underflowing part, and for the others requires the value to agree within
 2^-1070 (16 times the smallest subnormal). Step points and widths stay bit-equal in every cell.
+
+## Fire-set correction for `ShiftNoExponent` in T2b dd (declared before any control ran, 2026-12-25)
+
+`criteria.md` declares `ShiftNoExponent` firing T2a and T2b in dd and qd. T2b dd has one distinct point (step 0 is one ulp long;
+the coordinator accepted this on #265), the start of the step, where `delta` is 0. The control shifts by `delta` where
+the library shifts by `delta 2^-q`, and both are 0 there, so the control cannot fire in T2b dd. The declared set is now:
+
+| control | test | fires in | silent in |
+|---|---|---|---|
+| `ShiftNoExponent` | T2a | dd, qd | |
+| `ShiftNoExponent` | T2b | qd | dd (one point, `delta` = 0) |
+
+T2a dd still fires it, at x0 = 5 - 1e-12 and 5 - 3e-14, inside the step. The other fire sets are as in `criteria.md`.
+
+The T3b exemption (a stored part whose scaled value is subnormal, compared within 2^-1070) gets its own planted check on
+the comparison: a difference of 2^-1060 on such a coefficient must be rejected and one of 2^-1073 accepted. The comparison is
+a function of two part lists, `underflow_matches`, tested on planted values.
+
+## Discrepancy: `CapUnscaled` fires in all 21 cells, not 14 (found at the first control run, 2026-12-25)
+
+`criteria.md` declared `CapUnscaled` silent in 7 cells (f64: PB PP; dd: PB PP; qd: PB PD PP) and firing in 14. Run on T3b's
+always-scaled wrapper (`runs/mutate_default_101118e.log`), it fires in all 21. The 14 declared-fire cells fire as a build error ("no step
+from x moves it": the steps shrink toward the path's end until none moves; f64 4 of 6, dd 5 of 7, qd 5 of 8 cells fire so).
+The 7 declared-silent cells fire as one step with a different width: PB, PP in f64 and dd; PB, PD, PP in qd.
+
+Cause: the declared predicate ("step i changes iff q < 0 and width(i) > limit 2^q / fraction") covers only the q < 0 branch.
+With q > 0 the scaled cap `cap 2^-q` is tighter than the unscaled `cap`, so a cap-bound step comes out up to 2^q too wide.
+`runs/cap_unscaled_q_sign_probe.log` counts the always-scaled table's steps by the sign of q: the seven declared-silent cells
+are exactly the cells with no step of q < 0 (and at least one of q > 0), and the control reaches them through those steps
+(PP f64: width 19.33 against 9.67, the factor 2^q with q = 1). The library's control does what its doc says; the prediction
+missed a branch. Nothing was loosened: the test now asserts that the control fires in every cell, and the same wrapper
+without the control passes T3b in all 21 (so each cell is silent without it and fires with it).
