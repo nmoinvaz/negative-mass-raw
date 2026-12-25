@@ -1,0 +1,910 @@
+diff --git a/README.md b/README.md
+index 86c4523..2e0ccc8 100644
+--- a/README.md
++++ b/README.md
+@@ -122,7 +122,7 @@ and, at each step's start, the Taylor coefficients of every A_g (`Coefficients`)
+ | `implicit::Scalar`, `Real` | the numbers: `f64`, `DD`, `QD`, `OD`, and `Fl<T, 1>` of any lane (duals and jets included) |
+ | `implicit::Recursion` | the Taylor series of one step: order k of N set to zero and solved for `y''_k`, one division by `A0 = dN/dy''` per step |
+ | `implicit::Walker`, `WalkOpts`, `WalkOut` | a walk by the planner's rule (`taylor::step_from_norms`) with checkpoints, `form`, `planned` and `advance` for a caller that watches each step |
+-| `implicit::Branch` | `Project`: one Newton correction of y'' at each step's start; `Conserve`: none, N stays at its start value |
++| `implicit::Branch` | `Project`: one Newton correction of y'' at each step's start; `Conserve`: none, N stays at its start value; `Auto { reach }`: `Conserve`, with `Project`'s correction at a step that approaches a zero of `A0` (`Branch::AUTO`: `reach` 4 planned steps) |
+ | `Stop::ZeroPivot`, `Stop::Pivot`, `WalkOut::zero`, `WalkOut::crossings` | where `A0` vanishes: a step that starts at `A0 = 0`, one that starts with `\|A0\| <= pivot_abs` and the estimate of the zero, when there is one, the sign changes of `A0` between step starts and at the interior points of a step that the walk steps over (crossings, each placed at the zero of `A0`'s series in the step when that series brackets one) |
+ | `implicit::taylor_shift` | the jet of a polynomial in x about x0 in the scalar's precision |
+ 
+@@ -144,7 +144,7 @@ with an estimate of the zero, `x* = x - beta A0 / A0'` with
+ `beta` is not a positive normal number, or where the zero is not a finite coordinate; the estimate does not depend on the range
+ of `a0 / a1` or of the step's scale, and is right to the lane's precision or absent.
+ 
+-Near a double root of N in y'' use `Project`. `Conserve` keeps N at its start value, a rounding eps and not 0, and for
++Near a double root of N in y'' use `Project` or `Auto`. `Conserve` keeps N at its start value, a rounding eps and not 0, and for
+ N = eps a double root is two roots: the crossing becomes an avoided crossing, the Taylor series about a point at
+ distance d has radius about d, the steps shrink toward it, and the walk ends with `Stop::Tiny` or follows the other
+ branch. `Project` makes one Newton correction of y'' at each step's start, which reduces the residual of N when the
+@@ -155,6 +155,15 @@ roundoff too, can give an avoided crossing: for `N = z^2 - x^2` the level `N = e
+ is on the branch to roundoff (N small against `A0`) and `A0` stays away from 0, the two agree to roundoff and `Conserve`
+ costs less.
+ 
++`Branch::Auto { reach }` is `Conserve` except at a step start where `A0`'s series in the planned step has a real zero ahead
++within `reach` planned steps (the roots of `a0 + a1 s + a2 s^2`). There it corrects y'' once, as `Project` does, and forms
++the series again, so a step that triggers costs about two `Project` steps and the others a `Conserve` step
++(`WalkOut::corrections` counts the triggers). The correction has to come before the step that would reach the zero, when
++`|A0|` is still far from 0: a `Conserve` step from there stops short of the crossing and the next ones shrink to `Stop::Tiny`,
++and a rule on `|A0|` alone acts too late. `reach = 0` is `Conserve` and `Branch::AUTO` has `reach` 4; neither depends on the
++scale of N, of x or of the number type. `Auto` is no better than `Conserve` where N's terms shrink faster than the conserved
++residual (a branch that decays by many orders of magnitude): there use `Project`.
++
+ The coefficients of a series are accurate to about eps times the series' size, not to eps each: the relative error of
+ `c_k` grows about threefold per order (order k of N is a cancelling convolution), and what a step uses, `sum |dc_k| h^k`,
+ stays within roundoff of `sum |c_k| h^k`.
+diff --git a/src/control.rs b/src/control.rs
+index 0dbf669..ffab6ec 100644
+--- a/src/control.rs
++++ b/src/control.rs
+@@ -217,6 +217,12 @@ pub enum ImplicitControl {
+     LastSign,
+     /// a pivot that is not finite at the end of a `run` read for its sign
+     NoFiniteEnd,
++    /// `Branch::Auto`'s correction applied to the state and the series not formed again: the walk keeps the uncorrected
++    /// series
++    AutoNoReform,
++    /// the quadratic of A0 that `Branch::Auto` looks along formed from the coefficients as they are, not scaled by the
++    /// largest: `a1^2` overflows or flushes where A0 is about 2^500 or 2^-540
++    AutoRawQuad,
+ }
+ 
+ /// A deliberate error of the series about a sonic point ([`crate::sonic::sonic_series_with`])
+diff --git a/src/implicit.rs b/src/implicit.rs
+index d1398d7..d6c0621 100644
+--- a/src/implicit.rs
++++ b/src/implicit.rs
+@@ -22,7 +22,8 @@
+ //! seen, and one closer than `1 / (step_samples + 1)` of the step may not be. The default is 0, so a step across two zeros
+ //! reports none.
+ //!
+-//! Near a double root of N in y'' use [`Branch::Project`]; `Conserve` turns the crossing into an avoided one (see [`Branch`]).
++//! Near a double root of N in y'' use [`Branch::Project`], or [`Branch::Auto`] to take `Conserve`'s steps away from it;
++//! `Conserve` turns the crossing into an avoided one (see [`Branch`]).
+ //!
+ //! The scalar is [`Scalar`]: `f64`, double-, quad- and octo-double, and a field of any lane (`Fl<T, 1>`, with duals).
+ //! A walk ([`Walker`]) plans each step by multishoot's rule ([`Plan`], [`crate::taylor::step_from_norms`]) on the largest
+@@ -682,13 +683,41 @@ impl<T: Scalar> Recursion<T> {
+ /// `z = sqrt(x^2 + eps)`, which does not cross zero): it promises neither a zero of N nor a crossing. Where the start
+ /// is on the branch to roundoff (N small against `A0`) and `|A0|` stays away from 0, both give the branch to roundoff;
+ /// `Conserve` is then the cheaper (no evaluation of N per step) and its drift of N is bounded by the roundoff of the
+-/// steps (`WalkOut::n_rel_max`).
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++/// steps (`WalkOut::n_rel_max`). `Auto` is `Conserve` there and `Project` where a step approaches a zero of A0.
++#[derive(Clone, Copy, Debug, PartialEq)]
+ pub enum Branch {
+     /// one Newton correction of y'': `y'' -= N / A0` at the values of the state
+     Project,
+     /// none: the recursion keeps N constant along the flow
+     Conserve,
++    /// `Conserve`, except at a step start where the step approaches a zero of A0: with `hs` the planned step in the
++    /// step variable, A0's series in the step `a0 + a1 s + a2 s^2` has a real root `s_r` ahead with
++    /// `0 < dir s_r <= reach hs` (`dir` is the walk's direction). There y'' is corrected once, as `Project` does, and
++    /// the series is formed again from the corrected state. `reach` is in planned steps, so the rule has no scale of N,
++    /// of x or of the number type in it.
++    ///
++    /// A level `N = eps` of a double root splits it into an avoided crossing whose singular pair of the branch lies
++    /// next to the crossing: the series radius is about the distance to it, and a `Conserve` step stops short of the
++    /// crossing, then every step shortens (see above). Once N is corrected to about eps squared the singular part of
++    /// the series is below the tolerance and the planner takes the whole step across. That has to happen at the start
++    /// of the step before, when |A0| is still far from 0, which is why the rule looks ahead along A0's series and not
++    /// at |A0|. [`Branch::AUTO`] has `reach` 4. `reach = 0` is `Conserve`, bit for bit. A `reach` that is NaN or
++    /// negative panics in [`Walker::new`].
++    ///
++    /// A start that is formed again costs a second Taylor recursion, so a step that triggers costs about two `Project`
++    /// steps and any other a `Conserve` step ([`WalkOut::corrections`] counts the triggers). There is no hysteresis:
++    /// either mode is valid at any A0. A start whose A0 is exactly 0 is [`Stop::ZeroPivot`], as under every mode.
++    /// The direction is that of the last [`Walker::run`] or [`Walker::advance`] (forward until the first of them).
++    Auto { reach: f64 },
++}
++
++impl Branch {
++    /// the `reach` of [`Branch::AUTO`], in planned steps
++    pub const AUTO_REACH: f64 = 4.0;
++    /// `Auto` with `reach` [`Branch::AUTO_REACH`]
++    pub const AUTO: Branch = Branch::Auto {
++        reach: Branch::AUTO_REACH,
++    };
+ }
+ 
+ /// What the step planner compares with the tolerance
+@@ -818,6 +847,9 @@ pub struct WalkOut<T> {
+     pub n_rel_max: f64,
+     /// the same before the correction
+     pub n_rel_pre_max: f64,
++    /// the step starts at which `form` corrected y'' (every one under `Project`, none under `Conserve`; a start formed
++    /// twice counts twice)
++    pub corrections: usize,
+ }
+ 
+ /// The step before: what a crossing's location needs
+@@ -865,6 +897,9 @@ pub struct Walker<'a, T: Real, S: Coefficients<T>> {
+     zero: Option<Zero<T>>,
+     n_rel_max: f64,
+     n_rel_pre_max: f64,
++    corrections: usize,
++    /// the direction of the walk, 1 or -1
++    dir: f64,
+     #[cfg(feature = "mutate")]
+     control: ImplicitControl,
+ }
+@@ -914,13 +949,16 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+     /// A walk from `x0` with the state `y0`. The first step's scale is the power of two at or below |x0| (1 below 1).
+     ///
+     /// # Panics
+-    /// order below 2, tolerance or `h_scale` not positive.
++    /// order below 2, tolerance or `h_scale` not positive, or a [`Branch::Auto`] `reach` that is NaN or negative.
+     pub fn new(src: &'a S, x0: f64, y0: [T; 3], opts: WalkOpts) -> Self {
+         assert!(opts.plan.kt >= 2, "Walker::new: order {} < 2", opts.plan.kt);
+         assert!(
+             opts.plan.tol > 0.0 && opts.h_scale > 0.0,
+             "Walker::new: tol and h_scale must be positive"
+         );
++        if let Branch::Auto { reach } = opts.branch {
++            assert!(reach >= 0.0, "Walker::new: Auto reach {reach} is negative or NaN");
++        }
+         let pat = src.pattern();
+         let rec = Recursion::new(&pat, opts.plan.kt);
+         let jets = Jets::new(pat.len(), opts.plan.kt);
+@@ -946,6 +984,8 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+             zero: None,
+             n_rel_max: 0.0,
+             n_rel_pre_max: 0.0,
++            corrections: 0,
++            dir: 1.0,
+             #[cfg(feature = "mutate")]
+             control: ImplicitControl::None,
+         }
+@@ -1024,26 +1064,44 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+         if !self.first {
+             self.n_rel_pre_max = self.n_rel_pre_max.max(n_pre);
+         }
++        let nonzero = a0v.to_f64() != 0.0;
+         let mut y = self.y;
+-        if self.opts.branch == Branch::Project && a0v.to_f64() != 0.0 {
++        let mut corrected = self.opts.branch == Branch::Project && nonzero;
++        if corrected {
+             y[2] = y[2] - nv / a0v;
+         }
++        self.y = y;
++        self.rec.form(&self.jets, self.l, y);
++        if let Branch::Auto { reach } = self.opts.branch {
++            #[cfg(feature = "mutate")]
++            let stale = self.control == ImplicitControl::AutoNoReform;
++            #[cfg(not(feature = "mutate"))]
++            let stale = false;
++            if nonzero && self.approaches_zero(reach) {
++                y[2] = y[2] - nv / a0v;
++                corrected = true;
++                self.y = y;
++                if !stale {
++                    self.rec.form(&self.jets, self.l, y);
++                }
++            }
++        }
++        if corrected {
++            self.corrections += 1;
++        }
+         if !self.first {
+-            let n_post = match self.opts.branch {
+-                Branch::Project => {
+-                    let (nv2, sm2, _) = self.eval(&y);
+-                    if sm2 == 0.0 {
+-                        0.0
+-                    } else {
+-                        nv2.to_f64().abs() / sm2
+-                    }
++            let n_post = if corrected {
++                let (nv2, sm2, _) = self.eval(&y);
++                if sm2 == 0.0 {
++                    0.0
++                } else {
++                    nv2.to_f64().abs() / sm2
+                 }
+-                Branch::Conserve => n_pre,
++            } else {
++                n_pre
+             };
+             self.n_rel_max = self.n_rel_max.max(n_post);
+         }
+-        self.y = y;
+-        self.rec.form(&self.jets, self.l, y);
+         let a0 = self.rec.series.a0;
+         let a0h = a0.to_f64();
+         #[cfg(feature = "mutate")]
+@@ -1092,6 +1150,41 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+         Ok(&self.rec.series)
+     }
+ 
++    /// Whether the step about to be taken (the series just formed, planned by [`Walker::planned`]) approaches a zero of
++    /// A0: the quadratic `a0 + a1 s + a2 s^2` of A0's series in the step has a real root `s_r` ahead with
++    /// `0 < dir s_r <= reach hs`, `hs` the planned step in `s`. The coefficients are divided by the largest, which the
++    /// roots do not see, so that `a1^2` neither overflows nor flushes. No real root, a coefficient that is not finite,
++    /// or a planned step that is not a positive finite number: no.
++    fn approaches_zero(&self, reach: f64) -> bool {
++        let a = self.rec.a0_series(2);
++        let big = a.iter().map(|v| v.to_f64().abs()).fold(0.0f64, f64::max);
++        #[cfg(feature = "mutate")]
++        let big = if self.control == ImplicitControl::AutoRawQuad {
++            1.0
++        } else {
++            big
++        };
++        let hs = self.planned() / self.l;
++        if !(big.is_finite() && big > 0.0 && hs.is_finite() && hs > 0.0) {
++            return false;
++        }
++        let (a0, a1, a2) = (a[0].to_f64() / big, a[1].to_f64() / big, a[2].to_f64() / big);
++        let lim = reach * hs;
++        let ahead = |r: f64| {
++            let d = r * self.dir;
++            d > 0.0 && d <= lim
++        };
++        if a2 == 0.0 {
++            return a1 != 0.0 && ahead(-a0 / a1);
++        }
++        let disc = a1 * a1 - 4.0 * a2 * a0;
++        if disc.is_nan() || disc < 0.0 {
++            return false;
++        }
++        let q = -0.5 * (a1 + if a1 < 0.0 { -disc.sqrt() } else { disc.sqrt() });
++        ahead(q / a2) || (q != 0.0 && ahead(a0 / q))
++    }
++
+     /// The crossings of the step before, if A0 (of sign `sg` here) changed sign in it: located and recorded once per step
+     fn check_crossing(&mut self, sg: f64) {
+         #[cfg(feature = "mutate")]
+@@ -1544,6 +1637,7 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+             return Err(Stop::NonFinite);
+         }
+         let dir = if target > self.x { 1.0 } else { -1.0 };
++        self.dir = dir;
+         let rest = (target - self.x) * dir;
+         let mut h = h;
+         if h >= rest {
+@@ -1597,6 +1691,7 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+     pub fn run(&mut self, x1: f64, cps: &[f64]) -> WalkOut<T> {
+         let x0 = self.x;
+         let dir = if x1 > x0 { 1.0 } else { -1.0 };
++        self.dir = dir;
+         let mut targets: Vec<f64> = cps
+             .iter()
+             .copied()
+@@ -1663,6 +1758,7 @@ impl<'a, T: Real, S: Coefficients<T>> Walker<'a, T, S> {
+             },
+             n_rel_max: self.n_rel_max,
+             n_rel_pre_max: self.n_rel_pre_max,
++            corrections: self.corrections,
+         }
+     }
+ }
+diff --git a/tests/implicit.rs b/tests/implicit.rs
+index 3144415..15451f0 100644
+--- a/tests/implicit.rs
++++ b/tests/implicit.rs
+@@ -2870,7 +2870,9 @@ mod controls {
+             | ImplicitControl::NoStepCrossings
+             | ImplicitControl::BackwardBracket
+             | ImplicitControl::LastSign
+-            | ImplicitControl::NoFiniteEnd => [false; 6],
++            | ImplicitControl::NoFiniteEnd
++            | ImplicitControl::AutoNoReform
++            | ImplicitControl::AutoRawQuad => [false; 6],
+         }
+     }
+ 
+@@ -3065,3 +3067,611 @@ mod controls {
+         controls_lane::<QD>();
+     }
+ }
++
++// ---------------------------------------------------------------------------------------------------------------------
++// `Branch::Auto` (#356). Pass criteria, written before the first run of the rule: the lanes, kt, tol and bar are those above;
++// `AUTO` is `Auto { reach: 4 }`, the walks are those of `run_case`:
++//
++// - rule A (`auto_met`): under `AUTO`, `closed_form` is met on all nine branches and `crossings` on the seven that have
++//   some, in f64, dd and qd; that includes K-B, R-B and R-D (9 cells) and the crossings of K-B and R-B (6 cells), which
++//   `recorded` leaves ungated under `Conserve`.
++// - rule B (`auto_steps`): on the branches without a double root (Q-A, E-up and the decay D, each with hmax 0.3 and with no
++//   cap) `Auto` and `Conserve` both end `Stop::End` with the closed form's error within bar and the step count of `Auto`
++//   within 5 % of `Conserve`'s; and `Auto` makes no correction there (no zero of A0 ahead).
++// - rule C, the control (`auto_low_reach`): `Auto { reach: 1e-3 }` fails exactly `recorded`'s cells of rule A (K-B, R-B, R-D
++//   `closed_form`; K-B, R-B `crossings`) in every lane and no other.
++// - rule D (`auto_digests`): `Auto { reach: 0 }` has `Conserve`'s digests and not `Project`'s on the nine branches; the
++//   digests of `AUTO` are pinned (`auto_pin`).
++// - rule S (`auto_scale`): K-B under `AUTO` with every coefficient of N times 2^-540, 2^-100, 2^100 and 2^520 is bit for bit the
++//   unscaled walk (end state, step count, crossings, corrections). Control (feature `mutate`, `AutoRawQuad`): the walk
++//   differs from the unscaled one at 2^520 and 2^-540, and does not at 2^-100 and 2^100.
++// - control C5 (feature `mutate`, `AutoNoReform`, `auto_no_reform`): fails exactly the cells of rule C.
++// - rule X (`auto_open_question`), report only: for each branch the corrections of `Auto`, whether its walk is `Conserve`'s
++//   and `Project`'s bit for bit, and the smallest |A0| / (largest |A0| so far) of `Conserve`'s step starts.
++// - controls of the step rule: `Auto` with `h_scale` 0.5 fails rule B on every case (C4); `closed_form`'s own controls fail on
++//   `Auto` (C6).
++// ---------------------------------------------------------------------------------------------------------------------
++
++impl PolyEq {
++    /// (y'' - y)(y'' - 2 y): the roots y and 2 y meet where y = 0 only
++    fn e() -> Self {
++        Self::new(&[((0, 0, 2), &[1]), ((1, 0, 1), &[-3]), ((2, 0, 0), &[2])])
++    }
++    /// (y'' + 3 y' + 2 y)(y'' + 3 y' + 3 y): the roots -3 y' - 2 y and -3 y' - 3 y meet where y = 0 only
++    fn decay() -> Self {
++        Self::new(&[
++            ((0, 0, 2), &[1]),
++            ((0, 1, 1), &[6]),
++            ((1, 0, 1), &[5]),
++            ((0, 2, 0), &[9]),
++            ((1, 1, 0), &[15]),
++            ((2, 0, 0), &[6]),
++        ])
++    }
++}
++
++const LOW: Branch = Branch::Auto { reach: 1e-3 };
++
++/// the planted walks of rule B: no double root on the branch
++#[derive(Clone, Copy, Debug, PartialEq)]
++enum Nd {
++    /// Q-A, y = exp(x^2 / 2)
++    QA,
++    /// E, y = exp(x)
++    EUp,
++    /// D, y = exp(-x): |A0| = y
++    Decay,
++}
++
++fn nd_eq(n: Nd) -> PolyEq {
++    match n {
++        Nd::QA => PolyEq::q(),
++        Nd::EUp => PolyEq::e(),
++        Nd::Decay => PolyEq::decay(),
++    }
++}
++
++fn nd_exact<T: TestReal>(n: Nd, x: T) -> [T; 3] {
++    match n {
++        Nd::QA => exact::<T>(Br::QA, x),
++        Nd::EUp => {
++            let e = x.exp();
++            [e, e, e]
++        }
++        Nd::Decay => {
++            let e = (-x).exp();
++            [e, -e, e]
++        }
++    }
++}
++
++/// the cases of rule B: (branch, end, hmax)
++const NO_ROOT: [(Nd, f64, f64); 6] = [
++    (Nd::QA, 3.0, 0.3),
++    (Nd::QA, 3.0, 1e300),
++    (Nd::EUp, 6.0, 0.3),
++    (Nd::EUp, 6.0, 1e300),
++    (Nd::Decay, 5.0, 0.3),
++    (Nd::Decay, 5.0, 1e300),
++];
++
++/// a walk of a rule B case from x = 0: the result and its error against the closed form at the end
++fn nd_walk<T: TestReal>(n: Nd, x1: f64, hmax: f64, mode: Branch, h_scale: f64) -> (WalkOut<T>, f64) {
++    let eq = nd_eq(n);
++    let mut o = opts::<T>(mode, hmax);
++    o.h_scale = h_scale;
++    let out = Walker::<T, _>::new(&eq, 0.0, nd_exact::<T>(n, T::zero()), o).run(x1, &[]);
++    let err = rel_err(&out.y, &nd_exact::<T>(n, T::from_f64(out.x)));
++    (out, err)
++}
++
++/// rule B on one case (dropped, and passing, where `Conserve` misses the closed form): both end, both within bar, `Auto`'s step count within 5 % of `Conserve`'s, no correction. The
++/// relative difference of the step counts is returned.
++fn auto_steps<T: TestReal>(n: Nd, x1: f64, hmax: f64, h_scale: f64) -> (Check, f64, bool) {
++    let (c, ec) = nd_walk::<T>(n, x1, hmax, Branch::Conserve, 1.0);
++    let (a, ea) = nd_walk::<T>(n, x1, hmax, Branch::AUTO, h_scale);
++    let (p, ep) = nd_walk::<T>(n, x1, hmax, Branch::Project, 1.0);
++    let b = bar::<T>();
++    let ratio = a.steps as f64 / c.steps as f64 - 1.0;
++    // a case that `Conserve` itself misses is not a case of the comparison: dropped and printed
++    let dropped = c.stop != Stop::End || ec > b;
++    let pass = dropped || (a.stop == Stop::End && ea <= b && ratio.abs() <= 0.05 && a.corrections == 0);
++    let check = Check {
++        pass,
++        detail: format!(
++            "{}{} {:?} to {} hmax {:e} h_scale {}: Conserve {} steps (err {:.1e}), Auto {} steps ({:+.2}%, {} corrections, err {:.1e}), \
++             Project {} steps (err {:.1e}, stop {:?}), bar {:.1e}",
++            if dropped { "(dropped: Conserve misses the closed form) " } else { "" },
++            T::NAME,
++            n,
++            x1,
++            hmax,
++            h_scale,
++            c.steps,
++            ec,
++            a.steps,
++            100.0 * ratio,
++            a.corrections,
++            ea,
++            p.steps,
++            ep,
++            p.stop,
++            b
++        ),
++    };
++    (check, ratio, dropped)
++}
++
++fn auto_steps_lane<T: TestReal>() {
++    let mut bad = Vec::new();
++    for (n, x1, hmax) in NO_ROOT {
++        tally(&mut bad, auto_steps::<T>(n, x1, hmax, 1.0).0, false);
++    }
++    finish(bad);
++}
++
++/// rule A, and the corrections each cell took
++fn auto_met_lane<T: TestReal>() {
++    let mut bad = Vec::new();
++    for br in BRANCHES {
++        let c = closed_form::<T>(br, Branch::AUTO, Ctl::None);
++        let k = run_case::<T>(br, Branch::AUTO, Ctl::None).out;
++        println!(
++            "{} {:?} Auto: {} corrections in {} steps",
++            T::NAME,
++            br,
++            k.corrections,
++            k.steps
++        );
++        tally(&mut bad, c, false);
++    }
++    for br in [Br::QB, Br::KA, Br::KB, Br::KC, Br::RA, Br::RB, Br::RC] {
++        tally(&mut bad, crossings::<T>(br, Branch::AUTO, Ctl::None), false);
++    }
++    finish(bad);
++}
++
++/// the cells of rule A that a mode (with a control) fails against `recorded`'s set: K-B, R-B, R-D `closed_form` and K-B, R-B
++/// `crossings`. Every cell is printed with what was declared; a cell that differs is returned.
++fn fire_set<T: TestReal>(mode: Branch, ctl: Ctl) -> Vec<String> {
++    let mut bad = Vec::new();
++    let mut fired = 0;
++    let mut line = |c: Check, want_fail: bool| {
++        println!(
++            "[{}] (declared {}) {}",
++            if c.pass { "met" } else { "NOT MET" },
++            if want_fail { "NOT MET" } else { "met" },
++            c.detail
++        );
++        fired += usize::from(!c.pass);
++        if c.pass == want_fail {
++            bad.push(c.detail);
++        }
++    };
++    for br in BRANCHES {
++        line(closed_form::<T>(br, mode, ctl), recorded(br, Branch::Conserve));
++    }
++    for br in [Br::QB, Br::KA, Br::KB, Br::KC, Br::RA, Br::RB, Br::RC] {
++        line(crossings::<T>(br, mode, ctl), matches!(br, Br::KB | Br::RB));
++    }
++    println!("{}: {} cells fail (declared 5)", T::NAME, fired);
++    bad
++}
++
++/// rule C
++fn auto_low_lane<T: TestReal>() {
++    finish(fire_set::<T>(LOW, Ctl::None));
++}
++
++fn auto_cells(mode: Branch) -> Vec<(Br, Branch)> {
++    BRANCHES.iter().map(|&br| (br, mode)).collect()
++}
++
++fn auto_digest<T: TestReal>(mode: Branch) -> (u64, u64) {
++    digests::<T>(&auto_cells(mode), &[], &[], Poke::None)
++}
++
++/// the pinned digests of `AUTO` on the nine branches: [base, full] of `digests`, from run 2 and equal on the default, `portable` and
++/// `+avx2,+fma` builds of an x86_64 machine (a regression pin of this implementation; aarch64 is the coordinator's to compare)
++fn auto_pin<T: TestReal>() -> (u64, u64) {
++    match T::NAME {
++        "f64" => (0x82760bdc8ad8fd79, 0x9b52397bd0948894),
++        "dd" => (0xeac3efdd0c5149a6, 0x3f3887e34d74c29f),
++        _ => (0x28c74f1ffae6bc95, 0x760d92a146403304),
++    }
++}
++
++/// rule D
++fn auto_digests_lane<T: TestReal>() {
++    let (conserve, project) = (auto_digest::<T>(Branch::Conserve), auto_digest::<T>(Branch::Project));
++    let zero = auto_digest::<T>(Branch::Auto { reach: 0.0 });
++    let auto = auto_digest::<T>(Branch::AUTO);
++    println!("digest-auto {} {:016x} {:016x}", T::NAME, auto.0, auto.1);
++    println!(
++        "{}: Conserve {conserve:x?}, Project {project:x?}, Auto 0 {zero:x?}",
++        T::NAME
++    );
++    assert_ne!(
++        conserve,
++        project,
++        "{}: Conserve and Project have one digest: the identity below sees nothing",
++        T::NAME
++    );
++    assert_eq!(zero, conserve, "{}: Auto 0 is not Conserve", T::NAME);
++    assert_ne!(zero, project, "{}: Auto 0 is Project", T::NAME);
++    assert_eq!(auto, auto_pin::<T>(), "{}: Auto digests {auto:x?}", T::NAME);
++}
++
++/// the K-B walk of `eq` (every coefficient of N scaled): end state parts, steps, crossings' parts, corrections
++fn kb_bits<T: TestReal, S: Coefficients<T>>(eq: &S, mode: Branch, ctl: Ctl) -> Vec<f64> {
++    let mut w = Walker::<T, _>::new(eq, 0.0, exact::<T>(Br::KB, T::zero()), opts::<T>(mode, 0.3));
++    #[cfg(feature = "mutate")]
++    if let Ctl::Lib(c) = ctl {
++        w.set_control(c);
++    }
++    let _ = ctl;
++    let out = w.run(3.0, &CPS);
++    let mut v = Vec::new();
++    for y in out.y {
++        v.extend(parts(y));
++    }
++    for k in &out.crossings {
++        v.extend(parts(k.x));
++    }
++    v.extend([out.steps as f64, out.corrections as f64, out.stop as u8 as f64]);
++    v
++}
++
++fn scaled(eq: &PolyEq, e: i32) -> RealEq {
++    let s = pow2(e);
++    RealEq {
++        pat: eq.pat.clone(),
++        polys: eq
++            .polys
++            .iter()
++            .map(|p| p.iter().map(|&c| c as f64 * s).collect())
++            .collect(),
++    }
++}
++
++const SCALES: [i32; 4] = [-540, -100, 100, 520];
++
++/// rule S
++fn auto_scale_lane<T: TestReal>() {
++    let eq = PolyEq::k();
++    let base = kb_bits::<T, _>(&eq, Branch::AUTO, Ctl::None);
++    assert!(base[base.len() - 2] > 0.0, "{}: Auto corrects nowhere on K-B", T::NAME);
++    for e in SCALES {
++        let v = kb_bits::<T, _>(&scaled(&eq, e), Branch::AUTO, Ctl::None);
++        println!(
++            "{} K-B N times 2^{e}: {} corrections (unscaled {}), bits equal {}",
++            T::NAME,
++            v[v.len() - 2],
++            base[base.len() - 2],
++            v == base
++        );
++        assert_eq!(
++            v,
++            base,
++            "{}: Auto on K-B with N times 2^{e} is not the unscaled walk",
++            T::NAME
++        );
++    }
++}
++
++macro_rules! lane_tests {
++    ($f:ident, $a:ident, $b:ident, $c:ident) => {
++        #[test]
++        fn $a() {
++            $f::<f64>();
++        }
++        #[test]
++        fn $b() {
++            $f::<DD>();
++        }
++        #[test]
++        fn $c() {
++            $f::<QD>();
++        }
++    };
++}
++
++lane_tests!(auto_met_lane, auto_met_f64, auto_met_dd, auto_met_qd);
++lane_tests!(auto_steps_lane, auto_steps_f64, auto_steps_dd, auto_steps_qd);
++lane_tests!(auto_low_lane, auto_low_reach_f64, auto_low_reach_dd, auto_low_reach_qd);
++lane_tests!(auto_digests_lane, auto_digests_f64, auto_digests_dd, auto_digests_qd);
++lane_tests!(auto_scale_lane, auto_scale_f64, auto_scale_dd, auto_scale_qd);
++
++/// Control of rule B: `Auto` with every step halved fails it on every case (the step count about doubles)
++fn auto_steps_fires<T: TestReal>() {
++    for (n, x1, hmax) in NO_ROOT {
++        let (c, ratio, dropped) = auto_steps::<T>(n, x1, hmax, 0.5);
++        show(&c);
++        if dropped {
++            continue;
++        }
++        assert!(
++            !c.pass && ratio > 0.05,
++            "control h_scale 0.5 did not fire: {}",
++            c.detail
++        );
++    }
++}
++
++#[test]
++fn auto_steps_controls() {
++    auto_steps_fires::<f64>();
++    auto_steps_fires::<DD>();
++    auto_steps_fires::<QD>();
++}
++
++/// Control of rule A: the wrong start, the wrong root and the wrong closed form fail on `Auto` as on the other modes
++#[test]
++fn auto_closed_form_controls() {
++    for ctl in [Ctl::WrongStart, Ctl::SwitchMid, Ctl::WrongForm] {
++        let c = closed_form::<DD>(Br::KA, Branch::AUTO, ctl);
++        show(&c);
++        assert!(!c.pass, "control {ctl:?} did not fire on Auto: {}", c.detail);
++    }
++}
++
++#[test]
++#[should_panic(expected = "Auto reach")]
++fn auto_nan_reach_panics() {
++    let o = opts::<f64>(Branch::Auto { reach: f64::NAN }, 0.3);
++    let _ = Walker::<f64, _>::new(&PolyEq::q(), 0.0, [1.0, 0.0, 1.0], o);
++}
++
++#[test]
++#[should_panic(expected = "Auto reach")]
++fn auto_negative_reach_panics() {
++    let o = opts::<f64>(Branch::Auto { reach: -1.0 }, 0.3);
++    let _ = Walker::<f64, _>::new(&PolyEq::q(), 0.0, [1.0, 0.0, 1.0], o);
++}
++
++/// Rule X, report only: the double roots that `Conserve` meets, under `Auto`. For each lane and branch: the corrections of
++/// `Auto` and `Project` in their steps, whether `Auto`'s end state, steps and crossings equal `Conserve`'s and `Project`'s bit
++/// for bit, and the smallest |A0| / (largest |A0| so far) of `Conserve`'s step starts (a loop of `form`, `planned` and
++/// `advance`, the walk of `run`).
++fn closest<T: TestReal>(br: Br) -> f64 {
++    let eq = eq_of(br);
++    let mut w = Walker::<T, _>::new(&eq, 0.0, exact::<T>(br, T::zero()), opts::<T>(Branch::Conserve, 0.3));
++    let targets = [0.5, 1.5, 3.0];
++    let (mut ti, mut a0_ref, mut best) = (0, 0.0f64, f64::INFINITY);
++    while w.x() < 3.0 {
++        if w.form().is_err() {
++            break;
++        }
++        let a = w.series().a0.to_f64().abs();
++        a0_ref = a0_ref.max(a);
++        best = best.min(a / a0_ref);
++        match w.advance(w.planned(), targets[ti]) {
++            Ok(adv) => ti += usize::from(adv.landed && ti + 1 < targets.len()),
++            Err(_) => break,
++        }
++    }
++    best
++}
++
++fn same_bits<T: TestReal>(a: &WalkOut<T>, b: &WalkOut<T>) -> bool {
++    let bits = |o: &WalkOut<T>| {
++        let mut v = Vec::new();
++        for y in o.y {
++            v.extend(parts(y));
++        }
++        for k in &o.crossings {
++            v.extend(parts(k.x));
++        }
++        v.extend([o.steps as f64, o.stop as u8 as f64]);
++        v
++    };
++    bits(a) == bits(b)
++}
++
++fn auto_open_lane<T: TestReal>() {
++    for br in [Br::QB, Br::KA, Br::KC, Br::RA, Br::RC, Br::KB, Br::RB, Br::RD, Br::QA] {
++        let c = run_case::<T>(br, Branch::Conserve, Ctl::None).out;
++        let a = run_case::<T>(br, Branch::AUTO, Ctl::None).out;
++        let p = run_case::<T>(br, Branch::Project, Ctl::None).out;
++        println!(
++            "open {} {:?}: Auto {} corrections of {} steps ({:?}), Project {} of {}, Conserve {} steps ({:?}); Auto = Conserve bits {}, Auto = Project bits {}; closest |A0|/ref of Conserve {:.3e}",
++            T::NAME,
++            br,
++            a.corrections,
++            a.steps,
++            a.stop,
++            p.corrections,
++            p.steps,
++            c.steps,
++            c.stop,
++            same_bits(&a, &c),
++            same_bits(&a, &p),
++            closest::<T>(br)
++        );
++    }
++}
++
++lane_tests!(
++    auto_open_lane,
++    auto_open_question_f64,
++    auto_open_question_dd,
++    auto_open_question_qd
++);
++
++/// Report only: the decay D to x = 40, where |A0| = y falls by 4e-18 and the terms of N by exp(-80). The conserved residual of
++/// N overtakes the terms, so `Conserve` and `Auto` (which corrects nowhere here) miss the closed form; `Project` does not,
++/// except by a factor 1.5 against the bar in dd with no cap on the step.
++fn auto_decay_long_lane<T: TestReal>() {
++    for hmax in [0.3, 1e300] {
++        let mut line = Vec::new();
++        for mode in [Branch::Conserve, Branch::AUTO, Branch::Project] {
++            let (o, e) = nd_walk::<T>(Nd::Decay, 40.0, hmax, mode, 1.0);
++            line.push(format!(
++                "{mode:?}: {} steps, {} corrections, stop {:?}, err {e:.1e}",
++                o.steps, o.corrections, o.stop
++            ));
++        }
++        println!(
++            "decay-long {} hmax {hmax:e} (bar {:.1e}): {}",
++            T::NAME,
++            bar::<T>(),
++            line.join("; ")
++        );
++    }
++}
++
++lane_tests!(
++    auto_decay_long_lane,
++    auto_decay_long_f64,
++    auto_decay_long_dd,
++    auto_decay_long_qd
++);
++
++/// Report only: the reaches of the grid, the cells of rule A met
++fn auto_grid_lane<T: TestReal>() {
++    for reach in [1e-3, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 64.0, f64::INFINITY] {
++        let mode = Branch::Auto { reach };
++        let cf = BRANCHES
++            .iter()
++            .filter(|&&br| closed_form::<T>(br, mode, Ctl::None).pass)
++            .count();
++        let cr = [Br::QB, Br::KA, Br::KB, Br::KC, Br::RA, Br::RB, Br::RC]
++            .iter()
++            .filter(|&&br| crossings::<T>(br, mode, Ctl::None).pass)
++            .count();
++        let worst = NO_ROOT
++            .iter()
++            .map(|&(n, x1, hmax)| {
++                let (c, _) = nd_walk::<T>(n, x1, hmax, Branch::Conserve, 1.0);
++                let (a, _) = nd_walk::<T>(n, x1, hmax, mode, 1.0);
++                (a.steps as f64 / c.steps as f64 - 1.0).abs()
++            })
++            .fold(0.0, f64::max);
++        println!(
++            "grid {} reach {reach:e}: closed_form {cf}/9, crossings {cr}/7, worst step deviation on rule B {:.2}%",
++            T::NAME,
++            100.0 * worst
++        );
++    }
++}
++
++lane_tests!(auto_grid_lane, auto_grid_f64, auto_grid_dd, auto_grid_qd);
++
++/// Report only: the folds (a fold is a double root; not part of rule B) under each mode
++#[test]
++fn auto_folds() {
++    for which in [1, 2] {
++        for mode in [Branch::Conserve, Branch::AUTO, Branch::Project] {
++            show(&fold::<f64>(which, mode, Ctl::None));
++            show(&fold::<DD>(which, mode, Ctl::None));
++            show(&fold::<QD>(which, mode, Ctl::None));
++        }
++    }
++}
++
++/// Octo-double smoke, as `octo_double` is for `Project`: K-B on `Auto` with its two crossings
++#[test]
++fn auto_octo_double() {
++    let mut bad = Vec::new();
++    tally(&mut bad, closed_form::<OD>(Br::KB, Branch::AUTO, Ctl::None), false);
++    tally(&mut bad, crossings::<OD>(Br::KB, Branch::AUTO, Ctl::None), false);
++    finish(bad);
++}
++
++#[cfg(feature = "mutate")]
++mod auto_controls {
++    use super::*;
++
++    /// Control of rule S: with the quadratic of A0 formed from the coefficients as they are, a1^2 overflows at 2^520 and flushes
++    /// to zero at 2^-540: the walk differs from the unscaled one there, and not at 2^-100 and 2^100
++    fn raw_quad_fires<T: TestReal>() {
++        let eq = PolyEq::k();
++        let l = Ctl::Lib(ImplicitControl::AutoRawQuad);
++        let base = kb_bits::<T, _>(&eq, Branch::AUTO, Ctl::None);
++        for e in SCALES {
++            let v = kb_bits::<T, _>(&scaled(&eq, e), Branch::AUTO, l);
++            let want_differ = e == 520 || e == -540;
++            println!(
++                "{} AutoRawQuad, N times 2^{e}: bits equal the unscaled Auto walk {} (declared {})",
++                T::NAME,
++                v == base,
++                !want_differ
++            );
++            assert_eq!(v != base, want_differ, "{}: AutoRawQuad at 2^{e}", T::NAME);
++        }
++    }
++
++    #[test]
++    fn auto_raw_quad_fires() {
++        raw_quad_fires::<f64>();
++        raw_quad_fires::<DD>();
++        raw_quad_fires::<QD>();
++    }
++
++    /// Control C5: the correction lost (the series not formed again) fails the cells of rule C and no other
++    fn no_reform_lane<T: TestReal>() {
++        finish(fire_set::<T>(Branch::AUTO, Ctl::Lib(ImplicitControl::AutoNoReform)));
++    }
++
++    lane_tests!(no_reform_lane, auto_no_reform_f64, auto_no_reform_dd, auto_no_reform_qd);
++}
++
++/// Report only (A3): the steps of `Conserve` around each crossing: the start `x_s` of the step that contains it, the step taken
++/// `h` and the distance `D = x* - x_s`, and for the crossings that stop the walk (K-B and R-B at sqrt 3) the last start
++/// before it. Declared: h / D >= 1 where the crossing is passed, h / D < 1 where the walk stalls.
++fn crossing_steps<T: TestReal>(br: Br) {
++    let eq = eq_of(br);
++    let mut w = Walker::<T, _>::new(&eq, 0.0, exact::<T>(br, T::zero()), opts::<T>(Branch::Conserve, 0.3));
++    let targets = [0.5, 1.5, 3.0];
++    let (mut ti, mut steps) = (0, Vec::new());
++    while w.x() < 3.0 {
++        let x = w.x();
++        if w.form().is_err() {
++            break;
++        }
++        let h = w.planned();
++        match w.advance(h, targets[ti]) {
++            Ok(adv) => {
++                ti += usize::from(adv.landed && ti + 1 < targets.len());
++                steps.push((x, w.x() - x));
++            }
++            Err(_) => {
++                steps.push((x, h));
++                break;
++            }
++        }
++    }
++    for xs in crossing_list::<T>(br) {
++        let xs = xs.to_f64();
++        let passed = steps.iter().find(|&&(x, h)| x < xs && xs <= x + h);
++        let line = match passed {
++            Some(&(x, h)) => format!(
++                "passed by the step from {x:.6} of {h:.4e}: D {:.4e}, h / D {:.3}",
++                xs - x,
++                h / (xs - x)
++            ),
++            None => {
++                let &(x, h) = steps.last().unwrap();
++                format!(
++                    "not passed; the last start {x:.12} has D {:.4e}, planned h {h:.4e}, h / D {:.3}",
++                    xs - x,
++                    h / (xs - x)
++                )
++            }
++        };
++        println!("crossing-step {} {:?} x* {xs:.6}: {line}", T::NAME, br);
++    }
++}
++
++fn auto_open_steps_lane<T: TestReal>() {
++    for br in [Br::QB, Br::KA, Br::KC, Br::RA, Br::RC, Br::KB, Br::RB] {
++        crossing_steps::<T>(br);
++    }
++}
++
++lane_tests!(
++    auto_open_steps_lane,
++    auto_open_steps_f64,
++    auto_open_steps_dd,
++    auto_open_steps_qd
++);
