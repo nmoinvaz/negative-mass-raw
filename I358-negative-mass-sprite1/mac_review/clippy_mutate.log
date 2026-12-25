@@ -1,0 +1,201 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling serde_core v1.0.229
+   Compiling syn v2.0.119
+   Compiling crossbeam-deque v0.8.8
+   Compiling zerocopy v0.8.63
+   Compiling syn v3.0.9
+   Compiling zerocopy-derive v0.8.63
+    Checking either v1.19.0
+   Compiling serde v1.0.229
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling rayon-core v1.13.0
+   Compiling cc v1.10.0
+   Compiling num-traits v0.2.19
+   Compiling serde_derive v1.0.229
+   Compiling serde_json v1.0.154
+    Checking cfg-if v1.0.5
+   Compiling libc v0.2.191
+    Checking half v2.7.1
+   Compiling alloca v0.4.0
+    Checking ciborium-io v0.2.2
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.11
+    Checking clap_lex v1.1.1
+    Checking itoa v1.0.18
+    Checking plotters-backend v0.3.7
+    Checking anstyle v1.0.14
+    Checking clap_builder v4.6.7
+    Checking regex-automata v0.4.18
+    Checking plotters-svg v0.3.7
+    Checking ciborium-ll v0.2.2
+    Checking rayon v1.12.0
+    Checking itertools v0.13.0
+    Checking same-file v1.0.6
+    Checking cast v0.3.0
+    Checking walkdir v2.5.0
+    Checking page_size v0.6.0
+    Checking tinytemplate v1.2.1
+    Checking plotters v0.3.7
+    Checking criterion-plot v0.8.2
+    Checking ciborium v0.2.2
+    Checking clap v4.6.7
+    Checking regex v1.13.1
+    Checking anes v0.1.6
+    Checking oorandom v11.1.5
+    Checking multidouble v10.5.1 (/Users/nathan/Source/negative-mass-i358-libs/multidouble)
+    Checking criterion v0.8.2
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:160:18
+    |
+160 |         for k in 0..n {
+    |                  ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:162:31
+    |
+162 |             note(&mut f, same(p.c[k], want), || {
+    |                               ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and `.enumerate()`
+    |
+160 -         for k in 0..n {
+160 +         for (k, <item>) in p.c.iter().enumerate().take(n) {
+    |
+
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:185:22
+    |
+185 |             for k in p.n..K {
+    |                      ^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:186:30
+    |
+186 |                 note(&mut f, p.c[k].exact().is_zero(), || {
+    |                              ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+185 -             for k in p.n..K {
+185 +             for (k, <item>) in p.c.iter().enumerate().take(K).skip(p.n) {
+    |
+
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:204:18
+    |
+204 |         for k in 0..n {
+    |                  ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:206:31
+    |
+206 |             note(&mut f, same(p.c[k], want), || {
+    |                               ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+204 -         for k in 0..n {
+204 +         for (k, <item>) in p.c.iter().enumerate().take(n) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:225:14
+    |
+225 |     for k in 0..K.min(33) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:227:21
+    |
+227 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+225 -     for k in 0..K.min(33) {
+225 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(33)) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:233:14
+    |
+233 |     for k in 0..K.min(32) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:236:21
+    |
+236 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+233 -     for k in 0..K.min(32) {
+233 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(32)) {
+    |
+
+error: the loop variable `k` is used to index `q.c`
+   --> tests/scalar_series.rs:259:14
+    |
+259 |     for k in 0..K {
+    |              ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:265:27
+    |
+265 |         note(&mut f, same(q.c[k], want), || {
+    |                           ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+259 -     for k in 0..K {
+259 +     for (k, <item>) in q.c.iter().enumerate().take(K) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:295:14
+    |
+295 |     for k in 1..K.min(32) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:298:21
+    |
+298 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+295 -     for k in 1..K.min(32) {
+295 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(32)).skip(1) {
+    |
+
+error: the loop variable `k` is only used to index `s.c`
+   --> tests/scalar_series.rs:549:18
+    |
+549 |         for k in 0..s.n {
+    |                  ^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:550:22
+    |
+550 |             w.extend(s.c[k].bits());
+    |                      ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator
+    |
+549 -         for k in 0..s.n {
+549 +         for <item> in s.c.iter().take(s.n) {
+    |
+
+error: could not compile `multidouble` (test "scalar_series") due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

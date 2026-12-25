@@ -1,0 +1,53 @@
+--- /home/nathan/Source/negative-mass-i309/notes/warp/conical_global/src/walk.rs	2026-12-25 07:34:27.255503696 -0800
++++ src/walk.rs	2026-12-25 12:06:25.646855894 -0800
+@@ -271,6 +271,7 @@
+         }
+         eq.taylor_coeffs(x, &gl, &mut w);
+         if w.c.iter().any(|cf| cf[..=kt].iter().any(|c| !all_finite(c))) {
++            report(&w, kt, steps.len(), x);
+             return finish(steps, Outcome::NonFinite { x }, loc);
+         }
+         #[cfg(not(feature = "locate_lib"))]
+@@ -300,6 +301,8 @@
+         }
+         let mut h = step_size(&w, &opts.plan);
+         if !(h.is_finite() && h > 0.0) {
++            let (a, b) = (multishoot::taylor::coef_norm(&w, kt - 1), multishoot::taylor::coef_norm(&w, kt));
++            eprintln!("  exit step h={h:e} x={x:e} kt={kt} tol={:e} norm[kt-1]={a:e} norm[kt]={b:e} tol/norm: {:e} {:e}", opts.plan.tol, opts.plan.tol / a, opts.plan.tol / b);
+             return finish(steps, Outcome::NonFinite { x }, loc);
+         }
+         let rest = (x1 - x) * dir;
+@@ -310,11 +313,13 @@
+         }
+         let xn = if h == rest { x1 } else { x + dir * h };
+         if xn == x {
++            eprintln!("  exit x+h==x h={h:e} x={x:e}");
+             return finish(steps, Outcome::NonFinite { x }, loc);
+         }
+         let hd = DD::from_f64(xn) - DD::from_f64(x);
+         let ns: Vec<Fl<DV, 1>> = (0..3).map(|f| horner(&w.c[f][..=kt], hd)).collect();
+         if ns.iter().any(|f| !all_finite(f)) {
++            eprintln!("  exit state h={h:e} x={x:e}");
+             return finish(steps, Outcome::NonFinite { x }, loc);
+         }
+         s = [ns[0].get(0), ns[1].get(0), ns[2].get(0)];
+@@ -323,3 +328,19 @@
+     }
+     finish(steps, Outcome::End, loc)
+ }
++
++/// the first order at which a coefficient is not finite, and log10 of the finite coefficients before it
++fn report(w: &Work<DV, 1>, kt: usize, steps: usize, x: f64) {
++    for k in 0..=kt {
++        for f in 0..3 {
++            let v = w.c[f][k].get(0);
++            if v.hi.is_finite() && v.lo.is_finite() {
++                continue;
++            }
++            let lg = |j: usize| w.c[f][j.min(kt)].get(0).hi.abs().log10();
++            let kind = if v.hi.is_nan() || v.lo.is_nan() { "nan" } else { "inf" };
++            eprintln!("  exit coefficient k={k} field={f} {kind} x={x:e} steps={steps} log10|c[k-2]|={:.2} log10|c[k-1]|={:.2} next={:.2}", lg(k.saturating_sub(2)), lg(k.saturating_sub(1)), 2.0 * lg(k.saturating_sub(1)) - lg(k.saturating_sub(2)));
++            return;
++        }
++    }
++}
