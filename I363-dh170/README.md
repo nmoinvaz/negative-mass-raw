@@ -168,3 +168,38 @@ Declared effect of `ode2`: D4 fails (my ODE is CLD's with n+1), D1 fails at ever
 (n+1)/2 − 1 − j), D5 fails at n = 1600.7. D3 and the zero part of D2 do not fire: the zeros s = −1, −2, … do not depend
 on n. The run of the unmutated script is repeated after the edit that adds the flag, so that the script of record is the
 one that produced its output.
+
+## Results (Stage 2, recorded 2026-12-25)
+
+Script `light_cone_test_field.py` (copy here, same bytes as worktree commit 41e58fd8 of branch `wip/i363-light-cone`).
+Unmutated recorded run `ls_output.txt`: 54 PASS, 0 FAIL, exit 0, 583.2 s on one core at `nice -n 10`, with a second job
+running (the `ode2` run) and load 8 to 12 from other sessions on the machine. RSS 81 to 123 MB. The earlier run of the
+script before the `ode2` flag took 514 s with the same 54 PASS; the two outputs are equal line for line apart from
+timings.
+
+| mutation | elapsed | declared | fired | file |
+|---|---|---|---|---|
+| `phi` | 530 s | R1, R2, R5 | R1, R2, R5, N0–N3, D0 | `ls_mut_phi.txt` |
+| `nexp` | 33 s | R5 | R5, N0, N1, N3 | `ls_mut_nexp.txt` |
+| `dcord` | 13 s | R4, R5, R6 | R4, R5, R6, N raised IndexError | `ls_mut_dcord.txt` |
+| `bgc` | 50 s | R0, R5 | R0, R5, F1, N0, N1, N3 | `ls_mut_bgc.txt` |
+| `char` | 41 s | R7c | R7c, R7d | `ls_mut_char.txt` |
+| `mux` | 458 s | R5, D0 | R5 (both fields), N0, N1, N3, D0 | `ls_mut_mux.txt` |
+| `frob` | 33 s | F1 | F1 (both parts) | `ls_mut_frob.txt` |
+| `null` | 41 s | N0 | N0 | `ls_mut_null.txt` |
+| `dc` | 31 s | N3, no-β/γ check | N3, no-β/γ check | `ls_mut_dc.txt` |
+| `cwrong` | 429 s | D1, D2, D3 | D1 (worst relative difference 9.0), D2b at both n; D2 and D3 did not fire | `ls_mut_cwrong.txt` |
+| `ode` | 160 s | D4, D1, D2/D3, D5 | D4, D1's polynomial-form precondition; D1's comparison, D2, D3, D5 not evaluated | `ls_mut_ode.txt` |
+| `ode2` | 467 s | D4, D1 at every sample, D2, D5 at n = 1600.7, not D3 | D4, D4b ×2, D1 (all six samples differ), D2 and D2b at both n, D5 at n = 100.7 and 1600.7, D0; D3 did not fire | `ls_mut_ode2.txt` |
+| `lowdps` | 415 s | D5p and D5 at n = 1600.7 only | D5p and D5 at n = 1600.7 only | `ls_mut_lowdps.txt` |
+
+Deviations from the declarations, reported and not fixed: `cwrong` did not fail D2 and D3, which scan my own C and do not
+use the closed form. `ode` stopped at D1's precondition, so four declared checks never ran for it; `ode2` was added for
+that, declared in Addendum 3 before it ran. `bgc`, `char`, `phi`, `mux`, `dcord` fired more than declared (the extra
+checks depend on the same input). Mutations other than `ode2` were run on the script before the `ode2` flag was added;
+the edit adds one flag to the part D derivation, and the unmutated output is unchanged (diff above), so they were not
+rerun.
+
+`graph_c_scan.py` (with the vendored `data_graphs.py`) draws `c_scan_n18p5.svg`: C(n, s) at F = 0 and n = 18.5 from
+CLD's closed form, zeros at s = −1 … −4 and poles at s = n/2 − 1 − j. The closed form stands in for my chain, which
+agrees with it to 1.8×10⁻⁹² (D1).

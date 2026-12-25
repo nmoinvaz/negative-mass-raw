@@ -1,0 +1,47 @@
+python 3.14.10 sympy 1.14.0 numpy 2.5.4 mpmath 1.3.0
+CLD (read only) /home/nathan/Source/negative-mass-i363-cld at f72e324ee61cc67e0266926eea10beafdca55f3a
+parts=['D'] mutate=['cwrong']
+
+D  F = 0: C(n,s) through my own ODE and Frobenius matching
+  my ODE for y = p - m: -x**4 + x**2 y'' + (n*x - 2*s*x**3 - 2*x**3 - 2*x) y' + (-n - s**2*x**2 - s*x**2 + 2) y = 0
+  D4 my ODE from E3, E4 equals CLD's Proposition 2 ODE: PASS 
+  a0 = n - 2, a2 = -2*s - 2, b0 = 2 - n, b2 = -s**2 - s
+  D4b residual of x 2F1 in my ODE at x = 0.6: 1.55e-120
+  D4b x 2F1((1+s)/2,(2+s)/2;(n+1)/2;x^2) solves my ODE (< 1e-60): PASS 
+  D4b my regular series equals x 2F1 at x = 0.6 (relative < 1e-60): PASS 
+  D1 C through my chain against CLD's closed form
+    n =   18.5, s =   0.6: mine 36.444000574977657676  CLD 10.933200172493297303  rel diff 2.33
+    n =   18.5, s =  -0.5: mine -1.0  CLD 0.25  rel diff 5.0
+    n =   18.5, s =  -2.3: mine -0.0016921046617239198421  CLD 0.0019459203609825078184  rel diff 1.87
+    n =   40.3, s =   0.7: mine -113.66738805818077114  CLD -39.783585820363269899  rel diff 1.86
+    n =    7.3, s =  -1.2: mine -0.11052006423641965213  CLD 0.06631203854185179128  rel diff 2.67
+    n =  100.7, s =   0.2: mine 75.525438203480557704  CLD 7.5525438203480557704  rel diff 9.0
+  D1 relative difference below 1e-40 at every sample: FAIL (worst 9.0)
+    mine n = 18.5: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    mine n = 18.5: poles ['-3.75', '-2.75', '-1.75', '-0.75', '0.25', '1.25']; unclassified []
+    CLD n = 18.5: zeros ['-4.0', '-3.0', '-2.0', '-1.0', '-1.4351583627795e-26']
+    CLD n = 18.5: poles ['-3.75', '-2.75', '-1.75', '-0.75', '0.25', '1.25']; unclassified []
+  D2 n = 18.5: every sign change classified; zeros -1..-4 and poles n/2-1-j, each to 1e-12, no other: PASS (zeros 4, poles 6, unclassified 0)
+  D3 n = 18.5: my zeros equal #34's heat-equation zeros -1, -2, -3 to 1e-11: PASS 
+  D2b n = 18.5: CLD's closed form has the same zeros and poles as my C: FAIL 
+    mine n = 40.3: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    mine n = 40.3: poles ['-3.85', '-2.85', '-1.85', '-0.85', '0.15', '1.15']; unclassified []
+    CLD n = 40.3: zeros ['-4.0', '-3.0', '-2.0', '-1.0', '-1.4351583627795e-26']
+    CLD n = 40.3: poles ['-3.85', '-2.85', '-1.85', '-0.85', '0.15', '1.15']; unclassified []
+  D2 n = 40.3: every sign change classified; zeros -1..-4 and poles n/2-1-j, each to 1e-12, no other: PASS (zeros 4, poles 6, unclassified 0)
+  D3 n = 40.3: my zeros equal #34's heat-equation zeros -1, -2, -3 to 1e-11: PASS 
+  D2b n = 40.3: CLD's closed form has the same zeros and poles as my C: FAIL 
+  D5 large n at real s = 0.6: r = -C sin(pi Lam) Gamma(1+s) / (sqrt(pi/2) n^(s+1/2))
+    n = 100.7: r = 0.987986861399, n (r - 1) = -1.2097231
+    n = 400.7: r = 0.996980458951, n (r - 1) = -1.2099301
+    n = 1600.7: r = 0.999244091658, n (r - 1) = -1.2099825
+  D5p n = 400.7: C agrees between working precisions d and d + 60 to 30 digits: PASS (relative difference 6.56e-227)
+  D5p n = 1600.7: C agrees between working precisions d and d + 60 to 30 digits: PASS (relative difference 2.11e-527)
+  D5 |r - 1| < 0.03 at n = 100.7: PASS 
+  D5 n (r - 1) within 10% of -(s+1/2)^2 at n = 1600.7: PASS (prediction -1.21)
+  D0 the transport mode against the exact fast branch at n = 100.7, s = 1.37
+    y_exact / y_transport at x = 0.5, 0.65, 0.8: ['0.50097212', '0.5007482', '0.50046614']; spread 0.001011
+  D0 the transport mode follows the exact fast branch: ratio varies by < 15% over x in {0.5, 0.65, 0.8}: PASS 
+
+elapsed 429.1 s; failed: ['D1 relative difference below 1e-40 at every sample', "D2b n = 18.5: CLD's closed form has the same zeros and poles as my C", "D2b n = 40.3: CLD's closed form has the same zeros and poles as my C"]
+exit 1
