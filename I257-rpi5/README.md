@@ -14,4 +14,4 @@ The design, acceptance, controls, mutations and their expected effects are in `n
 - `controls.txt`, `controls_mutations.txt`, `plant.txt`: the checks made before the runs of record.
 - `analyze.txt` (exit 1: R1, R5 per cell and K3 fail), `analyze_<mutation>.txt`: the verdicts and their mutations.
 - `causes.txt`: where the failing maxima sit. Looked at after the verdicts; it decides none of them.
-- `graph_I257.py`, `data_graphs.py`: the graphs.
+- `graph_I257.py`, `data_graphs.py`: the graphs, `I257_convergence.svg`, `I257_roundoff.svg`, their numbers in `graph_I257.txt`.
