@@ -1,0 +1,585 @@
+   Compiling multishoot v12.0.0 (/home/nathan/Source/negative-mass-i265-libs/multishoot)
+    Finished `release` profile [optimized] target(s) in 2m 26s
+     Running tests/table.rs (target-avx/release/build/multishoot/881adb59b18baeb0/out/table-881adb59b18baeb0)
+
+running 84 tests
+control CapUnscaled T3b PA f64: fires (build: table: no step from x = 5.907082161886892 moves it (a singularity there))
+control CapUnscaled T3b PB f64: fires (step 3: width 4.044985688213759 against 3.303795872486557)
+control CapUnscaled T3b PC f64: fires (build: table: no step from x = 13.793146941689363 moves it (a singularity there))
+control CapUnscaled T3b PD f64: fires (build: table: no step from x = 2.7804865265419045 moves it (a singularity there))
+test c3_fires ... ok
+T8 f64: fraction 0.3: Ok, 1 steps, step 0 (0.0, 7.888609052210118e-31)
+T8 f64: fraction 2^-1074: Stall { x: 1.6792775439390915e-39 }
+control NoCapShift T8: fires (Stall { x: 1.6792775439390915e-39 })
+control CapUnscaled T3b PA dd: fires (build: table: no step from x = 5.9270551902399005 moves it (a singularity there))
+control CapUnscaled T3b PB dd: fires (step 5: width 2.506303153646362 against 1.253151576823181)
+control CapUnscaled T3b PF f64: fires (build: table: no step from x = 24.091734224901103 moves it (a singularity there))
+control CapUnscaled T3b PP f64: fires (step 0: width 19.333333333333332 against 9.666666666666666)
+test control_cap_unscaled_f64 ... ok
+control CapUnscaled T3b PC dd: fires (build: table: no step from x = 13.783153203185133 moves it (a singularity there))
+control CapUnscaled T3b PD dd: fires (build: table: no step from x = 2.827414330778238 moves it (a singularity there))
+control CapUnscaled T3b PE dd: fires (build: table: no step from x = 0.6188665614422333 moves it (a singularity there))
+T1 f64: Stall { x: 4.999999999999991 }, series calls 708, scaled calls 0
+T1 f64: Stall x bits 4013fffffffffff6
+control NoExponent T1 f64: silent
+control CapUnscaled T3b PF dd: fires (build: table: no step from x = 24.05370309296505 moves it (a singularity there))
+control CapUnscaled T3b PP dd: fires (step 0: width 19.333333333333332 against 9.666666666666666)
+test control_cap_unscaled_dd ... ok
+T6 dd: NotFinite { x: 4.99999999999997, f: 0, k: 21 }, series calls 1, scaled calls 1
+control NoLadder T6 dd: fires (NotFinite { x: 4.99999999999997, f: 0, k: 21 })
+T6 qd: NotFinite { x: 4.99999999999997, f: 0, k: 21 }, series calls 1, scaled calls 1
+control NoLadder T6 qd: fires (NotFinite { x: 4.99999999999997, f: 0, k: 21 })
+T6b dd: NotFinite { x: 4.99999999999999, f: 0, k: 21 }, series calls 1
+control NoLadder T6b dd: fires (NotFinite { x: 4.99999999999999, f: 0, k: 21 }, 1 calls to series)
+T6b qd: NotFinite { x: 4.99999999999999, f: 0, k: 21 }, series calls 1
+control NoLadder T6b qd: fires (NotFinite { x: 4.99999999999999, f: 0, k: 21 }, 1 calls to series)
+test control_no_ladder ... ok
+T10 f64: Ok, 1 steps
+T10 f64: width 0 inf, first step / 2^-44 1.6e1, longest / 2^-44 1.6e1
+control NoStepScale T10: fires (1 steps, first 9.094947017729282e-13, longest 9.094947017729282e-13)
+T8 f64: fraction 0.3: Ok, 1 steps, step 0 (0.0, 7.888609052210118e-31)
+T8 f64: fraction 2^-1074: Ok, 1 steps
+T8 f64: scale -100
+control NoStepScale T8: silent
+T1 dd: Stall { x: 4.999999999999987 }, series calls 999, scaled calls 244
+T1 dd: Stall x bits 4013fffffffffff1
+control NoCapShift T1 dd: silent
+T1 dd: Ok, 829 steps, series calls 829, scaled calls 1
+control NoExponent T1 dd: fires (Ok, 829 steps)
+T1 dd: Stall { x: 4.999999999999987 }, series calls 999, scaled calls 244
+T1 dd: Stall x bits 4013fffffffffff1
+control NoStepScale T1 dd: silent
+T1 qd: Ok, 501 steps, series calls 501, scaled calls 1
+control NoExponent T1 qd: fires (Ok, 501 steps)
+T1 qd: Stall { x: 4.999999999999987 }, series calls 1051, scaled calls 628
+T1 qd: Stall x bits 4013fffffffffff1
+control NoCapShift T1 qd: silent
+control CapUnscaled T3b PA qd: fires (build: table: no step from x = 5.919862825060492 moves it (a singularity there))
+T5 dd: Ok, 689 steps, series calls 689, scaled calls 2
+control NoExponent T5 dd: fires (Ok, 689 steps)
+control CapUnscaled T3b PB qd: fires (step 5: width 2.67136535759289 against 1.9569902344951462)
+T1 qd: Stall { x: 4.999999999999987 }, series calls 1051, scaled calls 628
+T1 qd: Stall x bits 4013fffffffffff1
+control NoStepScale T1 qd: silent
+T5 qd: Ok, 187 steps, series calls 187, scaled calls 4
+control NoExponent T5 qd: fires (Ok, 187 steps)
+test control_no_exponent ... ok
+T5 qd: Stall { x: 4.999999999999987 }, series calls 349, scaled calls 351
+T5 qd: Stall x bits 4013fffffffffff1
+control NoCapShift T5 qd: silent
+T6 qd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 24
+T6 qd: Stall x bits 4013fffffffffff1
+T6 qd: rungs of the first step [2, -6, -14, -22, -30]
+control NoCapShift T6 qd: silent
+test control_no_cap_shift ... ok
+T9 f64: shifted_scaled one order: q -1, out0/M inf
+control ShiftNoRescale T9: fires (one order: q -1, out0 inf)
+T2a dd: x0 = 5 - 1.000e-12, step 873, q -43, C1 1.541e-2, coefficient error 3.451e-1
+control ShiftNoExponent T2a dd: fires (x0 = 4.999999999999: C1 1.5410307892547425e-2 above 1.0000000000000001e-24)
+T2a dd: x0 = 5 - 1.000e-12, step 873, q -43, C1 5.624e-32, coefficient error 3.451e-1
+
+thread 'control_shift_no_rescale' (2126561) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+T2a dd: x0 = 5 - 3.020e-14, step 979, q -49, C1 3.935e-34, coefficient error 6.855e-33
+
+thread 'control_shift_no_rescale' (2126561) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 22 of function 0 at x0 = 4.99999999999997 is beyond f64's range unscaled (step 979 is scaled by 2^-49); use Table::shifted_scaled
+control ShiftNoRescale T2a dd: silent
+T5 qd: Stall { x: 4.999999999999987 }, series calls 349, scaled calls 351
+T5 qd: Stall x bits 4013fffffffffff1
+control NoStepScale T5 qd: silent
+control CapUnscaled T3b PC qd: fires (build: table: no step from x = 13.79412546502224 moves it (a singularity there))
+control CapUnscaled T3b PD qd: fires (step 0: width 20 against 10)
+T6 qd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 24
+T6 qd: Stall x bits 4013fffffffffff1
+T6 qd: rungs of the first step [2, -6, -14, -22, -30]
+control NoStepScale T6 qd: silent
+test control_no_step_scale ... ok
+T2b qd: xa = 5 + 5.2274e-10, rungs tried [2, -6, -14], accepted -14, step 0 is 1.637e-11 long
+T2b qd: 5 distinct points in step 0
+T2b qd: x0 = start + 0.000e0, C1 6.540e-67, coefficient error 3.085e-65
+T2b qd: x0 = start + 4.093e-12, C1 1.941e-66, coefficient error 5.967e-1
+T2b qd: x0 = start + 8.186e-12, C1 6.832e-64, coefficient error 1.540e0
+T2b qd: x0 = start + 1.228e-11, C1 1.070e-61, coefficient error 3.028e0
+T2b qd: x0 = start + 1.637e-11, C1 1.150e-59, coefficient error 6.230e0
+control ShiftNoRescale T2b qd: silent
+test control_shift_no_rescale ... ok
+control Wide on PA dd: C1 maxE 1.126e14 (fires), C2 violations 5 (fires), steps 5
+control Wide on PB dd: C1 maxE 3.208e-9 (fires), C2 violations 2 (fires), steps 2
+control Wide on PC dd: C1 maxE 1.000e0 (fires), C2 violations 1 (fires), steps 1
+control Wide on PD dd: C1 maxE 6.520e-5 (fires), C2 violations 1 (fires), steps 1
+control Wide on PF dd: C1 maxE NaN (fires), C2 violations 5 (fires), steps 5
+control Wide on PP dd: C1 maxE 3.454e-32 (silent), C2 violations 0 (silent), steps 1
+control Wide on PA f64: C1 maxE 2.145e14 (fires), C2 violations 5 (fires), steps 5
+control Wide on PB f64: C1 maxE 1.045e-6 (fires), C2 violations 2 (fires), steps 2
+control Wide on PC f64: C1 maxE 1.000e0 (fires), C2 violations 1 (fires), steps 1
+control Wide on PD f64: C1 maxE 3.460e-1 (fires), C2 violations 1 (fires), steps 1
+control CapUnscaled T3b PE qd: fires (build: table: no step from x = 0.6236278398339293 moves it (a singularity there))
+control Wide on PF f64: C1 maxE inf (fires), C2 violations 5 (fires), steps 5
+control Wide on PP f64: C1 maxE 9.333e-16 (silent), C2 violations 0 (silent), steps 1
+T2a qd: x0 = 5 - 1.000e-12, step 918, q -44, C1 3.169e-2, coefficient error 8.233e-1
+control ShiftNoExponent T2a qd: fires (x0 = 4.999999999999: C1 3.169121665307514e-2 above 1e-54)
+control FractionOne on PA dd: C1 maxE 1.335e-22 (fires), C2 violations 115 (fires), steps 115
+T2b dd: xa = 5 + 2.1316e-14, rungs tried [2, -15], accepted -15, step 0 is 8.882e-16 long
+T2b dd: 1 distinct points in step 0
+T2b dd: x0 = start + 0.000e0, C1 1.778e-32, coefficient error 1.399e-32
+control ShiftNoExponent T2b dd: silent
+control FractionOne on PB dd: C1 maxE 5.154e-22 (fires), C2 violations 8 (fires), steps 8
+control FractionOne on PC dd: C1 maxE 1.498e-21 (fires), C2 violations 55 (fires), steps 55
+control FractionOne on PD dd: C1 maxE 4.298e-26 (silent), C2 violations 12 (fires), steps 13
+control FractionOne on PA f64: C1 maxE 2.824e-12 (fires), C2 violations 86 (fires), steps 88
+control FractionOne on PB f64: C1 maxE 2.263e-11 (fires), C2 violations 4 (fires), steps 5
+T2b qd: xa = 5 + 5.2274e-10, rungs tried [2, -6, -14], accepted -14, step 0 is 1.637e-11 long
+T2b qd: 5 distinct points in step 0
+T2b qd: x0 = start + 0.000e0, C1 6.540e-67, coefficient error 3.085e-65
+T2b qd: x0 = start + 4.093e-12, C1 7.768e-3, coefficient error 5.967e-1
+control ShiftNoExponent T2b qd: fires (x0 = 5.000000000526834: q -14, C1 7.768061254766826e-3 above 1e-54)
+test control_shift_no_exponent ... ok
+control FractionOne on PC f64: C1 maxE 4.938e-11 (fires), C2 violations 39 (fires), steps 40
+control FractionOne on PD f64: C1 maxE 9.273e-15 (silent), C2 violations 16 (fires), steps 17
+control Wide on PA qd: C1 maxE 5.629e13 (fires), C2 violations 5 (fires), steps 5
+control Wide on PB qd: C1 maxE 1.517e-14 (fires), C2 violations 2 (fires), steps 2
+control CapUnscaled T3b PF qd: fires (build: table: no step from x = 24.059848172166983 moves it (a singularity there))
+control CapUnscaled T3b PP qd: fires (step 0: width 19.333333333333332 against 9.666666666666666)
+control Wide on PC qd: C1 maxE 2.426e0 (fires), C2 violations 1 (fires), steps 1
+control Wide on PD qd: C1 maxE 2.192e-64 (silent), C2 violations 0 (silent), steps 1
+control FractionOne on PF f64: C1 maxE 2.337e-12 (fires), C2 violations 76 (fires), steps 78
+control FractionOne on PP f64: C1 maxE 9.333e-16 (silent), C2 violations 0 (silent), steps 1
+control Wide on PF qd: C1 maxE NaN (fires), C2 violations 5 (fires), steps 5
+control Wide on PP qd: C1 maxE 3.991e-65 (silent), C2 violations 0 (silent), steps 1
+control FractionOne on PF dd: C1 maxE 1.162e-22 (fires), C2 violations 106 (fires), steps 107
+control FractionOne on PP dd: C1 maxE 3.454e-32 (silent), C2 violations 0 (silent), steps 1
+control LooseTail on PA f64: C1 maxE 1.369e-6 (fires), C2 violations 86 (fires), steps 88
+control LooseTail on PB f64: C1 maxE 1.529e-4 (fires), C2 violations 4 (fires), steps 5
+control LooseTail on PA dd: C1 maxE 3.594e-6 (fires), C2 violations 63 (fires), steps 65
+control LooseTail on PB dd: C1 maxE 2.838e-4 (fires), C2 violations 4 (fires), steps 4
+control LooseTail on PC f64: C1 maxE 1.633e-5 (fires), C2 violations 40 (fires), steps 40
+control LooseTail on PD f64: C1 maxE 1.095e-8 (fires), C2 violations 13 (fires), steps 14
+control LooseTail on PC dd: C1 maxE 2.406e-5 (fires), C2 violations 30 (fires), steps 30
+control LooseTail on PD dd: C1 maxE 1.882e-8 (fires), C2 violations 5 (fires), steps 5
+control CapUnscaled T3b PS qd: fires (build: table: no step from x = 0.719023369518521 moves it (a singularity there))
+test control_cap_unscaled_qd ... ok
+test default_last_fits_small_nb ... ok
+test find_and_headroom ... ok
+test hmax_bounds_the_stored_step ... ok
+control LooseTail on PF dd: C1 maxE 4.204e-6 (fires), C2 violations 56 (fires), steps 56
+control LooseTail on PP dd: C1 maxE 3.454e-32 (silent), C2 violations 0 (silent), steps 1
+control LooseTail on PF f64: C1 maxE 8.432e-7 (fires), C2 violations 76 (fires), steps 78
+control LooseTail on PP f64: C1 maxE 9.333e-16 (silent), C2 violations 0 (silent), steps 1
+control IgnoreValidTo on PA f64: C1 maxE 5.031e-16 (silent), C2 violations 8 (fires), steps 273
+control IgnoreValidTo on PB f64: C1 maxE 3.675e0 (fires), C2 violations 2 (fires), steps 15
+path of 1e308: 13117 steps
+test huge_path_ends ... ok
+control IgnoreValidTo on PA dd: C1 maxE 1.630e-29 (silent), C2 violations 8 (fires), steps 369
+control IgnoreValidTo on PB dd: C1 maxE 1.555e1 (fires), C2 violations 2 (fires), steps 26
+control IgnoreValidTo on PF f64: C1 maxE 4.747e-16 (silent), C2 violations 8 (fires), steps 264
+plain step 6: C1 7.155e-31, coefficient error 4.873e-1
+test lookups_on_a_plain_step_return ... ok
+PE dd last=2: steps 42, C1 maxE NaN (bar 1.0e-24) at step 0 f 0 x0 0.125 h 0.875: NaN, C2 violations 0, C3 violations 0, digest 1fa6f29ad5271ccc
+control FractionOne on PA qd: C1 maxE 8.906e-46 (fires), C2 violations 115 (fires), steps 116
+control FractionOne on PB qd: C1 maxE 1.663e-45 (fires), C2 violations 9 (fires), steps 10
+PE dd last=3: steps 63, C1 maxE 2.140e-28 (bar 1.0e-24) at step 3 f 0 x0 1.38342963423409376e-1 h 7.711e-2, C2 violations 0, C3 violations 0, digest 915126641e747eaf
+control FractionOne on PC qd: C1 maxE 1.861e-44 (fires), C2 violations 58 (fires), steps 58
+control FractionOne on PD qd: C1 maxE 3.172e-64 (silent), C2 violations 0 (silent), steps 1
+PE dd last=4: steps 68, C1 maxE 1.671e-28 (bar 1.0e-24) at step 0 f 0 x0 3.55813308142051490e-2 h 8.302e-2, C2 violations 0, C3 violations 0, digest 1a15b09ea36061e0
+test pe_last_dd ... ok
+control NoShift on PA f64: C1 maxE 7.435e-2 (fires), C2 violations 0 (silent), steps 274
+control NoShift on PB f64: C1 maxE 2.726e2 (fires), C2 violations 0 (silent), steps 15
+control NoShift on PC f64: C1 maxE 1.294e-1 (fires), C2 violations 0 (silent), steps 131
+control NoShift on PD f64: C1 maxE 5.281e-1 (fires), C2 violations 0 (silent), steps 53
+PE qd last=2: steps 48, C1 maxE NaN (bar 1.0e-54) at step 0 f 0 x0 0.125 h 0.875: NaN, C2 violations 0, C3 violations 0, digest e6cefc5cc86b8d47
+PE qd last=3: steps 70, C1 maxE 1.517e-58 (bar 1.0e-54) at step 2 f 0 x0 9.55745055911249169e-2 h 7.230e-2, C2 violations 0, C3 violations 0, digest 6a3bcca1aec916cd
+control NoShift on PF f64: C1 maxE 9.274e-2 (fires), C2 violations 0 (silent), steps 266
+control NoShift on PP f64: C1 maxE 3.921e1 (fires), C2 violations 0 (silent), steps 1
+control IgnoreValidTo on PF dd: C1 maxE 1.405e-29 (silent), C2 violations 8 (fires), steps 360
+control ShiftF64 on PA f64: C1 maxE 4.471e-16 (silent), C2 violations 0 (silent), steps 274
+control ShiftF64 on PB f64: C1 maxE 1.085e-15 (silent), C2 violations 0 (silent), steps 15
+control ShiftF64 on PC f64: C1 maxE 4.761e-15 (silent), C2 violations 0 (silent), steps 131
+control ShiftF64 on PD f64: C1 maxE 7.841e-15 (silent), C2 violations 0 (silent), steps 53
+PE qd last=4: steps 72, C1 maxE 1.276e-58 (bar 1.0e-54) at step 0 f 0 x0 3.25251036939800536e-2 h 7.589e-2, C2 violations 0, C3 violations 0, digest a0ad7484339700bf
+test pe_last_qd ... ok
+control ShiftF64 on PF f64: C1 maxE 5.232e-16 (silent), C2 violations 0 (silent), steps 266
+control ShiftF64 on PP f64: C1 maxE 9.333e-16 (silent), C2 violations 0 (silent), steps 1
+test controls_f64 ... ok
+PH f64 FractionOne NoLimit: table steps 41, plane steps 86, plane error 6.684e-16 (bar 1.110e-12), ln_vol error 1.205e-11 (bar 3.440e-11), C3 violations 0
+PH f64 LooseTail Jets: table steps 55, plane steps 86, plane error 6.198e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), C3 violations 0
+test ph_controls_f64 ... ok
+control FractionOne on PF qd: C1 maxE 7.800e-46 (fires), C2 violations 106 (fires), steps 106
+PH dd FractionOne NoLimit: table steps 51, plane steps 92, plane error 2.527e-32 (bar 1.233e-28), ln_vol error 2.236e-23 (bar 3.819e-27), C3 violations 0
+control FractionOne on PP qd: C1 maxE 3.991e-65 (silent), C2 violations 0 (silent), steps 1
+PH dd LooseTail Jets: table steps 49, plane steps 93, plane error 3.828e-32 (bar 1.233e-28), ln_vol error 1.184e-22 (bar 3.819e-27), C3 violations 0
+test ph_controls_dd ... ok
+control NoShift on PA dd: C1 maxE 5.576e-2 (fires), C2 violations 0 (silent), steps 371
+control NoShift on PB dd: C1 maxE 8.538e1 (fires), C2 violations 0 (silent), steps 26
+control NoShift on PC dd: C1 maxE 8.026e-2 (fires), C2 violations 0 (silent), steps 184
+control NoShift on PD dd: C1 maxE 7.469e-1 (fires), C2 violations 0 (silent), steps 41
+PH dd clean: table steps 158, plane steps 91, plane error 9.208e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), C3 violations 0
+test ph_dd ... ok
+PH f64 clean: table steps 125, plane steps 86, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), C3 violations 0
+test ph_f64 ... ok
+PH f64 FractionOne Jets: table steps 41, plane steps 104, plane error 5.413e-16 (bar 1.110e-12), ln_vol error 2.487e-14 (bar 3.440e-11), C3 violations 0
+control LooseTail on PA qd: C1 maxE 2.895e-5 (fires), C2 violations 51 (fires), steps 51
+control LooseTail on PB qd: C1 maxE 6.794e-4 (fires), C2 violations 4 (fires), steps 4
+control LooseTail on PC qd: C1 maxE 3.793e-5 (fires), C2 violations 24 (fires), steps 24
+control LooseTail on PD qd: C1 maxE 2.192e-64 (silent), C2 violations 0 (silent), steps 1
+PH dd FractionOne Jets: table steps 51, plane steps 124, plane error 1.434e-31 (bar 1.233e-28), ln_vol error 2.367e-30 (bar 3.819e-27), C3 violations 0
+control LooseTail on PF qd: C1 maxE 2.401e-5 (fires), C2 violations 41 (fires), steps 42
+control LooseTail on PP qd: C1 maxE 3.991e-65 (silent), C2 violations 0 (silent), steps 1
+control NoShift on PF dd: C1 maxE 6.550e-2 (fires), C2 violations 0 (silent), steps 362
+control NoShift on PP dd: C1 maxE 3.921e1 (fires), C2 violations 0 (silent), steps 1
+control ShiftF64 on PA dd: C1 maxE 1.631e-29 (silent), C2 violations 0 (silent), steps 371
+control ShiftF64 on PB dd: C1 maxE 6.738e-29 (silent), C2 violations 0 (silent), steps 26
+control ShiftF64 on PC dd: C1 maxE 5.545e-28 (silent), C2 violations 0 (silent), steps 184
+control ShiftF64 on PD dd: C1 maxE 2.062e-31 (silent), C2 violations 0 (silent), steps 41
+control ShiftF64 on PF dd: C1 maxE 1.405e-29 (silent), C2 violations 0 (silent), steps 362
+control ShiftF64 on PP dd: C1 maxE 4.586e-16 (fires), C2 violations 0 (silent), steps 1
+test controls_dd ... ok
+PH qd FractionOne NoLimit: table steps 62, plane steps 97, plane error 1.933e-64 (bar 1.505e-60), ln_vol error 5.170e-47 (bar 4.662e-59), C3 violations 0
+REACH dd Jets last 2 fraction 0.3: table steps 150, plane steps 90, past w 0, max reach/w 1.0000, plane error 1.238e-31 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest c46335223200969a
+REACH dd Bare last 2 fraction 0.3: table steps 150, plane steps 90, past w 7, max reach/w 1.0336, plane error 4.595e-32 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest b709498a1ff9110f
+REACH dd Jets last 2 fraction 0.5: table steps 92, plane steps 109, past w 0, max reach/w 1.0000, plane error 3.770e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), bars pass, digest deb73475c517a4ba
+REACH dd Bare last 2 fraction 0.5: table steps 92, plane steps 90, past w 25, max reach/w 1.2633, plane error 4.103e-32 (bar 1.233e-28), ln_vol error 1.006e-29 (bar 3.819e-27), bars pass, digest caffa75596657a93
+REACH dd Jets last 2 fraction 0.7: table steps 68, plane steps 93, past w 0, max reach/w 1.0000, plane error 1.005e-31 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest 353f1c4e6a3c07c3
+REACH dd Bare last 2 fraction 0.7: table steps 68, plane steps 90, past w 57, max reach/w 1.4631, plane error 2.541e-32 (bar 1.233e-28), ln_vol error 1.981e-25 (bar 3.819e-27), bars FAIL, digest 2a86d73c94f13fab
+REACH dd Jets last 2 fraction 1: table steps 49, plane steps 117, past w 0, max reach/w 1.0000, plane error 1.117e-31 (bar 1.233e-28), ln_vol error 1.972e-31 (bar 3.819e-27), bars pass, digest 4cc5d665405f15e0
+REACH dd Bare last 2 fraction 1: table steps 49, plane steps 93, past w 48, max reach/w 1.6863, plane error 5.663e-32 (bar 1.233e-28), ln_vol error 2.123e-22 (bar 3.819e-27), bars FAIL, digest 0e5b9cf804d26a80
+REACH dd Jets last 4 fraction 0.3: table steps 158, plane steps 91, past w 0, max reach/w 1.0000, plane error 9.208e-32 (bar 1.233e-28), ln_vol error 5.916e-31 (bar 3.819e-27), bars pass, digest 0d1beb3e29f708bc
+REACH dd Bare last 4 fraction 0.3: table steps 158, plane steps 90, past w 12, max reach/w 1.0722, plane error 6.197e-32 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest e00b4ed3f3c78276
+REACH dd Jets last 4 fraction 0.5: table steps 97, plane steps 114, past w 0, max reach/w 1.0000, plane error 6.537e-32 (bar 1.233e-28), ln_vol error 7.889e-31 (bar 3.819e-27), bars pass, digest a2d761959b7f1413
+REACH dd Bare last 4 fraction 0.5: table steps 97, plane steps 90, past w 30, max reach/w 1.3067, plane error 3.658e-32 (bar 1.233e-28), ln_vol error 5.325e-30 (bar 3.819e-27), bars pass, digest 7d72fa3b911d1d6d
+control IgnoreValidTo on PA qd: C1 maxE 1.327e-59 (silent), C2 violations 8 (fires), steps 369
+control IgnoreValidTo on PB qd: C1 maxE 3.415e0 (fires), C2 violations 2 (fires), steps 31
+REACH dd Jets last 4 fraction 0.7: table steps 71, plane steps 92, past w 0, max reach/w 1.0000, plane error 3.621e-32 (bar 1.233e-28), ln_vol error 7.889e-31 (bar 3.819e-27), bars pass, digest e153eadbb81f6bb0
+REACH dd Bare last 4 fraction 0.7: table steps 71, plane steps 90, past w 33, max reach/w 1.5239, plane error 5.198e-32 (bar 1.233e-28), ln_vol error 1.152e-26 (bar 3.819e-27), bars FAIL, digest 927a9f0d0b868acb
+REACH dd Jets last 4 fraction 1: table steps 51, plane steps 124, past w 0, max reach/w 1.0000, plane error 1.434e-31 (bar 1.233e-28), ln_vol error 2.367e-30 (bar 3.819e-27), bars pass, digest 49d7cd64ad6d6be7
+REACH dd Bare last 4 fraction 1: table steps 51, plane steps 92, past w 50, max reach/w 1.7274, plane error 2.527e-32 (bar 1.233e-28), ln_vol error 2.236e-23 (bar 3.819e-27), bars FAIL, digest 0617feecab25551f
+test ph_limit_dd ... ok
+PH qd FractionOne Jets: table steps 62, plane steps 143, plane error 5.695e-64 (bar 1.505e-60), ln_vol error 1.071e-62 (bar 4.662e-59), C3 violations 0
+test ph_fraction_one_is_capped_all ... ok
+REACH f64 Jets last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Bare last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 Jets last 2 fraction 0.5: table steps 72, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.496e-16 (bar 1.110e-12), ln_vol error 1.066e-14 (bar 3.440e-11), bars pass, digest 405d6410adb5a1f7
+REACH f64 Bare last 2 fraction 0.5: table steps 72, plane steps 86, past w 12, max reach/w 1.1602, plane error 1.843e-15 (bar 1.110e-12), ln_vol error 3.908e-14 (bar 3.440e-11), bars pass, digest 9878c62511724005
+REACH f64 Jets last 2 fraction 0.7: table steps 53, plane steps 92, past w 0, max reach/w 1.0000, plane error 5.959e-16 (bar 1.110e-12), ln_vol error 1.421e-14 (bar 3.440e-11), bars pass, digest 723f2e96862b0bd9
+REACH f64 Bare last 2 fraction 0.7: table steps 53, plane steps 86, past w 25, max reach/w 1.3831, plane error 4.378e-16 (bar 1.110e-12), ln_vol error 8.882e-14 (bar 3.440e-11), bars pass, digest 9991e804c6d8f554
+REACH f64 Jets last 2 fraction 1: table steps 39, plane steps 101, past w 0, max reach/w 1.0000, plane error 1.017e-15 (bar 1.110e-12), ln_vol error 1.066e-14 (bar 3.440e-11), bars pass, digest 3cd155208de0a099
+REACH f64 Bare last 2 fraction 1: table steps 39, plane steps 86, past w 38, max reach/w 1.5629, plane error 1.113e-15 (bar 1.110e-12), ln_vol error 1.758e-11 (bar 3.440e-11), bars pass, digest ba6d6c93c20ceb9f
+REACH f64 Jets last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 Bare last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 Jets last 4 fraction 0.5: table steps 77, plane steps 96, past w 0, max reach/w 1.0000, plane error 5.716e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest 87b60411e0a5c801
+REACH f64 Bare last 4 fraction 0.5: table steps 77, plane steps 86, past w 18, max reach/w 1.2071, plane error 5.133e-16 (bar 1.110e-12), ln_vol error 3.197e-14 (bar 3.440e-11), bars pass, digest 30bc96072c5d516b
+REACH f64 Jets last 4 fraction 0.7: table steps 57, plane steps 92, past w 0, max reach/w 1.0000, plane error 1.556e-15 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest 6b242640110dc08c
+REACH f64 Bare last 4 fraction 0.7: table steps 57, plane steps 86, past w 26, max reach/w 1.3938, plane error 9.878e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), bars pass, digest 3663f30199d01688
+REACH f64 Jets last 4 fraction 1: table steps 41, plane steps 104, past w 0, max reach/w 1.0000, plane error 5.413e-16 (bar 1.110e-12), ln_vol error 2.487e-14 (bar 3.440e-11), bars pass, digest b39bfda3b13ed7fb
+REACH f64 Bare last 4 fraction 1: table steps 41, plane steps 86, past w 40, max reach/w 1.7138, plane error 6.684e-16 (bar 1.110e-12), ln_vol error 1.205e-11 (bar 3.440e-11), bars pass, digest 881338abcb8b4f32
+test ph_limit_f64 ... ok
+REACH dd NoLimit last 2 fraction 0.3: table steps 150, plane steps 90, past w 7, max reach/w 1.0336, plane error 4.595e-32 (bar 1.233e-28), ln_vol error 9.861e-31 (bar 3.819e-27), bars pass, digest b709498a1ff9110f
+REACH dd NoLimit last 2 fraction 0.5: table steps 92, plane steps 90, past w 25, max reach/w 1.2633, plane error 4.103e-32 (bar 1.233e-28), ln_vol error 1.006e-29 (bar 3.819e-27), bars pass, digest caffa75596657a93
+PH qd LooseTail Jets: table steps 45, plane steps 102, plane error 3.576e-64 (bar 1.505e-60), ln_vol error 1.523e-37 (bar 4.662e-59), C3 violations 0
+test ph_controls_qd ... ok
+REACH dd NoLimit last 2 fraction 0.7: table steps 68, plane steps 90, past w 57, max reach/w 1.4631, plane error 2.541e-32 (bar 1.233e-28), ln_vol error 1.981e-25 (bar 3.819e-27), bars FAIL, digest 2a86d73c94f13fab
+REACH f64 NoLimit last 2 fraction 0.3: table steps 116, plane steps 86, past w 0, max reach/w 0.9181, plane error 8.508e-16 (bar 1.110e-12), ln_vol error 7.105e-15 (bar 3.440e-11), bars pass, digest d35c80315614c0cf
+REACH f64 NoLimit last 2 fraction 0.5: table steps 72, plane steps 86, past w 12, max reach/w 1.1602, plane error 1.843e-15 (bar 1.110e-12), ln_vol error 3.908e-14 (bar 3.440e-11), bars pass, digest 9878c62511724005
+REACH f64 NoLimit last 2 fraction 0.7: table steps 53, plane steps 86, past w 25, max reach/w 1.3831, plane error 4.378e-16 (bar 1.110e-12), ln_vol error 8.882e-14 (bar 3.440e-11), bars pass, digest 9991e804c6d8f554
+REACH f64 NoLimit last 2 fraction 1: table steps 39, plane steps 86, past w 38, max reach/w 1.5629, plane error 1.113e-15 (bar 1.110e-12), ln_vol error 1.758e-11 (bar 3.440e-11), bars pass, digest ba6d6c93c20ceb9f
+REACH f64 NoLimit last 4 fraction 0.3: table steps 125, plane steps 86, past w 0, max reach/w 0.9699, plane error 5.374e-16 (bar 1.110e-12), ln_vol error 3.553e-15 (bar 3.440e-11), bars pass, digest ced1c61be47262de
+REACH f64 NoLimit last 4 fraction 0.5: table steps 77, plane steps 86, past w 18, max reach/w 1.2071, plane error 5.133e-16 (bar 1.110e-12), ln_vol error 3.197e-14 (bar 3.440e-11), bars pass, digest 30bc96072c5d516b
+REACH f64 NoLimit last 4 fraction 0.7: table steps 57, plane steps 86, past w 26, max reach/w 1.3938, plane error 9.878e-16 (bar 1.110e-12), ln_vol error 2.132e-14 (bar 3.440e-11), bars pass, digest 3663f30199d01688
+REACH f64 NoLimit last 4 fraction 1: table steps 41, plane steps 86, past w 40, max reach/w 1.7138, plane error 6.684e-16 (bar 1.110e-12), ln_vol error 1.205e-11 (bar 3.440e-11), bars pass, digest 881338abcb8b4f32
+test ph_nolimit_f64 ... ok
+REACH dd NoLimit last 2 fraction 1: table steps 49, plane steps 93, past w 48, max reach/w 1.6863, plane error 5.663e-32 (bar 1.233e-28), ln_vol error 2.123e-22 (bar 3.819e-27), bars FAIL, digest 0e5b9cf804d26a80
+control IgnoreValidTo on PF qd: C1 maxE 1.151e-59 (silent), C2 violations 8 (fires), steps 361
+REACH dd NoLimit last 4 fraction 0.3: table steps 158, plane steps 90, past w 12, max reach/w 1.0722, plane error 6.197e-32 (bar 1.233e-28), ln_vol error 1.381e-30 (bar 3.819e-27), bars pass, digest e00b4ed3f3c78276
+REACH dd NoLimit last 4 fraction 0.5: table steps 97, plane steps 90, past w 30, max reach/w 1.3067, plane error 3.658e-32 (bar 1.233e-28), ln_vol error 5.325e-30 (bar 3.819e-27), bars pass, digest 7d72fa3b911d1d6d
+REACH dd NoLimit last 4 fraction 0.7: table steps 71, plane steps 90, past w 33, max reach/w 1.5239, plane error 5.198e-32 (bar 1.233e-28), ln_vol error 1.152e-26 (bar 3.819e-27), bars FAIL, digest 927a9f0d0b868acb
+REACH dd NoLimit last 4 fraction 1: table steps 51, plane steps 92, past w 50, max reach/w 1.7274, plane error 2.527e-32 (bar 1.233e-28), ln_vol error 2.236e-23 (bar 3.819e-27), bars FAIL, digest 0617feecab25551f
+test ph_nolimit_dd ... ok
+control NoShift on PA qd: C1 maxE 5.592e-2 (fires), C2 violations 0 (silent), steps 371
+control NoShift on PB qd: C1 maxE 5.774e1 (fires), C2 violations 0 (silent), steps 31
+REACH qd NoLimit last 2 fraction 0.3: table steps 186, plane steps 95, past w 23, max reach/w 1.1361, plane error 2.856e-64 (bar 1.505e-60), ln_vol error 2.089e-62 (bar 4.662e-59), bars pass, digest 129f686f1e00c8d9
+control NoShift on PC qd: C1 maxE 7.197e-2 (fires), C2 violations 0 (silent), steps 193
+control NoShift on PD qd: C1 maxE 5.266e9 (fires), C2 violations 0 (silent), steps 1
+PH qd clean: table steps 193, plane steps 98, plane error 5.332e-64 (bar 1.505e-60), ln_vol error 1.231e-62 (bar 4.662e-59), C3 violations 0
+test ph_qd ... ok
+D0 dd Bare: digest e00b4ed3f3c78276, plane steps 90
+D0 dd Jets: digest 0d1beb3e29f708bc, plane steps 91
+test ph_uncapped_digest_dd ... ok
+D0 f64 Bare: digest ced1c61be47262de, plane steps 86
+D0 f64 Jets: digest ced1c61be47262de, plane steps 86
+test ph_uncapped_digest_f64 ... ok
+REACH qd Jets last 2 fraction 0.3: table steps 186, plane steps 95, past w 0, max reach/w 1.0000, plane error 1.319e-64 (bar 1.505e-60), ln_vol error 8.128e-63 (bar 4.662e-59), bars pass, digest 35e3230df4f57763
+REACH qd Bare last 2 fraction 0.3: table steps 186, plane steps 95, past w 23, max reach/w 1.1361, plane error 2.856e-64 (bar 1.505e-60), ln_vol error 2.089e-62 (bar 4.662e-59), bars pass, digest 129f686f1e00c8d9
+control NoShift on PF qd: C1 maxE 6.571e-2 (fires), C2 violations 0 (silent), steps 362
+control NoShift on PP qd: C1 maxE 3.921e1 (fires), C2 violations 0 (silent), steps 1
+D0 qd Bare: digest 96c9a0ca84fa7d58, plane steps 95
+REACH qd NoLimit last 2 fraction 0.5: table steps 114, plane steps 95, past w 37, max reach/w 1.3269, plane error 3.441e-64 (bar 1.505e-60), ln_vol error 4.289e-56 (bar 4.662e-59), bars FAIL, digest 904431773265c175
+control ShiftF64 on PA qd: C1 maxE 1.327e-59 (silent), C2 violations 0 (silent), steps 371
+control ShiftF64 on PB qd: C1 maxE 2.548e-59 (silent), C2 violations 0 (silent), steps 31
+control ShiftF64 on PC qd: C1 maxE 5.374e-58 (silent), C2 violations 0 (silent), steps 193
+control ShiftF64 on PD qd: C1 maxE 2.192e-64 (silent), C2 violations 0 (silent), steps 1
+D0 qd Jets: digest cebdf13dd442dce5, plane steps 98
+test ph_uncapped_digest_qd ... ok
+test piece_end_before_path_end ... ok
+PA dd last=4: steps 371, C1 maxE 1.631e-29 (bar 1.0e-24) at step 354 f 2 x0 2.16968401859050779e1 h 6.596e-1, C2 violations 0, C3 violations 0, digest 40b7725bcba807b5
+PB dd last=4: steps 26, C1 maxE 6.738e-29 (bar 1.0e-24) at step 24 f 0 x0 1.96531481346980748e1 h 1.173e0, C2 violations 0, C3 violations 0, digest 0e6d5d223965ee30
+PC dd last=4: steps 184, C1 maxE 5.545e-28 (bar 1.0e-24) at step 156 f 0 x0 1.28712314571979469e1 h 7.210e-2, C2 violations 0, C3 violations 0, digest 293d7cd4a0c538a2
+PD dd last=4: steps 41, C1 maxE 2.062e-31 (bar 1.0e-24) at step 39 f 0 x0 2.93911078987363439e0 h 5.645e-2, C2 violations 0, C3 violations 0, digest d5dfda665f34b30d
+PE dd last=4: steps 68, C1 maxE 1.671e-28 (bar 1.0e-24) at step 0 f 0 x0 3.55813308142051490e-2 h 8.302e-2, C2 violations 0, C3 violations 0, digest 1a15b09ea36061e0
+PF dd last=4: steps 362, C1 maxE 1.405e-29 (bar 1.0e-24) at step 8 f 2 x0 2.33876245165642942e1 h 4.918e-1, C2 violations 0, C3 violations 0, digest 3af66a801c3a3ea4
+PP dd last=4: steps 1, C1 maxE 3.454e-32 (bar 1.0e-24) at step 0 f 0 x0 2.27499999999999991e0 h 0.000e0, C2 violations 0, C3 violations 0, digest 014221d6d8a975d8
+test planted_dd ... ok
+PA f64 last=4: steps 274, C1 maxE 4.471e-16 (bar 1.0e-12) at step 270 f 2 x0 2.41400664723759810e1 h 4.902e-1, C2 violations 0, C3 violations 0, digest 280f62a3ab45ae7a
+PB f64 last=4: steps 15, C1 maxE 1.085e-15 (bar 1.0e-12) at step 8 f 0 x0 1.34191751807186215e1 h 3.397e0, C2 violations 0, C3 violations 0, digest 899abaa14b883dc3
+PC f64 last=4: steps 131, C1 maxE 4.761e-15 (bar 1.0e-12) at step 14 f 0 x0 1.09781895186540854e1 h 1.360e-1, C2 violations 0, C3 violations 0, digest d151afba86408879
+PD f64 last=4: steps 53, C1 maxE 7.841e-15 (bar 1.0e-12) at step 10 f 0 x0 4.82849617558786415e-1 h 5.529e-2, C2 violations 0, C3 violations 0, digest 799052772125188b
+PF f64 last=4: steps 266, C1 maxE 5.232e-16 (bar 1.0e-12) at step 262 f 0 x0 1.13925941485357239e-3 h 7.931e-5, C2 violations 0, C3 violations 0, digest aa43a114b56a5755
+PP f64 last=4: steps 1, C1 maxE 9.333e-16 (bar 1.0e-12) at step 0 f 0 x0 2.27499999999999991e0 h 0.000e0, C2 violations 0, C3 violations 0, digest 366eaf099a2e72de
+test planted_f64 ... ok
+REACH qd Jets last 2 fraction 0.5: table steps 114, plane steps 128, past w 0, max reach/w 1.0000, plane error 1.855e-64 (bar 1.505e-60), ln_vol error 6.837e-64 (bar 4.662e-59), bars pass, digest c48b11d8a72025d6
+REACH qd Bare last 2 fraction 0.5: table steps 114, plane steps 95, past w 37, max reach/w 1.3269, plane error 3.441e-64 (bar 1.505e-60), ln_vol error 4.289e-56 (bar 4.662e-59), bars FAIL, digest 904431773265c175
+control ShiftF64 on PF qd: C1 maxE 1.151e-59 (silent), C2 violations 0 (silent), steps 362
+control ShiftF64 on PP qd: C1 maxE 4.586e-16 (fires), C2 violations 0 (silent), steps 1
+control Unscaled on PS qd: C1 maxE NaN (fires), C2 violations 1 (fires), steps 1
+test controls_qd ... ok
+REACH qd NoLimit last 2 fraction 0.7: table steps 83, plane steps 97, past w 51, max reach/w 1.5042, plane error 3.817e-64 (bar 1.505e-60), ln_vol error 8.786e-51 (bar 4.662e-59), bars FAIL, digest 33ffae93707bdc00
+PA qd last=4: steps 371, C1 maxE 1.327e-59 (bar 1.0e-54) at step 349 f 2 x0 2.03962485259192263e1 h 7.246e-1, C2 violations 0, C3 violations 0, digest 99dd9cdd3388f413
+PB qd last=4: steps 31, C1 maxE 2.548e-59 (bar 1.0e-54) at step 29 f 0 x0 1.97019847280674760e1 h 9.151e-1, C2 violations 0, C3 violations 0, digest c935bb03e2f73308
+PC qd last=4: steps 193, C1 maxE 5.374e-58 (bar 1.0e-54) at step 189 f 0 x0 1.38686795011176081e1 h 1.389e-1, C2 violations 0, C3 violations 0, digest 00f9d0debaa7beaf
+PD qd last=4: steps 1, C1 maxE 2.192e-64 (bar 1.0e-54) at step 0 f 0 x0 2.99999999999999956e0 h 1.750e0, C2 violations 0, C3 violations 0, digest 8af916f973af2bc8
+PE qd last=4: steps 72, C1 maxE 1.276e-58 (bar 1.0e-54) at step 0 f 0 x0 3.25251036939800536e-2 h 7.589e-2, C2 violations 0, C3 violations 0, digest a0ad7484339700bf
+REACH qd Jets last 2 fraction 0.7: table steps 83, plane steps 102, past w 0, max reach/w 1.0000, plane error 1.718e-64 (bar 1.505e-60), ln_vol error 3.798e-64 (bar 4.662e-59), bars pass, digest dbe5a693fae074b0
+REACH qd Bare last 2 fraction 0.7: table steps 83, plane steps 97, past w 51, max reach/w 1.5042, plane error 3.817e-64 (bar 1.505e-60), ln_vol error 8.786e-51 (bar 4.662e-59), bars FAIL, digest 33ffae93707bdc00
+PF qd last=4: steps 362, C1 maxE 1.151e-59 (bar 1.0e-54) at step 31 f 2 x0 1.68367648823000948e1 h 9.328e-1, C2 violations 0, C3 violations 0, digest 6dc23007f314e877
+PP qd last=4: steps 1, C1 maxE 3.991e-65 (bar 1.0e-54) at step 0 f 0 x0 2.27499999999999991e0 h 0.000e0, C2 violations 0, C3 violations 0, digest d3ad435d9866e420
+REACH qd NoLimit last 2 fraction 1: table steps 60, plane steps 98, past w 59, max reach/w 1.7587, plane error 1.437e-64 (bar 1.505e-60), ln_vol error 1.079e-44 (bar 4.662e-59), bars FAIL, digest bdfa76a1bc14edc8
+PS qd last=4: steps 374, C1 maxE 1.151e-59 (bar 1.0e-54) at step 108 f 0 x0 2.78352638360742407e-4 h 2.043e-5, C2 violations 0, C3 violations 0, digest 23dd2db7c8ba1e3f
+test planted_qd ... ok
+PG f64 with the pole at 15: 23 steps
+PG dd with the pole at 15: 33 steps
+PG qd with the pole at 15: 35 steps
+test pole_off_the_path_and_nan ... ok
+PG f64: Stall at 4.99999999999999112
+test pole_on_the_path_f64 ... ok
+PG dd: NotFinite at x = 4.99999999994734790, order 29; 5 - x = 5.265e-11, overflow distance 5.307e-11
+PG qd: NotFinite at x = 4.99999286999441495, order 59; 5 - x = 7.130e-6, overflow distance 7.285e-6
+test pole_on_the_path_wide_lanes_recorded ... ok
+L5 control: a step to 0.5 w gives 0 past, reach 0.4999999999999999
+L5 control: a step to 1 w gives 0 past, reach 0.9999999999999998
+L5 control: a step to 1.5 w gives 1 past, reach 1.5000000000000004
+test reach_check_controls ... ok
+ref_scale PC f64: C1 maxE 1.000e-4 (bar 1.0e-12)
+ref_scale PC dd: C1 maxE 1.000e-4 (bar 1.0e-24)
+ref_scale PC qd: C1 maxE 1.000e-4 (bar 1.0e-54)
+test ref_scale_fires ... ok
+
+thread 'series_index_is_checked' (2126994) panicked at src/table.rs:662:9:
+Table::series: function 1 of 1
+test series_index_is_checked - should panic ... ok
+test shift_of_a_polynomial_is_exact ... ok
+
+thread 'shifted_panics_on_a_scaled_step' (2126996) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+test shifted_panics_on_a_scaled_step - should panic ... ok
+T10 f64: Ok, 16 steps
+T10 f64: width 0 inf, first step / 2^-44 1.0000000000000002e0, longest / 2^-44 1.0000000000000009e0
+test t10_a_width_past_the_range ... ok
+T1 dd: Stall { x: 4.999999999999987 }, series calls 999, scaled calls 244
+T1 dd: Stall x bits 4013fffffffffff1
+test t1_c5_dd ... ok
+T1 f64: Stall { x: 4.999999999999991 }, series calls 708, scaled calls 0
+T1 f64: Stall x bits 4013fffffffffff6
+test t1_c5_f64 ... ok
+T1 qd: Stall { x: 4.999999999999987 }, series calls 1051, scaled calls 628
+T1 qd: Stall x bits 4013fffffffffff1
+test t1_c5_qd ... ok
+T2a dd: x0 = 5 - 1.000e-12, step 873, q -43, C1 5.624e-32, coefficient error 3.451e-1
+
+thread 't2a_scaled_lookup_dd' (2127001) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+T2a dd: x0 = 5 - 3.020e-14, step 979, q -49, C1 3.935e-34, coefficient error 6.855e-33
+
+thread 't2a_scaled_lookup_dd' (2127001) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 22 of function 0 at x0 = 4.99999999999997 is beyond f64's range unscaled (step 979 is scaled by 2^-49); use Table::shifted_scaled
+test t2a_scaled_lookup_dd ... ok
+T2a qd: x0 = 5 - 1.000e-12, step 918, q -44, C1 2.524e-60, coefficient error 8.233e-1
+
+thread 't2a_scaled_lookup_qd' (2127002) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 918 is scaled by 2^-44); use Table::shifted_scaled
+T2a qd: x0 = 5 - 3.020e-14, step 1031, q -49, C1 1.557e-67, coefficient error 1.972e-65
+
+thread 't2a_scaled_lookup_qd' (2127002) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 22 of function 0 at x0 = 4.99999999999997 is beyond f64's range unscaled (step 1031 is scaled by 2^-49); use Table::shifted_scaled
+test t2a_scaled_lookup_qd ... ok
+T2b dd: xa = 5 + 2.1316e-14, rungs tried [2, -15], accepted -15, step 0 is 8.882e-16 long
+T2b dd: 1 distinct points in step 0
+T2b dd: x0 = start + 0.000e0, C1 1.778e-32, coefficient error 1.399e-32
+test t2b_accepted_rung_dd ... ok
+T2b qd: xa = 5 + 5.2274e-10, rungs tried [2, -6, -14], accepted -14, step 0 is 1.637e-11 long
+T2b qd: 5 distinct points in step 0
+T2b qd: x0 = start + 0.000e0, C1 6.540e-67, coefficient error 3.085e-65
+T2b qd: x0 = start + 4.093e-12, C1 1.941e-66, coefficient error 5.967e-1
+T2b qd: x0 = start + 8.186e-12, C1 6.832e-64, coefficient error 1.540e0
+T2b qd: x0 = start + 1.228e-11, C1 1.070e-61, coefficient error 3.028e0
+T2b qd: x0 = start + 1.637e-11, C1 1.150e-59, coefficient error 6.230e0
+test t2b_accepted_rung_qd ... ok
+T3a: 33 steps at e = 0
+test t3a_the_rule_is_covariant ... ok
+T3b PA dd: 0 coefficients with a part below f64's normal range
+T3b PA dd: 343 steps scaled
+T3b PB dd: 0 coefficients with a part below f64's normal range
+T3b PB dd: 21 steps scaled
+T3b PC dd: 0 coefficients with a part below f64's normal range
+T3b PC dd: 184 steps scaled
+T3b PD dd: 0 coefficients with a part below f64's normal range
+T3b PD dd: 41 steps scaled
+T3b PE dd: 0 coefficients with a part below f64's normal range
+T3b PE dd: 68 steps scaled
+T3b PF dd: 0 coefficients with a part below f64's normal range
+T3b PF dd: 333 steps scaled
+T3b PP dd: 0 coefficients with a part below f64's normal range
+T3b PP dd: 1 steps scaled
+test t3b_always_scaled_dd ... ok
+T3b PA f64: 0 coefficients with a part below f64's normal range
+T3b PA f64: 241 steps scaled
+T3b PB f64: 0 coefficients with a part below f64's normal range
+T3b PB f64: 15 steps scaled
+T3b PC f64: 0 coefficients with a part below f64's normal range
+T3b PC f64: 131 steps scaled
+T3b PD f64: 0 coefficients with a part below f64's normal range
+T3b PD f64: 53 steps scaled
+T3b PF f64: 0 coefficients with a part below f64's normal range
+T3b PF f64: 233 steps scaled
+T3b PP f64: 0 coefficients with a part below f64's normal range
+T3b PP f64: 1 steps scaled
+test t3b_always_scaled_f64 ... ok
+T3b PA qd: 826 coefficients with a part below f64's normal range
+T3b PA qd: 343 steps scaled
+T3b PB qd: 0 coefficients with a part below f64's normal range
+T3b PB qd: 18 steps scaled
+T3b PC qd: 0 coefficients with a part below f64's normal range
+T3b PC qd: 193 steps scaled
+T3b PD qd: 0 coefficients with a part below f64's normal range
+T3b PD qd: 1 steps scaled
+T3b PE qd: 0 coefficients with a part below f64's normal range
+T3b PE qd: 72 steps scaled
+T3b PF qd: 778 coefficients with a part below f64's normal range
+T3b PF qd: 335 steps scaled
+T3b PP qd: 0 coefficients with a part below f64's normal range
+T3b PP qd: 1 steps scaled
+T3b PS qd: 0 coefficients with a part below f64's normal range
+T3b PS qd: 373 steps scaled
+test t3b_always_scaled_qd ... ok
+T4 PA dd: always-scaled digest 243eca5b1643a676
+T4 PB dd: always-scaled digest 5bca80235ae3b909
+T4 PC dd: always-scaled digest 48704a2a1f9195f7
+T4 PD dd: always-scaled digest 7d0f1fe48e22d7be
+T4 PE dd: always-scaled digest 1c64a34713f88d1f
+T4 PF dd: always-scaled digest 2c365bd7280e3e96
+T4 PP dd: always-scaled digest 2fbf5beca187e668
+test t4_opt_in_is_quiet_dd ... ok
+T4 PA f64: always-scaled digest 756d43a0161e70ae
+T4 PB f64: always-scaled digest cc6bfea0a69d25b9
+T4 PC f64: always-scaled digest ef1a356130033a11
+T4 PD f64: always-scaled digest f1a6520bc35af359
+T4 PF f64: always-scaled digest 990220b7c6f5b334
+T4 PP f64: always-scaled digest 3b0cc182023ea37e
+test t4_opt_in_is_quiet_f64 ... ok
+T4 PA qd: always-scaled digest c4695e5602fd3dc3
+T4 PB qd: always-scaled digest 5c380c82c61e9484
+T4 PC qd: always-scaled digest 99176b28979f2abb
+T4 PD qd: always-scaled digest 267bde827f6f15e5
+T4 PE qd: always-scaled digest 1f92495ae7b93689
+T4 PF qd: always-scaled digest 1a9efda13e75452d
+T4 PP qd: always-scaled digest dae004d948e2be50
+T4 PS qd: always-scaled digest b317df8477e22316
+test t4_opt_in_is_quiet_qd ... ok
+T5 dd: Stall { x: 4.999999999999987 }, series calls 126, scaled calls 127
+T5 dd: Stall x bits 4013fffffffffff1
+test t5_first_step_scaled_dd ... ok
+T5 qd: Stall { x: 4.999999999999987 }, series calls 349, scaled calls 351
+T5 qd: Stall x bits 4013fffffffffff1
+test t5_first_step_scaled_qd ... ok
+T6 dd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 21
+T6 dd: Stall x bits 4013fffffffffff1
+T6 dd: rungs of the first step [2, -15]
+test t6_the_ladder_dd ... ok
+T6 qd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 24
+T6 qd: Stall x bits 4013fffffffffff1
+T6 qd: rungs of the first step [2, -6, -14, -22, -30]
+test t6_the_ladder_qd ... ok
+T6b dd: Stall { x: 4.99999999999999 }, series calls 1
+test t6b_start_inside_the_stall_dd ... ok
+T6b qd: Stall { x: 4.99999999999999 }, series calls 1
+test t6b_start_inside_the_stall_qd ... ok
+T7 dd: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 60
+T7 dd: Ok, 1 steps, series calls 1, scaled calls 31
+test t7_no_finite_rung_dd ... ok
+T7 f64: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 42
+T7 f64: Ok, 1 steps, series calls 1, scaled calls 22
+test t7_no_finite_rung_f64 ... ok
+T7 qd: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 127
+T7 qd: Ok, 1 steps, series calls 1, scaled calls 64
+test t7_no_finite_rung_qd ... ok
+T8 f64: fraction 0.3: Ok, 1 steps, step 0 (0.0, 7.888609052210118e-31)
+T8 f64: fraction 2^-1074: Ok, 1 steps
+T8 f64: scale -100
+test t8_a_cap_past_the_scaled_range ... ok
+T9 f64: shifted_scaled one order: q -1, out0/M 7.499999999999999e-1
+T9 f64: shifted_scaled two orders: out0/M 7.499999999999999e-1, out1 inf
+test t9_a_shift_whose_products_overflow ... ok
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 dd fraction 1: 115 steps, the floor is the limit at 215 samples
+test tablejets_limit_dd ... ok
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 f64 fraction 1: 88 steps, the floor is the limit at 185 samples
+test tablejets_limit_f64 ... ok
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 wrong input 'ignores dir' f64 fraction 0.3: 1096 violations
+L4 f64 fraction 1: 88 steps, the floor is the limit at 185 samples
+L4 wrong input 'no floor' f64 fraction 1: 222 violations
+L4 f64 fraction 0.3: 274 steps, the floor is the limit at 0 samples
+L4 wrong input 'scaled' f64 fraction 0.3: 7119 violations
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 wrong input 'ignores dir' dd fraction 0.3: 1484 violations
+L4 dd fraction 1: 115 steps, the floor is the limit at 215 samples
+L4 wrong input 'no floor' dd fraction 1: 257 violations
+L4 dd fraction 0.3: 371 steps, the floor is the limit at 0 samples
+L4 wrong input 'scaled' dd fraction 0.3: 9641 violations
+test tablejets_limit_wrong_inputs ... ok
+
+thread 'tablejets_names_an_order_beyond_nb' (2127064) panicked at src/table.rs:859:9:
+TableJets::jets: the plan asks for 3 coefficients, which exceeds the table's nb = 2
+test tablejets_names_an_order_beyond_nb - should panic ... ok
+
+thread 'tablejets_panics_over_a_scaled_step' (2127065) panicked at src/table.rs:720:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+test tablejets_panics_over_a_scaled_step - should panic ... ok
+
+thread 'tablejets_rejects_a_repeated_entry' (2127066) panicked at src/table.rs:842:9:
+TableJets::new: an entry occurs twice in the pattern
+test tablejets_rejects_a_repeated_entry - should panic ... ok
+test the_underflow_comparison_can_fail ... ok
+test tiny_path_is_not_a_stall ... ok
+test width_is_a_point_where_the_test_passes ... ok
+REACH qd NoLimit last 4 fraction 0.3: table steps 193, plane steps 95, past w 30, max reach/w 1.1676, plane error 4.519e-64 (bar 1.505e-60), ln_vol error 2.362e-62 (bar 4.662e-59), bars pass, digest 96c9a0ca84fa7d58
+REACH qd Jets last 2 fraction 1: table steps 60, plane steps 138, past w 0, max reach/w 1.0000, plane error 1.910e-64 (bar 1.505e-60), ln_vol error 9.572e-63 (bar 4.662e-59), bars pass, digest 349aa0f4aa7c476b
+REACH qd Bare last 2 fraction 1: table steps 60, plane steps 98, past w 59, max reach/w 1.7587, plane error 1.437e-64 (bar 1.505e-60), ln_vol error 1.079e-44 (bar 4.662e-59), bars FAIL, digest bdfa76a1bc14edc8
+PC od last=4: steps 316, C1 maxE 1.069e-118 (bar 1.0e-114) at step 280 f 0 x0 1.30371473587367781e1 h 4.741e-2, C2 violations 0, C3 violations 1, digest 512343075b563b4d
+test planted_od_pc ... ok
+REACH qd NoLimit last 4 fraction 0.5: table steps 118, plane steps 95, past w 37, max reach/w 1.3069, plane error 2.466e-64 (bar 1.505e-60), ln_vol error 4.061e-58 (bar 4.662e-59), bars FAIL, digest fb706574d4ae3995
+REACH qd Jets last 4 fraction 0.3: table steps 193, plane steps 98, past w 0, max reach/w 1.0000, plane error 5.332e-64 (bar 1.505e-60), ln_vol error 1.231e-62 (bar 4.662e-59), bars pass, digest cebdf13dd442dce5
+REACH qd Bare last 4 fraction 0.3: table steps 193, plane steps 95, past w 30, max reach/w 1.1676, plane error 4.519e-64 (bar 1.505e-60), ln_vol error 2.362e-62 (bar 4.662e-59), bars pass, digest 96c9a0ca84fa7d58
+REACH qd NoLimit last 4 fraction 0.7: table steps 86, plane steps 96, past w 47, max reach/w 1.5115, plane error 6.071e-64 (bar 1.505e-60), ln_vol error 4.449e-52 (bar 4.662e-59), bars FAIL, digest 2b4700fd3a8293e0
+REACH qd Jets last 4 fraction 0.5: table steps 118, plane steps 132, past w 0, max reach/w 1.0000, plane error 8.081e-65 (bar 1.505e-60), ln_vol error 1.595e-63 (bar 4.662e-59), bars pass, digest 3ade021be759d3ec
+REACH qd Bare last 4 fraction 0.5: table steps 118, plane steps 95, past w 37, max reach/w 1.3069, plane error 2.466e-64 (bar 1.505e-60), ln_vol error 4.061e-58 (bar 4.662e-59), bars FAIL, digest fb706574d4ae3995
+REACH qd NoLimit last 4 fraction 1: table steps 62, plane steps 97, past w 61, max reach/w 1.7109, plane error 1.933e-64 (bar 1.505e-60), ln_vol error 5.170e-47 (bar 4.662e-59), bars FAIL, digest 012908437c7e5c84
+test ph_nolimit_qd ... ok
+REACH qd Jets last 4 fraction 0.7: table steps 86, plane steps 105, past w 0, max reach/w 1.0000, plane error 4.248e-64 (bar 1.505e-60), ln_vol error 9.875e-64 (bar 4.662e-59), bars pass, digest 975de1586bf08cb0
+REACH qd Bare last 4 fraction 0.7: table steps 86, plane steps 96, past w 47, max reach/w 1.5115, plane error 6.071e-64 (bar 1.505e-60), ln_vol error 4.449e-52 (bar 4.662e-59), bars FAIL, digest 2b4700fd3a8293e0
+REACH qd Jets last 4 fraction 1: table steps 62, plane steps 143, past w 0, max reach/w 1.0000, plane error 5.695e-64 (bar 1.505e-60), ln_vol error 1.071e-62 (bar 4.662e-59), bars pass, digest b8fcda488b71a333
+REACH qd Bare last 4 fraction 1: table steps 62, plane steps 97, past w 61, max reach/w 1.7109, plane error 1.933e-64 (bar 1.505e-60), ln_vol error 5.170e-47 (bar 4.662e-59), bars FAIL, digest 012908437c7e5c84
+test ph_limit_qd ... ok
+
+test result: ok. 84 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 60.21s
+
