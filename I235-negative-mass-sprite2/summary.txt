@@ -1,0 +1,178 @@
+== points to alpha_c >= 2.0 (sum of chunk points to the first chunk end at or above it), refused steps in those chunks
+run                                      rc chunks points refused alpha_end median ds median th0
+run_01_pilot                              0    134    210       2  2.011843         -          -
+dev_01_floor1e-12                         0     22    220       0  2.019680     4.244      0.058
+dev_01_floor1e-30                         0     22    220       1  2.030309     4.635      0.048
+dev_01_floor1e-6                          0     22    220       0  2.001209     3.711      0.075
+dev_03_floor1e-1                          0     24    240       0  2.026368     3.066      0.071
+dev_03_floor1e-2                          0     23    230       0  2.012031     3.422      0.083
+dev_03_floor1e-3                          0     23    230       0  2.018917     3.585      0.078
+dev_04_logp_default                     143      4      -       -  1.075432     0.569      0.127   (not at 2.0)
+dev_04_logp_f1e-2                       143      5      -       -  1.077389     0.566      0.123   (not at 2.0)
+dev_05_default_diag                       0     21    210       2  2.011843     5.000      0.031
+dev_06_theta                              0      7      -       -  1.336967     1.043      0.101   (not at 2.0)
+dev_07_dsmax10                            0     16    160      22  2.011062     3.387      0.095
+dev_07_dsmax20                            0     16    160      24  2.061455     3.161      0.103
+dev_07_dsmax50                            0     16    160      27  2.064860     3.161      0.104
+run_02_dsmax10                            0     73    160      22  2.011062         -          -
+ctl_arcdsmax_old                          0     21    210       2  2.011843         -          -
+ctl_arcnorm_full                          0     21    210       2  2.011843         -          -
+
+== the pilot (default norm, layout=1 tailbc=1): points and refused steps at the chunk end that first reaches each alpha_c
+alpha_c >= 1.5: 100 points, 2 refused, chunk 10, alpha_end 1.535950
+alpha_c >= 2.0: 210 points, 2 refused, chunk 21, alpha_end 2.011843
+alpha_c >= 2.5: 410 points, 2 refused, chunk 41, alpha_end 2.504850
+alpha_c >= 3.0: 720 points, 2 refused, chunk 72, alpha_end 3.011293
+alpha_c >= 3.5: 1140 points, 2 refused, chunk 114, alpha_end 3.502416
+alpha_c >= 3.7: 1340 points, 2 refused, chunk 134, alpha_end 3.702213
+chunk wall times (s): first 11.1, median 24.6, last 25.6; total 3214
+
+== #194 dev_02 (layout 0, old Newton), from raw I194-mac
+alpha_c >= 2.0: 230 points, 2 refused, chunk 23, alpha_end 2.002600
+alpha_c >= 3.0: 720 points, 2 refused, chunk 72, alpha_end 3.001764
+alpha_c >= 3.5: 1140 points, 2 refused, chunk 114, alpha_end 3.509779
+alpha_c >= 3.7: 1340 points, 2 refused, chunk 134, alpha_end 3.708968
+all: 1370 points, 3 refused, last alpha_end 3.736029
+
+== planted cases (arcplant)
+plant_01_P2_failed.jsonl
+   toy 1 full     floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 6.4e-29
+   toy 1 floored  floor 1e-12 points  27 refused 15 stalled False p_end 1.0429 max|x-p^2| 1.1e-32 max rel y 5.0e-27
+   verdict P1 True P2 False ratio 1.333
+plant_toy1.jsonl
+   toy 1 full     floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 6.4e-29
+   toy 1 floored  floor 1e-12 points  27 refused 15 stalled False p_end 1.0429 max|x-p^2| 1.1e-32 max rel y 5.0e-27
+   verdict P1 True P2 False ratio 1.333
+plant_toy1_logp.jsonl
+   toy 1 full     floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 6.4e-29
+   toy 1 logp     floor 1e-250 points  39 refused  0 stalled False p_end 1.0083 max|x-p^2| 9.2e-33 max rel y 6.7e-30
+   verdict P1 True P2 False ratio 0.923
+plant_toy1_plant_nofloor.jsonl
+   toy 1 full     floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 6.4e-29
+   toy 1 floored  floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 6.4e-29
+   verdict P1 True P2 False ratio 1.0
+plant_toy1_plant_skew.jsonl
+   toy 1 full     floor 1e-250 points  36 refused  7 stalled False p_end 1.0246 max|x-p^2| 1.8e-32 max rel y 1.1e+00
+   toy 1 floored  floor 1e-12 points  27 refused 15 stalled False p_end 1.0429 max|x-p^2| 1.1e-32 max rel y 1.1e+00
+   verdict P1 False P2 False ratio 1.333
+plant_toy2.jsonl
+   toy 2 full     floor 1e-250 points  38 refused  6 stalled False p_end 1.4341 max|x-p^2| 2.5e-32 max rel y 4.7e-28
+   toy 2 floored  floor 1e-12 points  37 refused 19 stalled False p_end 1.4482 max|x-p^2| 3.9e-32 max rel y 3.9e-27
+   verdict P1 True P2 False ratio 1.027
+plant_toy2_logp.jsonl
+   toy 2 full     floor 1e-250 points  38 refused  6 stalled False p_end 1.4341 max|x-p^2| 2.5e-32 max rel y 4.7e-28
+   toy 2 logp     floor 1e-250 points  76 refused  0 stalled False p_end 1.4143 max|x-p^2| 2.1e-27 max rel y 2.6e-25
+   verdict P1 True P2 False ratio 0.5
+plant_toy2_plant_nofloor.jsonl
+   toy 2 full     floor 1e-250 points  38 refused  6 stalled False p_end 1.4341 max|x-p^2| 2.5e-32 max rel y 4.7e-28
+   toy 2 floored  floor 1e-250 points  38 refused  6 stalled False p_end 1.4341 max|x-p^2| 2.5e-32 max rel y 4.7e-28
+   verdict P1 True P2 False ratio 1.0
+plant_toy2_plant_skew.jsonl
+   toy 2 full     floor 1e-250 points  38 refused  6 stalled False p_end 1.4341 max|x-p^2| 2.5e-32 max rel y 1.1e+00
+   toy 2 floored  floor 1e-12 points  37 refused 19 stalled False p_end 1.4482 max|x-p^2| 3.9e-32 max rel y 1.1e+00
+   verdict P1 False P2 False ratio 1.027
+
+== steps taken at the cap ds_max, and theta_0, by group of chunks (arcdiag=1 runs to alpha_c 2.0; 9 accepted steps per chunk)
+dev_05_default_diag (ds_max 5): 189 steps, 95 at the cap
+   chunks  1- 4: at the cap   0 of  36; median ds   0.69; median theta_0 0.093
+   chunks  5- 8: at the cap   0 of  36; median ds   2.35; median theta_0 0.111
+   chunks  9-12: at the cap  23 of  36; median ds   5.00; median theta_0 0.049
+   chunks 13-16: at the cap  32 of  36; median ds   5.00; median theta_0 0.014
+   chunks 17-21: at the cap  40 of  45; median ds   5.00; median theta_0 0.005
+dev_07_dsmax10 (ds_max 10): 144 steps, 30 at the cap
+   chunks  1- 4: at the cap   0 of  36; median ds   0.69; median theta_0 0.093
+   chunks  5- 8: at the cap   0 of  36; median ds   2.35; median theta_0 0.111
+   chunks  9-12: at the cap   1 of  36; median ds   5.37; median theta_0 0.107
+   chunks 13-16: at the cap  29 of  36; median ds  10.00; median theta_0 0.040
+dev_07_dsmax20 (ds_max 20): 144 steps, 2 at the cap
+   chunks  1- 4: at the cap   0 of  36; median ds   0.69; median theta_0 0.093
+   chunks  5- 8: at the cap   0 of  36; median ds   2.35; median theta_0 0.111
+   chunks  9-12: at the cap   0 of  36; median ds   5.22; median theta_0 0.106
+   chunks 13-16: at the cap   2 of  36; median ds  11.55; median theta_0 0.094
+dev_07_dsmax50 (ds_max 50): 144 steps, 0 at the cap
+   chunks  1- 4: at the cap   0 of  36; median ds   0.69; median theta_0 0.093
+   chunks  5- 8: at the cap   0 of  36; median ds   2.35; median theta_0 0.111
+   chunks  9-12: at the cap   0 of  36; median ds   5.22; median theta_0 0.106
+   chunks 13-16: at the cap   0 of  36; median ds  11.55; median theta_0 0.094
+
+== wall time of the runs of the table above (start to end of the script), seconds
+ctl_arcdsmax_old                    514
+ctl_arcnorm_full                    507
+dev_01_floor1e-12                   512
+dev_01_floor1e-30                   518
+dev_01_floor1e-6                    504
+dev_03_floor1e-1                    536
+dev_03_floor1e-2                    520
+dev_03_floor1e-3                    520
+dev_04_logp_default                 163
+dev_04_logp_f1e-2                   163
+dev_05_default_diag                 505
+dev_06_theta                        574
+dev_07_dsmax10                      496
+dev_07_dsmax20                      512
+dev_07_dsmax50                      535
+run_01_pilot                       3325
+run_02_dsmax10                     1920
+
+== theta_0 at the same point and ds under several floors (dev_06_theta.jsonl, arcdiag=2)
+63 steps, alpha_c 1.0665 to 1.3304
+   floor median theta0 median ratio min ratio max ratio  ratio>1   conv median iters
+  1e-250        0.1006        1.000     1.000     1.000    0/63   63/63          6.0
+   1e-06        0.1386        1.333     0.703     2.687   48/63   63/63          6.0
+   1e-02        0.1681        1.591     0.769     3.057   58/63   63/63          6.0
+   1e-01        0.1790        1.506     0.779     6.874   57/63   63/63          6.0
+A5 (floor 1e-1: ratio > 1 at every step and median >= 1.2): FAILS
+theta_table exit 1
+
+== the predictor error's shares in the scaled norm, mean over accepted steps (arcdiag=1)
+dev_05_default_diag: 189 steps, mean shares node:P 0.748, node:u 0.124, right:P 0.128; largest single unknown's share: median 0.020, max 0.082
+dev_04_logp_default: 36 steps, mean shares node:u 0.999; largest single unknown's share: median 0.107, max 0.125
+dev_04_logp_f1e-2: 45 steps, mean shares node:u 0.996; largest single unknown's share: median 0.123, max 0.124
+
+== runs: command, exit code
+-- run_01_pilot.sh (rc: 0)
+nice -n 10 timeout -s TERM 7200 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0,2.5,3.0,3.5 alpha_stop=3.7 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 > run_01_pilot.jsonl 2> run_01_pilot.err
+-- dev_01_floor1e-30.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-30 arcdiag=1 > dev_01_floor1e-30.jsonl 2> dev_01_floor1e-30.err
+-- dev_01_floor1e-12.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-12 arcdiag=1 > dev_01_floor1e-12.jsonl 2> dev_01_floor1e-12.err
+-- dev_01_floor1e-6.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-6 arcdiag=1 > dev_01_floor1e-6.jsonl 2> dev_01_floor1e-6.err
+-- dev_03_floor1e-3.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-3 arcdiag=1 > dev_03_floor1e-3.jsonl 2> dev_03_floor1e-3.err
+-- dev_03_floor1e-2.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-2 arcdiag=1 > dev_03_floor1e-2.jsonl 2> dev_03_floor1e-2.err
+-- dev_03_floor1e-1.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-1 arcdiag=1 > dev_03_floor1e-1.jsonl 2> dev_03_floor1e-1.err
+-- dev_04_logp.sh (rc: -)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.logp.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcdiag=1 arclogp=1 "$@" > dev_04_$T.jsonl 2> dev_04_$T.err
+-- dev_05_default_diag.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.logp.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcdiag=1 > dev_05_default_diag.jsonl 2> dev_05_default_diag.err
+-- dev_06_theta.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.theta.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.2 alpha_stop=1.3 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcdiag=2 > dev_06_theta.jsonl 2> dev_06_theta.err
+-- ctl_arcnorm_full.sh (rc: 0)
+nice -n 10 timeout -s TERM 3000 ~/out235/bin/tr.new.native arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0 alpha_stop=2.0 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1 arcfloor=1e-6 mutate=arcnorm_full > ctl_arcnorm_full.jsonl 2> ctl_arcnorm_full.err
+-- queue_02.sh (rc: -)
+( nice -n 10 ~/out235/bin/tr.diag.native $D > dev_02_diag.jsonl 2> dev_02_diag.err; echo $? > dev_02_diag.rc ) &
+( nice -n 10 ~/out235/bin/tr.main.native $A > d1_main.jsonl 2> d1_main.err; echo $? > d1_main.rc ) &
+( nice -n 10 ~/out235/bin/tr.new.native $A > d1_new.jsonl 2> d1_new.err; echo $? > d1_new.rc ) &
+-- queue_03.sh (rc: -)
+nice -n 10 ~/out235/bin/tr.main.native $S > s1_main.jsonl 2> s1_main.err; echo $? > s1_main.rc
+nice -n 10 ~/out235/bin/tr.new.native $S > s1_new.jsonl 2> s1_new.err; echo $? > s1_new.rc
+nice -n 10 ~/out235/bin/tr.new.native $S mutate=arcrows_skew > s1_skew.jsonl 2> s1_skew.err; echo $? > s1_skew.rc
+nice -n 10 ~/out235/bin/tr.new.native $A mutate=arcdefault_perturb > d1_perturb.jsonl 2> d1_perturb.err; echo $? > d1_perturb.rc
+-- queue_04.sh (rc: -)
+# check D on the final binary (the source as committed to the worktree): arc to 1.10 against tr.main.native, and the #233 row
+nice -n 10 ~/out235/bin/tr.final.native $A > d1_final.jsonl 2> d1_final.err; echo $? > d1_final.rc
+nice -n 10 ~/out235/bin/tr.final.native step eps=-1 layout=1 tailbc=1 hmax=0.05 dlnk=0.25 restart=$C alphas=3.5 verbose=1 > s1_final.jsonl 2> s1_final.err; echo $? > s1_final.rc
+-- queue_05.sh (rc: -)
+# check D on the final binary (the source as committed to the worktree): arc to 1.10 against tr.main.native, and the #233 row
+nice -n 10 ~/out235/bin/tr.theta.native $A > d1_theta.jsonl 2> d1_theta.err; echo $? > d1_theta.rc
+nice -n 10 ~/out235/bin/tr.theta.native step eps=-1 layout=1 tailbc=1 hmax=0.05 dlnk=0.25 restart=$C alphas=3.5 verbose=1 > s1_theta.jsonl 2> s1_theta.err; echo $? > s1_theta.rc
+-- planted: plant_mut.rc
+toy1 plant_skew rc=1
+toy1 plant_nofloor rc=1
+toy2 plant_skew rc=1
+toy2 plant_nofloor rc=1
+plant_toy1.rc: 1
+plant_toy2.rc: 1
