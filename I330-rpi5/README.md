@@ -7,6 +7,10 @@ Code: `notes/wormhole_evolution/floor_split.py` of branch `wip/i330-floor-split`
 Records reused from `I227-rpi5` (binary128 and float64 p*_h and their brackets).
 
 - `runs/` bisections and controls, one folder per job
+  - `R` reproduction, `controls`, `plant_D4`, `mut_*`
+  - `dq_D*`, `qd_D*` the two partial offsets, `rq_D4` diagnostic
+  - `u64_s*`, `u128_s*` one-ulp moves of the rounded binary128 data; `v64_s*`, `v128_s*` of the float64 data
+- `floor_split_offsets.svg` and `.txt` from `scripts/graph_floor.py`
 - `scripts/` queue launcher (`launch_I330.sh`), `graph_floor.py` with `data_graphs.py`
 - `lists/`, `done/`, `logs/`, `queue.log` the queue's state
 - `commit.txt` the commit each group of runs used
