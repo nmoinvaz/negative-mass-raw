@@ -1,0 +1,27 @@
+/home/sprite/cld360/solver/inner_pert/first_order_jet.py:313: RuntimeWarning: invalid value encountered in sqrt
+  return float(np.sqrt(sd / (2 * (self.M * self.w * (np.pi / 2 + DELTA) + margin))))
+Traceback (most recent call last):
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 704, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 700, in main
+    sys.exit({"check": check, "result": result, "pilot": pilot, "flat": flat}[a.cmd](a, head))
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 525, in check
+    log(f"zero refinement: corrected residual norms {cx.refine()}")
+                                                     ~~~~~~~~~^^
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 237, in refine
+    R = self._pass_params(z, z, z, False)
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 191, in _pass_params
+    return self.run(dirs, masks, data)[0]
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 167, in run
+    J, info = jm.jumps((self.r1,), rtol=self.rtol)
+              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361/notes/wormhole_next/mu_first_order.py", line 75, in jumps
+    out, info = super().jumps(r1s, r0, rtol)
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/sprite/cld360/solver/inner_pert/first_order_jet.py", line 320, in jumps
+    Y, jt, terr = self.series_at(r0 * np.exp(1j * phi), J=int(1.2 / (2 * r0 * r0)) + 40)
+                                                          ~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
