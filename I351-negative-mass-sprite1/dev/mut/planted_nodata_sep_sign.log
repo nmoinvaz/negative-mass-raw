@@ -1,0 +1,12 @@
+pulse_response_d6.py planted  base 3a6fc45  mutate=sep_sign  numpy 2.5.4
+== planted cases through the same code, n = 4
+PASS    PL-kick6: #272's Gaussian kick at D = 6 through this driver (Richardson of h = 0.01, 0.005): Y/P at t = 8, 10, 12 = [11.4067 13.8769 16.3466] against #325's stored [11.4067, 13.8769, 16.3466]; max relative difference 3.5e-06 (bar 5e-4)
+PASS    PL-est: planted v(t) = a (1 - 0.5 e^(-0.8 (t - 6.5))): rdot(8) 3.2168e-04 against the true derivative 3.2277e-04 (relative 3.4e-03, bar 0.03 from the regression's 3 (x cosh x - sinh x)/x^3 factor, x = 0.4: 1.016); rho 0.14470 against 0.14150 (bar 0.01)
+PASS    PL-pstar-B0.01: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.01 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 7.96354e-05 and from the coarser pair 7.65913e-05
+PASS    PL-pstar-B0.014: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.014 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 1.56620e-04 and from the coarser pair 1.53586e-04
+PASS    PL-static6: S = -((n-1)/n) c^2 (int_0^l r0^n) / (r0^n r0') for chi = c t at D = 6 against a quadrature of r0^n: max relative error 3.16e-04 (h = 0.02), 7.94e-05 (h = 0.01), order 1.99 (bars 1e-3, [1.7, 2.3])
+FAIL    PL-sep: S = f''(t) r0 with f = 1 - cos(0.8 t), exact Y = f(t) r0, D = 6, projection on: max |Y(t, 0) - f| / max |f| over t <= 12 = 1.98e+00, 2.00e+00, 2.00e+00 at h = 0.02, 0.01, 0.005; orders -0.01, -0.00 (bar [1.8, 2.2]); Richardson of h = 0.01, 0.005 (the record's combination): 2.00e+00 (bar 1e-3)
+   (no D = 6 slice data in the cache: PL-ray6, PL-match6, PL-energy6, PL-tuned6 not run)
+
+6 checks, 5 pass, 1 fail: PL-sep
+exit 1

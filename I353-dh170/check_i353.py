@@ -129,7 +129,7 @@ def records():
 
 
 ROW = re.compile(r'^gamma=\s*(\S+): (.*)$')
-BLK = re.compile(r'^gamma=\s*(\S+)  (.{38})  same_rm=(yes|no)\s+D=(.*)$')
+BLK = re.compile(r'^  gamma=\s*(\S+)  (.{38})  same_rm=(yes|no)\s+D=(.*)$')
 SPR = re.compile(r'rel\.spread \(same r_m\)=(\S+)')
 TIM = re.compile(r'\((\d+)s\)\s*$')
 
@@ -169,7 +169,7 @@ def run_check():
         if MUT == 'spread' and l == 5:
             new = [SPR.sub('rel.spread (same r_m)=9.9e-04', x, 1) if i == 6 else x for i, x in enumerate(new)]
         if MUT == 'block' and l == 6:
-            j = next(i for i, x in enumerate(new) if x.startswith('gamma=') and 'rtol 1e-12' in x and '1.2e+04' in x)
+            j = next(i for i, x in enumerate(new) if x.startswith('  gamma=') and 'rtol 1e-12' in x and '1.2e+04' in x)
             m = re.search(r'(\d)(e[+-]\d+)$', new[j])
             new[j] = new[j][:m.start()] + ('1' if m.group(1) != '1' else '2') + m.group(2)
 

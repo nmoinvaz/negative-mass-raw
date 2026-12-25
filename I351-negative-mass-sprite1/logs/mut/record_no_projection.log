@@ -1,0 +1,28 @@
+pulse_response_d6.py record  base 3a6fc45  mutate=no_projection  numpy 2.5.4
+responses D=6 h=0.01 done (W^2 = 4.6864653)
+responses D=6 h=0.005 done (W^2 = 4.6865819)
+unit responses D=6: Lambda_inf per unit A and per unit B^2: A 0.00000e+00, N 0.00000e+00, Ndata 0.00000e+00
+   A_lin*/B^2 = -Lambda_N / Lambda_A = nan
+
+== A = Richardson of #325's p*_h at h = 0.0025, 0.00125 (T1 projection as #272; the linear h are 0.01, 0.005, Richardson)
+   B = 0.010: A = 7.963540e-05 (A/B^2 = 0.79635); rdot(8) = -2.0612e-03, rdot(10) = -1.8339e-01, rho = +87.9734; ghost part rdot(8) +9.918e+00, normal part -9.920e+00 (data +7.027e-02)
+   B = 0.014: A = 1.566201e-04 (A/B^2 = 0.79908); rdot(8) = +6.2554e-02, rdot(10) = +4.6966e+00, rho = +74.0804; ghost part rdot(8) +1.951e+01, normal part -1.944e+01 (data +1.377e-01)
+   B = 0.020: A = 3.213462e-04 (A/B^2 = 0.80337); rdot(8) = +3.4106e-01, rdot(10) = +2.5787e+01, rho = +74.6077; ghost part rdot(8) +4.002e+01, normal part -3.968e+01 (data +2.811e-01)
+   B = 0.030: A = 7.318203e-04 (A/B^2 = 0.81313); rdot(8) = +1.8623e+00, rdot(10) = +1.4115e+02, rho = +74.7932; ghost part rdot(8) +9.115e+01, normal part -8.928e+01 (data +6.325e-01)
+   B = 0.040: A = 1.323472e-03 (A/B^2 = 0.82717); rdot(8) = +6.1078e+00, rdot(10) = +4.6329e+02, rho = +74.8528; ghost part rdot(8) +1.648e+02, normal part -1.587e+02 (data +1.124e+00)
+FAIL    ACC1-D6: rdot(8) at B = 0.01 = -2.0612e-03 against the Richardson value 3.76e-04: ratio -5.482 (bar 0.70 to 1.30)
+FAIL    ACC2-D6: rdot(10)/rdot(8) - 1 at B = 0.01 = +87.9734 against 0.054: difference +87.9194 (bar 0.03)
+PASS    CTL-flip-source-D6: S -> -S: rdot(8) = +1.9979e+01 (ratio 53136.264), rho = +74.9246; the control must fail ACC1 (fails ACC1: True; fails ACC2, reported: True)
+FAIL    TUNE-D6: the linear tuning A_lin*/B^2 = nan against the B^2 -> 0 extrapolation of #325's h-extrapolated p*_h / B^2 from B = 0.01, 0.014 (0.79635, 0.79908 -> 0.79351) (bar 2 %)
+   B = 0.01 at the linear h = 0.01, 0.005: rdot(8) +4.2705e-03, -4.7829e-04; rho +68.7070, +130.9794
+FAIL    H-D6: the two linear h differ by 992.9 % in rdot(8) (bar 5 %) and 62.2724 in rho (bar 0.01)
+   B = 0.01, rdot(8) (rho) by method: T1 (record) -2.0612e-03 (+87.9734); T2 late-time subtraction -2.0612e-03 (+87.9734); T3 exactly tuned A = A_lin* B^2 +nan (+nan); A from p*_h at h = 0.005, 0.0025 (7.6591e-05) -3.8119e-01 (+74.9938)
+PASS    METH-D6: the spread of rdot(8) over T1, T2, T3 at B = 0.01 is 0.0 % of T1 (bar 10 %)
+   window +-0.25: rdot(8) -1.8093e-03, rdot(10) -1.6427e-01, rho +89.7965
+   window +-0.50: rdot(8) -2.0612e-03, rdot(10) -1.8339e-01, rho +87.9734
+   window +-1.00: rdot(8) -3.0575e-03, rdot(10) -2.5899e-01, rho +83.7066
+   exponent of rdot(8) between B = 0.01 and 0.014: nan (the data: 2.105); rho at B = 0.01, 0.014, 0.02, 0.03, 0.04: [87.9734 74.0804 74.6077 74.7932 74.8528]
+   rdot(8) at B = 0.01 ... 0.04: [-2.0612e-03  6.2554e-02  3.4106e-01  1.8623e+00  6.1078e+00]; Y(t, 0) = r_th - 1 at t = 8, 10, 12 for B = 0.01: [ 8.02084e-04 -7.15521e-02 -5.62025e+00]
+
+6 checks, 2 pass, 4 fail: ACC1-D6, ACC2-D6, TUNE-D6, H-D6
+exit 1

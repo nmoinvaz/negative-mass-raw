@@ -41,6 +41,11 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `bar.md`: the six's bar tables (12.6) and the 20 records drawn for the 1e-14 subset (b) of 12.8, `random.Random(203)`, drawn before any run on them.
 - `controls_06ac388.log`: the controls (a1 ... e3) on the frozen module of 06ac388 (12.8), which the 126 run on.
 - `order_step1.log`: step 1 of `conical_kappa_ends_order.py` (the crate's first step at 100 d0 of the hardest record, orders 30 down to 6): the order k of the second amendment.
+- `rows_p12.jsonl`, `run_p12.log`: the 126 records at rtol 1e-12 on the amended follower (`conical_kappa_ends.py --run --follower=rank --rtols=1e-12`, frozen copy of 06ac388), one row and one log line per record, written as they finish.
+- `projection_p12.py`, `projection_29.txt`: the projection of that pass at 29 of 126 records (time per record, projected end).
+- `mirror_pairs.md`: the F_inf = 2 records against the F_inf = -2 records at -C (`conical_kappa_ends_rtolcheck.py --mirror rows_p12.jsonl`, commit 78041fa).
+- `order_step23.log`, `order_full.log`, `order_output_094d1af.txt`: the crate check at order 17 (`conical_kappa_ends_order.py`, 094d1af): steps 2 and 3, the whole run, and its output.
+- `eqcoeff.log`, `eqcoeff_output_094d1af.txt`: `conical_kappa_ends_eqcoeff.py` at 094d1af, what the crate's `eq-coeff` mutation does to the end check.
 - `progress.log`: cpu, memory and counts at each hourly post.
 - `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
 
