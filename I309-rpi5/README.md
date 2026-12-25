@@ -43,3 +43,14 @@ over 187 points; 17 of 17 is the check count of `conical_global.py`. Both are he
 The comparator for script logs and dumps is #216's (`sys/compare_run.py`, `sys/compare_outputs.py`,
 `sys/compare_ctl_dirs.sh`), copied unchanged from `I216-mac/sys/`; `compare_outputs.py` has sha256
 341f60b737719ab2366664e5299b3dfc84d99a0ee7c2e5b68e98f4b584c0fa6f.
+
+## Amendments
+
+1. (2026-12-25) `walkfull` jobs (`jobs_1b.txt`, run beside the queue; also appended to `jobs_1.txt`): every step's x of every walk (`walkdump --full`, reduced by
+   `sys/reduce_full.py` to `walkfull_base_<arm>.txt.gz`). Reason: the mutations' effects are computed from the steps
+   before they are declared (`sys/predict.py <arm>` -> `predict_<arm>.txt`). Both are built on the unchanged `walk.rs`.
+2. (2026-12-25) Look-ahead for the design, throwaway copies of `walk()` outside the crate. `sys/proto` (the 187 inward
+   walks; `proto_off.log`, `proto_on_*`) and `sys/proto_all` (all 442; `sys/proto_all.sh` -> `proto_all_*`, the summary in
+   `proto_all_summary.txt`; `proto_all_walkrs.*` is the baseline `walkdump` re-timed in the same window). Reason: a
+   plain move to the Walker changes 22 walks, which the design has to deal with before `walk.rs` changes. The baselines
+   unit was frozen while they ran.
