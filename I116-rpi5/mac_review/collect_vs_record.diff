@@ -1,0 +1,11 @@
+90,99d89
+< alias outside: truth 0, plain 10 segments -0.0000, 40 segments +1.0000 (max step 0.38), dense 24: +0.0000, 37: -0.0000
+< alias inside: truth 2, plain 10 segments -0.0000, 40 segments +2.0000 (max step 0.40), dense 24: +2.0000, 37: +2.0000
+< alias: the plain counter is fooled (blind spot reproduced)
+< alias control PASS
+< ok   both grids meet the margin: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': True}, counted grids ['24', '37']
+< ok   grid 24 under margin, grid 37 meets it and agrees: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': True}, counted grids ['37']
+< ok   both grids under margin: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': False}, counted grids []
+< ok   one grid under margin, the other disagrees: checks {'DCOUNT': True, 'DAGREE': False, 'DMARGIN': True}, counted grids ['37']
+< ok   one grid only, under margin: checks {'DCOUNT': True, 'DAGREE': None, 'DMARGIN': False}, counted grids []
+< ok   one grid only, total 0.3: checks {'DCOUNT': False, 'DAGREE': None, 'DMARGIN': True}, counted grids ['24']
