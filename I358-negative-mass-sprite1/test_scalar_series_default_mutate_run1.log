@@ -1,0 +1,58 @@
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running tests/scalar_series.rs (target/release/deps/scalar_series-491824265f04f0a0)
+
+running 18 tests
+test bound_check_sees_a_displaced_result ... ok
+test controls::every_mutation_is_off_by_default ... ok
+test div_matches_the_closed_forms ... ok
+test f64_ignores_the_plain_cauchy_control ... ok
+test k_one_and_zero_series ... ok
+test controls::each_mutation_fails_its_check ... ok
+test mul_counts_its_leading_coefficients ... ok
+test powi_is_the_binomial_power ... ok
+test mul_is_the_binomial_product ... ok
+test recip_matches_the_closed_forms ... ok
+
+thread 'recip_of_zero_panics' (26584) panicked at src/ser.rs:223:9:
+recip of the zero series
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test recip_of_zero_panics - should panic ... ok
+test scalar_operations_are_the_types_own ... ok
+test sqrt_matches_the_closed_forms ... ok
+
+thread 'sqrt_of_zero_panics' (26587) panicked at src/ser.rs:289:9:
+sqrt of the zero series
+test sqrt_of_zero_panics - should panic ... ok
+test taylor_shift_matches_the_closed_forms ... ok
+series digests f64 dd qd od: [d8bf2911fbbf3f6f, fa60da9c597cd4cb, d36852f3f34ed527, a3d6bf36aa96fb57]
+
+thread 'digests_are_the_same_on_every_build' (26574) panicked at tests/scalar_series.rs:474:5:
+assertion `left == right` failed
+  left: [15618247189958967151, 18041660472297313483, 15233516947293263143, 11805833714709494615]
+ right: [0, 0, 0, 0]
+test digests_are_the_same_on_every_build ... FAILED
+
+thread 'random_series_meet_the_backward_error_bounds' (26582) panicked at tests/scalar_series.rs:401:1:
+16 failures, the first: ["dd K=32 mul backward k=30", "dd K=32 mul backward k=25", "dd K=66 mul backward k=47", "dd K=66 mul backward k=58", "dd K=66 mul backward k=61"]
+test random_series_meet_the_backward_error_bounds ... FAILED
+type family n accumulator<=1e-3 plain>=0.5 accumulator-within-bound
+dd F1 200 0 200 198 no separation
+
+thread 'dropping_the_accumulator_loses_a_cancelling_sum' (26576) panicked at tests/scalar_series.rs:581:9:
+assertion `left == right` failed: dd F1: the accumulator broke its bound
+  left: 198
+ right: 200
+test dropping_the_accumulator_loses_a_cancelling_sum ... FAILED
+
+failures:
+
+failures:
+    digests_are_the_same_on_every_build
+    dropping_the_accumulator_loses_a_cancelling_sum
+    random_series_meet_the_backward_error_bounds
+
+test result: FAILED. 15 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.61s
+
+error: test failed, to rerun pass `--test scalar_series`
+nice -n 10 cargo test --release -j 4 --features mutate --test scalar_series -  2.39s user 0.05s system 142% cpu 1.708 total
+exit 101

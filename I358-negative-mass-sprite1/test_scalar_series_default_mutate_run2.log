@@ -1,0 +1,83 @@
+   Compiling multidouble v10.5.1 (/home/sprite/lib358/multidouble)
+    Finished `release` profile [optimized] target(s) in 6.46s
+     Running tests/scalar_series.rs (target/release/deps/scalar_series-491824265f04f0a0)
+
+running 18 tests
+test bound_check_sees_a_displaced_result ... ok
+test controls::every_mutation_is_off_by_default ... ok
+test div_matches_the_closed_forms ... ok
+test f64_ignores_the_plain_cauchy_control ... ok
+test k_one_and_zero_series ... ok
+test controls::each_mutation_fails_its_check ... ok
+test mul_counts_its_leading_coefficients ... ok
+test mul_is_the_binomial_product ... ok
+test powi_is_the_binomial_power ... ok
+test recip_matches_the_closed_forms ... ok
+
+thread 'recip_of_zero_panics' (26802) panicked at src/ser.rs:223:9:
+recip of the zero series
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test recip_of_zero_panics - should panic ... ok
+test scalar_operations_are_the_types_own ... ok
+test sqrt_matches_the_closed_forms ... ok
+
+thread 'sqrt_of_zero_panics' (26805) panicked at src/ser.rs:289:9:
+sqrt of the zero series
+test sqrt_of_zero_panics - should panic ... ok
+mul backward f64 K=32: worst error / (u^n (|Z| + W)) = 2.99, 0 of 1280 coefficients above 4
+test taylor_shift_matches_the_closed_forms ... ok
+series digests f64 dd qd od: [d8bf2911fbbf3f6f, fa60da9c597cd4cb, d36852f3f34ed527, a3d6bf36aa96fb57]
+
+thread 'digests_are_the_same_on_every_build' (26792) panicked at tests/scalar_series.rs:501:5:
+assertion `left == right` failed
+  left: [15618247189958967151, 18041660472297313483, 15233516947293263143, 11805833714709494615]
+ right: [0, 0, 0, 0]
+test digests_are_the_same_on_every_build ... FAILED
+mul backward f64 K=66: worst error / (u^n (|Z| + W)) = 5.70, 4 of 2640 coefficients above 4
+mul backward dd K=32: worst error / (u^n (|Z| + W)) = 4.65, 2 of 1280 coefficients above 4
+mul backward dd K=66: worst error / (u^n (|Z| + W)) = 7.52, 14 of 2640 coefficients above 4
+mul backward qd K=32: worst error / (u^n (|Z| + W)) = 1.35, 0 of 1280 coefficients above 4
+mul backward qd K=66: worst error / (u^n (|Z| + W)) = 3.90, 0 of 2640 coefficients above 4
+mul backward od K=32: worst error / (u^n (|Z| + W)) = 0.00, 0 of 1280 coefficients above 4
+test random_series_meet_the_backward_error_bounds ... ok
+type family n accumulator<=1e-3 plain>=0.5 accumulator-within-(k+9)-bound worst-error/(u^n(|Z|+W)) over-4 verdict
+dd F1 200 0 200 200 5.09 2 no separation
+dd F2 s=-60 200 0 200 200 6.17 4 no separation
+dd F2 s=-30 200 0 200 200 4.63 2 no separation
+dd F2 s=-10 200 0 200 200 4.54 3 no separation
+dd F2 s=0 200 0 47 200 4.54 1 no separation
+dd F2 s=10 200 164 0 200 3.80 0 no separation
+dd F3 s=-30 200 0 200 200 6.10 3 no separation
+dd F3 s=-10 200 2 198 200 6.77 6 no separation
+qd F1 200 0 200 200 1.89 0 no separation
+qd F2 s=-60 200 0 200 200 0.94 0 no separation
+qd F2 s=-30 200 0 200 200 1.52 0 no separation
+qd F2 s=-10 200 0 200 200 1.77 0 no separation
+qd F2 s=0 200 2 1 200 1.50 0 no separation
+qd F2 s=10 200 197 0 200 1.98 0 no separation
+qd F3 s=-30 200 0 200 200 2.45 0 no separation
+qd F3 s=-10 200 0 199 200 2.32 0 no separation
+od F1 200 200 200 200 0.00 0 FIRE
+od F2 s=-60 200 200 200 200 0.00 0 FIRE
+od F2 s=-30 200 200 200 200 0.00 0 FIRE
+od F2 s=-10 200 200 61 200 0.00 0 no separation
+od F2 s=0 200 200 0 200 0.00 0 no separation
+od F2 s=10 200 200 0 200 0.00 0 no separation
+od F3 s=-30 200 200 200 200 0.00 0 FIRE
+od F3 s=-10 200 200 109 200 0.00 0 no separation
+
+thread 'dropping_the_accumulator_loses_a_cancelling_sum' (26794) panicked at tests/scalar_series.rs:623:9:
+("od", "F1") fired but is not in FIRES
+test dropping_the_accumulator_loses_a_cancelling_sum ... FAILED
+
+failures:
+
+failures:
+    digests_are_the_same_on_every_build
+    dropping_the_accumulator_loses_a_cancelling_sum
+
+test result: FAILED. 16 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+
+error: test failed, to rerun pass `--test scalar_series`
+nice -n 10 cargo test --release -j 4 --features mutate --test scalar_series -  12.02s user 0.46s system 153% cpu 8.114 total
+exit 101

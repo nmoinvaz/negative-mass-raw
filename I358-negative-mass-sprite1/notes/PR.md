@@ -1,0 +1,15 @@
+Title: feat(series): add a scalar truncated power series over Real
+
+Adds `ser::Ser<T, K>`, a scalar truncated power series over `real::Real` (f64, double-double, quad-double, octo-double). It holds K coefficients and a count `n` of the leading coefficients that may be nonzero, so a constant or a linear function costs little in a product. It is the series of code that integrates by Taylor expansion with a scalar number type of its own, which `jet::Series`, `QSeries` and `OSeries` (double-double, quad-double and octo-double only, fixed length, no `sqrt`, `powi` or shift) do not cover. Those three are unchanged.
+
+- `ser::Ser<T, K>` with `zero`, `cst`, `var`, `from_slice`, `get`, `eval`, `scale`, `add_scalar`, `recip`, `powi`, `sqrt` and `shifted`, and the operators `+`, `-`, `*`, `/` and unary `-` on values and references. A const generic K serves any length (32 and 66 are tested), and the type stays `Copy`.
+- The coefficients of `*`, `recip` and `sqrt` are Cauchy sums through `Real::acc_*` (`DdAcc`, `QdAcc`, `OdAcc`; the plain sum for f64), over the terms below `n` only. `recip` and `sqrt` return `n = K`, `*` returns `min(a.n + b.n - 1, K)`, and `recip` and `sqrt` of the zero series panic.
+- `ser::taylor_shift(c, delta, kk)` shifts the expansion point of a coefficient slice by repeated synthetic division. It is one product and one sum per step, not a Cauchy sum, so it stays in the type's own operations.
+- `powi` takes the magnitude of a negative exponent with `unsigned_abs`, so `i32::MIN` does not overflow in the negation.
+- `ser::mutate` (feature `mutate`) breaks `mul`'s count, its Cauchy range, `recip`'s sign, `sqrt`'s factor, the shift and the negative power. `real::mutate::PLAIN_CAUCHY` also reaches the series, as the control that drops the accumulator.
+- `tests/scalar_series.rs` checks every operation against closed forms with exact or correctly rounded references (binomials, 3^-k, the Catalan coefficients of sqrt(1+t), shifts by 1 and 1/3), against exact sums (`exact::Dy`) for random series in f64, double-double, quad-double and octo-double, and has a control for each. Dropping the accumulator loses a cancelling sum in octo-double (plain sum relative error at least 0.5 in 200 of 200 instances, the accumulator's at most 1e-3). In double- and quad-double both forms sit at the same floor, so no control separates them there; the test prints those cells as "no separation". A digest of every result bit is pinned and equal on the default, portable and AVX2 builds.
+- README and the crate documentation list the new module. No existing source line changes.
+
+Checks run: `cargo test --release --features mutate` on the default (SSE2), `--features portable,mutate` and `-C target-feature=+avx2,+fma` builds (x86_64), the whole existing suite before and after with the same test names plus the new ones; `cargo clippy --all-targets --features mutate -- -D warnings` on the default, AVX2 and `portable,mutate` builds; `cargo fmt --check`.
+
+Not run: aarch64 (NEON), AVX-512 (no such CPU available), `neon_check`, the `f128` feature, the benchmarks, and `-C target-cpu=native`.
