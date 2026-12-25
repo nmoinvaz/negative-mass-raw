@@ -77,3 +77,27 @@ are exactly the cells with no step of q < 0 (and at least one of q > 0), and the
 (PP f64: width 19.33 against 9.67, the factor 2^q with q = 1). The library's control does what its doc says; the prediction
 missed a branch. Nothing was loosened: the test now asserts that the control fires in every cell, and the same wrapper
 without the control passes T3b in all 21 (so each cell is silent without it and fires with it).
+
+## Review fixes at 476cdd9 (2026-12-25): two planted checks, written and failed on the unfixed code first
+
+The review bot's two threads on PR #141 are each a case the stored tests did not reach. Each got a planted test with its pass
+criterion in the test's doc comment, run on the unfixed code (`runs/t8_t9_before_fix_476cdd9.log`: both fail) before the change.
+
+| test | planted case | passes iff | unfixed code |
+|---|---|---|---|
+| T8 | `2^1100 x` on [0, 2^-100], nb 3, `last` 1, `fraction` 2^-1074: the scaled cap is 2^1074 at the first rung (q = -100) | `Ok`, one step, bounds (0, 2^-100), the same as at `fraction` 0.3 | `Stall` at 1.7e-39 (the cap is clamped to `f64::MAX` in the scaled variable, so the width is shorter than the cap the rule leaves) |
+| T9 | `M (4 x^2 - 2 x)`, `M` = `f64::MAX`, nb 4, one step to 0.875 (q = -1), shifted to 0.75 | `shifted_scaled` one order: order 0 within 1e-15 of 0.75 `M`; two orders: order 1 (2 `M`) infinite; `shifted` of one order equal | order 0 is infinite: the product `1.5 M` of the first Horner step overflows before the cancellation |
+
+Controls (feature `mutate`), declared before the runs:
+
+| control | fires in | silent in |
+|---|---|---|
+| `NoCapShift` | T8 | T1 dd/qd, T5 qd, T6 qd (their scaled caps are in range) |
+| `ShiftNoRescale` | T9 | T2a dd, T2b qd (their shifts are finite) |
+
+Neither fix changes a step or a coefficient of an existing test: the cap shift is 0 where the scaled cap is below 2^1000, and the
+retry of a shift replaces only entries that were not finite. The 21 `DIGESTS` cells, the C3 step lists and `ph_uncapped_digest_*`
+must be bit-identical to the run at 476cdd9, on default, `portable` and `+avx2,+fma`.
+
+The doc of `Table::shifted_scaled` said "the coefficients of a scaled step stay finite where `shifted` panics"; that over-claimed,
+since a value in the scaled variable can itself be beyond `f64`'s range (T9, two orders). It now says so.
