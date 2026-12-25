@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="408" viewBox="0 0 760 408" font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="746" viewBox="0 0 760 746" font-family="system-ui, sans-serif">
 <style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
-<rect width="760" height="408" fill="#fcfcfb"/>
+<rect width="760" height="746" fill="#fcfcfb"/>
 <text x="16.0" y="22.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="bold">Where the float64 offset of the Ellis threshold comes from</text>
 <text x="744.0" y="44" font-size="11" text-anchor="end"><tspan dx="0" font-size="14" fill="#2a78d6">●</tspan><tspan dx="5" fill="#0b0b0b">m: float64 run</tspan><tspan dx="16" font-size="14" fill="#eb6834">●</tspan><tspan dx="5" fill="#0b0b0b">d: data's rounding</tspan><tspan dx="16" font-size="14" fill="#1baf7a">●</tspan><tspan dx="5" fill="#0b0b0b">e: evolution's rounding</tspan><tspan dx="16" font-size="14" fill="#7a7668">●</tspan><tspan dx="5" fill="#0b0b0b">d + e</tspan></text>
 <text x="90.0" y="68.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">D = 4, h = 0.02, 16 brackets</text>
@@ -90,8 +90,60 @@
 <g><rect x="697.3" y="226.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>k = 15, d: data's rounding: -4.7420e-15</title></g>
 <g><polygon points="709.8,214.6 716.3,221.1 709.8,227.6 703.3,221.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>k = 15, e: evolution's rounding: -5.9881e-16</title></g>
 <g><polygon points="714.6,226.7 719.0,226.7 719.0,231.0 723.3,231.0 723.3,235.4 719.0,235.4 719.0,239.7 714.6,239.7 714.6,235.4 710.3,235.4 710.3,231.0 714.6,231.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>k = 15, d + e: -5.3408e-15</title></g>
-<text x="16.0" y="368.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">m: raw I227-rpi5 runs/f64*  ·  p*_F: raw I227-rpi5 runs/F, D5F, D6F  ·  d, e: floor_split.py, raw I330-rpi5 runs/dq_D*, qd_D*</text>
-<text x="16.0" y="382.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">NumPy 2.5.4, Numba 0.68.1</text>
-<text x="16.0" y="396.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">rpi5-ubuntu (aarch64), 4 cores</text>
-<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="396" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+<circle cx="340.2" cy="180.8" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="345.3" y1="172.2" x2="360.2" y2="146.8" stroke="#0b0b0b" stroke-width="1"/>
+<text x="364.2" y="150.8" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">m above d + e in 16 of 16 brackets</text>
+<text x="90.0" y="376.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">D = 4: what the float64 evolution adds depends on the data's last bits</text>
+<text x="90.0" y="392.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">per data set: p* (float64 evolution) − p* (binary128), mean over k = 0..7 ± se; rounded binary128 data (green), float64 data (blue)</text>
+<line x1="127.6" y1="402.0" x2="127.6" y2="592.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="127.6" y="607.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="441.4" y1="402.0" x2="441.4" y2="592.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="441.4" y="607.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="90.0" y1="568.3" x2="730.0" y2="568.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="84.0" y="572.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-1</text>
+<line x1="90.0" y1="522.6" x2="730.0" y2="522.6" stroke="#e7e6e2" stroke-width="1"/>
+<text x="84.0" y="526.6" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="90.0" y1="476.9" x2="730.0" y2="476.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="84.0" y="480.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="90.0" y1="431.2" x2="730.0" y2="431.2" stroke="#e7e6e2" stroke-width="1"/>
+<text x="84.0" y="435.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="90.0" y1="592.0" x2="730.0" y2="592.0" stroke="#52514e" stroke-width="1"/>
+<line x1="90.0" y1="402.0" x2="90.0" y2="592.0" stroke="#52514e" stroke-width="1"/>
+<text x="410.0" y="626.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">data set: base data, then one-ulp moves of it</text>
+<text x="59.2" y="497.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 59.2 497.0)">shift of p* (×1e-14)</text>
+<line x1="90.0" y1="522.6" x2="730.0" y2="522.6" stroke="#52514e" stroke-width="1"/>
+<line x1="127.6" y1="532.9" x2="127.6" y2="505.4" stroke="#1baf7a" stroke-width="1"/>
+<g><polygon points="127.6,512.7 134.1,519.2 127.6,525.7 121.1,519.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>rounded, unmoved: +7.4826e-16 (se 3.0e-15)</title></g>
+<text x="127.6" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">rounded</text>
+<line x1="190.4" y1="522.3" x2="190.4" y2="497.7" stroke="#1baf7a" stroke-width="1"/>
+<g><polygon points="190.4,503.5 196.9,510.0 190.4,516.5 183.9,510.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>rounded, seed 1: +2.7553e-15 (se 2.7e-15)</title></g>
+<text x="190.4" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 1</text>
+<line x1="253.1" y1="501.4" x2="253.1" y2="489.1" stroke="#1baf7a" stroke-width="1"/>
+<g><polygon points="253.1,488.7 259.6,495.2 253.1,501.7 246.6,495.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>rounded, seed 2: +5.9854e-15 (se 1.4e-15)</title></g>
+<text x="253.1" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 2</text>
+<line x1="315.9" y1="570.1" x2="315.9" y2="557.3" stroke="#1baf7a" stroke-width="1"/>
+<g><polygon points="315.9,557.2 322.4,563.7 315.9,570.2 309.4,563.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>rounded, seed 3: -8.9946e-15 (se 1.4e-15)</title></g>
+<text x="315.9" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 3</text>
+<line x1="378.6" y1="492.3" x2="378.6" y2="468.7" stroke="#1baf7a" stroke-width="1"/>
+<g><polygon points="378.6,474.0 385.1,480.5 378.6,487.0 372.1,480.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>rounded, seed 4: +9.2056e-15 (se 2.6e-15)</title></g>
+<text x="378.6" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 4</text>
+<line x1="441.4" y1="433.5" x2="441.4" y2="423.9" stroke="#2a78d6" stroke-width="1"/>
+<g><circle cx="441.4" cy="428.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>float64, unmoved: +2.0543e-14 (se 1.0e-15)</title></g>
+<text x="441.4" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">float64</text>
+<line x1="504.1" y1="560.5" x2="504.1" y2="548.9" stroke="#2a78d6" stroke-width="1"/>
+<g><circle cx="504.1" cy="554.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>float64, seed 1: -7.0207e-15 (se 1.3e-15)</title></g>
+<text x="504.1" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 1</text>
+<line x1="566.9" y1="491.3" x2="566.9" y2="477.2" stroke="#2a78d6" stroke-width="1"/>
+<g><circle cx="566.9" cy="484.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>float64, seed 2: +8.3902e-15 (se 1.5e-15)</title></g>
+<text x="566.9" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 2</text>
+<line x1="629.6" y1="499.7" x2="629.6" y2="473.2" stroke="#2a78d6" stroke-width="1"/>
+<g><circle cx="629.6" cy="486.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>float64, seed 3: +7.9105e-15 (se 2.9e-15)</title></g>
+<text x="629.6" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 3</text>
+<line x1="692.4" y1="484.0" x2="692.4" y2="472.9" stroke="#2a78d6" stroke-width="1"/>
+<g><circle cx="692.4" cy="478.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>float64, seed 4: +9.6526e-15 (se 1.2e-15)</title></g>
+<text x="692.4" y="608.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">seed 4</text>
+<text x="16.0" y="706.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">m: raw I227-rpi5 runs/f64*  ·  p*_F: raw I227-rpi5 runs/F, D5F, D6F  ·  d, e, one-ulp sets: floor_split.py, raw I330-rpi5</text>
+<text x="16.0" y="720.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">runs/  ·  NumPy 2.5.4, Numba 0.68.1</text>
+<text x="16.0" y="734.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">rpi5-ubuntu (aarch64), 4 cores</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="734" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
 </svg>
