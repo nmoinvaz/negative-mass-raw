@@ -94,3 +94,31 @@ projects included, is above 18), long runs under `systemd-run --user`, logs writ
 
 **Not done (scope).** gamma = 300 and l = 3 of task 6 and the J-table check of #192 on a compact star; stars other than #6's five; a second root of c
 (a star of more nodes); a bracket for a star whose window is below P_b (1 + 1e-12).
+
+### Amendments (2026-12-24; made after runs of record were seen, with the reason; no bar or declared bound is changed)
+
+1. **REACH, second half, and item 2 of the pilot findings, are wrong as written.** They say the double-double lane's `starsteps`, `starcheck`
+   and `d` stop with the 200000-step panic at r = 48.7 on alpha_0 = 1.30. The dev run that figure came from was the double-double *solve*
+   (`star` without `starlane=qd`; `dev/dd_solve_a130.err`, `dd_solve_a130.sh`: its bisection panics at r = 48.41), not those commands.
+   Given the quad-double star's pc and zc (64 digits parsed to double-double), `starsteps` exits 0 on alpha_0 = 1.10, 1.25 and 1.30 and
+   stops (exit 101) on 1.15 and 1.20 at r = 47.4 and 47.9; where it exits 0 its table is wrong from r = 39 (REACH2 below). The declared REACH row
+   therefore fails on alpha_0 = 1.30 (`stars/verdict.md`, row a1.30 of REACH) and stays FAIL. The conclusion that the star must be solved in
+   quad-double is kept, on the evidence of REACH3 and REACH2.
+2. **REACH3 and REACH2 added** after the pilot (alpha_0 = 1.30, and 1.25 in the same call as the post of the pilot; 1.10, 1.15 and 1.20 were unseen).
+   Both bars are the STAR bar, 1e-7, set after the 1.30 and 1.25 gaps were seen.
+   - REACH3: `star` in the double-double lane with the star's arguments. alpha_0 = 1.30 must stop with the 200000-step panic before r_m + 1; the others are reported.
+   - REACH2: the double-double `starcheck` table (pc and zc of the quad-double star) against the quad-double table, phi_0 at r = 1, 2, ...,
+     floor(r_m + 1), the radii where D uses the star. alpha_0 = 1.30 must have a first radius with gap > 1e-7 at or below r_m + 1, and the
+     quad-double table at `startol=1e-45` must agree with `startol=1e-50` to 1e-7 on every star over the same radii (control: the double-double table).
+     The grid was first r = 1 to 62. The double-double table stops before 62 on 1.15 and 1.20, so no comparison existed there, and the grid was
+     cut to r_m + 1 before those two were compared; 1.25 and 1.30 had been compared on 1 to 62 (largest gaps 1.74e10 and 8.09e9 at r = 62;
+     first radius 39 on both), and `reach --rend 62` repeats that on 1.30, 1.25 and 1.10 (`reach_r62.*`).
+3. **Y.** The verdict script first returned FAIL for any |gap_Y| > 1e-8, which is not the declared rule. After alpha_0 = 1.25's gaps were seen
+   (1.04e-8 and 1.33e-8 at gamma = 10 and 100), the script was changed to the declared one: a gap above 1e-8 is a named difference, attributed to the
+   evaluator when |gap_X| > 1e-8 and to the star when the star gap > 1e-8 (both when both). The bar is unchanged. A supporting run was added:
+   scipy's D on the BVP star at tolerance 1e-12 fails on all five stars ("The maximum number of mesh nodes is exceeded", `scipy_t12.log`),
+   and at 1e-11 it builds on alpha_0 = 1.25 only (`scipy_t11.json`, the supporting table of `verdict.md`).
+4. **BRK and the controls.** The rule `secant_iters` < 30 of BRK, the `mext0` control on the weak star and the Y part of the `mext0` control were
+   declared and written into the verdict and control code at the end of the runs; MISS got its table in `verdict.md` then too (the runs were done before).
+5. **The weak star has no REACH, REACH2 or REACH3.** Its pc and zc are double-double accurate; a quad-double build from them leaves the decaying
+   solution (200000 steps, no end in 130 s; stopped by PID). `reach` and `ddsolve` refuse the weak star.
