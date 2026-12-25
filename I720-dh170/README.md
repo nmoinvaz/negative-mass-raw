@@ -10,5 +10,5 @@ Folders:
   Each holds cplanes_l{l}_g1000_base.json (one `floor-cplanes` per l, copied into the other folders of that l), floor_l{l}_g1000_base_e{e}.jsonl and its sidecar floor_..._e{e}.blas.json.
 - logs/: the per-job logs, `run_*.sh` the launchers (systemd-run --user, units nm-i720-*), numpy_show_runtime_*.txt the runtime report under each kernel.
 - logs/blas_check_real.txt: `blas-check --raw --dir I720-dh170 --mac I720-mac --pin` on the six ensembles (14 checks, exit 0); logs/blas_check/mutate_*.txt: each mutation once on these folders; logs/run_blas_check_mutations.sh the loop that made them.
-- logs/floor_check/stored_114.txt, stored_114_nstd10.txt: `floor-check --only=C_STORED,STORED` on I271-negative-mass-sprite2/jsonl with I187-mac, I114-win and I196-mac present, and its `--mutate=nstd10` control.
+- logs/floor_check/stored_114.txt, stored_114_nstd10.txt: `floor-check --only=C_STORED,STORED` on I271-negative-mass-sprite2/jsonl (it reads #114's values from I114-win and the anchor from I196-mac under --raw), and its `--mutate=nstd10` control.
 - scripts/graph_floor_blas.py (with data_graphs.py) writes floor_blas_A.svg and floor_blas_A.txt, from logs/blas_check_real.txt and the floor_*.jsonl of this folder and of I720-mac.
