@@ -1,0 +1,1 @@
+/home/sprite/venv/bin/python notes/wormhole_next/mu_inf_sectors.py even --M 3 --kmax 4 --parity even --lo 0.2 --hi 6.0 --step 0.2 --r1 0.2 --rtol 1e-12 --out /home/sprite/out362/raw/I362-negative-mass-sprite1/run_evenright.jsonl
