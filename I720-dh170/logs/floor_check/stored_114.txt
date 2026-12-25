@@ -1,0 +1,28 @@
+ANCHOR (I196, five-digit): base: eps_Y 7.022e-15 sin_min 4.814e-05 A 1.459e-10 (n 4, gamma 1000); phi: eps_Y 1.042e-14 sin_min 2.393e-05 A 4.356e-10 (n 4, gamma 1000)
+CHECK C_STORED: PASS  a planted stored value at z = 0, +2.9, -2.9 within 3 std (True, True, True), at +3.1, -3.1 beyond (True, True)
+/home/nathan/Source/negative-mass-venv314/lib64/python3.14/site-packages/numpy/_core/_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+  ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/nathan/Source/negative-mass-venv314/lib64/python3.14/site-packages/numpy/_core/_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  (5, 6000, base) n=8 mean -9.35e-10 std 1.48e-08 rms 1.39e-08 pred 5.40e-09 rms/pred 2.57 | #114 stored gap +5.444e-09 z +0.43 (stored / pred +1.01) | median eps_Y 8.55e-14 (pred 4.21e-14, 2.03) sin_min 8.02e-06 (pred 8.02e-06, 1.00)
+    signed gaps: +6.209e-09 -1.110e-08 +3.022e-08 +6.577e-09 -1.022e-08 -1.142e-08 -4.926e-09 -1.283e-08 | eps_Y: 4.98e-14 8.91e-14 2.42e-13 5.28e-14 8.20e-14 9.16e-14 3.95e-14 1.03e-13
+  (5, 6000, phi) n=8 mean 1.01e-08 std 3.38e-08 rms 3.32e-08 pred 1.58e-08 rms/pred 2.10 | #114 stored gap +4.696e-08 z +1.09 (stored / pred +2.96) | median eps_Y 1.19e-13 (pred 6.25e-14, 1.90) sin_min 3.99e-06 (pred 3.99e-06, 1.00)
+    signed gaps: +4.276e-08 +2.678e-09 +1.971e-08 -1.895e-08 +4.786e-08 -4.842e-08 -4.359e-09 +3.974e-08 | eps_Y: 1.71e-13 1.07e-14 7.86e-14 7.56e-14 1.91e-13 1.93e-13 1.74e-14 1.59e-13
+  (5, 6000, tol) n=1 mean -1.54e-09 std nan rms 1.54e-09 pred 5.40e-09 rms/pred 0.29 | #114 stored gap +3.114e-09 z +nan (stored / pred +0.58) | median eps_Y 1.24e-14 (pred 4.21e-14, 0.29) sin_min 8.02e-06 (pred 8.02e-06, 1.00)
+    signed gaps: -1.543e-09 | eps_Y: 1.24e-14
+  (6, 12000, base) n=8 mean -6.48e-09 std 2.71e-08 rms 2.62e-08 pred 2.16e-08 rms/pred 1.21 | #114 stored gap -1.916e-08 z -0.47 (stored / pred -0.89) | median eps_Y 1.51e-13 (pred 8.43e-14, 1.80) sin_min 5.73e-06 (pred 4.01e-06, 1.43)
+    signed gaps: -1.201e-08 -3.766e-08 -3.448e-08 +3.339e-08 -1.282e-08 +2.986e-08 +4.850e-09 -2.301e-08 | eps_Y: 6.88e-14 2.16e-13 1.98e-13 1.91e-13 7.34e-14 1.71e-13 2.78e-14 1.32e-13
+  (6, 12000, phi) n=8 mean -1.76e-08 std 3.78e-08 rms 3.95e-08 pred 6.34e-08 rms/pred 0.62 | #114 stored gap -5.072e-08 z -0.88 (stored / pred -0.80) | median eps_Y 1.11e-13 (pred 1.25e-13, 0.89) sin_min 2.85e-06 (pred 1.99e-06, 1.43)
+    signed gaps: -5.070e-08 -3.565e-08 +2.245e-08 +5.315e-08 -3.631e-08 -4.729e-08 -4.997e-09 -4.161e-08 | eps_Y: 1.44e-13 1.02e-13 6.40e-14 1.51e-13 1.03e-13 1.35e-13 1.43e-14 1.19e-13
+  no verdict (fewer than 4 realizations): (5, 6000, tol) n=1
+CHECK STORED: PASS  #114's stored gap within 3 std of the ensemble mean: (5, 6000, base) z +0.43; (5, 6000, phi) z +1.09; (6, 12000, base) z -0.47; (6, 12000, phi) z -0.88
+INFO A_rms(base) = rms of #196's CJE at (5, 1000), rtol 1e-10 = 3.00e-10 (declared A 1.5e-10); the same rule with it: (5, 6000, base) 1.28 (6, 12000, base) 0.61
+INFO A_rms(phi) = rms of #196's CJE at (5, 1000), rtol 1e-10 = 7.67e-10 (declared A 4.4e-10); the same rule with it: (5, 6000, phi) 1.20 (6, 12000, phi) 0.36
+INFO A_eff (5, 6000, base) = median eps_Y / median sin_min / (gamma / 1000)^2 = 2.96e-10 (declared A 1.5e-10; at (5, 1000) from #196 1.46e-10)
+INFO A_eff (5, 6000, phi) = median eps_Y / median sin_min / (gamma / 1000)^2 = 8.26e-10 (declared A 4.4e-10; at (5, 1000) from #196 4.36e-10)
+INFO A_eff (6, 12000, base) = median eps_Y / median sin_min / (gamma / 1000)^2 = 1.84e-10 (declared A 1.5e-10; at (5, 1000) from #196 1.46e-10)
+INFO A_eff (6, 12000, phi) = median eps_Y / median sin_min / (gamma / 1000)^2 = 2.71e-10 (declared A 4.4e-10; at (5, 1000) from #196 4.36e-10)
+INFO exponent at l = 5, base: rms 1.39e-08 at 6000 against 3.00e-10 at 1000 (I196's CJE, rtol 1e-10): p = 2.14 (the rule's window is p = 2 +- 0.61 about A)
+INFO exponent at l = 5, phi: rms 3.32e-08 at 6000 against 7.67e-10 at 1000 (I196's CJE, rtol 1e-10): p = 2.10 (the rule's window is p = 2 +- 0.61 about A)
+SUMMARY: 2 passed, 0 failed, 0 skipped of 2
+exit=0
