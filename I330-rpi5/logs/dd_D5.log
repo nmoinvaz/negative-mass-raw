@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 389, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 385, in main
+    return {"bisect": cmd_bisect, "controls": cmd_controls, "analyze": cmd_analyze}[a.cmd](a)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 234, in cmd_controls
+    {"data": lambda: control_data(a.D, a.raw227), "dd": lambda: control_dd(a.D, a.raw227, a.out),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "qq": lambda: control_qq(a.D, a.raw227, a.out)}[part]()
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 234, in <lambda>
+    {"data": lambda: control_data(a.D, a.raw227), "dd": lambda: control_dd(a.D, a.raw227, a.out),
+                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 205, in control_dd
+    rec = bisect_k("dd", D, k, os.path.join(out, f"dd_D{D}"))
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/floor_split.py", line 118, in bisect_k
+    sink = eb.LDSink(os.path.join(out, f"points_k{k}.jsonl"))
+  File "/home/nathan/Source/negative-mass-i330/notes/wormhole_evolution/extended_bisect.py", line 316, in __init__
+    self.f = open(path, "a")
+             ~~~~^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/negative-mass-raw/I330-rpi5/runs/controls/dd_D5/points_k0.jsonl'
