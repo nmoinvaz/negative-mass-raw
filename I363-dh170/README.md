@@ -155,3 +155,16 @@ New mutation `lowdps`: the flat 120 digits of the first test run. Declared to fi
 
 Also corrected before the recorded runs: D0's WKB shape took log of a negative number for x < 1 (a complex Φ); it now
 uses log|·|, a constant offset that does not enter the spread.
+
+### Addendum 3: a second ODE control (written after the first recorded mutation runs, before the run it describes)
+
+The recorded run of `ode` (E4's c·m term sign flipped) fires D4 as declared, and then stops at D1's precondition: the
+flipped system does not give an ODE with polynomial coefficients of degree ≤ 2 in x, so D1, D2, D3 and D5 were not
+evaluated for it. They were declared to fire and did not run. That leaves no control that shows D1 failing through my
+own chain. New mutation `ode2`: the coupling (n/2) in E3 and E4 becomes ((n+1)/2), everything else unchanged. The ODE
+then keeps the polynomial form, with n replaced by n+1 in CLD's, so C_mine(n, s) = C_CLD(n+1, s).
+
+Declared effect of `ode2`: D4 fails (my ODE is CLD's with n+1), D1 fails at every sample, D2 fails (the poles move to
+(n+1)/2 − 1 − j), D5 fails at n = 1600.7. D3 and the zero part of D2 do not fire: the zeros s = −1, −2, … do not depend
+on n. The run of the unmutated script is repeated after the edit that adds the flag, so that the script of record is the
+one that produced its output.
