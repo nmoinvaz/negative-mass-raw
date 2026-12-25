@@ -1,0 +1,121 @@
+   Compiling multishoot v12.0.0 (/home/nathan/Source/negative-mass-i265-libs/multishoot)
+warning: variable does not need to be mutable
+   --> src/table.rs:583:17
+    |
+583 |             let mut h = if split {
+    |                 ----^
+    |                 |
+    |                 help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `multishoot` (lib test) generated 1 warning (run `cargo fix --lib -p multishoot --tests` to apply 1 suggestion)
+warning: `multishoot` (lib) generated 1 warning (1 duplicate)
+    Finished `release` profile [optimized] target(s) in 2m 17s
+     Running unittests src/lib.rs (target/release/build/multishoot/02528204a5e613bc/out/multishoot-02528204a5e613bc)
+
+running 30 tests
+test bits::tests::powers_and_exponents_from_bits ... ok
+test implicit::tests::step_scale_held_to_the_range ... ok
+test lane::tests::recip_parts_control_one_ulp_fails ... ok
+test periodic::tests::dmat_differentiates_harmonics ... ok
+test periodic::tests::dmat_control_wrong_parity_fails ... ok
+test periodic::tests::pi_od_control_quad_parts_fail ... ok
+test periodic::tests::pi_od_is_pi ... ok
+test periodic::tests::resampler_factor_in_double_double ... ok
+test periodic::tests::sin_cos_agree ... ok
+test periodic::tests::sin_cos_pi_large_q_control_former_remainder_fails ... ok
+test periodic::tests::dmat_equals_direct_sums ... ok
+test periodic::tests::dmat_control_transposed_differs ... ok
+test periodic::tests::sin_cos_pi_reduces_large_p ... ok
+test periodic::tests::sin_cos_pi_od_control_short_series_fails ... ok
+test periodic::tests::sin_cos_pi_reduction_control_half_period_differs ... ok
+test taylor::tests::kth_root_agrees_with_powf ... ok
+test periodic::tests::sin_cos_pi_takes_large_denominators ... ok
+test taylor::tests::kth_root_follows_its_input ... ok
+test lane::tests::recip_parts_are_one_over_k ... ok
+test taylor::tests::kth_root_control_neighbours_fail ... ok
+test taylor::tests::next_orders_control_cap_alone_fails ... ok
+test taylor::tests::next_orders_keep_the_kept_order ... ok
+test taylor::tests::steps_within_is_the_largest_count ... ok
+test team::tests::a_panicking_job_panics_the_run ... ok
+test team::tests::a_payload_whose_drop_panics_again_does_not_stop_the_run ... ok
+test team::tests::a_payload_that_panics_on_drop_does_not_stop_the_run ... ok
+test team::tests::slots_hold_each_jobs_result ... ok
+test taylor::tests::kth_root_is_correctly_rounded ... ok
+test team::tests::every_job_runs_once ... ok
+test periodic::tests::sin_cos_pi_od_agrees ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/table.rs (target/release/build/multishoot/9513eb2665f6dd8a/out/table-9513eb2665f6dd8a)
+
+running 65 tests
+test default_last_fits_small_nb ... ok
+test find_and_headroom ... ok
+test hmax_bounds_the_stored_step ... ok
+test c3_fires ... ok
+test lookups_on_a_plain_step_return ... ok
+test pe_last_dd ... ok
+test ph_f64 ... ok
+test ph_dd ... ok
+test huge_path_ends ... ok
+test ph_limit_f64 ... ok
+test pe_last_qd ... ok
+test ph_uncapped_digest_dd ... ok
+test ph_uncapped_digest_f64 ... ok
+test ph_limit_dd ... ok
+test piece_end_before_path_end ... ok
+test planted_dd ... ok
+test planted_f64 ... ok
+test ph_qd ... ok
+test ph_uncapped_digest_qd ... ok
+test pole_off_the_path_and_nan ... ok
+test pole_on_the_path_f64 ... ok
+test pole_on_the_path_wide_lanes_recorded ... ok
+test reach_check_controls ... ok
+test ref_scale_fires ... ok
+test series_index_is_checked - should panic ... ok
+test shift_of_a_polynomial_is_exact ... ok
+test shifted_panics_on_a_scaled_step - should panic ... ok
+test t10_a_width_past_the_range ... ok
+test t1_c5_dd ... ok
+test t1_c5_f64 ... ok
+test t1_c5_qd ... ok
+test t2a_scaled_lookup_dd ... ok
+test t2a_scaled_lookup_qd ... ok
+test t2b_accepted_rung_dd ... ok
+test t2b_accepted_rung_qd ... ok
+test t3a_the_rule_is_covariant ... ok
+test t3b_always_scaled_dd ... ok
+test t3b_always_scaled_f64 ... ok
+test t3b_always_scaled_qd ... ok
+test t4_opt_in_is_quiet_dd ... ok
+test t4_opt_in_is_quiet_f64 ... ok
+test planted_qd ... ok
+test t5_first_step_scaled_dd ... ok
+test t5_first_step_scaled_qd ... ok
+test t6_the_ladder_dd ... ok
+test t6_the_ladder_qd ... ok
+test t6b_start_inside_the_stall_dd ... ok
+test t6b_start_inside_the_stall_qd ... ok
+test t7_no_finite_rung_dd ... ok
+test t7_no_finite_rung_f64 ... ok
+test t7_no_finite_rung_qd ... ok
+test t8_a_cap_past_the_scaled_range ... ok
+test t9_a_shift_whose_products_overflow ... ok
+test tablejets_limit_dd ... ok
+test tablejets_limit_f64 ... ok
+test t4_opt_in_is_quiet_qd ... ok
+test tablejets_names_an_order_beyond_nb - should panic ... ok
+test tablejets_panics_over_a_scaled_step - should panic ... ok
+test tablejets_rejects_a_repeated_entry - should panic ... ok
+test the_underflow_comparison_can_fail ... ok
+test tiny_path_is_not_a_stall ... ok
+test width_is_a_point_where_the_test_passes ... ok
+test tablejets_limit_wrong_inputs ... ok
+test planted_od_pc ... ok
+test ph_limit_qd ... ok
+
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 47.88s
+

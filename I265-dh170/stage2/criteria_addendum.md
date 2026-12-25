@@ -101,3 +101,27 @@ must be bit-identical to the run at 476cdd9, on default, `portable` and `+avx2,+
 
 The doc of `Table::shifted_scaled` said "the coefficients of a scaled step stay finite where `shifted` panics"; that over-claimed,
 since a value in the scaled variable can itself be beyond `f64`'s range (T9, two orders). It now says so.
+
+## Review fix at 665ed68 (2026-12-25): a third planted check, written and failed on the unfixed code first
+
+The review bot's third thread on PR #141 (src/table.rs, the step taken from a width) is a case T8 and T9 did not reach: the
+physical width `w_s 2^qw` of a scaled step is beyond `f64`'s range, so `fraction * w` is infinite and `.min(limit)` takes the whole
+limit. The planted test ran on the unfixed code first (`runs/t10_before_fix_665ed68.log`: fails).
+
+| test | planted case | passes iff | unfixed code |
+|---|---|---|---|
+| T10 | `2^1100 t + 2^70 t^2` (any point), nb 3, `last` 1, `tail` 0.5, `fraction` 2^-1074, path [0, 2^-40]: the width is 2^1030, the step 2^-44 | `Ok`, 16 or 17 steps, the first step 2^-44 to 1e-9 relative, none longer | `Ok`, 1 step of the whole path (16 times 2^-44), stored width infinite |
+
+Control (feature `mutate`), declared before the run:
+
+| control | fires in | silent in |
+|---|---|---|
+| `NoStepScale` | T10 | T8, T1 dd/qd, T5 qd, T6 qd (their widths are inside `f64`'s range) |
+
+The split is taken only where the physical width is not finite, so every existing step is the former `(fraction * w).min(limit)`
+bit for bit: the 21 `DIGESTS` cells, the C3 step lists and `ph_uncapped_digest_*` must be bit-identical to the run at 665ed68, on
+default, `portable` and `+avx2,+fma`. The stored width of such a step is infinite (documented on `Table::width`).
+
+Not changed, and reported: a scaled step with `q >= 25` where `limit / fraction` is itself beyond `f64`'s range keeps a clamped cap
+(`cap_shift` is 0). A pole source does not reach it: scaling up makes its coefficients larger, so its plain series is not finite
+where the scaled one would be. No test reaches it; it is a stated corner, not a proved one.

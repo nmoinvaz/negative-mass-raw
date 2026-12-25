@@ -1,0 +1,17 @@
+$ ../../../../../usr/bin/python3 -I sys/compare_run.py base_on_offgrid.log new_on_offgrid.log dump_base_on_offgrid dump_new_on_offgrid
+log lines compared: 69; gated differences: 3
+line counts differ: 69 against 68
+line 9:
+  base [FAIL] regress167: #167's 187 grid points through `offgrid` (hp walker, series tables of 8 parts) and through #167's `conical_global scan --rstop=1e-8` (both run here): class and kind equal and eta* within 1e-8 at 170 singular points (worst difference <err>); mismatches [((2.0, 3000.0), 'S:F->0', 'NONFINITE'), ((-2.0, -3000.0), 'S:F->0', 'NONFINITE')]
+  on   [PASS] regress167: #167's 187 grid points through `offgrid` (hp walker, series tables of 8 parts) and through #167's `conical_global scan --rstop=1e-8` (both run here): class and kind equal and eta* within 1e-8 at 172 singular points (worst difference <err>); mismatches []
+line 67:
+  base checks: 15 passed, 1 failed ['regress167']. <t> s
+  on   checks: 16 passed, 0 failed []. <t> s
+listed, not gated: 76 error-sized numbers on aligned lines, 0 differ as printed; 0 lines whose step counts differ
+dump: 79 files, 685 records, 2300 string fields, 535 eta* values compared; files missing in the run: 0; eta* differing in the 10 printed digits: 0, largest relative difference of any eta* 0.00e+00; records whose step count differs (listed, not gated): 2
+conical_global_a153d385ff.jsonl record 101 class: base NONFINITE on SINGULAR
+conical_global_a153d385ff.jsonl record 101 kind: base  on F->0
+conical_global_a153d385ff.jsonl record 170 class: base NONFINITE on SINGULAR
+conical_global_a153d385ff.jsonl record 170 kind: base  on F->0
+RESULT: gated differences found
+exit 1
