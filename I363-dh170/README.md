@@ -120,3 +120,20 @@ max(|C(a)|, |C(b)|), otherwise unclassified, which fails the check. Working prec
 
 Stops: a sympy run past 20 min of wall time is stopped by PID, and the step recorded as not finished; expansions cap
 at h^4.
+
+### Addendum to the Stage 2 declarations (written before the Stage 2 script was run)
+
+CLD's large-n form of C (LARGE_D.md, "−2πi 2^(−s−1/2)/(Γ(α)Γ(β)) (n+1)^(s+1/2) e^(−iπΛ)") is stated for complex s = iμω. The
+real-s scan here is a different regime (the factor 1/sin(πΛ) replaces e^(−iπΛ)), so the form is not tested. A real-s
+statement is derived instead from C = Γ((n+1)/2) Γ(−Λ) 2^s/(√π Γ(1+s)) and Γ(−Λ) = −π/(sin(πΛ) Γ(1+Λ)):
+
+    C = −√π 2^s Γ((n+1)/2) / (sin(πΛ) Γ(1+Λ) Γ(1+s)),   |C| sin(πΛ) Γ(1+s) / (√(π/2) n^(s+1/2))  →  1  as n → ∞,
+    with deviation −(s+1/2)²/n + O(n^-2).
+
+| id | check | pass |
+|---|---|---|
+| D5 | my C at s = 0.6 and n = 100.7, 400.7, 1600.7: r = −C sin(πΛ) Γ(1+s) / (√(π/2) n^(s+1/2)) | \|r − 1\| < 0.03 at n = 100.7, and n·(r − 1) within 10% of −(s+1/2)² = −1.21 at n = 1600.7 |
+| D6 | my C at s = 0.6, 0.6 + 0.37i... real s only: C changes sign at each simple pole and zero and nowhere else | covered by D2 (classification) |
+
+D6 is dropped (no separate check). New mutation: `ode` (E4's c·m term sign flipped in the exact F = 0 equations). Declared
+to fire D4 (my ODE differs from CLD's), D1 at every sample, D2/D3 (the zero set moves) and D5.
