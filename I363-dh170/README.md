@@ -63,3 +63,60 @@ R7 is split: R7a (checked symbolically) the chain rule, the transport operator x
 x(1-x^2) d/dx along theta = theta0 + omega ln(1-x^2); R7b (checked symbolically) the closed form solves the ODE along
 that curve for any integral Q'; R7c (numerical evidence, mpmath, 30 digits) the closed form with a chosen F and A0
 solves the PDE at random points, to 10^-20.
+
+## Stage 2, declared before the Stage 2 script was run (coordinator approved c18951e09 with conditions)
+
+Script: `notes/wormhole_next/light_cone_test_field.py` in the worktree. Output goes to `ls_*.txt` here.
+
+### Step 4 and the full linearization, stated before it runs
+
+The test field's n^-1 terms are the h^4 coefficients of h^2 E3 and h^2 E4. a2 and b2 drop out of
+(1+x) E3 - (1-x) E4 as a1 and b1 do at h^2. With a1 = A1 (free) and b1 = (1-x)/(1+x) A1 + b1p(A), the combination is
+kappa (T_mu[A1] + S_mu[A]), kappa = -2/(1+x), the same operator T_mu as at h^2. S depends on A, its derivatives, F, mu, and
+the unknown background corrections c2, b3, m3 (they first enter here, from the h^4 residual of E1, E2). Prediction: no
+condition on mu. T_mu has the leading coefficient x(1-x^2) of A1_x, which is non-zero on 0 < x < 1, so the equation is a
+first order linear ODE along the same real characteristics, solvable for every mu by variation of constants.
+
+The full linearization keeps delta b = h^3 beta, delta c = h^3 gamma, beta = 4(x-1)AF. By hand, they enter the h^4
+terms only through -delta G p0 (E3) and +delta G m0 (E4), both equal to -x F beta. So the h^4 combination of the full
+linearization differs from the test field's by exactly
+
+    Delta = (1+x)(-xF beta) - (1-x)(-xF beta) = -2 x^2 F beta = 8 x^2 (1-x) F^2 A,
+
+which is derivative free, free of mu, a1, b1, and non-zero. In kappa-normalized form it adds -4x^2(1-x^2)F^2 A to S, and
+leaves T_mu and the condition structure unchanged.
+
+### Checks
+
+| id | check | pass |
+|---|---|---|
+| R0-R7 | as Stage 1, on the test field (delta b = delta c = 0), mu symbolic | as Stage 1; R5 target now has the -2x^2 mu A term |
+| F1 | Frobenius exponent of exact E3 at x = 1, from c = 1 - 2 eps F^2 u, expanded in 1/n | equals the closed form's n/2 - 1 - mu + <F^2> through O(1); the difference is O(eps) |
+| F2 | m on the singular branch is u^(Lambda+1) | the (n/2) m term does not enter the indicial equation |
+| N0 | a1, b1 parametrization solves the h^2 equations on the transport | zero residual |
+| N1 | h^4 combination: a2, b2 absent; A1 enters as kappa T_mu[A1] exactly | difference from kappa T_mu[A1] independent of A1 |
+| N2 | the coefficient of A1_x is kappa x (1-x^2), non-zero on (0,1) | exact |
+| N3 | full minus test h^4 combination | equals 8x^2(1-x)F^2 A exactly, and is non-zero |
+| D0 | F = 0 shape: the exact solution with exponent Lambda at x = 1 against the WKB mode x^(2-n)(1-x^2)^(Lambda), built from the transport's own mu coefficient | ratio varies by less than 15% over x in {0.5, 0.65, 0.8} at n = 100.7, s = 1.37 |
+| D1 | F = 0: C computed by my own route (my ODE for y = p - m from E3, E4 at c = 1, Frobenius series at z = 0 and z = 1 in mpmath, matching at z = 1/2) against CLD's closed form Gamma((n+1)/2)Gamma(s+1-n/2)/(Gamma((1+s)/2)Gamma((2+s)/2)) | relative difference below 1e-40 at (n, s) = (18.5, 0.6), (18.5, -0.5), (18.5, -2.3), (40.3, 0.7), (7.3, -1.2), (100.7, 0.2) |
+| D2 | scan of my C for n = 18.5 and 40.3, s in [-4.5, 2] on a grid of step 0.0371 | every sign change is classified by the rule below; zeros are -1, -2, -3, -4 and poles are n/2 - 1 - j, each to 1e-12, no other |
+| D3 | my zeros against #34's heat-equation zeros -1, -2, -3 | within 1e-11 |
+| D4 | my ODE for y equals CLD's x^2(1-x^2)y'' + x(n-2-2(s+1)x^2)y' - (n-2+s(s+1)x^2)y = 0 | identical |
+
+Classification rule for D2 (fixed now). A sign change between adjacent grid points a, b is bisected 80 times on the
+sign. With m the final midpoint, it is a zero if |C(m)| < 1e-10 min(|C(a)|, |C(b)|), a pole if |C(m)| > 1e10
+max(|C(a)|, |C(b)|), otherwise unclassified, which fails the check. Working precision 120 digits.
+
+### Mutations, declared effect (`gsign` of Stage 1 fires nothing by design and is not counted as a control)
+
+| name | change | fires |
+|---|---|---|
+| `phi`, `nexp`, `dcord`, `bgc`, `char` | as Stage 1 | as Stage 1, and N0, N1 where they depend on the h^2 result |
+| `mux` | mu left out of the linearized time derivative | R5 (the target keeps mu), and D0 (the transport's mu coefficient is read from the combination, so the WKB shape loses (1-x^2)^(-s)) |
+| `frob` | Frobenius uses x - c = -u(1 + g) in place of -u(1 - g) | F1 |
+| `null` | b1 = (1+x)/(1-x) a1 in the parametrization | N0 |
+| `dc` | the "test field" combination is computed with delta b, delta c kept | N3 (the difference is then zero) and the check that the test field has no beta, gamma at h^4 |
+| `cwrong` | Gamma((1+s)/2)Gamma((2+s)/2) -> Gamma(s/2)Gamma((1+s)/2) in the closed form | D1 at every sample, and D2 and D3 against the shifted set |
+
+Stops: a sympy run past 20 min of wall time is stopped by PID, and the step recorded as not finished; expansions cap
+at h^4.
