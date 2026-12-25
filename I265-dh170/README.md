@@ -22,3 +22,7 @@ Files:
   intermediate overflows and are superseded for qd by `probe_resume.log`), `probe_resume.log` (the scaled source resumed at the plain table's overflow),
   `probe_far.log` (a far pole: the underflow side).
 - `design.md`: posted on the issue as "design for review". Stage 2's folders are added after approval.
+- `stage2/`: written after the design was approved and before any change to `table.rs`. `criteria.md` (fire sets per control and lane, pass criteria of
+  T1 to T7 and the two panics, and three corrections to `design.md`), `prototype_starts.py` and `.log` (the exact-decimal prototype from the T5 and T6 starts;
+  run from a copy of `I192-mac/proto_table.py`'s directory), `margin_scan.py` (the closed-form margin of the ladder's accepted rung), `cap_unscaled_predicate.rs`
+  and `cap_unscaled_predicate_from_plain_tables.log` (`CapUnscaled`'s fire set, from the plain tables of af6bc68).
