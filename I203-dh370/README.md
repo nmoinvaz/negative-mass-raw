@@ -46,6 +46,9 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `mirror_pairs.md`: the F_inf = 2 records against the F_inf = -2 records at -C (`conical_kappa_ends_rtolcheck.py --mirror rows_p12.jsonl`, commit 78041fa).
 - `order_step23.log`, `order_full.log`, `order_output_094d1af.txt`: the crate check at order 17 (`conical_kappa_ends_order.py`, 094d1af): steps 2 and 3, the whole run, and its output.
 - `eqcoeff.log`, `eqcoeff_output_094d1af.txt`: `conical_kappa_ends_eqcoeff.py` at 094d1af, what the crate's `eq-coeff` mutation does to the end check.
+- `rows_p14.jsonl`, `run_p14.log`: the rtol 1e-14 pass to the first crossing (`--follower=rank --rtols=1e-14 --stop-cross`, frozen copy of 06ac388), one row and one log line per record: batch 1 (b), batch 2 (a) less (b), the six and F_inf = 2, batch 3 F_inf = 2.
+- `projection_p14.py`, `projection_p14.txt`: its subset (119 records) and projected cost.
+- `cal_stopcross.log`, `rows_cal_stopcross.jsonl`: `--stop-cross` at rtol 1e-12 on (1.5, 3e4) and (4, 3e4), against the full runs of `rows_p12.jsonl`: the share of the steps before the first crossing.
 - `progress.log`: cpu, memory and counts at each hourly post.
 - `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
 
