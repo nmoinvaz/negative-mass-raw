@@ -1,0 +1,1 @@
+/home/sprite/venv/bin/python notes/wormhole_next/mu_inf_sectors.py polish --M 5 --parity odd --starts -1.0,3.8,-1.02,3.85,-0.98,3.75 --maxit 40 --out /home/sprite/out362/raw/I362-negative-mass-sprite1/run_polish.jsonl
