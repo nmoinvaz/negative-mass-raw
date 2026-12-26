@@ -1,0 +1,469 @@
+   Compiling multishoot v12.0.0 (/home/sprite/lib357/multishoot)
+    Finished `release` profile [optimized] target(s) in 41.97s
+     Running tests/start_plane.rs (target/release/deps/start_plane-263000ea2c2dba5f)
+
+running 39 tests
+cdd_lane: det_P pass 0.00e0
+cdd_lane: inverse_P pass 0.00e0
+cdd_lane: det_M5 pass 8.41e-33
+cdd_lane: inverse_M5 pass 4.19e-31
+cdd_lane: det_gauss pass 5.44e-33
+cdd_lane: pivot_trap pass 1.52e-64
+cdd_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+cdd_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+cdd_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test cdd_lane::linear_algebra ... ok
+cdd_lane: join_real_2_2 pass 5.17e-33
+cdd_lane: join_order_2_2 pass 5.17e-33
+cdd_lane: join_phase_2_2 pass 2.58e-32
+cdd_lane: join_real_1_3 pass 2.36e-32
+cdd_lane: join_order_1_3 pass 1.18e-32
+cdd_lane: join_phase_1_3 pass 7.41e-32
+cdd_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+cdd_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+cdd_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+cdd_lane: join_empty pass Some(Shape("at least one plane"))
+test cdd_lane::matching_determinant ... ok
+cdd_lane: sign_accuracy pass worst 1.23e-3 of the bar
+cdd_lane: sign_commute pass worst 1.71e-5 of the bar
+cdd_lane: sign_iterations pass at most 15 iterations
+cdd_lane: plane_decaying pass worst 4.30e-4 of the bar
+cdd_lane: plane_growing pass worst 4.53e-4 of the bar
+cdd_lane: plane_pivoted pass worst 4.30e-4 of the bar
+cdd_lane: axis_reported pass Err(NoConvergence { iterations: 60, change: 1.0530474771026717 })
+cdd_lane: near_axis_reported pass Err(NoConvergence { iterations: 60, change: 1.0530474779049368 })
+cdd_lane: dimension pass Some(Dimension { rank: 4.0, k: 2 })
+cdd_lane: dimension_growing pass Some(Dimension { rank: 0.0, k: 0 })
+cdd_lane: shape_frame pass Some(Shape("a frame of n x k entries"))
+cdd_lane: shape_matrix pass Some(Shape("a matrix of n x n entries, n >= 1"))
+cdd_lane: full_rank pass Ok(16)
+test cdd_lane::sign_and_planes ... ok
+cf64_lane: det_P pass 0.00e0
+cf64_lane: inverse_P pass 0.00e0
+cf64_lane: det_M5 pass 0.00e0
+cf64_lane: inverse_M5 pass 3.55e-15
+cf64_lane: det_gauss pass 1.21e-16
+cf64_lane: pivot_trap pass 0.00e0
+cf64_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+cf64_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+cf64_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test cf64_lane::linear_algebra ... ok
+cf64_lane: join_real_2_2 pass 5.59e-16
+cf64_lane: join_order_2_2 pass 5.59e-16
+cf64_lane: join_phase_2_2 pass 4.58e-16
+cf64_lane: join_real_1_3 pass 4.25e-16
+cf64_lane: join_order_1_3 pass 0.00e0
+cf64_lane: join_phase_1_3 pass 5.72e-16
+cf64_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+cf64_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+cf64_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+cf64_lane: join_empty pass Some(Shape("at least one plane"))
+test cf64_lane::matching_determinant ... ok
+cf64_lane: sign_accuracy pass worst 5.36e-3 of the bar
+cf64_lane: sign_commute pass worst 3.81e-5 of the bar
+cf64_lane: sign_iterations pass at most 13 iterations
+cf64_lane: plane_decaying pass worst 1.84e-3 of the bar
+cf64_lane: plane_growing pass worst 1.42e-3 of the bar
+cf64_lane: plane_pivoted pass worst 1.84e-3 of the bar
+cf64_lane: axis_reported pass Err(NoConvergence { iterations: 60, change: 3.1627289077419785 })
+cf64_lane: near_axis_reported pass Err(NoConvergence { iterations: 60, change: 3.162728973632628 })
+cf64_lane: dimension pass Some(Dimension { rank: 4.0, k: 2 })
+cf64_lane: dimension_growing pass Some(Dimension { rank: 0.0, k: 0 })
+cf64_lane: shape_frame pass Some(Shape("a frame of n x k entries"))
+cf64_lane: shape_matrix pass Some(Shape("a matrix of n x n entries, n >= 1"))
+cf64_lane: full_rank pass Ok(16)
+test cf64_lane::sign_and_planes ... ok
+cf64_lane: D_value pass worst 2.91e-5 of the bar
+cf64_lane: D_sign pass positive at all 8 s
+cf64_lane: D_own_planted pass the arm's own start matches its planted sign
+test cf64_lane::sign_of_d ... ok
+control DropPhase on join f64: failed ["join_phase_2_2", "join_order_1_3", "join_phase_1_3"]
+    join_real_2_2 pass 5.59e-16
+    join_order_2_2 pass 5.59e-16
+    join_phase_2_2 FAIL 1.57e0
+    join_real_1_3 pass 4.25e-16
+    join_order_1_3 FAIL 2.00e0
+    join_phase_1_3 FAIL 1.57e0
+    join_shared_vector pass Some(ZeroPivot { step: 2 })
+    join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+    join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+    join_empty pass Some(Shape("at least one plane"))
+control DropPhase on join f64: failed ["join_order_1_3"]
+    join_real_2_2 pass 5.59e-16
+    join_order_2_2 pass 5.59e-16
+    join_real_1_3 pass 4.25e-16
+    join_order_1_3 FAIL 2.00e0
+    join_shared_vector pass Some(ZeroPivot { step: 2 })
+    join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+    join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+    join_empty pass Some(Shape("at least one plane"))
+control DropPhase on the real lane: ["join_order_1_3"]
+test controls::drop_phase ... ok
+control EarlyStop on sign f64: failed ["sign_accuracy", "plane_decaying", "plane_growing", "plane_pivoted"]
+    sign_accuracy FAIL d=1.5625e-2 scale=9.765625e-4: 8.40e-6 > 4.84e-10
+    sign_commute pass worst 6.15e-5 of the bar
+    sign_iterations pass at most 4 iterations
+    plane_decaying FAIL d=1.5625e-2 scale=9.765625e-4: 2.34e-6 > 4.84e-10
+    plane_growing FAIL d=1.5625e-2 scale=9.765625e-4: 1.67e-6 > 4.84e-10
+    plane_pivoted FAIL d=1.5625e-2 scale=9.765625e-4: 2.34e-6 > 4.84e-10
+    axis_reported pass Err(NearAxis { change: 2.000041823742396 })
+    near_axis_reported pass Err(NearAxis { change: 2.000041823742396 })
+control EarlyStop on t f64: failed []
+    D_value pass worst 3.06e-5 of the bar
+    D_sign pass positive at all 8 s
+    D_own_planted pass the arm's own start matches its planted sign
+control EarlyStop on T: []
+test controls::early_stop ... ok
+control JoinReverse on join f64: failed ["join_real_1_3"]
+    join_real_2_2 pass 0.00e0
+    join_order_2_2 pass 5.59e-16
+    join_real_1_3 FAIL 2.00e0
+    join_order_1_3 pass 0.00e0
+    join_shared_vector pass Some(ZeroPivot { step: 3 })
+    join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+    join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+    join_empty pass Some(Shape("at least one plane"))
+test controls::join_reverse ... ok
+control NoGuard on sign f64: failed ["axis_reported", "near_axis_reported"]
+    sign_accuracy pass worst 5.07e-3 of the bar
+    sign_commute pass worst 6.40e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying pass worst 2.00e-3 of the bar
+    plane_growing pass worst 1.92e-3 of the bar
+    plane_pivoted pass worst 2.00e-3 of the bar
+    axis_reported FAIL Ok(9)
+    near_axis_reported FAIL Ok(9)
+control NoGuard on sign dd: failed ["axis_reported", "near_axis_reported"]
+    sign_accuracy pass worst 2.67e-3 of the bar
+    sign_commute pass worst 3.71e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying pass worst 1.01e-3 of the bar
+    plane_growing pass worst 7.77e-4 of the bar
+    plane_pivoted pass worst 1.01e-3 of the bar
+    axis_reported FAIL Ok(10)
+    near_axis_reported FAIL Ok(9)
+test controls::no_guard ... ok
+control NoPivot on lin f64: failed ["pivot_trap"]
+    det_P pass 0.00e0
+    inverse_P pass 0.00e0
+    det_M5 pass 0.00e0
+    inverse_M5 pass 7.11e-15
+    pivot_trap FAIL 1.00e0
+    zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+    zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+    not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+control NoPivot on t f64: failed ["D_value", "D_own_planted"]
+    D_value FAIL s=-0.5: |D - planted| 8.77e-2 (D 1.951800145897066e-1, planted 1.074430618700507e-1)
+    D_sign pass positive at all 8 s
+    D_own_planted FAIL s=-0.5: |D - its own planted value| 8.77e-2
+control NoPivot on T: ["D_value", "D_own_planted"]
+test controls::no_pivot ... ok
+control NoPivotCheck on lin f64: failed ["zero_pivot", "zero_pivot_1x1"]
+    det_P pass 0.00e0
+    inverse_P pass 0.00e0
+    det_M5 pass 0.00e0
+    inverse_M5 pass 3.55e-15
+    pivot_trap pass 0.00e0
+    zero_pivot FAIL None None
+    zero_pivot_1x1 FAIL None None
+    not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+control NoPivotCheck on join f64: failed ["join_shared_vector"]
+    join_real_2_2 pass 5.59e-16
+    join_order_2_2 pass 5.59e-16
+    join_real_1_3 pass 4.25e-16
+    join_order_1_3 pass 0.00e0
+    join_shared_vector FAIL Some(NotFinite { step: 3 })
+    join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+    join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+    join_empty pass Some(Shape("at least one plane"))
+control NoPivotCheck on sign f64: failed []
+    sign_accuracy pass worst 5.07e-3 of the bar
+    sign_commute pass worst 6.40e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying pass worst 2.00e-3 of the bar
+    plane_growing pass worst 1.92e-3 of the bar
+    plane_pivoted pass worst 2.00e-3 of the bar
+    axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+    near_axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+test controls::no_pivot_check ... ok
+control NoReport on sign f64: failed []
+    sign_accuracy pass worst 5.07e-3 of the bar
+    sign_commute pass worst 6.40e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying pass worst 2.00e-3 of the bar
+    plane_growing pass worst 1.92e-3 of the bar
+    plane_pivoted pass worst 2.00e-3 of the bar
+    axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+    near_axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+control NoReport on sign qd: failed ["near_axis_reported"]
+    sign_accuracy pass worst 2.79e-3 of the bar
+    sign_commute pass worst 1.99e-5 of the bar
+    sign_iterations pass at most 10 iterations
+    plane_decaying pass worst 1.05e-3 of the bar
+    plane_growing pass worst 6.38e-4 of the bar
+    plane_pivoted pass worst 1.05e-3 of the bar
+    axis_reported pass Err(NearAxis { change: 2.0 })
+    near_axis_reported FAIL Ok(9)
+test controls::no_report ... ok
+control NoScale on sign f64: failed ["sign_iterations"]
+    sign_accuracy pass worst 3.10e-4 of the bar
+    sign_commute pass worst 1.18e-5 of the bar
+    sign_iterations FAIL d=1.5625e-2: 22 iterations
+    plane_decaying pass worst 1.26e-4 of the bar
+    plane_growing pass worst 1.67e-4 of the bar
+    plane_pivoted pass worst 1.26e-4 of the bar
+    axis_reported pass Err(NearAxis { change: 2.000000000122785 })
+    near_axis_reported pass Err(NearAxis { change: 2.000000000122785 })
+control NoScale on lin f64: failed []
+    det_P pass 0.00e0
+    inverse_P pass 0.00e0
+    det_M5 pass 0.00e0
+    inverse_M5 pass 3.55e-15
+    pivot_trap pass 0.00e0
+    zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+    zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+    not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test controls::no_scale ... ok
+control SwapCols on t f64: failed ["D_value", "D_sign", "D_own_planted"]
+    D_value FAIL s=1: |D - planted| 3.73e-2 (D -1.8663083698528496e-2, planted 1.8663083698528475e-2)
+    D_sign FAIL s=1: D = -1.8663083698528496e-2 is not positive
+    D_own_planted FAIL s=1: |D - its own planted value| 3.73e-2
+control SwapCols on sign f64: failed []
+    sign_accuracy pass worst 5.07e-3 of the bar
+    sign_commute pass worst 6.40e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying pass worst 2.00e-3 of the bar
+    plane_growing pass worst 1.92e-3 of the bar
+    plane_pivoted pass worst 2.00e-3 of the bar
+    axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+    near_axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+test controls::swap_cols ... ok
+control WrongJ0 on sign f64: failed ["sign_accuracy", "sign_commute", "plane_decaying", "plane_growing", "plane_pivoted", "axis_reported", "near_axis_reported"]
+    sign_accuracy FAIL d=1.5625e-2 scale=9.765625e-4: 3.75e-2 > 4.84e-10
+    sign_commute FAIL d=1.5625e-2 scale=9.765625e-4: 1.14e-4 > 4.84e-10
+    sign_iterations pass at most 9 iterations
+    plane_decaying FAIL d=1.5625e-2 scale=9.765625e-4: 5.36e-2 > 4.84e-10
+    plane_growing FAIL d=1.5625e-2 scale=9.765625e-4: 2.21e-2 > 4.84e-10
+    plane_pivoted FAIL d=1.5625e-2 scale=9.765625e-4: 5.36e-2 > 4.84e-10
+    axis_reported FAIL Ok(9)
+    near_axis_reported FAIL Ok(9)
+control WrongJ0 on t f64: failed []
+    D_value pass worst 3.38e-5 of the bar
+    D_sign pass positive at all 8 s
+    D_own_planted pass the arm's own start matches its planted sign
+control WrongJ0 on T: []
+test controls::wrong_j0 ... ok
+control WrongSide on sign f64: failed ["plane_decaying", "plane_growing", "plane_pivoted"]
+    sign_accuracy pass worst 5.07e-3 of the bar
+    sign_commute pass worst 6.40e-5 of the bar
+    sign_iterations pass at most 9 iterations
+    plane_decaying FAIL d=1.5625e-2 scale=9.765625e-4: 5.77e-1 > 4.84e-10
+    plane_growing FAIL d=1.5625e-2 scale=9.765625e-4: 5.77e-1 > 4.84e-10
+    plane_pivoted FAIL d=1.5625e-2 scale=9.765625e-4: 5.77e-1 > 4.84e-10
+    axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+    near_axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+control WrongSide on t f64: failed ["D_value", "D_sign", "D_own_planted"]
+    D_value FAIL s=1: |D - planted| 3.73e-2 (D -1.8663083698528482e-2, planted 1.8663083698528475e-2)
+    D_sign FAIL s=1: D = -1.8663083698528482e-2 is not positive
+    D_own_planted FAIL s=1: |D - its own planted value| 3.73e-2
+control WrongSide on lin f64: failed []
+    det_P pass 0.00e0
+    inverse_P pass 0.00e0
+    det_M5 pass 0.00e0
+    inverse_M5 pass 3.55e-15
+    pivot_trap pass 0.00e0
+    zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+    zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+    not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test controls::wrong_side ... ok
+cqd_lane: det_P pass 0.00e0
+cqd_lane: inverse_P pass 0.00e0
+cqd_lane: det_M5 pass 0.00e0
+cqd_lane: inverse_M5 pass 2.43e-63
+cqd_lane: det_gauss pass 1.46e-65
+cqd_lane: pivot_trap pass 2.26e-128
+cqd_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+cqd_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+cqd_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test cqd_lane::linear_algebra ... ok
+cqd_lane: join_real_2_2 pass 6.42e-65
+cqd_lane: join_order_2_2 pass 6.37e-65
+cqd_lane: join_phase_2_2 pass 1.44e-64
+cqd_lane: join_real_1_3 pass 9.08e-65
+cqd_lane: join_order_1_3 pass 1.45e-64
+cqd_lane: join_phase_1_3 pass 1.82e-64
+cqd_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+cqd_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+cqd_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+cqd_lane: join_empty pass Some(Shape("at least one plane"))
+test cqd_lane::matching_determinant ... ok
+cdd_lane: D_value pass worst 3.50e-5 of the bar
+cdd_lane: D_sign pass positive at all 8 s
+cdd_lane: D_own_planted pass the arm's own start matches its planted sign
+test cdd_lane::sign_of_d ... ok
+cqd_lane: sign_accuracy pass worst 4.65e-4 of the bar
+cqd_lane: sign_commute pass worst 5.90e-6 of the bar
+cqd_lane: sign_iterations pass at most 16 iterations
+cqd_lane: plane_decaying pass worst 1.75e-4 of the bar
+cqd_lane: plane_growing pass worst 1.16e-4 of the bar
+cqd_lane: plane_pivoted pass worst 1.75e-4 of the bar
+cqd_lane: axis_reported pass Err(NoConvergence { iterations: 60, change: 1.0530474770910963 })
+cqd_lane: near_axis_reported pass Err(NoConvergence { iterations: 60, change: 1.0530474778933612 })
+cqd_lane: dimension pass Some(Dimension { rank: 4.0, k: 2 })
+cqd_lane: dimension_growing pass Some(Dimension { rank: 0.0, k: 0 })
+cqd_lane: shape_frame pass Some(Shape("a frame of n x k entries"))
+cqd_lane: shape_matrix pass Some(Shape("a matrix of n x n entries, n >= 1"))
+cqd_lane: full_rank pass Ok(16)
+test cqd_lane::sign_and_planes ... ok
+dd_lane: det_P pass 0.00e0
+dd_lane: inverse_P pass 0.00e0
+dd_lane: det_M5 pass 8.41e-33
+dd_lane: inverse_M5 pass 4.19e-31
+dd_lane: pivot_trap pass 1.52e-64
+dd_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+dd_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+dd_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test dd_lane::linear_algebra ... ok
+dd_lane: join_real_2_2 pass 5.17e-33
+dd_lane: join_order_2_2 pass 5.17e-33
+dd_lane: join_real_1_3 pass 2.36e-32
+dd_lane: join_order_1_3 pass 1.18e-32
+dd_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+dd_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+dd_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+dd_lane: join_empty pass Some(Shape("at least one plane"))
+test dd_lane::matching_determinant ... ok
+dd_lane: sign_accuracy pass worst 2.67e-3 of the bar
+dd_lane: sign_commute pass worst 3.71e-5 of the bar
+dd_lane: sign_iterations pass at most 9 iterations
+dd_lane: plane_decaying pass worst 1.01e-3 of the bar
+dd_lane: plane_growing pass worst 7.77e-4 of the bar
+dd_lane: plane_pivoted pass worst 1.01e-3 of the bar
+dd_lane: axis_reported pass Err(NearAxis { change: 1.9999999999999967 })
+dd_lane: near_axis_reported pass Err(NearAxis { change: 2.0000000000000133 })
+dd_lane: dimension pass Some(Dimension { rank: 4.0, k: 2 })
+dd_lane: dimension_growing pass Some(Dimension { rank: 0.0, k: 0 })
+dd_lane: shape_frame pass Some(Shape("a frame of n x k entries"))
+dd_lane: shape_matrix pass Some(Shape("a matrix of n x n entries, n >= 1"))
+dd_lane: full_rank pass Ok(16)
+test dd_lane::sign_and_planes ... ok
+dd_lane: D_value pass worst 3.50e-5 of the bar
+dd_lane: D_sign pass positive at all 8 s
+dd_lane: D_own_planted pass the arm's own start matches its planted sign
+test dd_lane::sign_of_d ... ok
+f64_lane: det_P pass 0.00e0
+f64_lane: inverse_P pass 0.00e0
+f64_lane: det_M5 pass 0.00e0
+f64_lane: inverse_M5 pass 3.55e-15
+f64_lane: pivot_trap pass 0.00e0
+f64_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+f64_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+f64_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test f64_lane::linear_algebra ... ok
+f64_lane: join_real_2_2 pass 5.59e-16
+f64_lane: join_order_2_2 pass 5.59e-16
+f64_lane: join_real_1_3 pass 4.25e-16
+f64_lane: join_order_1_3 pass 0.00e0
+f64_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+f64_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+f64_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+f64_lane: join_empty pass Some(Shape("at least one plane"))
+test f64_lane::matching_determinant ... ok
+f64_lane: sign_accuracy pass worst 5.07e-3 of the bar
+f64_lane: sign_commute pass worst 6.40e-5 of the bar
+f64_lane: sign_iterations pass at most 9 iterations
+f64_lane: plane_decaying pass worst 2.00e-3 of the bar
+f64_lane: plane_growing pass worst 1.92e-3 of the bar
+f64_lane: plane_pivoted pass worst 2.00e-3 of the bar
+f64_lane: axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+f64_lane: near_axis_reported pass Err(NearAxis { change: 2.000041824011046 })
+f64_lane: dimension pass Some(Dimension { rank: 4.0, k: 2 })
+f64_lane: dimension_growing pass Some(Dimension { rank: 0.0, k: 0 })
+f64_lane: shape_frame pass Some(Shape("a frame of n x k entries"))
+f64_lane: shape_matrix pass Some(Shape("a matrix of n x n entries, n >= 1"))
+f64_lane: full_rank pass Ok(16)
+test f64_lane::sign_and_planes ... ok
+f64_lane: D_value pass worst 2.91e-5 of the bar
+f64_lane: D_sign pass positive at all 8 s
+f64_lane: D_own_planted pass the arm's own start matches its planted sign
+test f64_lane::sign_of_d ... ok
+qd_lane: det_P pass 0.00e0
+qd_lane: inverse_P pass 0.00e0
+qd_lane: det_M5 pass 0.00e0
+qd_lane: inverse_M5 pass 2.43e-63
+qd_lane: pivot_trap pass 2.26e-128
+qd_lane: zero_pivot pass Some(ZeroPivot { step: 1 }) Some(ZeroPivot { step: 1 })
+qd_lane: zero_pivot_1x1 pass Some(ZeroPivot { step: 0 }) Some(ZeroPivot { step: 0 })
+qd_lane: not_finite pass Some(NotFinite { step: 0 }) Some(NotFinite { step: 0 })
+test qd_lane::linear_algebra ... ok
+qd_lane: join_real_2_2 pass 6.42e-65
+qd_lane: join_order_2_2 pass 6.37e-65
+qd_lane: join_real_1_3 pass 9.08e-65
+qd_lane: join_order_1_3 pass 1.45e-64
+qd_lane: join_shared_vector pass Some(ZeroPivot { step: 2 })
+qd_lane: join_k_sum pass Some(Shape("planes of one n whose k sum to n"))
+qd_lane: join_unequal_n pass Some(Shape("planes of one n whose k sum to n"))
+qd_lane: join_empty pass Some(Shape("at least one plane"))
+test qd_lane::matching_determinant ... ok
+qd_lane: sign_accuracy pass worst 2.79e-3 of the bar
+qd_lane: sign_commute pass worst 1.99e-5 of the bar
+qd_lane: sign_iterations pass at most 10 iterations
+qd_lane: plane_decaying pass worst 1.05e-3 of the bar
+qd_lane: plane_growing pass worst 6.38e-4 of the bar
+qd_lane: plane_pivoted pass worst 1.05e-3 of the bar
+qd_lane: axis_reported pass Err(NoConvergence { iterations: 60, change: 5.663239504926592e-13 })
+qd_lane: near_axis_reported FAIL Ok(9)
+
+thread 'qd_lane::sign_and_planes' (3517) panicked at tests/start_plane.rs:659:1:
+assertion failed: report(stringify!(qd_lane), &axis::<QD>(false, SC_NONE))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test qd_lane::sign_and_planes ... FAILED
+qd_lane: D_value pass worst 1.48e-5 of the bar
+qd_lane: D_sign pass positive at all 8 s
+qd_lane: D_own_planted pass the arm's own start matches its planted sign
+test qd_lane::sign_of_d ... ok
+bits dd: real_data_re_bits pass 51 outputs
+bits dd: real_data_im_zero pass 51 outputs
+DIGEST real dd outputs fe4ae2cd19a530fb
+DIGEST real dd T-stable cb0eeae4bf38d52d
+DIGEST complex dd outputs ea3286ec0437bd3b
+DIGEST complex dd T-stable 2b743852c45c6d2d
+test real_data_bits_dd ... ok
+bits f64: real_data_re_bits pass 51 outputs
+bits f64: real_data_im_zero pass 51 outputs
+DIGEST real f64 outputs fab9bd07eb7308d8
+DIGEST real f64 T-stable 840ddb4fd8389104
+DIGEST complex f64 outputs 08d914c2d819a838
+DIGEST complex f64 T-stable 7a23c817c6febfc4
+test real_data_bits_f64 ... ok
+bits qd: real_data_re_bits pass 51 outputs
+bits qd: real_data_im_zero pass 51 outputs
+DIGEST real qd outputs e5f90f6c3ecbc3f2
+cqd_lane: D_value pass worst 1.48e-5 of the bar
+cqd_lane: D_sign pass positive at all 8 s
+cqd_lane: D_own_planted pass the arm's own start matches its planted sign
+test cqd_lane::sign_of_d ... ok
+control tiny_imag (real-data bits): failed ["real_data_im_zero"]
+DIGEST real qd T-stable 4bbd3043da3edc12
+DIGEST complex qd outputs 1458d3359d05ff72
+control arbstart on T f64: failed ["D_value", "D_sign"]
+  D_value false s=1: |D - planted| 3.73e-2 (D -1.8663083698528524e-2, planted 1.8663083698528475e-2)
+  D_sign false s=1: D = -1.8663083698528524e-2 is not positive
+  D_own_planted true the arm's own start matches its planted sign
+control arbstart on T dd: failed ["D_value", "D_sign"]
+  D_value false s=1: |D - planted| 3.73e-2 (D -1.8663083698528475e-2, planted 1.8663083698528475e-2)
+  D_sign false s=1: D = -1.8663083698528475e-2 is not positive
+  D_own_planted true the arm's own start matches its planted sign
+test wrong_inputs ... ok
+DIGEST complex qd T-stable 3b35371b5a73e112
+test real_data_bits_qd ... ok
+
+failures:
+
+failures:
+    qd_lane::sign_and_planes
+
+test result: FAILED. 38 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+error: test failed, to rerun pass `--test start_plane`
+exit=101
