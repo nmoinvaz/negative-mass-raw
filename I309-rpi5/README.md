@@ -85,3 +85,19 @@ differ under the plain move. All 22 repeat the baseline's step count and last x.
 | `flip_side` a, `n-drift` a | coefficient not finite | order 30, field F'', NaN; the orders below are finite (1e260 to 1e273) |
 
 The NaN is read as an overflow inside the x-unit recursion. The operation was not traced.
+
+## Results: comparisons
+
+All jobs finished. `compare_summary.md` has one row per job: exit codes, check counts, the comparison and the CPU time.
+`python3 -I sys/summarize.py` rewrites it and `cmp_new_*.txt`, and exits 1 if a feature-off comparison differs beyond
+the two planted walks. It exits 0. The conclusions and their status words are in the crate README.
+
+| files | what |
+|---|---|
+| `new_<arm>_<job>.log`, `.rc`, `ctl_new_*`, `bin_new_*`, `dump_new_*` | the runs of 5638eb1 |
+| `cmp_new_on_global_aligned.txt` | `python3 sys/align_logs.py base_on_global.log new_on_global.log`: the same two logs with their lines aligned, 11 blocks |
+| `mut_*`, `cmp_mut_off_tiny_walkdump.txt` | the mutations |
+| `bin_final_off/`, `bin_final_off.log`, `build_final_off.log` | feature-off binaries of c653f3f (comment-only commits after the runs); `SHA256` equal to `bin_base_off`'s |
+| `clippy_{base,branch}_{off,on}*.log` | `bash sys/clippy.sh <worktree> <scratch dir>`; `base` is f402220; `_allow` allows `needless_range_loop`, `_list` drops `-D warnings` |
+| `merged_build.log` | the branch merged into origin/main 455fc19 (which has #204's `offgrid` changes) builds with both features; no check was rerun on the merge |
+| `cost.svg` | `python3 -I sys/graph_cost.py`, from `compare_summary.md`, the job logs' load lines and the `n-drift` control logs |
