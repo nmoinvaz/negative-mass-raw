@@ -1,0 +1,378 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/implicit.rs (target/release/deps/implicit-6e4499c6d86756da)
+
+running 28 tests
+f64 AutoAbsolute: unscaled 22 corrections, 2^-100 17 of 17 steps, 2^100 0
+[FAIL] dd KA Auto { threshold: 1000.0 } WrongStart: stop Tiny, 33 steps, err 1.47e0 (bar 1.2e-26), n_rel_max 1.16e-31
+[FAIL] dd KA Auto { threshold: 1000.0 } SwitchMid: stop End, 19 steps, err 9.44e-1 (bar 1.2e-26), n_rel_max 7.13e-32
+digest-auto f64 33b3fded42a04cc0 62f09b1c6ce75396
+f64: Conserve (898103bdc142b20, b0745771945a4f76), Project (8187ef541506b110, c853f524ae9c50d2), Auto 0 (898103bdc142b20, b0745771945a4f76), Auto INF (8187ef541506b110, c853f524ae9c50d2)
+
+thread 'auto_digests_f64' (7427) panicked at tests/implicit.rs:3293:5:
+assertion `left == right` failed: f64: Auto digests (33b3fded42a04cc0, 62f09b1c6ce75396)
+  left: (3725600512232410304, 7129368756515984278)
+ right: (0, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[FAIL] dd KA Auto { threshold: 1000.0 } WrongForm: stop End, 16 steps, err 1.01e4 (bar 1.2e-26), n_rel_max 8.18e-32
+test auto_closed_form_controls ... ok
+test auto_digests_f64 ... FAILED
+[FAIL] f64 F1 Conserve None: stop Pivot, 84 steps, x_last -6.314e-13, |x_zero| 5.70e-15, beta 0.5000
+dd AutoAbsolute: unscaled 0 corrections, 2^-100 18 of 18 steps, 2^100 0
+
+thread 'auto_controls::auto_absolute_fires' (7425) panicked at tests/implicit.rs:3628:9:
+dd: AutoAbsolute did not change the walk
+test auto_controls::auto_absolute_fires ... FAILED
+[PASS] dd F1 Conserve None: stop Pivot, 114 steps, x_last -5.716e-13, |x_zero| 4.49e-31, beta 0.5000
+grid dd threshold 1e-3: closed_form 6/9, crossings 5/7
+[PASS] qd F1 Conserve None: stop Pivot, 141 steps, x_last -5.732e-13, |x_zero| 3.85e-63, beta 0.5000
+[PASS] f64 F1 Auto { threshold: 1000.0 } None: stop Pivot, 84 steps, x_last -6.370e-13, |x_zero| 2.02e-28, beta 0.5000
+[PASS] dd F1 Auto { threshold: 1000.0 } None: stop Pivot, 114 steps, x_last -5.716e-13, |x_zero| 4.49e-31, beta 0.5000
+grid dd threshold 1e0: closed_form 6/9, crossings 5/7
+digest-auto dd c2ca26053ce08e30 c8cff6b97fadb147
+dd: Conserve (7863d0ebe2e32698, 6ac5fae7459fcfaf), Project (c36a8936e5e88868, 8f41c1f87feb883a), Auto 0 (7863d0ebe2e32698, 6ac5fae7459fcfaf), Auto INF (c36a8936e5e88868, 8f41c1f87feb883a)
+
+thread 'auto_digests_dd' (7426) panicked at tests/implicit.rs:3293:5:
+assertion `left == right` failed: dd: Auto digests (c2ca26053ce08e30, c8cff6b97fadb147)
+  left: (14036072992591613488, 14470055404336165191)
+ right: (0, 0)
+test auto_digests_dd ... FAILED
+grid f64 threshold 1e-3: closed_form 6/9, crossings 5/7
+grid f64 threshold 1e0: closed_form 6/9, crossings 5/7
+grid f64 threshold 1e1: closed_form 6/9, crossings 5/7
+[PASS] qd F1 Auto { threshold: 1000.0 } None: stop Pivot, 141 steps, x_last -5.732e-13, |x_zero| 3.85e-63, beta 0.5000
+[PASS] f64 F1 Project None: stop Pivot, 84 steps, x_last -6.452e-13, |x_zero| 0.00e0, beta 0.5000
+grid f64 threshold 1e2: closed_form 6/9, crossings 5/7
+[PASS] dd F1 Project None: stop Pivot, 114 steps, x_last -5.716e-13, |x_zero| 1.38e-45, beta 0.5000
+grid f64 threshold 1e3: closed_form 6/9, crossings 5/7
+grid f64 threshold 1e4: closed_form 7/9, crossings 6/7
+grid f64 threshold 1e6: closed_form 6/9, crossings 5/7
+grid dd threshold 1e1: closed_form 6/9, crossings 5/7
+grid f64 threshold 1e9: closed_form 9/9, crossings 7/7
+grid f64 threshold inf: closed_form 9/9, crossings 7/7
+test auto_grid_f64 ... ok
+[PASS] qd F1 Project None: stop Pivot, 141 steps, x_last -5.732e-13, |x_zero| 2.11e-77, beta 0.5000
+[PASS] f64 F2 Conserve None: stop Pivot, 68 steps, x_last -1.340e-10, |x_zero| 5.52e-15, beta 1.0000
+[PASS] dd F2 Conserve None: stop Pivot, 92 steps, x_last -1.318e-10, |x_zero| 4.55e-31, beta 1.0000
+grid dd threshold 1e2: closed_form 6/9, crossings 5/7
+[PASS] qd F2 Conserve None: stop Pivot, 113 steps, x_last -1.546e-10, |x_zero| 3.84e-63, beta 1.0000
+[FAIL] f64 F2 Auto { threshold: 1000.0 } None: stop Pivot, 68 steps, x_last -1.352e-10, |x_zero| 1.21e-12, beta 1.0000
+[PASS] dd F2 Auto { threshold: 1000.0 } None: stop Pivot, 92 steps, x_last -1.318e-10, |x_zero| 4.55e-31, beta 1.0000
+grid dd threshold 1e3: closed_form 6/9, crossings 5/7
+[PASS] qd F2 Auto { threshold: 1000.0 } None: stop Pivot, 113 steps, x_last -1.546e-10, |x_zero| 3.84e-63, beta 1.0000
+[PASS] f64 F2 Project None: stop Pivot, 68 steps, x_last -1.340e-10, |x_zero| 2.05e-16, beta 1.0000
+[PASS] dd F2 Project None: stop Pivot, 92 steps, x_last -1.318e-10, |x_zero| 1.24e-32, beta 1.0000
+grid dd threshold 1e4: closed_form 6/9, crossings 5/7
+[PASS] qd F2 Project None: stop Pivot, 113 steps, x_last -1.546e-10, |x_zero| 3.87e-65, beta 1.0000
+test auto_folds ... ok
+[met] (declared met) dd QA Auto { threshold: 0.001 } None: stop End, 12 steps, err 4.93e-33 (bar 1.2e-26), n_rel_max 1.60e-32
+[met] (declared met) dd QB Auto { threshold: 0.001 } None: stop End, 16 steps, err 4.26e-30 (bar 1.2e-26), n_rel_max 5.23e-30
+[met] (declared met) dd KA Auto { threshold: 0.001 } None: stop End, 16 steps, err 8.32e-31 (bar 1.2e-26), n_rel_max 8.18e-32
+[NOT MET] (declared NOT MET) dd KB Auto { threshold: 0.001 } None: stop Tiny, 33 steps, err 1.58e-18 (bar 1.2e-26), n_rel_max 1.16e-31
+[met] (declared met) dd KC Auto { threshold: 0.001 } None: stop End, 18 steps, err 3.12e-31 (bar 1.2e-26), n_rel_max 6.97e-32
+[met] (declared met) dd RA Auto { threshold: 0.001 } None: stop End, 15 steps, err 5.96e-31 (bar 1.2e-26), n_rel_max 1.50e-31
+grid dd threshold 1e6: closed_form 6/9, crossings 5/7
+[NOT MET] (declared NOT MET) dd RB Auto { threshold: 0.001 } None: stop Tiny, 32 steps, err 3.49e-18 (bar 1.2e-26), n_rel_max 5.01e-31
+[met] (declared met) dd RC Auto { threshold: 0.001 } None: stop End, 18 steps, err 3.12e-31 (bar 1.2e-26), n_rel_max 1.39e-31
+[NOT MET] (declared NOT MET) dd RD Auto { threshold: 0.001 } None: stop Tiny, 49 steps, err 1.29e-19 (bar 1.2e-26), n_rel_max 1.67e-7
+[met] (declared met) dd QB Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 6.22e-31 (bar 1.2e-26)
+[met] (declared met) dd KA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 4.45e-30 (bar 1.2e-26)
+[NOT MET] (declared NOT MET) dd KB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 1.75e-30 (bar 1.2e-26)
+[met] (declared met) dd KC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 2.81e-30 (bar 1.2e-26)
+[met] (declared met) dd RA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 6.46e-31 (bar 1.2e-26)
+[NOT MET] (declared NOT MET) dd RB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 6.56e-32 (bar 1.2e-26)
+[met] (declared met) dd RC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 4.33e-30 (bar 1.2e-26)
+dd: 5 cells fail with the low threshold (declared 5)
+test auto_low_threshold_dd ... ok
+[met] (declared met) f64 QA Auto { threshold: 0.001 } None: stop End, 12 steps, err 1.26e-16 (bar 1.1e-10), n_rel_max 1.25e-16
+[met] (declared met) f64 QB Auto { threshold: 0.001 } None: stop End, 16 steps, err 3.50e-14 (bar 1.1e-10), n_rel_max 4.23e-14
+[met] (declared met) f64 KA Auto { threshold: 0.001 } None: stop End, 14 steps, err 5.32e-15 (bar 1.1e-10), n_rel_max 8.28e-16
+[NOT MET] (declared NOT MET) f64 KB Auto { threshold: 0.001 } None: stop End, 62 steps, err 3.46e0 (bar 1.1e-10), n_rel_max 2.09e-8
+[met] (declared met) f64 KC Auto { threshold: 0.001 } None: stop End, 17 steps, err 3.78e-15 (bar 1.1e-10), n_rel_max 7.71e-16
+[met] (declared met) f64 RA Auto { threshold: 0.001 } None: stop End, 14 steps, err 3.90e-15 (bar 1.1e-10), n_rel_max 1.57e-15
+[NOT MET] (declared NOT MET) f64 RB Auto { threshold: 0.001 } None: stop Tiny, 115 steps, err 1.00e0 (bar 1.1e-10), n_rel_max 1.00e0
+[met] (declared met) f64 RC Auto { threshold: 0.001 } None: stop End, 17 steps, err 2.52e-15 (bar 1.1e-10), n_rel_max 1.53e-15
+[NOT MET] (declared NOT MET) f64 RD Auto { threshold: 0.001 } None: stop End, 92 steps, err 1.21e1 (bar 1.1e-10), n_rel_max 9.98e-1
+[met] (declared met) f64 QB Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 6.66e-15 (bar 1.1e-10)
+[met] (declared met) f64 KA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 3.77e-15 (bar 1.1e-10)
+[NOT MET] (declared NOT MET) f64 KB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 1.25e-14 (bar 1.1e-10)
+[met] (declared met) f64 KC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 1.67e-14 (bar 1.1e-10)
+[met] (declared met) f64 RA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 8.88e-16 (bar 1.1e-10)
+[NOT MET] (declared NOT MET) f64 RB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 8.88e-15 (bar 1.1e-10)
+[met] (declared met) f64 RC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 2.00e-14 (bar 1.1e-10)
+f64: 5 cells fail with the low threshold (declared 5)
+test auto_low_threshold_f64 ... ok
+grid dd threshold 1e9: closed_form 6/9, crossings 5/7
+[met] (declared met) qd QA Auto { threshold: 0.001 } None: stop End, 12 steps, err 1.52e-65 (bar 1.5e-58), n_rel_max 7.15e-65
+[met] (declared met) qd QB Auto { threshold: 0.001 } None: stop End, 16 steps, err 5.20e-62 (bar 1.5e-58), n_rel_max 6.34e-62
+[met] (declared met) qd KA Auto { threshold: 0.001 } None: stop End, 16 steps, err 8.03e-63 (bar 1.5e-58), n_rel_max 8.60e-64
+grid dd threshold inf: closed_form 9/9, crossings 7/7
+test auto_grid_dd ... ok
+dd QA Auto: 0 corrections in 12 steps
+[PASS] dd QA Auto { threshold: 1000.0 } None: stop End, 12 steps, err 4.93e-33 (bar 1.2e-26), n_rel_max 1.60e-32
+dd QB Auto: 0 corrections in 16 steps
+[PASS] dd QB Auto { threshold: 1000.0 } None: stop End, 16 steps, err 4.26e-30 (bar 1.2e-26), n_rel_max 5.23e-30
+dd KA Auto: 0 corrections in 16 steps
+[PASS] dd KA Auto { threshold: 1000.0 } None: stop End, 16 steps, err 8.32e-31 (bar 1.2e-26), n_rel_max 8.18e-32
+dd KB Auto: 3 corrections in 33 steps
+[FAIL] dd KB Auto { threshold: 1000.0 } None: stop Tiny, 33 steps, err 2.55e-20 (bar 1.2e-26), n_rel_max 1.16e-31
+dd KC Auto: 0 corrections in 18 steps
+[PASS] dd KC Auto { threshold: 1000.0 } None: stop End, 18 steps, err 3.12e-31 (bar 1.2e-26), n_rel_max 6.97e-32
+dd RA Auto: 0 corrections in 15 steps
+[PASS] dd RA Auto { threshold: 1000.0 } None: stop End, 15 steps, err 5.96e-31 (bar 1.2e-26), n_rel_max 1.50e-31
+[NOT MET] (declared NOT MET) qd KB Auto { threshold: 0.001 } None: stop Tiny, 26 steps, err 3.19e-50 (bar 1.5e-58), n_rel_max 1.42e-63
+dd RB Auto: 3 corrections in 32 steps
+[FAIL] dd RB Auto { threshold: 1000.0 } None: stop Tiny, 32 steps, err 3.44e-20 (bar 1.2e-26), n_rel_max 5.01e-31
+dd RC Auto: 0 corrections in 18 steps
+[PASS] dd RC Auto { threshold: 1000.0 } None: stop End, 18 steps, err 3.12e-31 (bar 1.2e-26), n_rel_max 1.39e-31
+[met] (declared met) qd KC Auto { threshold: 0.001 } None: stop End, 18 steps, err 3.30e-63 (bar 1.5e-58), n_rel_max 7.72e-64
+dd RD Auto: 0 corrections in 49 steps
+[FAIL] dd RD Auto { threshold: 1000.0 } None: stop Tiny, 49 steps, err 1.29e-19 (bar 1.2e-26), n_rel_max 1.67e-7
+[PASS] dd QB Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 6.22e-31 (bar 1.2e-26)
+[PASS] dd KA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 4.45e-30 (bar 1.2e-26)
+[met] (declared met) qd RA Auto { threshold: 0.001 } None: stop End, 16 steps, err 5.74e-63 (bar 1.5e-58), n_rel_max 1.47e-63
+[FAIL] dd KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.75e-30 (bar 1.2e-26)
+[PASS] dd KC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 2.81e-30 (bar 1.2e-26)
+[PASS] dd RA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 6.46e-31 (bar 1.2e-26)
+[FAIL] dd RB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 6.56e-32 (bar 1.2e-26)
+[PASS] dd RC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 4.33e-30 (bar 1.2e-26)
+
+thread 'auto_met_dd' (7436) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+dd KB Auto { threshold: 1000.0 } None: stop Tiny, 33 steps, err 2.55e-20 (bar 1.2e-26), n_rel_max 1.16e-31
+dd RB Auto { threshold: 1000.0 } None: stop Tiny, 32 steps, err 3.44e-20 (bar 1.2e-26), n_rel_max 5.01e-31
+dd RD Auto { threshold: 1000.0 } None: stop Tiny, 49 steps, err 1.29e-19 (bar 1.2e-26), n_rel_max 1.67e-7
+dd KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.75e-30 (bar 1.2e-26)
+dd RB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 6.56e-32 (bar 1.2e-26)
+test auto_met_dd ... FAILED
+f64 QA Auto: 0 corrections in 12 steps
+[PASS] f64 QA Auto { threshold: 1000.0 } None: stop End, 12 steps, err 1.26e-16 (bar 1.1e-10), n_rel_max 1.25e-16
+f64 QB Auto: 0 corrections in 16 steps
+[PASS] f64 QB Auto { threshold: 1000.0 } None: stop End, 16 steps, err 3.50e-14 (bar 1.1e-10), n_rel_max 4.23e-14
+f64 KA Auto: 0 corrections in 14 steps
+[PASS] f64 KA Auto { threshold: 1000.0 } None: stop End, 14 steps, err 5.32e-15 (bar 1.1e-10), n_rel_max 8.28e-16
+f64 KB Auto: 26 corrections in 56 steps
+[FAIL] f64 KB Auto { threshold: 1000.0 } None: stop End, 56 steps, err 3.46e0 (bar 1.1e-10), n_rel_max 1.71e-14
+f64 KC Auto: 0 corrections in 17 steps
+[PASS] f64 KC Auto { threshold: 1000.0 } None: stop End, 17 steps, err 3.78e-15 (bar 1.1e-10), n_rel_max 7.71e-16
+f64 RA Auto: 0 corrections in 14 steps
+[PASS] f64 RA Auto { threshold: 1000.0 } None: stop End, 14 steps, err 3.90e-15 (bar 1.1e-10), n_rel_max 1.57e-15
+f64 RB Auto: 33 corrections in 78 steps
+[FAIL] f64 RB Auto { threshold: 1000.0 } None: stop End, 78 steps, err 3.46e0 (bar 1.1e-10), n_rel_max 2.51e-8
+f64 RC Auto: 0 corrections in 17 steps
+[PASS] f64 RC Auto { threshold: 1000.0 } None: stop End, 17 steps, err 2.52e-15 (bar 1.1e-10), n_rel_max 1.53e-15
+f64 RD Auto: 25 corrections in 92 steps
+[FAIL] f64 RD Auto { threshold: 1000.0 } None: stop End, 92 steps, err 5.04e-14 (bar 1.1e-10), n_rel_max 1.78e-6
+[PASS] f64 QB Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 6.66e-15 (bar 1.1e-10)
+[PASS] f64 KA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 3.77e-15 (bar 1.1e-10)
+[FAIL] f64 KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.25e-14 (bar 1.1e-10)
+[PASS] f64 KC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 1.67e-14 (bar 1.1e-10)
+[PASS] f64 RA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 8.88e-16 (bar 1.1e-10)
+[FAIL] f64 RB Auto { threshold: 1000.0 } None: 2 crossings found, 2 expected, worst position error 4.68e-1 (bar 1.1e-10)
+[PASS] f64 RC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 2.00e-14 (bar 1.1e-10)
+
+thread 'auto_met_f64' (7437) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+f64 KB Auto { threshold: 1000.0 } None: stop End, 56 steps, err 3.46e0 (bar 1.1e-10), n_rel_max 1.71e-14
+f64 RB Auto { threshold: 1000.0 } None: stop End, 78 steps, err 3.46e0 (bar 1.1e-10), n_rel_max 2.51e-8
+f64 RD Auto { threshold: 1000.0 } None: stop End, 92 steps, err 5.04e-14 (bar 1.1e-10), n_rel_max 1.78e-6
+f64 KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.25e-14 (bar 1.1e-10)
+f64 RB Auto { threshold: 1000.0 } None: 2 crossings found, 2 expected, worst position error 4.68e-1 (bar 1.1e-10)
+test auto_met_f64 ... FAILED
+[NOT MET] (declared NOT MET) qd RB Auto { threshold: 0.001 } None: stop Tiny, 25 steps, err 3.46e-50 (bar 1.5e-58), n_rel_max 4.62e-63
+qd QA Auto: 0 corrections in 12 steps
+[PASS] qd QA Auto { threshold: 1000.0 } None: stop End, 12 steps, err 1.52e-65 (bar 1.5e-58), n_rel_max 7.15e-65
+[met] (declared met) qd RC Auto { threshold: 0.001 } None: stop End, 19 steps, err 3.04e-63 (bar 1.5e-58), n_rel_max 1.28e-63
+qd QB Auto: 0 corrections in 16 steps
+[PASS] qd QB Auto { threshold: 1000.0 } None: stop End, 16 steps, err 5.20e-62 (bar 1.5e-58), n_rel_max 6.34e-62
+[NOT MET] (declared NOT MET) qd RD Auto { threshold: 0.001 } None: stop Tiny, 32 steps, err 3.54e-51 (bar 1.5e-58), n_rel_max 1.37e-38
+[met] (declared met) qd QB Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 5.46e-63 (bar 1.5e-58)
+qd KA Auto: 0 corrections in 16 steps
+[PASS] qd KA Auto { threshold: 1000.0 } None: stop End, 16 steps, err 8.03e-63 (bar 1.5e-58), n_rel_max 8.60e-64
+[met] (declared met) qd KA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 2.11e-62 (bar 1.5e-58)
+grid qd threshold 1e-3: closed_form 6/9, crossings 5/7
+[NOT MET] (declared NOT MET) qd KB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 6.31e-63 (bar 1.5e-58)
+qd KB Auto: 0 corrections in 26 steps
+[FAIL] qd KB Auto { threshold: 1000.0 } None: stop Tiny, 26 steps, err 3.19e-50 (bar 1.5e-58), n_rel_max 1.42e-63
+[met] (declared met) qd KC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 1.06e-62 (bar 1.5e-58)
+[met] (declared met) qd RA Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 2.32e-63 (bar 1.5e-58)
+qd KC Auto: 0 corrections in 18 steps
+[PASS] qd KC Auto { threshold: 1000.0 } None: stop End, 18 steps, err 3.30e-63 (bar 1.5e-58), n_rel_max 7.72e-64
+[NOT MET] (declared NOT MET) qd RB Auto { threshold: 0.001 } None: 1 crossings found, 2 expected, worst position error 4.60e-63 (bar 1.5e-58)
+qd RA Auto: 0 corrections in 16 steps
+[PASS] qd RA Auto { threshold: 1000.0 } None: stop End, 16 steps, err 5.74e-63 (bar 1.5e-58), n_rel_max 1.47e-63
+[met] (declared met) qd RC Auto { threshold: 0.001 } None: 1 crossings found, 1 expected, worst position error 2.91e-62 (bar 1.5e-58)
+qd: 5 cells fail with the low threshold (declared 5)
+test auto_low_threshold_qd ... ok
+
+thread 'auto_nan_threshold_panics' (7439) panicked at src/implicit.rs:951:13:
+Walker::new: Auto threshold NaN is negative or NaN
+test auto_nan_threshold_panics - should panic ... ok
+
+thread 'auto_negative_threshold_panics' (7440) panicked at src/implicit.rs:951:13:
+Walker::new: Auto threshold -1 is negative or NaN
+test auto_negative_threshold_panics - should panic ... ok
+qd RB Auto: 0 corrections in 25 steps
+[FAIL] qd RB Auto { threshold: 1000.0 } None: stop Tiny, 25 steps, err 3.46e-50 (bar 1.5e-58), n_rel_max 4.62e-63
+qd RC Auto: 0 corrections in 19 steps
+[PASS] qd RC Auto { threshold: 1000.0 } None: stop End, 19 steps, err 3.04e-63 (bar 1.5e-58), n_rel_max 1.28e-63
+qd RD Auto: 0 corrections in 32 steps
+[FAIL] qd RD Auto { threshold: 1000.0 } None: stop Tiny, 32 steps, err 3.54e-51 (bar 1.5e-58), n_rel_max 1.37e-38
+[PASS] qd QB Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 5.46e-63 (bar 1.5e-58)
+[PASS] qd KA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 2.11e-62 (bar 1.5e-58)
+[FAIL] qd KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 6.31e-63 (bar 1.5e-58)
+grid qd threshold 1e0: closed_form 6/9, crossings 5/7
+[PASS] qd KC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 1.06e-62 (bar 1.5e-58)
+[PASS] qd RA Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 2.32e-63 (bar 1.5e-58)
+[FAIL] qd RB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 4.60e-63 (bar 1.5e-58)
+[PASS] qd RC Auto { threshold: 1000.0 } None: 1 crossings found, 1 expected, worst position error 2.91e-62 (bar 1.5e-58)
+
+thread 'auto_met_qd' (7438) panicked at tests/implicit.rs:902:5:
+5 cells not met:
+qd KB Auto { threshold: 1000.0 } None: stop Tiny, 26 steps, err 3.19e-50 (bar 1.5e-58), n_rel_max 1.42e-63
+qd RB Auto { threshold: 1000.0 } None: stop Tiny, 25 steps, err 3.46e-50 (bar 1.5e-58), n_rel_max 4.62e-63
+qd RD Auto { threshold: 1000.0 } None: stop Tiny, 32 steps, err 3.54e-51 (bar 1.5e-58), n_rel_max 1.37e-38
+qd KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 6.31e-63 (bar 1.5e-58)
+qd RB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 4.60e-63 (bar 1.5e-58)
+test auto_met_qd ... FAILED
+open dd QB: Auto 0 corrections of 16 steps, Project 16 of 16, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.420e14 sqrt(eps) a0_ref
+open dd KA: Auto 0 corrections of 16 steps, Project 15 of 15, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.072e15 sqrt(eps) a0_ref
+open dd KC: Auto 0 corrections of 18 steps, Project 18 of 18, Conserve 18 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 2.741e14 sqrt(eps) a0_ref
+open dd RA: Auto 0 corrections of 15 steps, Project 15 of 15, Conserve 15 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 2.916e15 sqrt(eps) a0_ref
+open dd RC: Auto 0 corrections of 18 steps, Project 18 of 18, Conserve 18 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 3.475e14 sqrt(eps) a0_ref
+open dd KB: Auto 3 corrections of 33 steps, Project 18 of 18, Conserve 33 steps; Auto = Conserve bits false, Auto = Project bits false; closest approach of Conserve 2.029e2 sqrt(eps) a0_ref
+open dd RB: Auto 3 corrections of 32 steps, Project 18 of 18, Conserve 32 steps; Auto = Conserve bits false, Auto = Project bits false; closest approach of Conserve 1.906e2 sqrt(eps) a0_ref
+digest-auto qd 73134a84d020c53a 29884551d661501d
+qd: Conserve (73134a84d020c53a, 29884551d661501d), Project (9d236590ce6907ac, c727a43d0ca80def), Auto 0 (73134a84d020c53a, 29884551d661501d), Auto INF (9d236590ce6907ac, c727a43d0ca80def)
+
+thread 'auto_digests_qd' (7428) panicked at tests/implicit.rs:3293:5:
+assertion `left == right` failed: qd: Auto digests (73134a84d020c53a, 29884551d661501d)
+  left: (8292053273207162170, 2992718170179063837)
+ right: (0, 0)
+test auto_digests_qd ... FAILED
+open f64 QB: Auto 0 corrections of 16 steps, Project 15 of 15, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 2.135e6 sqrt(eps) a0_ref
+open f64 KA: Auto 0 corrections of 14 steps, Project 14 of 14, Conserve 14 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 4.521e7 sqrt(eps) a0_ref
+open f64 KC: Auto 0 corrections of 17 steps, Project 17 of 17, Conserve 17 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 5.511e6 sqrt(eps) a0_ref
+open f64 RA: Auto 0 corrections of 14 steps, Project 14 of 14, Conserve 14 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 9.491e7 sqrt(eps) a0_ref
+open f64 RC: Auto 0 corrections of 17 steps, Project 17 of 17, Conserve 17 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 7.591e6 sqrt(eps) a0_ref
+open f64 KB: Auto 26 corrections of 56 steps, Project 17 of 17, Conserve 33 steps; Auto = Conserve bits false, Auto = Project bits false; closest approach of Conserve 8.527e-4 sqrt(eps) a0_ref
+open f64 RB: Auto 33 corrections of 78 steps, Project 15 of 15, Conserve 115 steps; Auto = Conserve bits false, Auto = Project bits false; closest approach of Conserve 2.288e-3 sqrt(eps) a0_ref
+open f64 RD: Auto 25 corrections of 92 steps, Project 23 of 23, Conserve 92 steps; Auto = Conserve bits false, Auto = Project bits false; closest approach of Conserve 2.276e0 sqrt(eps) a0_ref
+open f64 QA: Auto 0 corrections of 12 steps, Project 12 of 12, Conserve 12 steps; Auto = Conserve bits true, Auto = Project bits true; closest approach of Conserve 9.491e7 sqrt(eps) a0_ref
+test auto_open_question_f64 ... ok
+open dd RD: Auto 0 corrections of 49 steps, Project 27 of 27, Conserve 49 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 4.036e3 sqrt(eps) a0_ref
+open dd QA: Auto 0 corrections of 12 steps, Project 12 of 12, Conserve 12 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 9.007e15 sqrt(eps) a0_ref
+test auto_open_question_dd ... ok
+dd K-B N times 2^-100: 3 corrections (unscaled 3), bits equal true
+dd K-B N times 2^100: 3 corrections (unscaled 3), bits equal true
+test auto_scale_dd ... ok
+f64 K-B N times 2^-100: 26 corrections (unscaled 26), bits equal true
+f64 K-B N times 2^100: 26 corrections (unscaled 26), bits equal true
+test auto_scale_f64 ... ok
+open qd QB: Auto 0 corrections of 16 steps, Project 17 of 17, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 8.665e29 sqrt(eps) a0_ref
+qd K-B N times 2^-100: 0 corrections (unscaled 0), bits equal true
+open qd KA: Auto 0 corrections of 16 steps, Project 16 of 16, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 7.721e30 sqrt(eps) a0_ref
+qd K-B N times 2^100: 0 corrections (unscaled 0), bits equal true
+
+thread 'auto_scale_qd' (7447) panicked at tests/implicit.rs:3347:5:
+qd: Auto corrects nowhere on K-B: the rule sees no double root
+test auto_scale_qd ... FAILED
+[FAIL] f64 QA to 3 hmax 3e-1 h_scale 0.5: Conserve 11 steps (err 1.3e-16), Auto 21 steps (+90.91%, 0 corrections, err 2.5e-16), Project 11 steps (err 1.3e-16, stop End), bar 1.1e-10
+[FAIL] f64 QA to 3 hmax 1e300 h_scale 0.5: Conserve 7 steps (err 2.5e-16), Auto 13 steps (+85.71%, 0 corrections, err 1.3e-16), Project 7 steps (err 0.0e0, stop End), bar 1.1e-10
+[FAIL] f64 EUp to 6 hmax 3e-1 h_scale 0.5: Conserve 21 steps (err 5.6e-16), Auto 40 steps (+90.48%, 0 corrections, err 2.8e-16), Project 21 steps (err 7.0e-16, stop End), bar 1.1e-10
+[FAIL] f64 EUp to 6 hmax 1e300 h_scale 0.5: Conserve 4 steps (err 4.2e-16), Auto 7 steps (+75.00%, 0 corrections, err 2.8e-16), Project 4 steps (err 1.4e-16, stop End), bar 1.1e-10
+[FAIL] f64 EDown to 40 hmax 3e-1 h_scale 0.5: Conserve 140 steps (err 1.8e23), Auto 267 steps (+90.71%, 95 corrections, err 4.2e18), Project 134 steps (err 1.2e18, stop End), bar 1.1e-10
+[FAIL] f64 EDown to 40 hmax 1e300 h_scale 0.5: Conserve 31 steps (err 8.3e20), Auto 43 steps (+38.71%, 12 corrections, err 8.1e19), Project 22 steps (err 2.7e19, stop End), bar 1.1e-10
+[FAIL] dd QA to 3 hmax 3e-1 h_scale 0.5: Conserve 11 steps (err 3.5e-33), Auto 21 steps (+90.91%, 0 corrections, err 3.5e-33), Project 11 steps (err 1.4e-32, stop End), bar 1.2e-26
+[FAIL] dd QA to 3 hmax 1e300 h_scale 0.5: Conserve 5 steps (err 2.1e-32), Auto 11 steps (+120.00%, 0 corrections, err 3.5e-33), Project 5 steps (err 1.4e-32, stop End), bar 1.2e-26
+[FAIL] dd EUp to 6 hmax 3e-1 h_scale 0.5: Conserve 21 steps (err 7.8e-33), Auto 40 steps (+90.48%, 0 corrections, err 3.9e-33), Project 21 steps (err 0.0e0, stop End), bar 1.2e-26
+[FAIL] dd EUp to 6 hmax 1e300 h_scale 0.5: Conserve 3 steps (err 1.6e-32), Auto 5 steps (+66.67%, 0 corrections, err 1.6e-32), Project 3 steps (err 7.8e-33, stop End), bar 1.2e-26
+[FAIL] dd EDown to 40 hmax 3e-1 h_scale 0.5: Conserve 134 steps (err 2.2e4), Auto 267 steps (+99.25%, 68 corrections, err 1.2e4), Project 139 steps (err 4.2e2, stop End), bar 1.2e-26
+[FAIL] dd EDown to 40 hmax 1e300 h_scale 0.5: Conserve 30 steps (err 2.0e6), Auto 32 steps (+6.67%, 9 corrections, err 1.1e5), Project 15 steps (err 3.7e4, stop End), bar 1.2e-26
+[FAIL] qd QA to 3 hmax 3e-1 h_scale 0.5: Conserve 11 steps (err 1.1e-65), Auto 21 steps (+90.91%, 0 corrections, err 1.1e-65), Project 11 steps (err 1.4e-66, stop End), bar 1.5e-58
+[FAIL] qd QA to 3 hmax 1e300 h_scale 0.5: Conserve 4 steps (err 1.1e-64), Auto 8 steps (+100.00%, 0 corrections, err 1.7e-65), Project 4 steps (err 1.1e-64, stop End), bar 1.5e-58
+open qd KC: Auto 0 corrections of 18 steps, Project 18 of 18, Conserve 18 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.869e30 sqrt(eps) a0_ref
+[FAIL] qd EUp to 6 hmax 3e-1 h_scale 0.5: Conserve 21 steps (err 1.6e-64), Auto 40 steps (+90.48%, 0 corrections, err 2.0e-65), Project 21 steps (err 2.5e-64, stop End), bar 1.5e-58
+grid qd threshold 1e1: closed_form 6/9, crossings 5/7
+[FAIL] qd EUp to 6 hmax 1e300 h_scale 0.5: Conserve 2 steps (err 1.8e-64), Auto 3 steps (+50.00%, 0 corrections, err 5.0e-65), Project 2 steps (err 1.1e-65, stop End), bar 1.5e-58
+open qd RA: Auto 0 corrections of 16 steps, Project 16 of 16, Conserve 16 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.789e31 sqrt(eps) a0_ref
+open qd RC: Auto 0 corrections of 19 steps, Project 18 of 18, Conserve 19 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 2.155e30 sqrt(eps) a0_ref
+[FAIL] qd EDown to 40 hmax 3e-1 h_scale 0.5: Conserve 134 steps (err 2.7e-29), Auto 267 steps (+99.25%, 0 corrections, err 1.8e-31), Project 134 steps (err 3.8e-31, stop End), bar 1.5e-58
+[FAIL] qd EDown to 40 hmax 1e300 h_scale 0.5: Conserve 9 steps (err 9.0e-25), Auto 17 steps (+88.89%, 0 corrections, err 6.1e-27), Project 9 steps (err 5.4e-27, stop End), bar 1.5e-58
+test auto_steps_controls ... ok
+[PASS] dd QA to 3 hmax 3e-1 h_scale 1: Conserve 11 steps (err 3.5e-33), Auto 11 steps (+0.00%, 0 corrections, err 3.5e-33), Project 11 steps (err 1.4e-32, stop End), bar 1.2e-26
+[PASS] dd QA to 3 hmax 1e300 h_scale 1: Conserve 5 steps (err 2.1e-32), Auto 5 steps (+0.00%, 0 corrections, err 2.1e-32), Project 5 steps (err 1.4e-32, stop End), bar 1.2e-26
+[PASS] dd EUp to 6 hmax 3e-1 h_scale 1: Conserve 21 steps (err 7.8e-33), Auto 21 steps (+0.00%, 0 corrections, err 7.8e-33), Project 21 steps (err 0.0e0, stop End), bar 1.2e-26
+[PASS] dd EUp to 6 hmax 1e300 h_scale 1: Conserve 3 steps (err 1.6e-32), Auto 3 steps (+0.00%, 0 corrections, err 1.6e-32), Project 3 steps (err 7.8e-33, stop End), bar 1.2e-26
+[FAIL] dd EDown to 40 hmax 3e-1 h_scale 1: Conserve 134 steps (err 2.2e4), Auto 134 steps (+0.00%, 34 corrections, err 1.9e4), Project 139 steps (err 4.2e2, stop End), bar 1.2e-26
+[FAIL] dd EDown to 40 hmax 1e300 h_scale 1: Conserve 30 steps (err 2.0e6), Auto 18 steps (-40.00%, 5 corrections, err 1.8e6), Project 15 steps (err 3.7e4, stop End), bar 1.2e-26
+
+thread 'auto_steps_dd' (7449) panicked at tests/implicit.rs:902:5:
+2 cells not met:
+dd EDown to 40 hmax 3e-1 h_scale 1: Conserve 134 steps (err 2.2e4), Auto 134 steps (+0.00%, 34 corrections, err 1.9e4), Project 139 steps (err 4.2e2, stop End), bar 1.2e-26
+dd EDown to 40 hmax 1e300 h_scale 1: Conserve 30 steps (err 2.0e6), Auto 18 steps (-40.00%, 5 corrections, err 1.8e6), Project 15 steps (err 3.7e4, stop End), bar 1.2e-26
+test auto_steps_dd ... FAILED
+[PASS] f64 QA to 3 hmax 3e-1 h_scale 1: Conserve 11 steps (err 1.3e-16), Auto 11 steps (+0.00%, 0 corrections, err 1.3e-16), Project 11 steps (err 1.3e-16, stop End), bar 1.1e-10
+[PASS] f64 QA to 3 hmax 1e300 h_scale 1: Conserve 7 steps (err 2.5e-16), Auto 7 steps (+0.00%, 0 corrections, err 2.5e-16), Project 7 steps (err 0.0e0, stop End), bar 1.1e-10
+[PASS] f64 EUp to 6 hmax 3e-1 h_scale 1: Conserve 21 steps (err 5.6e-16), Auto 21 steps (+0.00%, 0 corrections, err 5.6e-16), Project 21 steps (err 7.0e-16, stop End), bar 1.1e-10
+[PASS] f64 EUp to 6 hmax 1e300 h_scale 1: Conserve 4 steps (err 4.2e-16), Auto 4 steps (+0.00%, 0 corrections, err 4.2e-16), Project 4 steps (err 1.4e-16, stop End), bar 1.1e-10
+[FAIL] f64 EDown to 40 hmax 3e-1 h_scale 1: Conserve 140 steps (err 1.8e23), Auto 135 steps (-3.57%, 46 corrections, err 8.3e18), Project 134 steps (err 1.2e18, stop End), bar 1.1e-10
+[FAIL] f64 EDown to 40 hmax 1e300 h_scale 1: Conserve 31 steps (err 8.3e20), Auto 23 steps (-25.81%, 5 corrections, err 6.6e20), Project 22 steps (err 2.7e19, stop End), bar 1.1e-10
+
+thread 'auto_steps_f64' (7450) panicked at tests/implicit.rs:902:5:
+2 cells not met:
+f64 EDown to 40 hmax 3e-1 h_scale 1: Conserve 140 steps (err 1.8e23), Auto 135 steps (-3.57%, 46 corrections, err 8.3e18), Project 134 steps (err 1.2e18, stop End), bar 1.1e-10
+f64 EDown to 40 hmax 1e300 h_scale 1: Conserve 31 steps (err 8.3e20), Auto 23 steps (-25.81%, 5 corrections, err 6.6e20), Project 22 steps (err 2.7e19, stop End), bar 1.1e-10
+test auto_steps_f64 ... FAILED
+[PASS] qd QA to 3 hmax 3e-1 h_scale 1: Conserve 11 steps (err 1.1e-65), Auto 11 steps (+0.00%, 0 corrections, err 1.1e-65), Project 11 steps (err 1.4e-66, stop End), bar 1.5e-58
+[PASS] qd QA to 3 hmax 1e300 h_scale 1: Conserve 4 steps (err 1.1e-64), Auto 4 steps (+0.00%, 0 corrections, err 1.1e-64), Project 4 steps (err 1.1e-64, stop End), bar 1.5e-58
+[PASS] qd EUp to 6 hmax 3e-1 h_scale 1: Conserve 21 steps (err 1.6e-64), Auto 21 steps (+0.00%, 0 corrections, err 1.6e-64), Project 21 steps (err 2.5e-64, stop End), bar 1.5e-58
+[PASS] qd EUp to 6 hmax 1e300 h_scale 1: Conserve 2 steps (err 1.8e-64), Auto 2 steps (+0.00%, 0 corrections, err 1.8e-64), Project 2 steps (err 1.1e-65, stop End), bar 1.5e-58
+open qd KB: Auto 0 corrections of 26 steps, Project 19 of 19, Conserve 26 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.189e18 sqrt(eps) a0_ref
+grid qd threshold 1e2: closed_form 6/9, crossings 5/7
+open qd RB: Auto 0 corrections of 25 steps, Project 20 of 20, Conserve 25 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.606e18 sqrt(eps) a0_ref
+[FAIL] qd EDown to 40 hmax 3e-1 h_scale 1: Conserve 134 steps (err 2.7e-29), Auto 134 steps (+0.00%, 0 corrections, err 2.7e-29), Project 134 steps (err 3.8e-31, stop End), bar 1.5e-58
+[FAIL] od KB Auto { threshold: 1000.0 } None: stop NonFinite, 11 steps, err 2.56e-124 (bar 2.3e-122), n_rel_max 1.55e-127
+[FAIL] qd EDown to 40 hmax 1e300 h_scale 1: Conserve 9 steps (err 9.0e-25), Auto 9 steps (+0.00%, 0 corrections, err 9.0e-25), Project 9 steps (err 5.4e-27, stop End), bar 1.5e-58
+
+thread 'auto_steps_qd' (7451) panicked at tests/implicit.rs:902:5:
+2 cells not met:
+qd EDown to 40 hmax 3e-1 h_scale 1: Conserve 134 steps (err 2.7e-29), Auto 134 steps (+0.00%, 0 corrections, err 2.7e-29), Project 134 steps (err 3.8e-31, stop End), bar 1.5e-58
+qd EDown to 40 hmax 1e300 h_scale 1: Conserve 9 steps (err 9.0e-25), Auto 9 steps (+0.00%, 0 corrections, err 9.0e-25), Project 9 steps (err 5.4e-27, stop End), bar 1.5e-58
+test auto_steps_qd ... FAILED
+open qd RD: Auto 0 corrections of 32 steps, Project 30 of 30, Conserve 32 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 1.222e19 sqrt(eps) a0_ref
+open qd QA: Auto 0 corrections of 12 steps, Project 12 of 12, Conserve 12 steps; Auto = Conserve bits true, Auto = Project bits false; closest approach of Conserve 8.152e31 sqrt(eps) a0_ref
+test auto_open_question_qd ... ok
+grid qd threshold 1e3: closed_form 6/9, crossings 5/7
+grid qd threshold 1e4: closed_form 6/9, crossings 5/7
+grid qd threshold 1e6: closed_form 6/9, crossings 5/7
+[FAIL] od KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.99e-128 (bar 2.3e-122)
+
+thread 'auto_octo_double' (7441) panicked at tests/implicit.rs:902:5:
+2 cells not met:
+od KB Auto { threshold: 1000.0 } None: stop NonFinite, 11 steps, err 2.56e-124 (bar 2.3e-122), n_rel_max 1.55e-127
+od KB Auto { threshold: 1000.0 } None: 1 crossings found, 2 expected, worst position error 1.99e-128 (bar 2.3e-122)
+test auto_octo_double ... FAILED
+grid qd threshold 1e9: closed_form 6/9, crossings 5/7
+grid qd threshold inf: closed_form 9/9, crossings 7/7
+test auto_grid_qd ... ok
+
+failures:
+
+failures:
+    auto_controls::auto_absolute_fires
+    auto_digests_dd
+    auto_digests_f64
+    auto_digests_qd
+    auto_met_dd
+    auto_met_f64
+    auto_met_qd
+    auto_octo_double
+    auto_scale_qd
+    auto_steps_dd
+    auto_steps_f64
+    auto_steps_qd
+
+test result: FAILED. 16 passed; 12 failed; 0 ignored; 0 measured; 36 filtered out; finished in 6.81s
+
+error: test failed, to rerun pass `--test implicit`
+EXIT 101 wall 7 s

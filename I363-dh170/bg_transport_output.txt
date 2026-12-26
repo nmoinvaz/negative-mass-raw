@@ -1,0 +1,50 @@
+python 3.14.10 sympy 1.14.0 numpy 2.5.4 mpmath 1.3.0
+CLD (read only) /home/nathan/Source/negative-mass-i363-cld at f72e324ee61cc67e0266926eea10beafdca55f3a
+field=full mu=0 mutate=[]
+
+R0 background, E1 and E2 at O(eps)
+  E1 residual by order of h (absent = zero): {4: -2*x**4*F(theta)**4 + 2*x**2*F(theta)**4 + 2*x**2*F(theta)**2 + x*Derivative(c2(x, theta), x) - b3(x, theta)}
+  E2 residual by order of h: {4: 2*x**2*F(theta)**2 + 2*x*F(theta)*m3(x, theta) + b3(x, theta)}
+  R0 E1 through h^2 and E2 through h^2 are zero: PASS 
+  R0 c(1) = 1: PASS 
+
+R1-R2 leading order, h^0 of h^2 E3 and h^2 E4
+  orders present in h^2 E3: [0, 2, 4, 6, 8, 10, 12, 14, 16]; in h^2 E4: [0, 2, 4, 6, 8, 10, 12, 14, 16]
+  determinant in P = Phi': P*x*(P*x**3 - P*x + 1); roots [0, -1/(x**3 - x)]
+  R1 roots are 0 and 1/(x(1-x^2)): PASS 
+  determinant of the leading matrix actually used: 0
+  R1 the leading matrix used is singular: PASS 
+  leading null vector: B = -x*A(x, theta)/(x + 1) + A(x, theta)/(x + 1)
+  R2 B = A (1-x)/(1+x): PASS 
+
+R3 half-integer orders of h^2 E3, h^2 E4
+  odd orders E3: {}; E4: {}
+  R3 odd orders vanish: PASS 
+
+R4 delta b, delta c leading orders (E1, E2)
+  E1 lowest orders {k: coefficient}: {0: (-(x**2 - 1)*beta(x, theta) + gamma(x, theta))/(x**2 - 1)}
+  E2 lowest orders: {0: ((x**2 - 1)*(-2*x*A(x, theta)*F(theta) + 2*x*B(x, theta)*F(theta) + beta(x, theta)) + beta(x, theta))/(x**2 - 1)}
+  lowest orders at h^1 (E1), h^1 (E2); beta = [4*(x - 1)*A(x, theta)*F(theta)], gamma = [4*(x**3 - x**2 - x + 1)*A(x, theta)*F(theta)]
+  R4 E1, E2 start at the order of delta b, delta c (h^3 relative, no lower forcing): PASS (lowest shifted orders 0, 0)
+  R4 beta and gamma are fixed: PASS 
+
+R5 order-1 combination (1+x) E3 - (1-x) E4 at h^2
+  depends on a1, b1, beta, gamma, m3, c2, b3: {a1(x, theta): False, b1(x, theta): False, beta(x, theta): False, gamma(x, theta): False, m3(x, theta): False, c2(x, theta): False, b3(x, theta): False}
+  R5 a1 and b1 absent: PASS 
+  combination / target = -2/(x + 1)
+  R5 combination = -2/(1+x) * target: PASS 
+  R5 background corrections m3, c2, b3 absent: PASS 
+  R6 beta, gamma absent: PASS 
+  beta, gamma first appear at h^4 of the combination: True
+
+R7 closed form along characteristics
+  R7a chain-rule residual on x^a e^(k theta): 0
+  R7a transport operator = x(1-x^2) d/dx on characteristics: PASS 
+  R7b ODE residual with Q' = 2 x F^2/(1-x^2): 0
+  R7b closed form solves the characteristic ODE: PASS 
+  R7c worst |residual / A| over 4 points: 3.63e-31
+  R7c closed form solves the PDE numerically (< 1e-18): PASS 
+  e^(-n Phi) at x = 1/sqrt(2): 1
+
+elapsed 15.5 s; failed: none
+exit 0

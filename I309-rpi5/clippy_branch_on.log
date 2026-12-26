@@ -1,0 +1,25 @@
+    Checking conical_global v0.1.0 (/home/nathan/Source/negative-mass-i309/notes/warp/conical_global)
+error: the loop variable `f` is used to index `wk.c`
+   --> src/main.rs:179:26
+    |
+179 |                 for f in 0..3 {
+    |                          ^^^^
+    |
+note: for this index operation
+   --> src/main.rs:180:101
+    |
+180 | ...   let r: Vec<String> = (20..=30).map(|k| format!("{:.4e}", wk.c[f][k].get(0).hi / wk.c[f][k - 1].get(0).hi)).collect();
+    |                                                                                       ^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and `.enumerate()`
+    |
+179 -                 for f in 0..3 {
+179 +                 for (f, <item>) in wk.c.iter().enumerate().take(3) {
+    |
+
+error: could not compile `conical_global` (bin "conical_global") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `conical_global` (bin "conical_global" test) due to 1 previous error
+exit 101

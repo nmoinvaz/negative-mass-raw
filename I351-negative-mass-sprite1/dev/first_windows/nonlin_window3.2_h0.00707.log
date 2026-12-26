@@ -1,0 +1,20 @@
+pulse_response_d6.py nonlin  base 3a6fc45  mutate=None  numpy 2.5.4
+== small amplitude against dn.py (D = 6, the throat radius r_th(t) - 1 on #225's locus)
+   linear unprojected y_A(t) (per unit A), y_N(t) (per unit B^2) at t = 3, 4, 5, 6: [5.015e-02 5.444e+00 7.396e+01 6.594e+02] | [-2.7797e-03 -2.8126e+00 -5.0973e+01 -5.1384e+02]
+   nonlinear series at h = 0.00707 done
+   nonlinear series at h = 0.00354 done
+   NL-A: nonlinear (h = 0.00707, 0.00354, Richardson) against linear at t = 3.2, 3.6, 4.0, 4.4:
+      coarse [ 0.169   1.2747  6.5064 29.7965]
+      fine   [ 0.1654  1.2097  5.672  19.6029]
+      rich   [ 0.1643  1.188   5.3939 16.205 ]
+      linear [ 0.1643  1.1896  5.4439 17.6758]
+FAIL    NL-A6: ghost-only, A = +-0.0002, odd part of r_th - 1 over 2A, D = 6, t in (3.2, 4.4): max relative difference of the Richardson combination of the two h 8.321e-02 (bar 0.01), of the finest h 1.090e-01 (bar 0.05), of the coarse h 6.857e-01 (the finest must be no larger)
+   NL-N: nonlinear (h = 0.00707, 0.00354, Richardson) against linear at t = 3.2, 3.6, 4.0, 4.4:
+      coarse [ -0.0207  -0.4425  -3.2325 -15.5847]
+      fine   [ -0.0204  -0.4263  -2.9029 -10.6986]
+      rich   [-0.0203 -0.4209 -2.793  -9.0699]
+      linear [-0.0203 -0.4213 -2.8126 -9.7771]
+FAIL    NL-N6: normal-only, B = 0.02, 0.04, [r_th(B) - r_th(0)]/B^2 extrapolated to B^2 -> 0, D = 6, t in (3.2, 4.4): max relative difference of the Richardson combination of the two h 7.957e-02 (bar 0.05), of the finest h 9.425e-02 (bar 0.1), of the coarse h 5.940e-01 (the finest must be no larger)
+
+2 checks, 0 pass, 2 fail: NL-A6, NL-N6
+exit 1

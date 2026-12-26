@@ -1,0 +1,450 @@
+diff --git a/phase2/nonradial/taylor_polar/Cargo.toml b/phase2/nonradial/taylor_polar/Cargo.toml
+index bcec6ded..1bea69d9 100644
+--- a/phase2/nonradial/taylor_polar/Cargo.toml
++++ b/phase2/nonradial/taylor_polar/Cargo.toml
+@@ -12,6 +12,9 @@ multidouble = "6.1.0"
+ # multidouble 10 is a different crate from the multidouble 6 above, and the table is copied between the two by words (table.rs)
+ multishoot_tables = { package = "multishoot", version = "=10.2.2", features = ["mutate"] }
+ 
++# #357: the start plane and the matching determinant of the library clone (renamed: the crate's own multishoot is 5.0.0)
++multishoot_lib = { package = "multishoot", path = "/home/sprite/lib357/multishoot" }
++
+ [features]
+ # the k-plane stepper of multishoot::plane (negative-mass #189) in place of plane.rs's own integrate and gram_schmidt
+ lib_plane = []
+diff --git a/phase2/nonradial/taylor_polar/src/complex.rs b/phase2/nonradial/taylor_polar/src/complex.rs
+index e4bbef2a..7c0e2ce3 100644
+--- a/phase2/nonradial/taylor_polar/src/complex.rs
++++ b/phase2/nonradial/taylor_polar/src/complex.rs
+@@ -85,6 +85,13 @@ impl<T: Num> Div for Cx<T> {
+ }
+ 
+ impl<T: Num> Num for Cx<T> {
++    type L = multishoot_lib::plane::Complex<T::L>;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::plane::Complex::new(self.re.to_l(), self.im.to_l())
++    }
++    fn from_l(x: Self::L) -> Self {
++        Cx { re: T::from_l(x.re), im: T::from_l(x.im) }
++    }
+     const NAME: &'static str = "cx";
+     const EPS: f64 = T::EPS;
+     fn zero() -> Self {
+diff --git a/phase2/nonradial/taylor_polar/src/cplanted.rs b/phase2/nonradial/taylor_polar/src/cplanted.rs
+index af922529..36c13980 100644
+--- a/phase2/nonradial/taylor_polar/src/cplanted.rs
++++ b/phase2/nonradial/taylor_polar/src/cplanted.rs
+@@ -229,7 +229,7 @@ fn cz_go<T: Num>(a: &Args) {
+                 mat[i][3 + c] = zv[c][i];
+             }
+         }
+-        let d = det_n(&mat);
++        let d = if crate::libstart::old() { det_n(&mat) } else { crate::libstart::det_join(&yv, &zv) };
+         println!(
+             "{{\"cmd\":\"cz\",\"re\":{:?},\"im\":{:?},\"d_re\":\"{}\",\"d_im\":\"{}\",\"d_f64\":[{:e},{:e}],\"ln_y\":\"{}\",\"ln_z\":\"{}\"}}",
+             x,
+diff --git a/phase2/nonradial/taylor_polar/src/main.rs b/phase2/nonradial/taylor_polar/src/main.rs
+index e9fba492..bb1f14c7 100644
+--- a/phase2/nonradial/taylor_polar/src/main.rs
++++ b/phase2/nonradial/taylor_polar/src/main.rs
+@@ -11,6 +11,7 @@ mod cplanted;
+ #[cfg(feature = "complex")]
+ mod zserve;
+ mod jgen;
++mod libstart;
+ mod mutate;
+ mod num;
+ mod planted;
+diff --git a/phase2/nonradial/taylor_polar/src/num.rs b/phase2/nonradial/taylor_polar/src/num.rs
+index 33b1cad9..73128445 100644
+--- a/phase2/nonradial/taylor_polar/src/num.rs
++++ b/phase2/nonradial/taylor_polar/src/num.rs
+@@ -18,6 +18,10 @@ pub trait Num:
+     fn to_lib(self) -> Self::Lib;
+     #[cfg(feature = "lib_plane")]
+     fn from_lib(x: Self::Lib) -> Self;
++    /// the lane's number type in the library (multidouble 10; the parts are copied)
++    type L: multishoot_lib::plane::Real;
++    fn to_l(self) -> Self::L;
++    fn from_l(x: Self::L) -> Self;
+     const NAME: &'static str;
+     /// unit roundoff of the lane
+     const EPS: f64;
+@@ -69,6 +73,13 @@ pub trait Num:
+ }
+ 
+ impl Num for f64 {
++    type L = f64;
++    fn to_l(self) -> f64 {
++        self
++    }
++    fn from_l(x: f64) -> f64 {
++        x
++    }
+     #[cfg(feature = "lib_plane")]
+     type Lib = f64;
+     #[cfg(feature = "lib_plane")]
+@@ -120,6 +131,13 @@ impl Num for f64 {
+ }
+ 
+ impl Num for DD {
++    type L = multishoot_lib::multidouble::dd::DD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::dd::DD { hi: self.hi, lo: self.lo }
++    }
++    fn from_l(x: Self::L) -> DD {
++        DD { hi: x.hi, lo: x.lo }
++    }
+     #[cfg(feature = "lib_plane")]
+     type Lib = DD;
+     #[cfg(feature = "lib_plane")]
+@@ -171,6 +189,13 @@ impl Num for DD {
+ }
+ 
+ impl Num for QD {
++    type L = multishoot_lib::multidouble::qd::QD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::qd::QD { x: self.x }
++    }
++    fn from_l(x: Self::L) -> QD {
++        QD { x: x.x }
++    }
+     #[cfg(feature = "lib_plane")]
+     type Lib = QD;
+     #[cfg(feature = "lib_plane")]
+@@ -222,6 +247,13 @@ impl Num for QD {
+ }
+ 
+ impl Num for OD {
++    type L = multishoot_lib::multidouble::od::OD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::od::OD { x: self.x }
++    }
++    fn from_l(x: Self::L) -> OD {
++        OD { x: x.x }
++    }
+     #[cfg(feature = "lib_plane")]
+     type Lib = OD;
+     #[cfg(feature = "lib_plane")]
+diff --git a/phase2/nonradial/taylor_polar/src/planted.rs b/phase2/nonradial/taylor_polar/src/planted.rs
+index aff43cb0..fbcf7a6c 100644
+--- a/phase2/nonradial/taylor_polar/src/planted.rs
++++ b/phase2/nonradial/taylor_polar/src/planted.rs
+@@ -113,7 +113,7 @@ fn go<T: Num>(a: &Args) {
+             mat[i][3 + c] = z[c][i];
+         }
+     }
+-    let d = crate::polar::det_n(&mat);
++    let d = if crate::libstart::old() { crate::polar::det_n(&mat) } else { crate::libstart::det_join(&y, &z) };
+     println!(
+         "{{\"cmd\":\"planted\",\"case\":\"{}\",\"lane\":\"{}\",\"gamma\":{},\"L\":{},\"Lz\":{},\"d\":\"{}\",\"lnvol_y\":\"{}\",\"lnvol_z\":\"{}\",\"steps_y\":{},\"steps_z\":{},\"hmin\":{:e},\"order\":{},\"tol\":{:e},\"wall\":{:.4}}}",
+         a.s("case", "const"),
+diff --git a/phase2/nonradial/taylor_polar/src/polar.rs b/phase2/nonradial/taylor_polar/src/polar.rs
+index a020f36c..46b3606f 100644
+--- a/phase2/nonradial/taylor_polar/src/polar.rs
++++ b/phase2/nonradial/taylor_polar/src/polar.rs
+@@ -378,12 +378,16 @@ pub fn d_eval_s<T: Num>(cfg: &Cfg, table: &JTable<T>, mext: T, g: T, r_s: f64, r
+             js[en.i][en.j] = en.c[0];
+         }
+     }
+-    let p = contracting_projector(&js);
++    let (c0, c1) = if crate::mutate::on("swapcols") { (2, 0) } else { (0, 2) };
+     let mut ys = [[T::zero(); 4]; 2];
+-    for i in 0..4 {
+-        let (c0, c1) = if crate::mutate::on("swapcols") { (2, 0) } else { (0, 2) };
+-        ys[0][i] = p[i][c0];
+-        ys[1][i] = p[i][c1];
++    if crate::libstart::old() {
++        let p = contracting_projector(&js);
++        for i in 0..4 {
++            ys[0][i] = p[i][c0];
++            ys[1][i] = p[i][c1];
++        }
++    } else {
++        ys = crate::libstart::stable_start(&js, [c0, c1]);
+     }
+     let (_, steps_s) = integrate::<T, 4, 2>(&vac, &mut ys, r_s, cfg.rm, s2, &cfg.ctl);
+     let t_s = t0.elapsed().as_secs_f64();
+@@ -404,6 +408,6 @@ pub fn d_eval_s<T: Num>(cfg: &Cfg, table: &JTable<T>, mext: T, g: T, r_s: f64, r
+             mat[i][3 + c] = z[c][i];
+         }
+     }
+-    let d = det_n(&mat);
++    let d = if crate::libstart::old() { det_n(&mat) } else { crate::libstart::det_join(&y, &z) };
+     DOut { d, q, q_int, qint_res, r_far, r_s, steps_y, steps_q, steps_s, t_y, t_q, t_s, lnvol_y, y, z }
+ }
+diff --git a/phase2/radial/taylor_radial/Cargo.toml b/phase2/radial/taylor_radial/Cargo.toml
+index d7b3831a..ffd95b78 100644
+--- a/phase2/radial/taylor_radial/Cargo.toml
++++ b/phase2/radial/taylor_radial/Cargo.toml
+@@ -9,6 +9,8 @@ publish = false
+ multishoot = "=4.2.0"
+ multisolver = "=0.2.2"
+ multidouble = "=5.1.0"
++# #357: the start plane and the matching determinant of the library clone (renamed: the crate's own multishoot is 4.2.0)
++multishoot_lib = { package = "multishoot", path = "/home/sprite/lib357/multishoot" }
+ 
+ [profile.release]
+ opt-level = 3
+diff --git a/phase2/radial/taylor_radial/src/main.rs b/phase2/radial/taylor_radial/src/main.rs
+index dd389bd9..f07d60ca 100644
+--- a/phase2/radial/taylor_radial/src/main.rs
++++ b/phase2/radial/taylor_radial/src/main.rs
+@@ -8,6 +8,7 @@ mod cont;
+ mod eigen;
+ mod end;
+ mod family;
++mod libstart;
+ mod linalg;
+ mod logp;
+ mod model;
+diff --git a/phase2/radial/taylor_radial/src/num.rs b/phase2/radial/taylor_radial/src/num.rs
+index 99a012b2..8238aba8 100644
+--- a/phase2/radial/taylor_radial/src/num.rs
++++ b/phase2/radial/taylor_radial/src/num.rs
+@@ -11,6 +11,10 @@ pub const PI_STR: &str = "3.1415926535897932384626433832795028841971693993751058
+ pub trait Num:
+     Copy + Add<Output = Self> + Sub<Output = Self> + Mul<Output = Self> + Div<Output = Self> + Neg<Output = Self> + Debug + Send + Sync + 'static
+ {
++    /// the lane's number type in the library (multidouble 10; the parts are copied)
++    type L: multishoot_lib::plane::Real;
++    fn to_l(self) -> Self::L;
++    fn from_l(x: Self::L) -> Self;
+     const NAME: &'static str;
+     /// unit roundoff of the lane
+     const EPS: f64;
+@@ -46,6 +50,13 @@ pub trait Num:
+ }
+ 
+ impl Num for f64 {
++    type L = f64;
++    fn to_l(self) -> f64 {
++        self
++    }
++    fn from_l(x: f64) -> f64 {
++        x
++    }
+     const NAME: &'static str = "f64";
+     const EPS: f64 = 1.1102230246251565e-16;
+     fn zero() -> f64 {
+@@ -87,6 +98,13 @@ impl Num for f64 {
+ }
+ 
+ impl Num for DD {
++    type L = multishoot_lib::multidouble::dd::DD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::dd::DD { hi: self.hi, lo: self.lo }
++    }
++    fn from_l(x: Self::L) -> DD {
++        DD { hi: x.hi, lo: x.lo }
++    }
+     const NAME: &'static str = "dd";
+     const EPS: f64 = 1.232595164407831e-32;
+     fn zero() -> DD {
+@@ -128,6 +146,13 @@ impl Num for DD {
+ }
+ 
+ impl Num for QD {
++    type L = multishoot_lib::multidouble::qd::QD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::qd::QD { x: self.x }
++    }
++    fn from_l(x: Self::L) -> QD {
++        QD { x: x.x }
++    }
+     const NAME: &'static str = "qd";
+     const EPS: f64 = 1.504632769052528e-64;
+     fn zero() -> QD {
+@@ -169,6 +194,13 @@ impl Num for QD {
+ }
+ 
+ impl Num for OD {
++    type L = multishoot_lib::multidouble::od::OD;
++    fn to_l(self) -> Self::L {
++        multishoot_lib::multidouble::od::OD { x: self.x }
++    }
++    fn from_l(x: Self::L) -> OD {
++        OD { x: x.x }
++    }
+     const NAME: &'static str = "od";
+     const EPS: f64 = 2.3e-128;
+     fn zero() -> OD {
+diff --git a/phase2/radial/taylor_radial/src/planted.rs b/phase2/radial/taylor_radial/src/planted.rs
+index 6cc84d49..c4ea91b0 100644
+--- a/phase2/radial/taylor_radial/src/planted.rs
++++ b/phase2/radial/taylor_radial/src/planted.rs
+@@ -224,6 +224,9 @@ pub fn d_planted<T: Num>(sign: T, s: T, r_m: f64, r_far: f64, ctl: &Ctl) -> T {
+     }
+     integrate::<T, 4, 2>(&src, &mut y, 0.0, r_m, s, ctl);
+     integrate::<T, 4, 2>(&src, &mut z, r_far, r_m, s, ctl);
++    if !crate::libstart::old() {
++        return crate::libstart::det_join(&y, &z);
++    }
+     let mut m = [[T::zero(); 4]; 4];
+     for c in 0..2 {
+         for i in 0..4 {
+diff --git a/phase2/radial/taylor_radial/src/radial.rs b/phase2/radial/taylor_radial/src/radial.rs
+index 1979ad0a..956c98d2 100644
+--- a/phase2/radial/taylor_radial/src/radial.rs
++++ b/phase2/radial/taylor_radial/src/radial.rs
+@@ -137,6 +137,16 @@ impl<T: Num> Radial<T> {
+             }
+         }
+         jq[3][3] = jq[3][3] - (T::one() + T::one()) / T::from_f64(r_far);
++        crate::libstart::compare(&jq);
++        if !crate::libstart::old() {
++            let mut z = crate::libstart::stable_start(&jq, [0, 2]);
++            for c in z.iter_mut() {
++                for i in 0..4 {
++                    c[i] = c[i] * t[i];
++                }
++            }
++            return z;
++        }
+         let (sg, _) = crate::linalg::matsign(&jq);
+         let half = T::from_f64(0.5);
+         let mut z = [[T::zero(); 4]; 2];
+@@ -166,6 +176,9 @@ impl<T: Num> Radial<T> {
+         };
+         integrate::<T, 4, 2>(&self.table, &mut y, self.rs, self.r_m, s2, &self.ctl);
+         integrate::<T, 4, 2>(&self.table, &mut z, r_far, self.r_m, s2, &self.ctl);
++        if !crate::libstart::old() {
++            return crate::libstart::det_join(&y, &z);
++        }
+         let mut m = [[T::zero(); 4]; 4];
+         for c in 0..2 {
+             for i in 0..4 {
+diff --git a/phase2/radial/taylor_radial/src/libstart.rs b/phase2/radial/taylor_radial/src/libstart.rs
+new file mode 100644
+index 00000000..f18a0b29
+--- /dev/null
++++ b/phase2/radial/taylor_radial/src/libstart.rs
+@@ -0,0 +1,87 @@
++//! #357: the library's start plane and matching determinant behind the crate's own lanes: a thin adapter that copies the parts of
++//! each number across (multidouble 5.1 here, multidouble 10 in the library). `LIBSTART_OLD=1` selects the crate's own `matsign`
++//! and `det` again, for the comparison of the two in one binary.
++use crate::num::Num;
++use multishoot_lib::plane::{self, Plane, Side};
++
++pub fn old() -> bool {
++    static OLD: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *OLD.get_or_init(|| std::env::var_os("LIBSTART_OLD").is_some())
++}
++
++fn flat<T: Num>(cols: &[[T; 4]]) -> Vec<T::L> {
++    cols.iter().flat_map(|c| c.iter().map(|&x| x.to_l())).collect()
++}
++
++/// the decaying start plane of the frozen matrix `jq`: the columns `cols` of its projector, as `stable_plane_framed` with the unit
++/// columns of `cols` as its frame
++pub fn stable_start<T: Num>(jq: &[[T; 4]; 4], cols: [usize; 2]) -> [[T; 4]; 2] {
++    let j: Vec<T::L> = (0..4).flat_map(|c| (0..4).map(move |r| jq[r][c].to_l())).collect();
++    let mut frame = vec![<T::L as plane::Real>::zero(); 8];
++    frame[cols[0]] = <T::L as plane::Real>::one();
++    frame[4 + cols[1]] = <T::L as plane::Real>::one();
++    let b = plane::stable_plane_framed(&j, 4, Side::Decaying, &frame).expect("stable_plane_framed");
++    let mut z = [[T::zero(); 4]; 2];
++    for c in 0..2 {
++        for i in 0..4 {
++            z[c][i] = T::from_l(b[c * 4 + i]);
++        }
++    }
++    z
++}
++
++/// det[Q_y | Q_z] of the two planes' orthonormal bases
++pub fn det_join<T: Num>(y: &[[T; 4]; 2], z: &[[T; 4]; 2]) -> T {
++    let py = Plane::<T::L>::new(4, 2, &flat(y));
++    let pz = Plane::<T::L>::new(4, 2, &flat(z));
++    T::from_l(plane::det_join(&[&py, &pz]).expect("det_join"))
++}
++
++/// taylor_radial's `matsign` over the library's scalar (the same rule: det scaling for 8 iterations, stop at 8 eps, cap 80)
++fn matsign_l<L: plane::Real>(a: &[L], n: usize) -> (Vec<L>, usize) {
++    let mut s = a.to_vec();
++    let half = L::from_f64(0.5);
++    for it in 0..80 {
++        let d = plane::det(&s, n).map(|d| d.mag()).unwrap_or(0.0);
++        let g = if it < 8 { L::from_f64(d.powf(-1.0 / n as f64)) } else { L::one() };
++        let si = plane::inverse(&s, n).expect("inverse");
++        let mut diff = 0.0f64;
++        let mut big = 0.0f64;
++        for i in 0..n * n {
++            let nv = (g * s[i] + si[i] * g.recip()) * half;
++            diff = diff.max((nv - s[i]).mag());
++            big = big.max(nv.mag());
++            s[i] = nv;
++        }
++        if it >= 8 && diff <= 8.0 * L::EPS * big {
++            return (s, it + 1);
++        }
++    }
++    (s, 80)
++}
++
++/// with LIBSTART_CMP set: one JSON line per call, the sign of `jq` three ways, as the largest entry differences (taken in the
++/// library's lane): the crate's rule in the crate's lane, the same rule in the library's lane (what the move to multidouble 10
++/// changes by itself), and the library's rule
++pub fn compare<T: Num>(jq: &[[T; 4]; 4]) {
++    if std::env::var_os("LIBSTART_CMP").is_none() {
++        return;
++    }
++    let (so, it_o) = crate::linalg::matsign(jq);
++    let jl: Vec<T::L> = (0..4).flat_map(|c| (0..4).map(move |r| jq[r][c].to_l())).collect();
++    let (sl, it_l) = matsign_l(&jl, 4);
++    let lib = plane::matrix_sign(&jl, 4).expect("matrix_sign");
++    let old: Vec<T::L> = (0..4).flat_map(|c| (0..4).map(move |r| so[r][c].to_l())).collect();
++    let maxd = |a: &[T::L], b: &[T::L]| a.iter().zip(b).map(|(&x, &y)| plane::Real::mag(x - y)).fold(0.0f64, f64::max);
++    println!(
++        "{{\"cmd\":\"libstart_cmp\",\"lane\":\"{}\",\"it_old\":{},\"it_old_rule_new_lane\":{},\"it_lib\":{},\"old_vs_old_rule_new_lane\":{:e},\"old_rule_new_lane_vs_lib\":{:e},\"old_vs_lib\":{:e},\"eps\":{:e}}}",
++        T::NAME,
++        it_o,
++        it_l,
++        lib.iterations,
++        maxd(&old, &sl),
++        maxd(&sl, &lib.s),
++        maxd(&old, &lib.s),
++        T::EPS
++    );
++}
+diff --git a/phase2/nonradial/taylor_polar/src/libstart.rs b/phase2/nonradial/taylor_polar/src/libstart.rs
+new file mode 100644
+index 00000000..62de3632
+--- /dev/null
++++ b/phase2/nonradial/taylor_polar/src/libstart.rs
+@@ -0,0 +1,35 @@
++//! #357: the library's start plane and matching determinant behind the crate's own lanes: a thin adapter that copies the parts of
++//! each number across (multidouble 6 here, multidouble 10 in the library). `LIBSTART_OLD=1` selects the crate's own
++//! `contracting_projector` and `det_n` again, for the comparison of the two in one binary.
++use crate::num::Num;
++use multishoot_lib::plane::{self, Plane, Side};
++
++pub fn old() -> bool {
++    static OLD: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *OLD.get_or_init(|| std::env::var_os("LIBSTART_OLD").is_some())
++}
++
++/// the decaying start plane of the frozen 4 x 4 matrix `js`: the columns `cols` of its projector, as `stable_plane_framed` with the
++/// unit columns of `cols` as its frame
++pub fn stable_start<T: Num>(js: &[[T; 4]; 4], cols: [usize; 2]) -> [[T; 4]; 2] {
++    let j: Vec<T::L> = (0..4).flat_map(|c| (0..4).map(move |r| js[r][c].to_l())).collect();
++    let mut frame = vec![<T::L as plane::Real>::zero(); 8];
++    frame[cols[0]] = <T::L as plane::Real>::one();
++    frame[4 + cols[1]] = <T::L as plane::Real>::one();
++    let b = plane::stable_plane_framed(&j, 4, Side::Decaying, &frame).expect("stable_plane_framed");
++    let mut z = [[T::zero(); 4]; 2];
++    for c in 0..2 {
++        for i in 0..4 {
++            z[c][i] = T::from_l(b[c * 4 + i]);
++        }
++    }
++    z
++}
++
++/// det[Q_y | Q_z] of the two planes' orthonormal bases
++pub fn det_join<T: Num, const N: usize, const A: usize, const B: usize>(y: &[[T; N]; A], z: &[[T; N]; B]) -> T {
++    let flat = |cols: &[[T; N]]| -> Vec<T::L> { cols.iter().flat_map(|c| c.iter().map(|&x| x.to_l())).collect() };
++    let py = Plane::<T::L>::new(N, A, &flat(y));
++    let pz = Plane::<T::L>::new(N, B, &flat(z));
++    T::from_l(plane::det_join(&[&py, &pz]).expect("det_join"))
++}

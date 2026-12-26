@@ -1,0 +1,50 @@
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling either v1.19.0
+   Compiling rayon v1.12.0
+   Compiling multidouble v10.5.1
+   Compiling multisolver v0.10.0
+   Compiling multishoot v12.0.0 (/home/sprite/lib356/multishoot)
+    Finished `release` profile [optimized] target(s) in 1m 22s
+     Running tests/implicit.rs (/home/sprite/lib356/targets/avx2/release/deps/implicit-68433402dc6455c5)
+
+running 3 tests
+digest-auto f64 82760bdc8ad8fd79 9b52397bd0948894
+f64: Conserve (898103bdc142b20, b0745771945a4f76), Project (8187ef541506b110, c853f524ae9c50d2), Auto 0 (898103bdc142b20, b0745771945a4f76)
+
+thread 'auto_digests_f64' (12076) panicked at tests/implicit.rs:3303:5:
+assertion `left == right` failed: f64: Auto digests (82760bdc8ad8fd79, 9b52397bd0948894)
+  left: (9400714314032676217, 11192071227912259732)
+ right: (0, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test auto_digests_f64 ... FAILED
+digest-auto dd eac3efdd0c5149a6 3f3887e34d74c29f
+dd: Conserve (7863d0ebe2e32698, 6ac5fae7459fcfaf), Project (c36a8936e5e88868, 8f41c1f87feb883a), Auto 0 (7863d0ebe2e32698, 6ac5fae7459fcfaf)
+
+thread 'auto_digests_dd' (12075) panicked at tests/implicit.rs:3303:5:
+assertion `left == right` failed: dd: Auto digests (eac3efdd0c5149a6, 3f3887e34d74c29f)
+  left: (16916628358007179686, 4555540433412080287)
+ right: (0, 0)
+test auto_digests_dd ... FAILED
+digest-auto qd 28c74f1ffae6bc95 760d92a146403304
+qd: Conserve (73134a84d020c53a, 29884551d661501d), Project (9d236590ce6907ac, c727a43d0ca80def), Auto 0 (73134a84d020c53a, 29884551d661501d)
+
+thread 'auto_digests_qd' (12077) panicked at tests/implicit.rs:3303:5:
+assertion `left == right` failed: qd: Auto digests (28c74f1ffae6bc95, 760d92a146403304)
+  left: (2938404280654544021, 8506616492538737412)
+ right: (0, 0)
+test auto_digests_qd ... FAILED
+
+failures:
+
+failures:
+    auto_digests_dd
+    auto_digests_f64
+    auto_digests_qd
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 68 filtered out; finished in 1.24s
+
+error: test failed, to rerun pass `--test implicit`
+EXIT 101

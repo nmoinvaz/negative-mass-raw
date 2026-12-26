@@ -1,0 +1,42 @@
+[pass] G0[lin-1.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.2924, 2.732e+08])
+[pass] G0[lin-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.1416, 1.752e+09])
+[pass] G0[lin-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.07524, 1.516e+09])
+[pass] G0[kc-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.3617, 1.376e+09])
+[pass] G0[kc-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.2691, 1.183e+09])
+    G1 member      -10: table ends at Pi = 1.46e+06 (rho_hi 49.8); Pi = 1e12 raises
+    G1 member       -3: table ends at Pi = 1.37e+15 (rho_hi 46.7); Pi = 1e12 returns
+    G1 member       -2: table ends at Pi = 4.11e+19 (rho_hi 46.2); Pi = 1e12 returns
+    G1 member     -1.5: table ends at Pi = 4.11e+22 (rho_hi 45.9); Pi = 1e12 returns
+    G1 member     -1.1: table ends at Pi = 1.28e+25 (rho_hi 45.7); Pi = 1e12 returns
+    G1 member    -1.01: table ends at Pi = 4e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -1.001: table ends at Pi = 4.45e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -1.0001: table ends at Pi = 4.5e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member       -1: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -0.9999: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -0.999: table ends at Pi = 4.56e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.99: table ends at Pi = 5.06e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.95: table ends at Pi = 7.92e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member     -0.9: table ends at Pi = 1.32e+26 (rho_hi 45.5); Pi = 1e12 returns
+    G1 member     -0.7: table ends at Pi = 4.44e+26 (rho_hi 45.3); Pi = 1e12 returns
+    G1 member     -0.5: table ends at Pi = 1.5e+26 (rho_hi 45.1); Pi = 1e12 returns
+    G1 member     -0.3: table ends at Pi = 4.53e+23 (rho_hi 44.7); Pi = 1e12 returns
+    G1 member     -0.2: table ends at Pi = 7.95e+20 (rho_hi 44.3); Pi = 1e12 returns
+    G1 member     -0.1: table ends at Pi = 1.12e+16 (rho_hi 43.6); Pi = 1e12 returns
+    G1 member    -0.01: table ends at Pi = 6.5e+05 (rho_hi 38.6); Pi = 1e12 raises
+[pass] G1: chart_short (anchor rho_h + 1, table by pi_max = 1e12 alone) raises at Pi = 1e12 exactly where the table ends below it; the issue says c = -10 and -0.01  (raises at ['-10', '-0.01']; guard disagrees with the table end at [])
+Traceback (most recent call last):
+  File "/home/sprite/out337/new/notes/black_universe/chart_anchor.py", line 622, in <module>
+    sys.exit(run_check())
+             ~~~~~~~~~^^
+  File "/home/sprite/out337/new/notes/black_universe/chart_anchor.py", line 601, in run_check
+    check_S1()
+    ~~~~~~~~^^
+  File "/home/sprite/out337/new/notes/black_universe/chart_anchor.py", line 452, in check_S1
+    kc = hs.KChart(float(tag), pi_max=PI_TOP, rho_c=sca.anchor_of(m))
+  File "/home/sprite/out337/mut/anchor_off/notes/black_universe/horizon_sector.py", line 194, in __init__
+    self.ch = lin.Chart(c, rho_c=1.0, sig_star=16.0, p_max=p_max, q_int=max(pi_min, 1.0) * 2.0, mut={k: v for k, v in mut.items() if k < lin.NPAR})
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/out337/mut/anchor_off/notes/black_universe/linear.py", line 235, in __init__
+    raise ValueError("the corner must lie in the static region")
+ValueError: the corner must lie in the static region
+exit 1

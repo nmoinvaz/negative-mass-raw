@@ -1,0 +1,27 @@
+conical_offgrid.py: grid ctl; controls run every check (on the ctl grid) and must fail their targets and no others
+[PASS] inputs: #183's stored records (/home/sprite/raw204/r/I183-rpi5/dump_run_04a): grid 818 points, 818 found, 188 floor, 23 with p(1e-6)/p(1e-4) > 1.10, 4 F->0 with eta* < 1e-4 (expected 818, 818, 188, 23, 4)
+  (0 s)
+[FAIL] repro183: raised KeyError: 'deep'
+  (0 s)
+[PASS] plant_9: planted blow-ups at x* = 1e-9 (nearest double) from x0 = 1 through `verdict_p`: F'' = 2F^3 (F->inf), F F'' + F'^2 = 0 (F->0), log end x F'' + F' = 0 (bars: x* and spread 1e-6 relative, kind, p = 0.7 to 1e-12): cube dd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt dd: F->0, x* error 7.0e-15, spread 2.5e-15 (x* relative); logend dd: FLOOR, p(1e-12) = 0.7; cube qd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt qd: F->0, x* error 1.9e-15, spread 6.2e-16 (x* relative); logend qd: FLOOR, p(1e-12) = 0.7
+  (1 s)
+[PASS] flat_test: the p-flat test (|p(a)/p(b) - 1| <= 0.1, a = 1e-11, b = 1e-9) on the planted log end (FLOOR, ratio 0.9999999999999999) must say flat and on the cube plant with x* = 1e-15 (FLOOR, ratio 100.01980296049408) not flat
+  (1 s)
+[PASS] lanes: double-double against quad-double at 11 points: eta* equal to 1e-9 relative, p(1e-12) equal to 1e-9, or the inner-crossing exception (double-double `fold` at x_c with x_c/eta*_qd in [1.9, 2.1]) used at 0; mismatches 0 []; 
+  (0 s)
+[FAIL] next_lane: raised TypeError: unsupported operand type(s) for -: 'NoneType' and 'NoneType'
+  (0 s)
+[FAIL] halving: quad-double, every step halved, at the 0 points that end SINGULAR: class, kind and eta* equal to 1e-9 relative; worst 0.0e+00; mismatches ['no walk ends SINGULAR']
+  (0 s)
+[FAIL] map1pct: the F->0 end of the quad-double walk against #205's map eta_pred(c)(1 + A(c) F_inf), bar 1 %: f=1e-08 F_inf=0.0025: c = 65.097229, walk ends ('NOTENDED:NOSTART', 0.0); f=1e-08 F_inf=0.00125: c = 64.871502, walk ends ('NOTENDED:NOSTART', 0.0); f=1e-09 F_inf=0.0025: c = 73.583010, walk ends ('NOTENDED:NOSTART', 0.0); f=1e-09 F_inf=0.00125: c = 73.314608, walk ends ('NOTENDED:NOSTART', 0.0)
+  (10 s)
+[PASS] xlane: planted double pole pair F = 1/((x - a)^2 + 1e-14), a = 2^34 (the pair is 1/38 of a unit in the last place of a), from a + 1 to a - 1 in quad-double: x as an f64 ends NONFINITE at 17179869185.0 (must not reach a - 1); xlane with b = 17179869184.0 ends FLOOR with the relative errors of F, F', F'' at a - 1 [6.440263672023044e-24, 1.2880527344198478e-23, 1.2880527342510007e-23] (bar 1e-18; conditioning: lane epsilon times (peak/edge)^3 = 1e-64 1e42); NOTE double-double with xlane ends FLOOR with errors [3497.60903341102, 17542.5828145705, 12226273.732811566] (its epsilon is above that conditioning)
+  (1 s)
+[FAIL] notes_a: raised KeyError: 'deep'
+  (0 s)
+  (0 s)
+  (0 s)
+  (0 s)
+
+checks: 5 passed, 5 failed ['repro183', 'next_lane', 'halving', 'map1pct', 'notes_a']. 13 s
+control eq-coeff: target checks ['repro183', 'halving', 'map1pct', 'next_lane'], failed ['repro183', 'next_lane', 'halving', 'map1pct', 'notes_a']

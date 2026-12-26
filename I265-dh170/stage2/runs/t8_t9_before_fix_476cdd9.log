@@ -1,0 +1,27 @@
+   Compiling multishoot v12.0.0 (/home/nathan/Source/negative-mass-i265-libs/multishoot)
+    Finished `release` profile [optimized] target(s) in 21.46s
+     Running tests/table.rs (target/release/build/multishoot/9513eb2665f6dd8a/out/table-9513eb2665f6dd8a)
+
+running 2 tests
+T8 f64: fraction 0.3: Ok, 1 steps, step 0 (0.0, 7.888609052210118e-31)
+T8 f64: fraction 2^-1074: Stall { x: 1.6792775439390915e-39 }
+
+thread 't8_a_cap_past_the_scaled_range' (2097841) panicked at tests/table.rs:3018:36:
+called `Result::unwrap()` on an `Err` value: "Stall { x: 1.6792775439390915e-39 }"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+T9 f64: shifted_scaled one order: q -1, out0/M inf
+
+thread 't9_a_shift_whose_products_overflow' (2097842) panicked at tests/table.rs:3083:29:
+called `Result::unwrap()` on an `Err` value: "one order: q -1, out0 inf"
+test t8_a_cap_past_the_scaled_range ... FAILED
+test t9_a_shift_whose_products_overflow ... FAILED
+
+failures:
+
+failures:
+    t8_a_cap_past_the_scaled_range
+    t9_a_shift_whose_products_overflow
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test table`

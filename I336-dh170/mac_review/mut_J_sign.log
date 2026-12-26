@@ -1,0 +1,16 @@
+E, C and S checks not run under J_sign: it changes only the readings
+[pass] A0: planted zero: Y_ref (amp 0.001) through this builder and the marcher: max |Y_rem/R| / (|c2| V) over V in [8, 24] falls by 3.5 to 4.5 per halving of h and is <= 1e-05 after Richardson  (Pi -0.1: raw 2.165e-02, 5.440e-03, 1.362e-03 (ratios 3.98, 4.00), Richardson 2.184e-06; Pi 0.5: raw 2.715e-04, 6.790e-05, 1.698e-05 (ratios 4.00, 4.00), Richardson 2.363e-09; Pi 1.0: raw 5.662e-05, 1.416e-05, 3.540e-06 (ratios 4.00, 4.00), Richardson 4.172e-10; c2 1.000000000e-03)
+    (A0: 0 s)
+[FAIL] A1: Y_inf: a / c2 (Richardson h = 0.000625, 0.0003125) against Q_pred = -J/I0 to 1e-03, the pair (h = 0.00125, 0.000625) within 1e-03, |c2/amp - 1| <= 1e-03, |alpha - 1| <= 0.01  (Pi -0.1 (rho -0.3114): Q +0.296064 pred -0.296062 diff +5.92e-01 pair -3.32e-05 alpha 1.00000; Pi 0.5 (rho +0.6819): Q -0.573712 pred +0.573712 diff -1.15e+00 pair -1.95e-08 alpha 1.00000; Pi 1.0 (rho +1.0000): Q -0.732706 pred +0.732706 diff -1.47e+00 pair -1.66e-09 alpha 1.00000; c2/amp - 1 = -1.60e-10)
+    (A1: 27 s)
+[FAIL] A2: Y_b: a / amp against J(rho(Pi)) to 1e-03, the pair within 1e-03, |b|/amp, |c1|/amp, |c2|/amp <= 1e-03  (Pi -0.1 (rho -0.3114): a/amp -0.300484 J +0.300475 diff -6.01e-01 pair +1.36e-04 b/amp +2.07e-04; Pi 0.5 (rho +0.6819): a/amp +0.582262 J -0.582262 diff +1.16e+00 pair +1.24e-07 b/amp +1.80e-07; Pi 1.0 (rho +1.0000): a/amp +0.743626 J -0.743626 diff +1.49e+00 pair +1.48e-08 b/amp +1.47e-08; c1/amp -4.10e-10, c2/amp +4.25e-10)
+    (A2: 0 s)
+[pass] A3: linearity: the evolved readings of Y_inf equal those of Y_ref - Y_b / I0 at every node, h and Pi (over amp) <= 1e-08  (max 5.812e-10)
+    (A3: 0 s)
+[FAIL] A4: h^2 convergence of the raw readings (h = 0.00125, 0.000625, 0.0003125): consecutive errors of a/c2 (Y_inf) and a/amp (Y_b) fall by 3.5 to 4.5 where the first is >= 1e-04  (Yinf Pi -0.1: errors 6.077e-01, 5.961e-01, 5.931e-01 ratios 1.02, 1.00; Yinf Pi 0.5: errors 1.147e+00, 1.147e+00, 1.147e+00 ratios 1.00, 1.00; Yinf Pi 1.0: errors 1.465e+00, 1.465e+00, 1.465e+00 ratios 1.00, 1.00; Yb Pi -0.1: errors 6.741e-01, 6.194e-01, 6.056e-01 ratios 1.09, 1.02; Yb Pi 0.5: errors 1.164e+00, 1.164e+00, 1.164e+00 ratios 1.00, 1.00; Yb Pi 1.0: errors 1.487e+00, 1.487e+00, 1.487e+00 ratios 1.00, 1.00)
+    (A4: 0 s)
+check: 2 of 5 pass (28 s)
+
+real	0m30.253s
+user	0m23.676s
+sys	0m0.723s

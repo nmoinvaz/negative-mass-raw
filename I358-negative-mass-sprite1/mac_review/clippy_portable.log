@@ -1,0 +1,149 @@
+    Checking multidouble v10.5.1 (/Users/nathan/Source/negative-mass-i358-libs/multidouble)
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:160:18
+    |
+160 |         for k in 0..n {
+    |                  ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:162:31
+    |
+162 |             note(&mut f, same(p.c[k], want), || {
+    |                               ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and `.enumerate()`
+    |
+160 -         for k in 0..n {
+160 +         for (k, <item>) in p.c.iter().enumerate().take(n) {
+    |
+
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:185:22
+    |
+185 |             for k in p.n..K {
+    |                      ^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:186:30
+    |
+186 |                 note(&mut f, p.c[k].exact().is_zero(), || {
+    |                              ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+185 -             for k in p.n..K {
+185 +             for (k, <item>) in p.c.iter().enumerate().take(K).skip(p.n) {
+    |
+
+error: the loop variable `k` is used to index `p.c`
+   --> tests/scalar_series.rs:204:18
+    |
+204 |         for k in 0..n {
+    |                  ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:206:31
+    |
+206 |             note(&mut f, same(p.c[k], want), || {
+    |                               ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+204 -         for k in 0..n {
+204 +         for (k, <item>) in p.c.iter().enumerate().take(n) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:225:14
+    |
+225 |     for k in 0..K.min(33) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:227:21
+    |
+227 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+225 -     for k in 0..K.min(33) {
+225 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(33)) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:233:14
+    |
+233 |     for k in 0..K.min(32) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:236:21
+    |
+236 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+233 -     for k in 0..K.min(32) {
+233 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(32)) {
+    |
+
+error: the loop variable `k` is used to index `q.c`
+   --> tests/scalar_series.rs:259:14
+    |
+259 |     for k in 0..K {
+    |              ^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:265:27
+    |
+265 |         note(&mut f, same(q.c[k], want), || {
+    |                           ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+259 -     for k in 0..K {
+259 +     for (k, <item>) in q.c.iter().enumerate().take(K) {
+    |
+
+error: the loop variable `k` is used to index `o.c`
+   --> tests/scalar_series.rs:295:14
+    |
+295 |     for k in 1..K.min(32) {
+    |              ^^^^^^^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:298:21
+    |
+298 |         let r = rel(o.c[k], want);
+    |                     ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator and `.enumerate()`
+    |
+295 -     for k in 1..K.min(32) {
+295 +     for (k, <item>) in o.c.iter().enumerate().take(K.min(32)).skip(1) {
+    |
+
+error: the loop variable `k` is only used to index `s.c`
+   --> tests/scalar_series.rs:549:18
+    |
+549 |         for k in 0..s.n {
+    |                  ^^^^^^
+    |
+note: for this index operation
+   --> tests/scalar_series.rs:550:22
+    |
+550 |             w.extend(s.c[k].bits());
+    |                      ^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
+help: consider using an iterator
+    |
+549 -         for k in 0..s.n {
+549 +         for <item> in s.c.iter().take(s.n) {
+    |
+
+error: could not compile `multidouble` (test "scalar_series") due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...

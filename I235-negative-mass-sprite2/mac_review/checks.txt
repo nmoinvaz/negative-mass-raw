@@ -1,0 +1,310 @@
+## A1: points to alpha_c 3.7 of the pilot (default norm, layout=1 tailbc=1) against 1370 and against #194's own count
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=run_01_pilot --limit=3.7
+#194 dev_02: 1340 points to alpha_c >= 3.7 (chunk 134, alpha_end 3.708968); the issue's 1370 is its count to 3.736
+run_01_pilot: 1340 points to alpha_c >= 3.7 (chunk 134, alpha_end 3.702213), refused 2
+ok   A1 points 1340 < 1370
+exit 0
+
+## A1 at 2.0: the floors and ln P against the pilot
+-- dev_01_floor1e-30
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_01_floor1e-30 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_01_floor1e-30: 220 points to alpha_c >= 2.0 (chunk 22, alpha_end 2.030309), refused 1
+ok   A1 points 220 < 1370
+pilot run_01_pilot: 210 points (change +4.8%)
+FAIL A1 points 220 < the pilot's 210
+exit 1
+
+-- dev_01_floor1e-12
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_01_floor1e-12 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_01_floor1e-12: 220 points to alpha_c >= 2.0 (chunk 22, alpha_end 2.019680), refused 0
+ok   A1 points 220 < 1370
+pilot run_01_pilot: 210 points (change +4.8%)
+FAIL A1 points 220 < the pilot's 210
+exit 1
+
+-- dev_01_floor1e-6
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_01_floor1e-6 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_01_floor1e-6: 220 points to alpha_c >= 2.0 (chunk 22, alpha_end 2.001209), refused 0
+ok   A1 points 220 < 1370
+pilot run_01_pilot: 210 points (change +4.8%)
+FAIL A1 points 220 < the pilot's 210
+exit 1
+
+-- dev_03_floor1e-3
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_03_floor1e-3 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_03_floor1e-3: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.018917), refused 0
+ok   A1 points 230 < 1370
+pilot run_01_pilot: 210 points (change +9.5%)
+FAIL A1 points 230 < the pilot's 210
+exit 1
+
+-- dev_03_floor1e-2
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_03_floor1e-2 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_03_floor1e-2: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.012031), refused 0
+ok   A1 points 230 < 1370
+pilot run_01_pilot: 210 points (change +9.5%)
+FAIL A1 points 230 < the pilot's 210
+exit 1
+
+-- dev_03_floor1e-1
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_03_floor1e-1 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_03_floor1e-1: 240 points to alpha_c >= 2.0 (chunk 24, alpha_end 2.026368), refused 0
+ok   A1 points 240 < 1370
+pilot run_01_pilot: 210 points (change +14.3%)
+FAIL A1 points 240 < the pilot's 210
+exit 1
+
+## A2: the pilot's rows against #194's printed digits, and S
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 0.00e+00)
+ok   A2 alpha_c 3.0 omega: 0.77789849 against #194's 0.77789849 (relative 0.00e+00)
+ok   A2 alpha_c 3.0 N: 393.28773 against #194's 393.28773 (relative 0.00e+00)
+ok   A2 alpha_c 3.0 M: -244.94637 against #194's -244.94637 (relative 0.00e+00)
+ok   A2 alpha_c 3.5 omega: 0.88664623 against #194's 0.88664623 (relative 0.00e+00)
+ok   A2 alpha_c 3.5 N: 578.11027 against #194's 578.11027 (relative 1.73e-30)
+ok   A2 alpha_c 3.5 M: -399.03919 against #194's -399.03919 (relative 0.00e+00)
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py conv --run=run_01_pilot
+ok   S stalled chunks: []
+ok   S arc_error lines: 0 []
+ok   S row 1.5 fnorm 2.60e-30
+ok   S row 2 fnorm 7.57e-29
+ok   S row 2.5 fnorm 7.10e-30
+ok   S row 3 fnorm 1.83e-29
+ok   S row 3.5 fnorm 9.99e-29
+exit 0
+
+## A3: the control arcnorm_full (floor given, restored) against the pilot's chunk lines
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py same --run=ctl_arcnorm_full --pilot=run_01_pilot
+ok   A3 21 chunks compared, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=ctl_arcnorm_full --pilot=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 0.00e+00)
+-- no row at 3.0 in ctl_arcnorm_full
+-- no row at 3.5 in ctl_arcnorm_full
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 0.00e+00 against the pilot's, bar 1e-20
+exit 0
+
+## D: default path, tr.main.native against tr.new.native and the final binary
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp d1_main.jsonl d1_new.jsonl
+ok   D d1_main.jsonl against d1_new.jsonl: 7 and 7 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp d1_main.jsonl d1_final.jsonl
+ok   D d1_main.jsonl against d1_final.jsonl: 7 and 7 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp s1_main.jsonl s1_new.jsonl
+ok   D s1_main.jsonl against s1_new.jsonl: 4 and 4 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp s1_main.jsonl s1_final.jsonl
+ok   D s1_main.jsonl against s1_final.jsonl: 4 and 4 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp d1_main.jsonl d1_theta.jsonl
+ok   D d1_main.jsonl against d1_theta.jsonl: 7 and 7 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp s1_main.jsonl s1_theta.jsonl
+ok   D s1_main.jsonl against s1_theta.jsonl: 4 and 4 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp d1_main.jsonl d1_final2.jsonl
+ok   D d1_main.jsonl against d1_final2.jsonl: 7 and 7 lines, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp s1_main.jsonl s1_final2.jsonl
+ok   D s1_main.jsonl against s1_final2.jsonl: 4 and 4 lines, 0 differ
+exit 0
+
+## D: the default-path diagnostic run of the final binary against the pilot's chunk lines
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py same --run=dev_05_default_diag --pilot=run_01_pilot
+ok   A3 21 chunks compared, 0 differ
+exit 0
+
+## the ds_max sweep at 2.0 (A6) and the supplementary run to 3.7 (A7)
+-- dev_07_dsmax10
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_07_dsmax10 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_07_dsmax10: 160 points to alpha_c >= 2.0 (chunk 16, alpha_end 2.011062), refused 22
+ok   A1 points 160 < 1370
+pilot run_01_pilot: 210 points (change -23.8%)
+ok   A1 points 160 < the pilot's 210
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=dev_07_dsmax10 --pilot=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 1.68e-30)
+-- no row at 3.0 in dev_07_dsmax10
+-- no row at 3.5 in dev_07_dsmax10
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 1.68e-30 against the pilot's, bar 1e-20
+exit 0
+
+-- dev_07_dsmax20
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_07_dsmax20 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_07_dsmax20: 160 points to alpha_c >= 2.0 (chunk 16, alpha_end 2.061455), refused 24
+ok   A1 points 160 < 1370
+pilot run_01_pilot: 210 points (change -23.8%)
+ok   A1 points 160 < the pilot's 210
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=dev_07_dsmax20 --pilot=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 1.68e-30)
+-- no row at 3.0 in dev_07_dsmax20
+-- no row at 3.5 in dev_07_dsmax20
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 1.68e-30 against the pilot's, bar 1e-20
+exit 0
+
+-- dev_07_dsmax50
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=dev_07_dsmax50 --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+dev_07_dsmax50: 160 points to alpha_c >= 2.0 (chunk 16, alpha_end 2.064860), refused 27
+ok   A1 points 160 < 1370
+pilot run_01_pilot: 210 points (change -23.8%)
+ok   A1 points 160 < the pilot's 210
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=dev_07_dsmax50 --pilot=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 1.68e-30)
+-- no row at 3.0 in dev_07_dsmax50
+-- no row at 3.5 in dev_07_dsmax50
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 1.68e-30 against the pilot's, bar 1e-20
+exit 0
+
+-- supplementary run, ds_max = 10 to 3.7
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=run_02_dsmax10 --limit=3.7 --pilot=run_01_pilot
+#194 dev_02: 1340 points to alpha_c >= 3.7 (chunk 134, alpha_end 3.708968); the issue's 1370 is its count to 3.736
+run_02_dsmax10: 730 points to alpha_c >= 3.7 (chunk 73, alpha_end 3.712092), refused 22
+ok   A1 points 730 < 1370
+pilot run_01_pilot: 1340 points (change -45.5%)
+ok   A1 points 730 < the pilot's 1340
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=run_02_dsmax10 --pilot=run_01_pilot
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 N: 120.14872 against #194's 120.14872 (relative 0.00e+00)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 1.68e-30)
+ok   A2 alpha_c 3.0 omega: 0.77789849 against #194's 0.77789849 (relative 0.00e+00)
+ok   A2 alpha_c 3.0 N: 393.28773 against #194's 393.28773 (relative 0.00e+00)
+ok   A2 alpha_c 3.0 M: -244.94637 against #194's -244.94637 (relative 0.00e+00)
+ok   A2 alpha_c 3.5 omega: 0.88664623 against #194's 0.88664623 (relative 0.00e+00)
+ok   A2 alpha_c 3.5 N: 578.11027 against #194's 578.11027 (relative 1.73e-30)
+ok   A2 alpha_c 3.5 M: -399.03919 against #194's -399.03919 (relative 0.00e+00)
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 1.68e-30 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3.5 N: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 3.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py conv --run=run_02_dsmax10
+ok   S stalled chunks: []
+ok   S arc_error lines: 0 []
+ok   S row 1.5 fnorm 3.16e-30
+ok   S row 2 fnorm 4.44e-30
+ok   S row 2.5 fnorm 4.31e-30
+ok   S row 3 fnorm 1.67e-29
+ok   S row 3.5 fnorm 6.18e-29
+exit 0
+
+-- the control arcdsmax_old against the pilot's chunk lines (A3) and its count at 2.0
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py same --run=ctl_arcdsmax_old --pilot=run_01_pilot
+ok   A3 21 chunks compared, 0 differ
+exit 0
+
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=ctl_arcdsmax_old --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+ctl_arcdsmax_old: 210 points to alpha_c >= 2.0 (chunk 21, alpha_end 2.011843), refused 2
+ok   A1 points 210 < 1370
+pilot run_01_pilot: 210 points (change +0.0%)
+FAIL A1 points 210 < the pilot's 210
+exit 1
+
+## mutations (each must exit 1)
+-- arcdefault_perturb: D against tr.main.native
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py cmp d1_main.jsonl d1_perturb.jsonl
+FAIL D d1_main.jsonl against d1_perturb.jsonl: 7 and 7 lines, 5 differ
+exit 1
+
+-- arcrows_skew through step at 3.5: A2
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=s1_skew
+-- no row at 2.0 in s1_skew
+-- no row at 3.0 in s1_skew
+ok   A2 alpha_c 3.5 omega: 0.88664623 against #194's 0.88664623 (relative 0.00e+00)
+FAIL A2 alpha_c 3.5 N: 578.11085 against #194's 578.11027 (relative 1.00e-06)
+ok   A2 alpha_c 3.5 M: -399.03919 against #194's -399.03919 (relative 0.00e+00)
+exit 1
+
+-- the checker's own rows_skew on the pilot's rows: A2 and A2b
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py rows --run=ctl_arcnorm_full --pilot=run_01_pilot --mutate=rows_skew
+ok   A2 alpha_c 2.0 omega: 0.56454599 against #194's 0.56454599 (relative 0.00e+00)
+FAIL A2 alpha_c 2.0 N: 120.14884 against #194's 120.14872 (relative 1.00e-06)
+ok   A2 alpha_c 2.0 M: -59.43567 against #194's -59.43567 (relative 0.00e+00)
+-- no row at 3.0 in ctl_arcnorm_full
+-- no row at 3.5 in ctl_arcnorm_full
+ok   A2b alpha_c 1.5 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+FAIL A2b alpha_c 1.5 N: relative 1.00e-06 against the pilot's, bar 1e-20
+ok   A2b alpha_c 1.5 M: relative 0.00e+00 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 omega: relative 0.00e+00 against the pilot's, bar 1e-20
+FAIL A2b alpha_c 2 N: relative 1.00e-06 against the pilot's, bar 1e-20
+ok   A2b alpha_c 2 M: relative 0.00e+00 against the pilot's, bar 1e-20
+exit 1
+
+-- arcnorm_full on A1 (second clause): the control's count at 2.0 against the pilot's
+$ /Users/nathan/Source/negative-mass/.venv/bin/python check235.py count --run=ctl_arcnorm_full --limit=2.0 --pilot=run_01_pilot
+#194 dev_02: 230 points to alpha_c >= 2.0 (chunk 23, alpha_end 2.002600); the issue's 1370 is its count to 3.736
+ctl_arcnorm_full: 210 points to alpha_c >= 2.0 (chunk 21, alpha_end 2.011843), refused 2
+ok   A1 points 210 < 1370
+pilot run_01_pilot: 210 points (change +0.0%)
+FAIL A1 points 210 < the pilot's 210
+exit 1
+

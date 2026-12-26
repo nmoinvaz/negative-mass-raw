@@ -1,0 +1,137 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running tests/table.rs (target/release/build/multishoot/9513eb2665f6dd8a/out/table-9513eb2665f6dd8a)
+
+running 26 tests
+
+thread 'lookups_on_a_plain_step_return' (2068686) panicked at tests/table.rs:2695:9:
+order 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test lookups_on_a_plain_step_return ... FAILED
+T1 f64: Stall { x: 4.999999999999991 }, series calls 708, scaled calls 0
+T1 f64: Stall x bits 4013fffffffffff6
+test t1_c5_f64 ... ok
+T1 dd: Stall { x: 4.999999999999987 }, series calls 999, scaled calls 244
+T1 dd: Stall x bits 4013fffffffffff1
+test t1_c5_dd ... ok
+
+thread 'shifted_panics_on_a_scaled_step' (2068687) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+test shifted_panics_on_a_scaled_step - should panic ... ok
+T2a dd: x0 = 5 - 1.000e-12, step 873, q -43, worst relative error 3.451e-1
+
+thread 't2a_scaled_lookup_dd' (2068691) panicked at tests/table.rs:2270:45:
+called `Result::unwrap()` on an `Err` value: "x0 = 4.999999999999: error 3.451096392262982e-1 above 1e-27"
+test t2a_scaled_lookup_dd ... FAILED
+T2b dd: xa = 5 + 2.1316e-14, rungs tried [2, -15], accepted -15
+T2b dd: x0 = start + 0.000e0, worst relative error 1.399e-32
+T2b dd: x0 = start + 0.000e0, worst relative error 1.399e-32
+T2b dd: x0 = start + 0.000e0, worst relative error 1.399e-32
+
+thread 't2b_accepted_rung_dd' (2068693) panicked at tests/table.rs:2324:66:
+called `Result::unwrap()` on an `Err` value: "5.000000000000022 is not in step 0"
+test t2b_accepted_rung_dd ... FAILED
+T3a: 33 steps at e = 0
+test t3a_the_rule_is_covariant ... ok
+T2a qd: x0 = 5 - 1.000e-12, step 918, q -44, worst relative error 8.233e-1
+
+thread 't2a_scaled_lookup_qd' (2068692) panicked at tests/table.rs:2275:45:
+called `Result::unwrap()` on an `Err` value: "x0 = 4.999999999999: error 8.232752918578875e-1 above 1e-56"
+test t2a_scaled_lookup_qd ... FAILED
+T2b qd: xa = 5 + 5.2274e-10, rungs tried [2, -6, -14], accepted -14
+T2b qd: x0 = start + 0.000e0, worst relative error 3.085e-65
+T2b qd: x0 = start + 4.093e-12, worst relative error 5.967e-1
+
+thread 't2b_accepted_rung_qd' (2068694) panicked at tests/table.rs:2329:66:
+called `Result::unwrap()` on an `Err` value: "x0 = 5.000000000526834: q -14, error 5.966889205991741e-1 above 1e-56"
+test t2b_accepted_rung_qd ... FAILEDT3b PA dd: 343 steps scaled
+
+T1 qd: Stall { x: 4.999999999999987 }, series calls 1051, scaled calls 628
+T1 qd: Stall x bits 4013fffffffffff1
+test t1_c5_qd ... ok
+T3b PA f64: 241 steps scaled
+T3b PB f64: 15 steps scaled
+T3b PB dd: 21 steps scaled
+T3b PC f64: 131 steps scaled
+T3b PD f64: 53 steps scaled
+T3b PF f64: 233 steps scaled
+T3b PP f64: 1 steps scaled
+test t3b_always_scaled_f64 ... ok
+T3b PC dd: 184 steps scaled
+T4 PA f64: always-scaled digest 756d43a0161e70ae
+T4 PB f64: always-scaled digest cc6bfea0a69d25b9
+T4 PC f64: always-scaled digest ef1a356130033a11
+T3b PD dd: 41 steps scaled
+T4 PD f64: always-scaled digest f1a6520bc35af359
+T3b PE dd: 68 steps scaled
+T4 PF f64: always-scaled digest 990220b7c6f5b334
+T4 PP f64: always-scaled digest 3b0cc182023ea37e
+test t4_opt_in_is_quiet_f64 ... ok
+T4 PA dd: always-scaled digest 243eca5b1643a676
+T4 PB dd: always-scaled digest 5bca80235ae3b909
+T3b PF dd: 333 steps scaled
+T3b PP dd: 1 steps scaled
+test t3b_always_scaled_dd ... ok
+T4 PC dd: always-scaled digest 48704a2a1f9195f7
+T4 PD dd: always-scaled digest 7d0f1fe48e22d7be
+T5 dd: Stall { x: 4.999999999999987 }, series calls 126, scaled calls 127
+T5 dd: Stall x bits 4013fffffffffff1
+test t5_first_step_scaled_dd ... ok
+T4 PE dd: always-scaled digest 1c64a34713f88d1f
+T4 PA qd: always-scaled digest c4695e5602fd3dc3
+T4 PB qd: always-scaled digest 5c380c82c61e9484
+
+thread 't3b_always_scaled_qd' (2068698) panicked at tests/table.rs:2461:62:
+PA qd: step 1, function 2, c_49: 0e0 is not -3.684697048308852e-124 2^(-14 49)
+test t3b_always_scaled_qd ... FAILED
+T6 dd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 21
+T6 dd: Stall x bits 4013fffffffffff1
+T6 dd: rungs of the first step [2, -15]
+test t6_the_ladder_dd ... ok
+T6 qd: Stall { x: 4.999999999999987 }, series calls 20, scaled calls 24
+T6 qd: Stall x bits 4013fffffffffff1
+T4 PC qd: always-scaled digest 99176b28979f2abb
+T6 qd: rungs of the first step [2, -6, -14, -22, -30]
+test t6_the_ladder_qd ... ok
+T6b dd: Stall { x: 4.99999999999999 }, series calls 1
+T4 PD qd: always-scaled digest 267bde827f6f15e5
+test t6b_start_inside_the_stall_dd ... ok
+T6b qd: Stall { x: 4.99999999999999 }, series calls 1
+test t6b_start_inside_the_stall_qd ... ok
+T7 dd: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 60
+T7 dd: Ok, 1 steps, series calls 1, scaled calls 31
+T4 PF dd: always-scaled digest 2c365bd7280e3e96
+test t7_no_finite_rung_dd ... ok
+T4 PP dd: always-scaled digest 2fbf5beca187e668
+T7 f64: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 42
+T7 f64: Ok, 1 steps, series calls 1, scaled calls 22
+test t7_no_finite_rung_f64 ... ok
+test t4_opt_in_is_quiet_dd ... ok
+T7 qd: NotFinite { x: 0.0, f: 1, k: 3 }, series calls 1, scaled calls 127
+T7 qd: Ok, 1 steps, series calls 1, scaled calls 64
+test t7_no_finite_rung_qd ... ok
+T4 PE qd: always-scaled digest 1f92495ae7b93689
+T5 qd: Stall { x: 4.999999999999987 }, series calls 349, scaled calls 351
+T5 qd: Stall x bits 4013fffffffffff1
+test t5_first_step_scaled_qd ... ok
+
+thread 'tablejets_panics_over_a_scaled_step' (2068712) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+test tablejets_panics_over_a_scaled_step - should panic ... ok
+T4 PF qd: always-scaled digest 1a9efda13e75452d
+T4 PP qd: always-scaled digest dae004d948e2be50
+T4 PS qd: always-scaled digest b317df8477e22316
+test t4_opt_in_is_quiet_qd ... ok
+
+failures:
+
+failures:
+    lookups_on_a_plain_step_return
+    t2a_scaled_lookup_dd
+    t2a_scaled_lookup_qd
+    t2b_accepted_rung_dd
+    t2b_accepted_rung_qd
+    t3b_always_scaled_qd
+
+test result: FAILED. 20 passed; 6 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.56s
+
+error: test failed, to rerun pass `--test table`

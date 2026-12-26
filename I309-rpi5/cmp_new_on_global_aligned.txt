@@ -1,0 +1,43 @@
+--- replace: base lines 20..20, new lines 20..20
+  base    F_inf=2 C=3000: first pass S:a3->0 at 1.708539646; record NONFINITE at -
+  new     F_inf=2 C=3000: first pass S:a3->0 at 1.708539646; record S:F->0 at 1.201426408
+--- replace: base lines 23..23, new lines 23..23
+  base    F_inf=-2 C=-3000: first pass S:a3->0 at 1.708539646; record NONFINITE at -
+  new     F_inf=-2 C=-3000: first pass S:a3->0 at 1.708539646; record S:F->0 at 1.201426408
+--- replace: base lines 30..30, new lines 30..30
+  base    F_inf=2: -3000:F->0@38.251377 -1000:F->0@21.666298 -300:F->0@11.254572 -100:F->0@5.8324027 -30:F->0@2.782799 -10:F->0@1.8401093 -3:F->0@1.5679471 -
+  new     F_inf=2: -3000:F->0@38.251377 -1000:F->0@21.666298 -300:F->0@11.254572 -100:F->0@5.8324027 -30:F->0@2.782799 -10:F->0@1.8401093 -3:F->0@1.5679471 -
+--- replace: base lines 35..35, new lines 35..35
+  base    F_inf=-2: -3000:NONFINITE -1000:F->0@1.1620434 -300:F->0@1.0510625 -100:F->0@0.78768652 -30:F->0@0.89085066 -10:F->0@1.1929986 -3:F->0@1.3734658 -1
+  new     F_inf=-2: -3000:F->0@1.2014264 -1000:F->0@1.1620434 -300:F->0@1.0510625 -100:F->0@0.78768652 -30:F->0@0.89085066 -10:F->0@1.1929986 -3:F->0@1.37346
+--- replace: base lines 57..57, new lines 57..57
+  base   F->0 points: 166, eta* from 4.578e-05 to 109.4; examples (F_inf, C): measured alpha / 2/(eta*^2 + 4):
+  new    F->0 points: 168, eta* from 4.578e-05 to 109.4; examples (F_inf, C): measured alpha / 2/(eta*^2 + 4):
+--- replace: base lines 64..64, new lines 64..64
+  base [FAIL] scan: 187 points, classes {'S:F->0': 166, 'FLOOR:log': 15, 'S:other': 3, 'S:a3->0': 1, 'NONFINITE': 2}; every SINGULAR of record has an error b
+  new  [PASS] scan: 187 points, classes {'S:F->0': 168, 'FLOOR:log': 15, 'S:other': 3, 'S:a3->0': 1}; every SINGULAR of record has an error bar <= 1e-8 (max 
+--- replace: base lines 72..74, new lines 72..74
+  base    F_inf=0.25 C in (10, 30) S:F->0 -> FLOOR:log: C_c = 17.0976420282, ends S:F->0 (eta* 1.38182e-05) | NONFINITE (eta* None), 44 halvings
+  base    F_inf=0.5 C in (30, 100) S:F->0 -> FLOOR:log: C_c = 62.7574838873, ends S:F->0 (eta* 1.33303e-05) | NONFINITE (eta* None), 44 halvings
+  base    F_inf=0.75 C in (100, 300) S:F->0 -> S:other: C_c = 189.755654049, ends S:F->0 (eta* 1.47289e-05) | NONFINITE (eta* None), 44 halvings
+  new     F_inf=0.25 C in (10, 30) S:F->0 -> FLOOR:log: C_c = 19.9928218873, ends S:F->0 (eta* <err>) | S:other (eta* <err>), 44 halvings
+  new     F_inf=0.5 C in (30, 100) S:F->0 -> FLOOR:log: C_c = 75.7998287925, ends S:F->0 (eta* <err>) | S:other (eta* <err>), 44 halvings
+  new     F_inf=0.75 C in (100, 300) S:F->0 -> S:other: C_c = 238.755118292, ends S:F->0 (eta* <err>) | S:other (eta* <err>), 43 halvings
+--- replace: base lines 76..78, new lines 76..77
+  base    F_inf=1 C in (1000, 3000) S:F->0 -> S:other: C_c = 1412.9789376, ends S:F->0 (eta* 1.85935e-05) | NONFINITE (eta* None), 44 halvings
+  base    F_inf=1.5 C in (1000, 3000) S:F->0 -> S:a3->0: C_c = 1660.17232716, ends S:F->0 (eta* 0.561038) | NONFINITE (eta* None), 44 halvings
+  base    F_inf=2 C in (1000, 3000) S:F->0 -> NONFINITE: C_c = 2091.67075346, ends S:F->0 (eta* 1.1922) | NONFINITE (eta* None), 44 halvings
+  new     F_inf=1 C in (1000, 3000) S:F->0 -> S:other: C_c = 2421.88589176, ends S:F->0 (eta* <err>) | S:other (eta* <err>), 43 halvings
+  new     F_inf=1.5 C in (1000, 3000) S:F->0 -> S:a3->0: C_c = 2485.9456967, ends S:F->0 (eta* 0.569957) | S:a3->0 (eta* 1.09677), 43 halvings
+--- replace: base lines 80..82, new lines 79..80
+  base    F_inf=-1 C in (-3000, -1000) S:other -> S:F->0: C_c = -2421.88589176, ends S:other (eta* <err>) | NONFINITE (eta* None), 43 halvings
+  base    F_inf=-2 C in (-3000, -1000) NONFINITE -> S:F->0: C_c = -2091.67075346, ends NONFINITE (eta* None) | S:F->0 (eta* 1.1922), 44 halvings
+  base [PASS] bisect: 10 adjacent pairs of C grid values with different verdict classes bisected to C_hi - C_lo <= <err> (1 + |C|); every bracket ends with t
+  new     F_inf=-1 C in (-3000, -1000) S:other -> S:F->0: C_c = -2421.88589176, ends S:other (eta* <err>) | S:F->0 (eta* <err>), 43 halvings
+  new  [PASS] bisect: 8 adjacent pairs of C grid values with different verdict classes bisected to C_hi - C_lo <= <err> (1 + |C|); every bracket ends with th
+--- replace: base lines 105..105, new lines 103..103
+  base checks: 16 passed, 1 failed ['scan']. <t> s
+  new  checks: 17 passed, 0 failed []. <t> s
+--- delete: base lines 122..122, new lines 120..119
+  base Command exited with non-zero status 1
+blocks that differ: 11; lines equal: 106 of 123

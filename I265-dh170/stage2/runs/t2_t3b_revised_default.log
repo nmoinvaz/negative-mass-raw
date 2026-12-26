@@ -1,0 +1,79 @@
+   Compiling multishoot v12.0.0 (/home/nathan/Source/negative-mass-i265-libs/multishoot)
+    Finished `release` profile [optimized] target(s) in 17.24s
+     Running tests/table.rs (target/release/build/multishoot/9513eb2665f6dd8a/out/table-9513eb2665f6dd8a)
+
+running 8 tests
+plain step 6: C1 7.155e-31, coefficient error 4.873e-1
+test lookups_on_a_plain_step_return ... ok
+T2a dd: x0 = 5 - 1.000e-12, step 873, q -43, C1 5.624e-32, coefficient error 3.451e-1
+
+thread 't2a_scaled_lookup_dd' (2071294) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 873 is scaled by 2^-43); use Table::shifted_scaled
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+T2a dd: x0 = 5 - 3.020e-14, step 979, q -49, C1 3.935e-34, coefficient error 6.855e-33
+
+thread 't2a_scaled_lookup_dd' (2071294) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 22 of function 0 at x0 = 4.99999999999997 is beyond f64's range unscaled (step 979 is scaled by 2^-49); use Table::shifted_scaled
+test t2a_scaled_lookup_dd ... ok
+T2b dd: xa = 5 + 2.1316e-14, rungs tried [2, -15], accepted -15, step 0 is 8.882e-16 long
+T2b dd: 1 distinct points in step 0
+T2b dd: x0 = start + 0.000e0, C1 1.778e-32, coefficient error 1.399e-32
+test t2b_accepted_rung_dd ... ok
+T2b qd: xa = 5 + 5.2274e-10, rungs tried [2, -6, -14], accepted -14, step 0 is 1.637e-11 long
+T2b qd: 5 distinct points in step 0
+T2b qd: x0 = start + 0.000e0, C1 6.540e-67, coefficient error 3.085e-65
+T2b qd: x0 = start + 4.093e-12, C1 1.941e-66, coefficient error 5.967e-1
+T2b qd: x0 = start + 8.186e-12, C1 6.832e-64, coefficient error 1.540e0
+T2b qd: x0 = start + 1.228e-11, C1 1.070e-61, coefficient error 3.028e0
+T2b qd: x0 = start + 1.637e-11, C1 1.150e-59, coefficient error 6.230e0
+test t2b_accepted_rung_qd ... ok
+T2a qd: x0 = 5 - 1.000e-12, step 918, q -44, C1 2.524e-60, coefficient error 8.233e-1
+T3b PA dd: 0 stored parts below f64's normal range
+
+thread 't2a_scaled_lookup_qd' (2071295) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 25 of function 0 at x0 = 4.999999999999 is beyond f64's range unscaled (step 918 is scaled by 2^-44); use Table::shifted_scaled
+T3b PA dd: 343 steps scaled
+T2a qd: x0 = 5 - 3.020e-14, step 1031, q -49, C1 1.557e-67, coefficient error 1.972e-65
+T3b PB dd: 0 stored parts below f64's normal range
+
+thread 't2a_scaled_lookup_qd' (2071295) panicked at src/table.rs:644:17:
+Table::shifted: coefficient 22 of function 0 at x0 = 4.99999999999997 is beyond f64's range unscaled (step 1031 is scaled by 2^-49); use Table::shifted_scaled
+T3b PB dd: 21 steps scaled
+test t2a_scaled_lookup_qd ... ok
+T3b PA f64: 0 stored parts below f64's normal range
+T3b PA f64: 241 steps scaled
+T3b PB f64: 0 stored parts below f64's normal range
+T3b PB f64: 15 steps scaled
+T3b PC f64: 0 stored parts below f64's normal range
+T3b PC f64: 131 steps scaled
+T3b PC dd: 0 stored parts below f64's normal range
+T3b PD f64: 0 stored parts below f64's normal range
+T3b PD f64: 53 steps scaled
+T3b PC dd: 184 steps scaled
+T3b PD dd: 0 stored parts below f64's normal range
+T3b PD dd: 41 steps scaled
+T3b PE dd: 0 stored parts below f64's normal range
+T3b PE dd: 68 steps scaled
+T3b PF f64: 0 stored parts below f64's normal range
+T3b PF f64: 233 steps scaled
+T3b PP f64: 0 stored parts below f64's normal range
+T3b PP f64: 1 steps scaled
+test t3b_always_scaled_f64 ... ok
+T3b PF dd: 0 stored parts below f64's normal range
+T3b PF dd: 333 steps scaled
+T3b PP dd: 0 stored parts below f64's normal range
+T3b PP dd: 1 steps scaled
+test t3b_always_scaled_dd ... ok
+
+thread 't3b_always_scaled_qd' (2071303) panicked at tests/table.rs:2498:62:
+PA qd: step 81, function 2, c_57: 1.3367773794922551e-307 is not 7.445028580217314e-119 2^(-11 57)
+test t3b_always_scaled_qd ... FAILED
+
+failures:
+
+failures:
+    t3b_always_scaled_qd
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 53 filtered out; finished in 0.21s
+
+error: test failed, to rerun pass `--test table`
