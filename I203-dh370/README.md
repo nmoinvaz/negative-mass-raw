@@ -50,6 +50,7 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `projection_p14.py`, `projection_p14.txt`: its subset (119 records) and projected cost.
 - `cal_stopcross.log`, `rows_cal_stopcross.jsonl`: `--stop-cross` at rtol 1e-12 on (1.5, 3e4) and (4, 3e4), against the full runs of `rows_p12.jsonl`: the share of the steps before the first crossing.
 - `first_cross_batch1.md`: batch 1's 20 records, the first crossing of kappa = 0 at rtol 1e-12 (`rows_p12.jsonl`) against rtol 1e-14 (`rows_p14.jsonl`) and the bar 1e-9 of the 1e-12 distance (`conical_kappa_ends_rtolcheck.py --first-cross rows_p12.jsonl,rows_p14.jsonl`, commit 7c3096e; `--mutate=shift` gives 20 misses).
+- `first_cross_batches12.md`: the same for the 111 records of batches 1 and 2 (`conical_kappa_ends_rtolcheck.py --first-cross rows_p12.jsonl,rows_p14.jsonl`, commit 7c3096e; `--mutate=shift` gives 111 misses).
 - `identity_six.md`: the six records' runs at rtol 1e-12 in `rows_p12.jsonl` against `rows_amended_six.jsonl` (d1bb5e9) (`conical_kappa_ends_rtolcheck.py --identity rows_p12.jsonl rows_amended_six.jsonl`, commit 7c3096e; `--mutate=identity` gives 6 misses).
 - `progress.log`: cpu, memory and counts at each hourly post.
 - `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
