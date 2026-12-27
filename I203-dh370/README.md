@@ -55,7 +55,9 @@ continued below the curve end: `F->0`, `fold`, another `a3->0`, `floor`, or a re
 - `mirror_pairs_p14.md`: the F_inf = 2 records against F_inf = -2 at -C at rtol 1e-14, to the first crossing (`conical_kappa_ends_rtolcheck.py --mirror rows_p14.jsonl,rows_amended_six.jsonl 1e-14`, commit 66f7be1; `--mutate=mirror` and `--mutate=count` give 9 and 8 misses). The pair at C = 3e4 compares the first crossing and the row values only, since the six's run goes to the end.
 - `identity_six.md`: the six records' runs at rtol 1e-12 in `rows_p12.jsonl` against `rows_amended_six.jsonl` (d1bb5e9) (`conical_kappa_ends_rtolcheck.py --identity rows_p12.jsonl rows_amended_six.jsonl`, commit 7c3096e; `--mutate=identity` gives 6 misses).
 - `progress.log`: cpu, memory and counts at each hourly post.
-- `table.md`: the tables of `--table` (all 126, the ten of #207, the counts), written at the end.
+- `table.md`: the output of `conical_kappa_ends.py --table-amended=rows_a.jsonl,rows_b.jsonl --rows12=rows_p12.jsonl --rows14=rows_p14.jsonl,rows_amended_six.jsonl --order-output=conical_kappa_ends_order_output.txt` (commit 62fe4da7), the same as `notes/warp/conical_kappa_ends_output.txt` on the branch: part I the run of record as run (all 126, the ten of #207, the counts), part II the second label set (first crossing of kappa = 0, 12.8), the mirror pairs counted once.
+- `default_order.log`, `default_order_conical_global.log`, `default_order_ctl/`, `default_order_ind183.log`, `controls_final.log`: the default-order outputs of the crate after the `--order` option (`conical_global.py --nobuild`, `ind183.py --wt=<worktree>`, and `conical_kappa_ends.py --controls` on the final module), run detached as `nm-i203-dflt` at nice 19 on 2026-12-27.
+- `mutations_final.log`: `conical_kappa_ends.py --mutations` on the final module (62fe4da7), run detached as `nm-i203-mut`: each of the nine mutations fires on its target, exit 0.
 
 ## Resources
 
